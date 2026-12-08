@@ -63,6 +63,10 @@ def classify_role(rel_path: Path) -> str:
         return "case"
     if p.startswith("references/pipelines/"):
         return "pipeline"
+    if p.startswith("references/compilers/"):
+        return "compiler"
+    if p.startswith("references/channels/"):
+        return "channel"
     if p.startswith("references/media/"):
         return "media"
     if p.startswith("scripts/"):

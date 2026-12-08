@@ -29,7 +29,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -590,6 +590,131 @@ def assemble_index(cases: list[Case], recent_ids: list[str] = None) -> str:
     return "\n".join(sections)
 
 
+# ─── Compiler adapters index builder ──────────────────────────────────────────
+
+COMPILER_REQUIRED_FIELDS = [
+    "id", "name", "provider", "models", "adapter_status",
+    "default_channel", "supported_channels", "prompt_style",
+    "capabilities", "best_for",
+]
+
+
+def load_all_compilers(compilers_dir: Path) -> tuple[list[dict], list[str]]:
+    """Scan references/compilers/*.md and validate YAML frontmatter."""
+    compilers: list[dict] = []
+    errors: list[str] = []
+
+    if not compilers_dir.exists():
+        return compilers, errors
+
+    seen_ids: set[str] = set()
+    for filepath in sorted(compilers_dir.glob("*.md")):
+        if filepath.name.startswith("_") or filepath.name == "INDEX.md":
+            continue
+        fm = parse_frontmatter(filepath)
+        if not isinstance(fm, dict):
+            errors.append(f"  ✗ compilers/{filepath.name}: missing valid YAML frontmatter")
+            continue
+
+        for req in COMPILER_REQUIRED_FIELDS:
+            if req not in fm or fm[req] in (None, ""):
+                errors.append(f"  ✗ compilers/{filepath.name}: missing required field '{req}'")
+
+        cid = str(fm.get("id", "")).strip()
+        if cid:
+            if cid in seen_ids:
+                errors.append(f"  ✗ Duplicate compiler ID: '{cid}'")
+            seen_ids.add(cid)
+
+        status = fm.get("adapter_status")
+        if status and status not in ("measured", "doc-inferred"):
+            errors.append(f"  ✗ compilers/{filepath.name}: invalid adapter_status '{status}' (expected measured | doc-inferred)")
+
+        fm["_filename"] = filepath.name
+        compilers.append(fm)
+
+    return compilers, errors
+
+
+def assemble_compilers_index(compilers: list[dict]) -> str:
+    """Generate references/compilers/INDEX.md from compiler adapter frontmatter."""
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    headers = [
+        "ID", "模型族", "代表模型 ID", "状态", "默认载体",
+        "Prompt 方言", "时长", "图槽上限", "原生音频", "多镜", "适用场景", "适配文件",
+    ]
+    rows = []
+    for c in sorted(compilers, key=lambda x: (0 if x.get("adapter_status") == "measured" else 1, str(x.get("id", "")))):
+        caps = c.get("capabilities") or {}
+        durs = caps.get("durations") or []
+        if durs:
+            dur_str = "/".join(f"{d}s" for d in durs)
+        else:
+            dur_str = f"{caps.get('min_duration', '?')}–{caps.get('max_duration', '?')}s"
+        status_badge = "✅ 实测" if c.get("adapter_status") == "measured" else "📄 文档核实"
+        models = c.get("models") or []
+        models_str = ", ".join(f"`{m}`" for m in models[:2]) + (f" (+{len(models)-2})" if len(models) > 2 else "")
+        audio_str = "✅" if caps.get("supports_native_audio") else "❌"
+        multi_str = "✅" if caps.get("supports_multi_shot") else "—"
+        max_img = caps.get("max_image_refs", "—")
+        rows.append([
+            f"`{c['id']}`",
+            c.get("name", c["id"]),
+            models_str or "—",
+            status_badge,
+            f"`{c.get('default_channel', 'api_bundle')}`",
+            c.get("prompt_style", "—"),
+            dur_str,
+            str(max_img),
+            audio_str,
+            multi_str,
+            c.get("best_for", "—"),
+            f"`references/compilers/{c['_filename']}`",
+        ])
+
+    ch_headers = ["载体 ID", "定位", "适用执行方式", "规范文件"]
+    ch_rows = [
+        ["`api_bundle`", "CLI / REST / SDK 工程包", "程序化批跑（Seedance / MAGI-2 / Kling / Wan / MiniMax / Veo API）", "`references/channels/api-bundle.md`"],
+        ["`studio_runbook`", "Web 创作台操作卡", "浏览器点选工作台（Google Flow / 即梦 Web / 可灵 Web / 海螺 Web）", "`references/channels/studio-runbook.md`"],
+        ["`agent_handoff`", "通用执行 Agent 交接包", "WorkBuddy / OpenClaw / Claude Code 等带本地硬盘读写能力的 Agent", "`references/channels/agent-handoff.md`"],
+    ]
+
+    return "\n".join([
+        "# 模型编译器索引 — Compilers Index",
+        "",
+        "> 本文件由 `scripts/build_index.py --write` 从 `references/compilers/<id>.md` 的 YAML Frontmatter 自动生成。",
+        "> **禁止手动编辑**——新增模型适配只需复制 `references/compilers/_TEMPLATE.md` 并重新运行 `build_index.py --write`。",
+        "",
+        "---",
+        "",
+        "## 一、已适配模型方言矩阵",
+        "",
+        md_table(headers, rows),
+        "",
+        "---",
+        "",
+        "## 二、正交交付载体（Delivery Channels）",
+        "",
+        md_table(ch_headers, ch_rows),
+        "",
+        "---",
+        "",
+        "## 三、确定性校验与导出命令",
+        "",
+        "```bash",
+        "python scripts/validate_compilation.py --input <project-state.json>",
+        "python scripts/export_html.py --input <project-state.json> --compilation <exports/compilation-preview.html>",
+        "python scripts/export_handoff.py --input <project-state.json> --out-dir <exports/>",
+        "```",
+        "",
+        "---",
+        "",
+        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 编译器适配器总数：{len(compilers)}*",
+        "",
+    ])
+
+
 # ─── CLI ─────────────────────────────────────────────────────────────────────
 
 def check_deps(skill_root: Path) -> list[str]:
@@ -616,8 +741,8 @@ def check_deps(skill_root: Path) -> list[str]:
 
         for m in ref_pattern.finditer(content):
             ref = m.group(1)
-            # Skip template placeholders like <id>.md
-            if "<" in ref or ">" in ref:
+            # Skip template placeholders like <id>.md and glob patterns like *.md
+            if "<" in ref or ">" in ref or "*" in ref:
                 continue
             target = skill_root / ref
             if not target.exists():
@@ -663,6 +788,10 @@ def main():
         "--deps", action="store_true",
         help="Check cross-file references for dead links (implies --check)",
     )
+    parser.add_argument(
+        "--compilers-only", action="store_true",
+        help="Only validate/write references/compilers/INDEX.md without rewriting cases/INDEX.md",
+    )
     args = parser.parse_args()
 
     # Determine paths
@@ -701,6 +830,18 @@ def main():
     if not args.quiet:
         print(f"✓ Validation passed (0 errors, {len(warnings)} warnings)", file=sys.stderr)
 
+    # Validate compilers (if references/compilers/ exists)
+    compilers_dir = skill_root / "references" / "compilers"
+    compilers_index_path = compilers_dir / "INDEX.md"
+    compilers, comp_errors = load_all_compilers(compilers_dir)
+    if comp_errors:
+        print(f"\n❌ {len(comp_errors)} compiler validation error(s):", file=sys.stderr)
+        for e in comp_errors:
+            print(e, file=sys.stderr)
+        sys.exit(1)
+    if compilers and not args.quiet:
+        print(f"✓ Loaded {len(compilers)} compiler adapter(s) from {compilers_dir}", file=sys.stderr)
+
     # --deps: check cross-file references
     if args.deps:
         dep_errors = check_deps(skill_root)
@@ -714,9 +855,13 @@ def main():
 
     # Generate
     new_index = assemble_index(cases)
+    new_compilers_index = assemble_compilers_index(compilers) if compilers else ""
 
     # --check mode: exit here
     if args.check:
+        if compilers and not compilers_index_path.exists():
+            print(f"❌ Missing generated index: {compilers_index_path} (run --write)", file=sys.stderr)
+            sys.exit(1)
         print("✓ All checks passed. INDEX.md would be generated successfully.", file=sys.stderr)
         return
 
@@ -734,19 +879,26 @@ def main():
         sys.stdout.writelines(diff)
         return
 
-    # --write mode: write file
+    # --write mode: write file(s)
     if args.write:
-        # Backup old file if it exists
-        if output_path.exists():
-            backup_path = output_path.with_suffix(".md.bak")
-            output_path.rename(backup_path)
-            if not args.quiet:
-                print(f"  Backed up old INDEX.md → {backup_path.name}", file=sys.stderr)
+        if not args.compilers_only:
+            # Backup old file if it exists
+            if output_path.exists():
+                backup_path = output_path.with_suffix(".md.bak")
+                output_path.rename(backup_path)
+                if not args.quiet:
+                    print(f"  Backed up old INDEX.md → {backup_path.name}", file=sys.stderr)
 
-        output_path.write_text(new_index, encoding="utf-8")
-        if not args.quiet:
-            print(f"✅ INDEX.md generated → {output_path}", file=sys.stderr)
-            print(f"   {len(cases)} cases, {len(new_index.splitlines())} lines", file=sys.stderr)
+            output_path.write_text(new_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ INDEX.md generated → {output_path}", file=sys.stderr)
+                print(f"   {len(cases)} cases, {len(new_index.splitlines())} lines", file=sys.stderr)
+
+        if compilers:
+            compilers_index_path.write_text(new_compilers_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ compilers/INDEX.md generated → {compilers_index_path}", file=sys.stderr)
+                print(f"   {len(compilers)} compiler adapter(s)", file=sys.stderr)
         return
 
     # Default: print to stdout

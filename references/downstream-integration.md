@@ -15,15 +15,20 @@
 
 ## AI 视频生成
 
-| 工具 | 类型 | 适用场景 | 前置条件 |
-|------|------|---------|---------|
-| **火山引擎 arkcli** | 云端 CLI | Seedance 2.0 视频生成，逐镜精确控制 | `npm i -g @volcengine/ark-cli` + API key |
-| **Kling** | 云端 API | 高质量短视频 | API key |
-| **Runway Gen-4** | 云端 API | 电影级质量 | API key |
-| **Pika** | 云端 API | 快速原型 | API key |
-| **ComfyUI** | 本地/云端 | SDXL/Flux/Wan/Hunyuan 图片+视频 | GPU ≥6GB 或 Comfy Cloud |
+> 完整已适配编译器与正交交付载体能力矩阵见 `references/compilers/INDEX.md`（由 `scripts/build_index.py` 自动维护）。
 
-> **完整对接指南**：arkcli 安装/登录、路由决策、关键 flags、接入陷坑与计费，见 `references/volcano-engine-integration.md`。
+| 工具 / 模型族 | 交付载体 | 适用场景 | 前置条件 |
+|---|---|---|---|
+| **火山方舟 Seedance 2.0 / 2.5** | `api_bundle`（`arkcli` / Ark SDK） | 强角色/产品一致性、4K 10-bit 精出、4–30s 长镜多幕、原生音画同步 | `npm i -g @volcengine/ark-cli` + API key |
+| **Sand.ai MAGI-2** | `api_bundle`（原生 REST + Ark 兼容端点） | 4–30s 电影感 1080p 长镜、原生对白/声景控制、最多 10 图 + 5 视频参考 | `SAND_API_KEY`（`platform.sand.ai`） |
+| **可灵 Kling（2.5 / 3.0 Omni / 4.0）** | `api_bundle` / `studio_runbook` | 精细 3D 参数化 `camera_control`、多元素 Omni 参考、4K HDR 商业片 | Kling API key 或网页端账号 |
+| **阿里通义万相 Wan（2.6 / 2.7+）** | `api_bundle`（DashScope 异步 REST） | 中文语义理解、I2V 首尾帧与 R2V `characterN` 自动分流、原生 Multi-Shot | DashScope API key + OSS 公网 URL |
+| **MiniMax 海螺（2.3 / H3 / S2V-01）** | `api_bundle` / `studio_runbook` | 15 官方方括号运镜精确控制、强动态表现、人物主体一致（S2V-01） | MiniMax API key 或网页端账号 |
+| **Google Flow / Veo 3.1** | `studio_runbook`（Flow Web 操作卡） / `api_bundle`（`google-genai` SDK） | 浏览器端 Ingredients（≤3）+ Frames + SceneBuilder 精修，或 Veo 3.1 API 批跑 | Google AI / Flow 账号或 Gemini/Vertex API key |
+| **通用执行 Agent（WorkBuddy 等）** | `agent_handoff`（一键复制分场任务书） | 带本地硬盘权限的桌面 Agent 按场自动批跑，自带本机素材绝对路径与落盘命名 | WorkBuddy / OpenClaw 等已配置 |
+| **ComfyUI** | 本地/云端工作流 | 开源视频模型（Wan / Hunyuan）本地精细节点控制 | GPU ≥6GB 或 Comfy Cloud |
+
+> **火山方舟专题指南**：`references/volcano-engine-integration.md`；**通用编译与载体规范**：`references/model-compiler.md`。
 
 ## AI 图片生成
 
@@ -60,7 +65,7 @@
 
 ## 选择指南
 
-1. **有分镜需求 → 火山引擎 arkcli**（Muse Video 精细分镜管线首选）
-2. **快速原型 → LibTV / ComfyUI**（"一句话出片"）
-3. **本地优先 → ComfyUI**（需 GPU）
-4. **零成本 → HyperFrames + 免版税素材 + Piper TTS**
+1. **有精细分镜 + 需要程序化批跑** → 选 `api_bundle`：强角色/4K 选 **Seedance 2.5**；4–30s 电影感原声选 **MAGI-2**；3D 参数运镜选 **可灵 Kling**；中文多镜/性价比选 **阿里 Wan**；方括号精确运镜选 **MiniMax 海螺**
+2. **偏好浏览器可视化精调时间轴** → 选 `studio_runbook`：**Google Flow**（Ingredients + Frames + SceneBuilder 操作卡）或可灵/即梦网页端
+3. **交给 WorkBuddy 等桌面通用 Agent 批跑** → 选 `agent_handoff`：一键复制含本机绝对路径的分场任务书
+4. **本地优先 / 零成本** → ComfyUI（需 GPU）或 HyperFrames + 免版税素材 + 本地 TTS

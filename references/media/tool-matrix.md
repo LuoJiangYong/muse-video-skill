@@ -1,7 +1,7 @@
 # 工具矩阵 — Tool Selection Matrix
 
 > **定位**：帮助 Agent 和用户决定「这个项目/这个阶段用哪个工具？」。不是工具教程——是决策指南。
-> **覆盖工具**：ComfyUI / HyperFrames / Kling / Runway / Pika / Suno / LibTV / TAPNOW / 即梦 / happyhorse。以 Muse Video 的产出物（Creative Package）为起点倒推工具选择。
+> **覆盖工具**：Seedance 2.0/2.5 / Sand.ai MAGI-2 / 可灵 Kling / 阿里通义万相 Wan / MiniMax 海螺 / Google Flow (Veo 3.1) / WorkBuddy 通用 Agent / ComfyUI / HyperFrames / Suno。完整视频编译器能力矩阵见 `references/compilers/INDEX.md`。
 > **宪法约束**：Muse Video 不生成实际视频/音频——只产出 Creative Package。本矩阵帮助用户将 Package 中的每个部分对接到正确的工具。
 
 ---
@@ -10,16 +10,16 @@
 
 | 工具 | 能做 | 不能做 | 学习曲线 | 成本 |
 |------|------|--------|---------|------|
-| **ComfyUI** | 静帧生图、风格迁移、局部重绘、视频生成（AnimateDiff/VideoCrafter） | 实时渲染、音频、视频剪辑、字幕叠加 | 陡峭（节点式） | 本地免费 / 云端付费 |
-| **HyperFrames** | HTML 视频合成（场景+动画+字幕+配乐），文本/图像/音频混合编排 | AI 生图/生视频（它是合成器，不是生成器） | 中等 | 本地免费 |
-| **Kling** | 高质量文生视频/图生视频，最长 2min | 静帧出图不如 Flux、音频 | 低（网页端） | 按秒付费 |
-| **Runway** | 视频生成（Gen-3 Alpha）、视频编辑、运动笔刷、绿幕 | 静帧出图（已弱化）、音频 | 低 | 订阅制 |
-| **Pika** | 快速文生视频/图生视频、视频风格化 | 长视频、复杂场景 | 极低 | 免费额度+付费 |
-| **Suno AI** | AI 音乐生成（含歌词+人声） | 视频、图像、音效设计 | 低 | 免费额度+付费 |
-| **LibTV (liblib.tv)** | AI 图片/视频生成+编辑，中文 prompt 友好，风格模型丰富 | 实时渲染、复杂 3D、音频 | 低 | 免费额度+付费 |
-| **TAPNOW** | 快速 AI 创意出图，移动端友好，一键风格迁移 | 视频生成、精细参数控制 | 极低 | 免费额度+付费 |
-| **即梦 (Jimeng)** | 高质量 AI 图片/视频生成，中文语义理解强，集成抖音生态 | 专业级节点式精细控制 | 低 | 免费额度+付费 |
-| **happyhorse (阿里快马)** | AI 图片生成，通义系列模型，电商场景优化 | 视频生成、音频 | 低 | 免费额度+付费 |
+| **Seedance 2.0 / 2.5（火山方舟）** | 4K 10-bit 商业出片、4–30s 长镜多幕、强角色/产品锚定、原生音画同步、`draft_mode` 预演 | 无（支持 `arkcli`/SDK + `agent_handoff`） | 低 | 按 token 计费 |
+| **Sand.ai MAGI-2** | 4–30s 电影感 1080p 长镜、原生对白/声景同步、10 图 + 5 视频参考、原生/Ark 兼容双 API | 分辨率锁定 1080p | 低 | 按秒计费 |
+| **可灵 Kling（3.0 Omni / 4.0）** | 结构化 3D `camera_control`、多元素 Omni 参考、4K HDR、原生音频 | — | 低 | 按秒/档位付费 |
+| **阿里通义万相 Wan（2.6 / 2.7+）** | 中文语义强、I2V 首尾帧与 R2V `characterN` 自动分流、原生 Multi-Shot | 需公网/OSS URL | 低 | 按秒计费 |
+| **MiniMax 海螺（2.3 / H3 / S2V-01）** | 15 官方方括号运镜控制、强动态表现、人物主体一致（S2V-01） | 1080P 锁 6s；主力 I2V 需外部配音配乐 | 低 | 按次付费 |
+| **Google Flow / Veo 3.1** | 浏览器工作台 Ingredients(≤3)+Frames+SceneBuilder 导演精修，或 `google-genai` SDK 批跑 | Flow 无公开 API（走操作卡）；仅 16:9/9:16 | 低 | Flow Credits / 按秒 |
+| **WorkBuddy 等通用 Agent** | 直接读本机硬盘按场批量出片，一键复制分场任务书（`agent_handoff`） | 底层路由相对黑盒（靠通道意图与有序参考图控稳） | 极低 | 按宿主套餐 |
+| **ComfyUI** | 静帧生图、风格迁移、局部重绘、开源视频工作流（Wan/Hunyuan） | 实时渲染、字幕叠加 | 陡峭（节点式） | 本地免费 / 云端付费 |
+| **HyperFrames** | HTML 视频合成（场景+动画+字幕烧录+配乐），文本/图像/音频混合编排 | AI 生图/生视频（它是合成器，不是生成器） | 中等 | 本地免费 |
+| **Suno / MiniMax Music** | AI 音乐生成（含歌词+人声） | 视频、图像 | 低 | 免费额度+付费 |
 
 ---
 

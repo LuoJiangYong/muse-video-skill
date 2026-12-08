@@ -1,7 +1,7 @@
 ---
 name: muse-video
 description: "When the user asks to 策划/构思/设计/写脚本/画分镜 for a video project — e.g. '帮我策划一个广告创意' '这个产品演示视频怎么拍' '帮我写科幻短片的分镜脚本' '给我这个品牌TVC的美术方向'。Not for actual video rendering/compositing or AI image/video generation."
-version: 0.36.7
+version: 0.37.0
 author: Hermes Agent + 钱多多
 license: MIT
 platforms: [linux, macos, windows]
@@ -61,7 +61,7 @@ metadata:
 5. **声音方向**（Sound Designer）→ 配乐风格、音效、旁白基调
 6. **分镜**（Storyboard Assembly）→ 6/9 宫格分镜 + 显式询问用户是否调用 image_gen 生成分镜图 + 可选实景参考图获取（`references/free-image-sources.md`）；生成产物登记顶层 `file_registry`
 7. **组装+调优**（Director）→ `prompt_assembler.py` 产出 Creative Pack → HTML storyboard 确认门禁（四选项 + 默认，唯一最终确认关卡）。参考图经顶层 `file_registry` 全链引用（不转述），确认即锁定
-7.5 **模型编译**（Model Compiler）→ 编译前先选模型（Phase 7 子步骤 6.5）；Creative Package 编译为模型调用指令（六段式 prompt + 多模态引用 + arkcli 命令 + 成本估算），导出编译预览 HTML 供用户二次确认。已适配 Seedance 2.0
+7.5 **模型编译**（Model Compiler）→ 先选模型与交付载体（Phase 7 子步骤 6.5，`references/compilers/INDEX.md`）；经「通用语义 IR → 模型方言 → 交付载体」编译，`validate_compilation.py` 干跑校验，`export_html.py --compilation` + `export_handoff.py` 导出交互控制台与一键复制交接包。已适配 Seedance 2.0/2.5 · MAGI-2 · Kling · 阿里 Wan · MiniMax · Google Flow/Veo · WorkBuddy 通用 Agent
 8 **下游工具引导**（预留）→ 工具选择与费用预估（不执行，建设时遵循「机场指示牌」原则）
 
 **每阶段**：角色产出 → Director 审核。通过 → 下一阶段。修改 ≤2 轮。拒绝 → 重启该阶段。
@@ -76,7 +76,8 @@ metadata:
 
 ## 导出格式
 
-`scripts/export_html.py` → 文学剧本 HTML（Courier 标准格式）/ 分镜展示 HTML（卡片网格）/ 编译预览 HTML（`--literary` / `--storyboard` / `--compilation`）
+`scripts/export_html.py` → 文学剧本 / 分镜展示 / 编译交付控制台 HTML（`--literary` / `--storyboard` / `--compilation`）
+`scripts/export_handoff.py` → 一键复制交接包（WorkBuddy 任务书 / Flow 操作卡 / API 工程包）
 `scripts/export_xlsx.py` → 分镜技术表 Excel（镜号/景别/运动/灯光/VFX）
 用户说"导出剧本/分镜表" → 自动触发对应脚本。
 

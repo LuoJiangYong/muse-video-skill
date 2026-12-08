@@ -495,6 +495,17 @@
           "source": { "type": "string", "enum": ["user", "generated", "search"], "description": "来源分类：用户提供 / 生图生成 / 网络搜索（含免版权与公开图库，2026-09-28 决策 1）" },
           "credit": { "type": "string", "description": "来源署名（搜索源：作者/平台，溯源元数据）" },
           "origin_url": { "type": "string", "description": "来源页 URL（搜索源可选）" },
+          "remote_refs": {
+            "type": "object",
+            "description": "多平台远程文件引用映射（v0.37.0 additive；与旧 file_id 双轨兼容）——同一本地素材可登记不同平台的上传凭证或公网 URL。",
+            "properties": {
+              "volcengine_file_id": { "type": "string", "description": "火山方舟 Files API file_id" },
+              "sand_asset_id": { "type": "string", "description": "Sand.ai /v1/assets 返回的数字 assetId" },
+              "public_url": { "type": "string", "description": "公网可达图片/音视频 URL（DashScope / MiniMax / Kling 等）" },
+              "oss_url": { "type": "string", "description": "阿里云 OSS / 对象存储 URL" }
+            },
+            "additionalProperties": true
+          },
           "asset": {
             "type": "object",
             "description": "资产化元数据（批次 F1 / v0.33.0；optional additive）——资产分类与代表图标记；无 asset 键的条目按既有命名约定解析（双轨兼容）。引用协议见 references/reference-image-over-text.md §资产引用协议。",
@@ -565,13 +576,16 @@
     },
     "model_compilation": {
       "type": "object",
-      "description": "Model Compiler output — Phase 7.5. Compiles Creative Package into model-specific execution instructions. Read-only consumer of upstream data. Does not execute network requests.",
+      "description": "Model Compiler output — Phase 7.5. Compiles Creative Package into model-specific execution instructions across delivery channels (api_bundle / studio_runbook / agent_handoff). Read-only consumer of upstream data. Does not execute network requests.",
       "properties": {
         "_meta": {
           "type": "object",
           "properties": {
-            "compiler_version": { "type": "string", "default": "1.0.0" },
+            "compiler_version": { "type": "string", "default": "2.0.0" },
             "target_model": { "type": "string" },
+            "provider": { "type": "string", "description": "Model family / provider identifier (e.g., 'volcengine', 'sand-ai', 'kling', 'alibaba-dashscope', 'minimax', 'google-flow', 'generic-agent')." },
+            "delivery_channel": { "type": "string", "enum": ["api_bundle", "studio_runbook", "agent_handoff"] },
+            "adapter_status": { "type": "string", "enum": ["measured", "doc-inferred"], "description": "Adapter verification status: measured (✅实测) / doc-inferred (📄文档核实·未实测)." },
             "source_phases": {
               "type": "array",
               "items": { "type": "string" },
@@ -582,8 +596,33 @@
         },
         "target_model": {
           "type": "string",
-          "description": "Target AI video model ID",
-          "enum": ["doubao-seedance-2-0-260128"]
+          "description": "Target AI video model ID or compiler profile (free string, decoupled from enum since v0.37.0 — e.g., 'doubao-seedance-2-0-260128', 'doubao-seedance-2.5', 'magi-2', 'kling-v3-omni', 'wan2.7-i2v', 'MiniMax-Hailuo-2.3', 'google-flow-veo3.1', 'workbuddy-generic')."
+        },
+        "provider": {
+          "type": "string",
+          "description": "Compiler family / provider ID matching references/compilers/<id>.md (e.g., 'seedance', 'sand-magi2', 'kling', 'alibaba-wan', 'minimax-hailuo', 'google-flow-veo', 'generic-agent')."
+        },
+        "delivery_channel": {
+          "type": "string",
+          "enum": ["api_bundle", "studio_runbook", "agent_handoff"],
+          "description": "Orthogonal delivery channel: api_bundle (CLI/REST/SDK) | studio_runbook (Web UI step cards e.g. Google Flow) | agent_handoff (copy-paste markdown task packs for WorkBuddy/general agents)."
+        },
+        "adapter_status": {
+          "type": "string",
+          "enum": ["measured", "doc-inferred"],
+          "description": "Verification status of the selected compiler adapter."
+        },
+        "prompt_style_label": {
+          "type": "string",
+          "description": "Human-readable label for the compiled prompt dialect (e.g., '六段式', '运动优先', 'MAGI-2 导演式', 'Wan R2V 位置标签', 'MiniMax 方括号运镜', 'Flow 导演提示词')."
+        },
+        "project_root": {
+          "type": "string",
+          "description": "Optional local project/workspace root path used to resolve absolute local asset paths for handoff / runbook copy-paste."
+        },
+        "output_root": {
+          "type": "string",
+          "description": "Optional local output directory path where downstream renders should be saved (e.g., 'renders')."
         },
         "file_registry": {
           "type": "object",
@@ -608,9 +647,31 @@
               "shot_id": { "type": "string", "description": "Shot identifier (e.g., S01)" },
               "scene_id": { "type": "integer", "description": "Corresponding scene in script.scenes[]" },
               "panel_id": { "type": "integer", "description": "对应 storyboard panel 的 panel_id（编译器写入；批次 D / v0.32.0）— first_frame_ref 解析键：first_frame_p<panel_id>" },
-              "duration": { "type": "integer", "minimum": 4, "description": "Duration in seconds. Seedance 2.0 minimum: 4s" },
-              "resolution": { "type": "string", "enum": ["480p", "720p", "1080p", "4k"], "description": "Output resolution" },
-              "compiled_prompt": { "type": "string", "description": "Compiled 6-segment prompt ready for model consumption" },
+              "panel_ids": {
+                "type": "array",
+                "items": { "type": "integer" },
+                "description": "Optional multi-panel list when multiple panels are packed into one multi-shot generation (e.g., Seedance 2.5 / Wan multi-shot / Kling 3.0+)."
+              },
+              "duration": { "type": ["integer", "number"], "minimum": 1, "description": "Duration in seconds. Exact valid range/discrete values are validated per target model by validate_compilation.py." },
+              "resolution": { "type": "string", "description": "Output resolution (free string to accommodate model-specific tokens such as '480p', '720p', '768P', '1080p', '1080P', '2K', '4k')." },
+              "sub_model": { "type": "string", "description": "Optional model-specific sub-route chosen for this shot (e.g., 'wan2.7-i2v' vs 'wan2.7-r2v', 'MiniMax-Hailuo-2.3' vs 'S2V-01', 'Frames to Video' vs 'Ingredients to Video')." },
+              "shot_intent": {
+                "type": "string",
+                "enum": ["first_frame_lock", "subject_fidelity", "multi_shot", "free_generation"],
+                "description": "Primary generation intent for this shot: first_frame_lock (首帧保真) | subject_fidelity (角色/产品还原) | multi_shot (多镜叙事) | free_generation (自由生成)."
+              },
+              "prompt_mode": {
+                "type": "string",
+                "enum": ["motion_first", "full_visual"],
+                "description": "Prompt compilation mode: motion_first (locked first-frame, focus on camera/rhythm/delta) | full_visual (full subject/action/scene/camera/lighting/style)."
+              },
+              "compiled_prompt": { "type": "string", "description": "Compiled prompt ready for target model consumption" },
+              "negative_prompt": { "type": "string", "description": "Optional negative prompt (used by Kling / Veo / Wan where supported)." },
+              "camera_control": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Optional structured camera control payload (e.g., Kling camera_control JSON or MiniMax bracket command list)."
+              },
               "prompt_trace": {
                 "type": "object",
                 "description": "Optional — segment-level traceability from source fields to compiled text. Director may delete after review to reduce schema size.",
@@ -625,7 +686,7 @@
               },
               "multimodal_refs": {
                 "type": "object",
-                "description": "Model-agnostic multimodal reference mapping. File IDs resolved via file_registry at execution time.",
+                "description": "Model-agnostic multimodal reference mapping. File IDs / paths resolved via file_registry at execution/export time.",
                 "properties": {
                   "first_frame_ref": { "type": "string" },
                   "last_frame_ref": { "type": "string" },
@@ -634,26 +695,71 @@
                   "audio_ref": { "type": "string" }
                 }
               },
+              "ordered_assets": {
+                "type": "array",
+                "description": "Priority-ordered asset bindings for this shot (used for ranked injection on weightless channels like WorkBuddy/Flow/Wan R2V and absolute path rendering).",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "priority": { "type": "integer", "minimum": 1 },
+                    "registry_key": { "type": "string" },
+                    "role": { "type": "string", "description": "Semantic role: first_frame | last_frame | character_anchor | product_anchor | scene_mood | style_ref | video_ref | audio_ref" },
+                    "model_slot": { "type": "string", "description": "Target model slot name (e.g., 'character1', 'Ingredient #1', 'first_frame_image', 'parts[1]')." },
+                    "weight_hint": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "local_path": { "type": "string" },
+                    "abs_path": { "type": "string" }
+                  }
+                }
+              },
               "slot_allocation": {
                 "type": "object",
-                "description": "5-slot allocation result for Seedance 2.0 image_ref",
+                "description": "Slot allocation & overflow tracking for target model reference capacity",
                 "properties": {
                   "strategy": { "type": "string", "enum": ["character_driven", "product_driven", "graphic_driven"] },
+                  "max_slots": { "type": "integer", "minimum": 0 },
                   "allocated": {
                     "type": "array",
-                    "description": "Allocated slots (P0→P4)",
+                    "description": "Allocated slots in priority order",
                     "items": { "type": "object" }
                   },
                   "overflow": {
                     "type": "array",
-                    "description": "References that exceeded the 5-slot limit",
+                    "description": "References that exceeded the target model slot limit",
                     "items": { "type": "object" }
                   }
                 }
               },
-              "arkcli_command": { "type": "string", "description": "Ready-to-execute arkcli command (text only, not auto-executed)" },
-              "estimated_tokens": { "type": "integer", "description": "Estimated token consumption for this shot" },
-              "estimated_cost_cny": { "type": "string", "description": "Estimated cost in CNY (approximate)" },
+              "execution": {
+                "type": "object",
+                "description": "Model- & channel-agnostic execution payload (v0.37.0; dual-read compatible with legacy arkcli_command). Text only — never auto-executed by compiler.",
+                "properties": {
+                  "format": { "type": "string", "enum": ["cli", "http_json", "python_sdk", "studio_guide", "agent_prompt"] },
+                  "endpoint": { "type": "string", "description": "Optional API endpoint URL (for http_json / python_sdk)." },
+                  "upload_steps": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "description": "Optional pre-generation asset upload commands or manual upload instructions."
+                  },
+                  "command_or_payload": { "type": "string", "description": "Ready-to-copy CLI command, REST JSON body, SDK snippet, studio instructions, or agent prompt block." },
+                  "output_filename": { "type": "string", "description": "Recommended output video filename (e.g., 'shot_p1.mp4')." },
+                  "output_dir": { "type": "string", "description": "Recommended output directory path (relative or absolute)." },
+                  "handoff_group": { "type": "string", "description": "Batch/scene group label for agent_handoff / studio_runbook (e.g., 's1', 's2')." },
+                  "notes": { "type": "string", "description": "Channel- or model-specific execution hints." }
+                }
+              },
+              "cost_estimate": {
+                "type": "object",
+                "description": "Structured multi-currency/unit cost estimate (v0.37.0; dual-read compatible with estimated_tokens / estimated_cost_cny).",
+                "properties": {
+                  "unit": { "type": "string", "description": "Billing unit: tokens | seconds | credits | runs" },
+                  "amount": { "type": "number" },
+                  "currency": { "type": "string", "description": "CNY | USD | CREDITS" },
+                  "approx_display": { "type": "string", "description": "Human-readable cost summary (e.g., '~¥12.3 (1080p/5s)' or '~20 credits')." }
+                }
+              },
+              "arkcli_command": { "type": "string", "description": "Legacy Volcengine arkcli command (text only, not auto-executed; kept for Seedance backward compatibility)." },
+              "estimated_tokens": { "type": "integer", "description": "Legacy estimated token consumption (Seedance backward compatibility)." },
+              "estimated_cost_cny": { "type": "string", "description": "Legacy estimated cost in CNY (approximate; backward compatibility)." },
               "_quality": {
                 "type": "object",
                 "description": "Compilation quality assessment",
@@ -686,15 +792,34 @@
         },
         "shot_chain": {
           "type": "object",
-          "description": "video_ref chain for shot-to-shot style consistency (Seedance 2.0 only)",
+          "description": "Cross-shot continuity topology (video_ref_chain, first_last_bridge, extend_chain, scenebuilder_jump, multi_shot_pack, or independent_cuts).",
           "properties": {
-            "strategy": { "type": "string", "description": "e.g., 'video_ref_chain'" },
+            "strategy": { "type": "string", "description": "e.g., 'video_ref_chain', 'first_last_bridge', 'scenebuilder_jump', 'multi_shot_pack', 'independent_cuts'" },
             "chain": {
               "type": "array",
               "items": { "type": "string" },
-              "description": "Ordered chain entries (e.g., 'S01 → S02 (video_ref=S01)')"
+              "description": "Ordered continuity entries (e.g., 'S01 → S02 (video_ref=S01)' or 'S01 → S02 (SceneBuilder Jump To)')"
             }
           }
+        },
+        "batch_groups": {
+          "type": "array",
+          "description": "Optional scene/batch grouping metadata for agent_handoff (e.g., WorkBuddy per-scene packs) or studio_runbook.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "group_id": { "type": "string" },
+              "title": { "type": "string" },
+              "shot_ids": { "type": "array", "items": { "type": "string" } },
+              "output_dir": { "type": "string" },
+              "global_rules": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "compilations": {
+          "type": "object",
+          "description": "Optional multi-target compilation store: maps '<provider>__<channel>' or custom profile key to an alternate compilation snapshot so one creative package can target multiple models/channels without overwriting.",
+          "additionalProperties": { "type": "object" }
         }
       }
     },

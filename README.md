@@ -16,7 +16,7 @@
 | 有创意但不会写专业分镜脚本 | 好莱坞格式剧本 + 6/9 宫格分镜 + 技术表——文学剧本 / 分镜卡片 / 编译预览 / 技术表四种成品一键导出 |
 | 想做某个风格但说不清楚 | 38 个标杆案例技法库——说「参考 Apple 1984」比描述「反乌托邦蓝灰色调」快 10 倍 |
 | 策划来回改、改完还是散 | 8+1 阶段管线，每阶段 Director 审核 ≤2 轮，产出全程 `_meta` 可追溯 |
-| 策划案再好，下游模型用不起来 | Phase 7.5 模型编译：六段式 prompt + 多模态参考图映射 + 调用命令 + 成本估算（已适配 Seedance 2.0）|
+| 策划案再好，下游模型用不起来 | Phase 7.5 多模型·多载体编译：三层正交架构（通用 IR × 7 模型适配器 × 3 交付载体），输出 API/CLI、Google Flow 工作台操作卡、WorkBuddy 一键复制分场任务书 + 确定性干跑校验 |
 | 参考图满天飞、对不上号 | 参考图引用链 + 资产化（人物 / 产品主体 / 关键分镜 / 关键道具）——按资产 ID 全链引用，不转述 |
 
 ---
@@ -47,7 +47,7 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 | 提示词 | 每格分镜的 image_prompt、全片 video prompt 素材 |
 | 字幕层 | 文案（中 / 英 / 双语）× 字体族 × 位置——与画面 prompt 解耦，编译为烧录 spec |
 | 音频路线 | 配乐 / 配音 / 音效的路线选择 + 生成 brief（解耦，不代生成）|
-| 模型调用指令 | Phase 7.5 编译：六段式 prompt + 多模态引用 + arkcli 命令 + 成本估算 + 下游工具配置（ComfyUI / HyperFrames / Kling）|
+| 模型调用指令与交接包 | Phase 7.5 三层编译：已适配 **Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 · WorkBuddy 通用 Agent**；支持 API 工程包 / Web 操作卡 / Agent 任务书三载体一键复制（自带本机素材路径）+ 确定性干跑校验（[`references/compilers/INDEX.md`](references/compilers/INDEX.md)）|
 
 完整成品见 [`assets/examples/`](assets/examples/)——科幻短片与棚拍广告两个全流程示例（含 HTML / Excel 导出）。真实项目的完整实测见下方「项目实测」。
 
@@ -116,7 +116,7 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 - **两条管线**：Default（8 阶段 + 1 预留，完整创作）/ Fast-Track（合并阶段，简单需求一稿过）
 - **四种场景模板**：棚拍广告 / 产品演示 / LOGO 演绎 / 科幻设定——可扩展自定义
 
-**不做**：视频渲染/合成、AI 生图/生视频——本 Skill 产出策划案与调用指令，实际生成交给下游工具（HyperFrames / ComfyUI / Kling / 火山引擎 等）。
+**不做**：视频渲染/合成、AI 生图/生视频——本 Skill 产出策划案、调用指令与一键复制交接包，实际生成交给下游工具（Seedance / MAGI-2 / 可灵 / 通义万相 / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI 等）。
 
 ---
 
@@ -128,7 +128,7 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 | Phase 3.5 资产生成门禁 | 决定关键资产（人物 / 产品）是否生成、生成范围 | 先出候选清单再询问 |
 | Phase 6 分镜 | 决定是否调用 image_gen 生成分镜图 | 显式询问 |
 | Phase 7 HTML 分镜 | **唯一最终确认关卡**：确认即锁定（四选项 + 默认）| 逐项核对后确认 |
-| Phase 7.5 编译预览 | 二次确认模型调用指令（含音频模型引导）| 导出编译预览 HTML 核对 |
+| Phase 7.5 编译交付控制台 | 选定目标模型与载体 → `validate_compilation.py` 干跑校验 → 交互控制台二次确认（支持一键复制 Prompt / 本机路径 / 整场任务书）| 导出控制台 HTML + 可复制交接包 |
 
 ---
 
@@ -160,11 +160,13 @@ muse-video-skill/
 ├── docs/                       ← 项目实测画廊（实拍截图 + Pages 在线预览包）
 ├── references/                 ← 领域知识（按需加载）
 │   ├── cases/                  ← 38 标杆案例 + 索引 + 案例帧素材
+│   ├── compilers/              ← 7 套视频模型方言适配器 + 自动索引（Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent）
+│   ├── channels/               ← 3 大正交交付载体规范（api_bundle / studio_runbook / agent_handoff）
 │   ├── roles/                  ← 6 角色文档
 │   ├── scenes/                 ← 4 场景模板 + 新场景模板
 │   ├── pipelines/              ← 2 管线（default / fast-track）
-│   └── media/ · meta/ · *.md   ← 生图知识 / 验证清单 / 路由与编译文档
-├── scripts/                    ← 9 个确定性脚本（索引 / 校验 / 组装 / 导出）
+│   └── media/ · meta/ · *.md   ← 生图知识 / 验证清单 / 路由与编译中枢
+├── scripts/                    ← 11 个确定性脚本（索引 / 校验 / 编译干跑 / 交接包 / 控制台导出）
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema（角色间唯一接口）
 │   ├── templates/              ← 剧本 / 分镜 / 导出模板（4 种导出格式）
@@ -198,9 +200,10 @@ hermes skills install muse-video-skill
 ## 开发自检
 
 ```bash
-python scripts/build_index.py --check --deps   # 索引完整性 + 死链检查（期望 0 errors）
+python scripts/build_index.py --check --deps   # 案例 + 编译器索引完整性与死链检查（期望 0 errors）
 python scripts/inventory.py --json             # 文件级盘点（按角色分类）
 python scripts/validate_state.py --input <project-state.json> --phase 7   # 阶段门禁校验
+python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 编译干跑校验
 python -m py_compile scripts/*.py              # 全脚本可编译
 ```
 
@@ -220,4 +223,4 @@ python -m py_compile scripts/*.py              # 全脚本可编译
 
 ## 版本
 
-[v0.36.7](metadata/CHANGELOG.md) — 实测成片（3 段渲染镜头 GIF 内联 / MP4 在线播放）+ 项目实测画廊（截图与页面预览）；38 案例技法库 × 六角色 × 8+1 阶段管线，参考图资产化 / 字幕层 / 音频路线 / 模型编译（Seedance 2.0）。
+[v0.37.0](metadata/CHANGELOG.md) — 多模型·多载体下游编译架构（Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 双轨 · WorkBuddy 通用 Agent）+ 交互式一键复制交付控制台 + 确定性干跑校验与交接包导出；38 案例技法库 × 六角色 × 8+1 阶段管线。

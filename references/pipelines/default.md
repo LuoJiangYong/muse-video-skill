@@ -248,7 +248,7 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
 1. Sound Designer 加载 `references/roles/sound-designer.md`
 2. 读取每个场景的情绪基调 → 匹配配乐风格 → 映射音效类型
 3. 产出声音方向（不是最终音轨，是方向性指导）
-3b. **【音频路线询问 — 批次 F3】**（Phase 5 末尾）按 `references/audio-gen-routing.md` §音频路线选择 询问音频路线：R1 视频模型原生（Seedance `--generate-audio`，零额外成本）/ R2 外部生成（音乐 + 配音）/ R3 无音频 / R4 混合（须明示分工）。选择写入 `audio_gen.route`（+ `_meta`）；R2 / R4 的模型选择在 Phase 7.5 编译后询问引导（步骤 7b）
+3b. **【音频路线询问 — 批次 F3】**（Phase 5 末尾）按 `references/audio-gen-routing.md` §音频路线选择 询问音频路线：R1 视频模型原生（Seedance 2.0/2.5、MAGI-2、Veo 3.1、Wan 2.6/2.7+、Kling 3.0+ 等原生音画同步，零额外成本；Phase 7.5 选模时由 `validate_compilation.py` 自动核对原生音频兼容性）/ R2 外部生成（音乐 + 配音）/ R3 无音频 / R4 混合（须明示分工）。选择写入 `audio_gen.route`（+ `_meta`）；R2 / R4 的模型选择在 Phase 7.5 编译后询问引导（步骤 7b）
 4. Director 审核：声音方向是否增强而非分散注意力？
    - 如有角色需求，额外检查：配乐动机是否从 character_bible[].voice 推导（非 visual_profile 逆推）？每个角色是否有独立声音签名？
    - **Approve** → 进入 Phase 6
@@ -363,10 +363,10 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
 6. 确认通过 → Director 批准 storyboard._meta.director_approved = true
    → 进入步骤 6.5（模型选择）
 
-6.5 **【模型选择 — 编译前置】** 读取 `references/model-compiler.md` §模型选择：
-   - 已适配模型 ≥2 → 显式询问（最多 3 个候选 + 「帮我推荐」）；仅 1 个（当前）→ 告知并确认，不追问
-   - 未适配模型 → Agent 读取官方文档提炼参数后传入编译器（编译器保持「不执行网络请求」边界）
-   - 选择结果写入 `model_compilation.target_model`（同步 `_meta.target_model`）
+6.5 **【模型与载体选择 — 编译前置】** 读取 `references/model-compiler.md` §模型与载体选择 及 `references/compilers/INDEX.md`：
+   - 显式询问用户确认两项：① **目标模型/执行工具**（Seedance 2.0/2.5 / Sand.ai MAGI-2 / 可灵 Kling / 阿里通义万相 Wan / MiniMax 海螺 / Google Flow·Veo 3.1 / WorkBuddy 通用 Agent，或「帮我推荐」）；② **交付载体**（`api_bundle` CLI·REST·SDK 工程包 / `studio_runbook` Web 工作台操作卡 / `agent_handoff` 通用 Agent 一键复制任务书）
+   - 未适配模型 → Agent 读取官方文档提炼参数后传入编译器（编译器保持「不执行网络请求」边界，标 `adapter_status: "doc-inferred"` + `DEGRADED`）
+   - 选择结果写入 `model_compilation.target_model`、`provider`、`delivery_channel`（同步 `_meta`）；如需一次策划输出多目标，历史编译可归档至 `model_compilation.compilations`
    - 子步骤说明：不占用审核 loop、不改变阶段总数
    - 完成后 → 进入步骤 7（导出交付物）
 
@@ -406,29 +406,22 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
 
 ### 操作序列
 
-1. Model Compiler 加载 `references/model-compiler.md`
-2. 读取 Project State 中所有相关字段（见 model-compiler.md §输入）
-3. 检测 `target_model`（子步骤 6.5 选定）→ 跳转对应适配章节（当前仅 Seedance 2.0）
-4. 按编译规则逐镜生成 `model_compilation.shots[]`：
-   a. 六段式 prompt 编译（含 Narrative Anchor 保留规则）
-   b. 镜头运动术语翻译（双层查表：默认映射 + 场景覆盖 + movement_language 消歧）
-   c. 5 槽分配（三套策略自动选择：character_driven / product_driven / graphic_driven）
-   d. arkcli 命令生成（Windows 安全路径：Files API file_id + --extra-body，不用 --input @本地文件）
-   e. 质量标记（GOOD / DEGRADED / INSUFFICIENT）+ 成本估算
-   f. 多模态引用解析（image_refs + first_frame_ref——细则见 `references/model-compiler.md` §多模态引用映射）
-   g. 字幕合成 spec（顶层 subtitles[] → `model_compilation.subtitles`；时间轴按 shots 名义时长累计；字幕不进 video prompt——见 §字幕合成 spec）
-   h. 音频编译（批次 F3）：按 `audio_gen.route` 分支——native → 命令含 `--generate-audio`（已有）；external / mixed → 编译「音频生成指令 + 对轨指引」（音乐段落切分 / TTS 参数 / 素材关键词——见 §音频编译）；none → 跳过
-5. 构建 video_ref 镜头链（`model_compilation.shot_chain`）
-6. 运行干跑验证清单（见 model-compiler.md §干跑验证清单）
-7. 输出编译摘要 + **导出编译预览 HTML**：
-   - 运行 `python scripts/export_html.py --input <project-state.json> --compilation <out.html>` 渲染 `model_compilation`
-   - 向用户展示：HTML 路径 + 摘要（目标模型 / 总时长 / 预估成本 / 质量标记）
+1. Model Compiler 加载薄中枢 `references/model-compiler.md` + 选定的 1 个模型适配器 `references/compilers/<provider>.md` + 选定的 1 个载体规范 `references/channels/<delivery_channel>.md`（按需加载，不同时载入全部适配器）
+2. 读取 Project State 中所有相关字段（见 `references/model-compiler.md` §输入）
+3. **Stage A（通用语义 IR）**：判定每镜 `shot_intent`（`first_frame_lock` / `subject_fidelity` / `multi_shot` / `free_generation`）与双模式 `prompt_mode`（`motion_first` 首帧锁定运动优先 vs `full_visual` 全量视觉）；保留 Narrative Anchor；排定 `ordered_assets[]` 优先级；编译 `model_compilation.subtitles[]`（不进视频 Prompt）；核对 `audio_gen.route`
+4. **Stage B（模型方言适配）**：按所选适配器规则逐镜编译 `compiled_prompt`、镜头运动（自然语言 / MiniMax 方括号 / Kling `camera_control` JSON）、`sub_model` 子路由（如 Wan I2V vs R2V、Flow Frames vs Ingredients）、槽位裁剪与溢出、跨镜衔接 `shot_chain`、质量标记与多币种成本估算 `cost_estimate`
+5. **Stage C（交付载体发射）**：写入 `shots[].execution`（`api_bundle` CLI/JSON/SDK + `upload_steps`；`studio_runbook` Web 工作台操作指引；`agent_handoff` 分场任务书元数据 `batch_groups`；Seedance 2.0 同步保留 `arkcli_command` 向后兼容）
+6. **确定性干跑校验**：运行 `python scripts/validate_compilation.py --input <project-state.json>`，校验磁盘本地路径真实性、目标模型时长/分辨率/比例/槽位硬约束、原生音频冲突、JSON 载荷语法与字幕挂载
+7. **导出交互式交付控制台 + 可复制交接包**：
+   - 运行 `python scripts/export_html.py --input <project-state.json> --compilation <exports/compilation-preview.html>` 渲染多载体交互控制台（支持一键复制 Prompt / 本机绝对路径 / API 命令 / WorkBuddy 整场任务书 / Flow 操作卡 + 进度勾选）
+   - 运行 `python scripts/export_handoff.py --input <project-state.json> --out-dir <exports/>` 同步落盘 Markdown 任务书 / Web 操作卡 / API 工程包
+   - 向用户展示：HTML 与交接包路径 + 摘要（目标模型 / 载体 / 实测状态 / 总时长 / 预估成本 / 质量标记）
 7b. **【音频模型引导询问 — 批次 F3】**（仅 route = external / mixed）编译完成后，按 `references/audio-gen-routing.md` 询问并引导用户选定音乐与配音模型（首批音乐适配：MiniMax Music 3.0；配音规划：火山方舟——专项待开）；选择写入 `audio_gen.music.target_model` / `audio_gen.voice.target_tool`
 
-8. **【用户二次确认 — 基于编译预览 HTML】**
-   核对：编译后 prompt（六段式）/ 参考图映射（image_ref ↔ file_registry）/ arkcli 命令 / 成本估算 / 字幕 spec（如有）。
+8. **【用户二次确认 — 基于编译交付控制台 HTML】**
+   核对：编译后 Prompt / 本机素材路径映射 / 执行载荷或交接任务书 / 成本估算 / 字幕 spec（如有）。
    - **确认** → 批准 `model_compilation._meta.director_approved = true`（「信任编译器」可直接确认）
-   - **不满意** → 返回上游 Phase 调整后重新编译（原「逐镜检查 prompt_trace」并入本步核对范围）
+   - **不满意** → 返回上游 Phase 调整，或切换目标模型/载体重新编译（历史目标可保留至 `model_compilation.compilations`）
 9. 如任何 shot 的 `_quality.overall = INSUFFICIENT` → **暂停**，要求用户确认后继续
 
 ---

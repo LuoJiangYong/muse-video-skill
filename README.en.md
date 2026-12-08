@@ -16,7 +16,7 @@ Everything a video needs before it shoots: script, storyboard, art direction and
 | Great idea, but no professional storyboard skills | Hollywood-format script + 6/9-grid storyboard + tech breakdown — four export formats in one pass |
 | You know the style you want but can't describe it | A 38-case technique library — saying "like Apple 1984" beats describing "dystopian blue-grey tones" |
 | Endless revision rounds, and it still sprawls | An 8+1 phase pipeline — Director reviews ≤2 rounds per phase, every output traceable via `_meta` |
-| A beautiful treatment a model still can't run | Phase 7.5 Model Compiler: six-part prompt + multimodal reference mapping + call commands + cost estimate (Seedance 2.0 adapted) |
+| A beautiful treatment a model still can't run | Phase 7.5 Multi-Model & Multi-Channel Compiler: orthogonal IR × 7 model adapters × 3 delivery channels (API/CLI, Google Flow runbook, WorkBuddy copy-paste task packs) + deterministic dry-run validator |
 | Reference images everywhere, mismatched | Reference-image chain + asset registry (characters / products / key shots / props) — cited by asset ID end-to-end |
 
 ---
@@ -47,7 +47,7 @@ The agent matches case techniques → injects role prompts → runs the pipeline
 | Prompts | Per-panel image prompts and full-film video prompt material |
 | Subtitles | Text (zh / en / bilingual) × font family × position — decoupled from visual prompts, compiled to burn-in specs |
 | Audio route | Route selection + generation briefs for music / voice / SFX (decoupled — no generation performed) |
-| Model call instructions | Phase 7.5 compilation: six-part prompt + multimodal refs + arkcli commands + cost estimate + downstream configs (ComfyUI / HyperFrames / Kling) |
+| Model call instructions & handoffs | Phase 7.5 three-layer compilation: **Seedance 2.0/2.5 · Sand.ai MAGI-2 · Kling · Alibaba Wan · MiniMax Hailuo · Google Flow/Veo 3.1 · WorkBuddy/general agents**; one-click copy API bundles, Web Studio runbooks, or Agent handoff packs with local paths + dry-run validator ([`references/compilers/INDEX.md`](references/compilers/INDEX.md)) |
 
 Full examples in [`assets/examples/`](assets/examples/) — a sci-fi short and a studio ad, both complete with HTML / Excel exports. For a full real-project walkthrough, see the "Project Showcase" below.
 
@@ -116,7 +116,7 @@ Idea from the user
 - **Two pipelines**: Default (8 phases + 1 reserved, full creative process) / Fast-Track (merged phases for simple requests)
 - **Four scene templates**: Studio Ad / Product Demo / Logo Animation / Sci-Fi — extensible
 
-**Not doing**: video rendering/compositing, AI image/video generation — this Skill delivers treatments and call instructions; actual generation belongs to downstream tools (HyperFrames / ComfyUI / Kling / Volcengine, etc.).
+**Not doing**: video rendering/compositing, AI image/video generation — this Skill delivers treatments, call instructions, and copy-paste handoff packs; actual generation belongs to downstream tools (Seedance / MAGI-2 / Kling / Alibaba Wan / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI, etc.).
 
 ---
 
@@ -128,7 +128,7 @@ Idea from the user
 | Phase 3.5 asset gate | Whether & which key assets (characters / products) to generate | Candidate list first, then ask |
 | Phase 6 storyboard | Whether to generate storyboard images via image_gen | Explicitly asked |
 | Phase 7 HTML storyboard | **The single final gate** — confirm to lock (four options + default) | Review, then confirm |
-| Phase 7.5 compilation preview | Second confirmation of model call instructions (+ audio model guidance) | Compilation-preview HTML for review |
+| Phase 7.5 compilation console | Pick model & delivery channel → `validate_compilation.py` dry-run → interactive console confirmation (one-click copy Prompt / local paths / scene handoffs) | Interactive HTML console + handoff packs |
 
 ---
 
@@ -160,11 +160,13 @@ muse-video-skill/
 ├── docs/                       ← Project showcase (real screenshots + Pages preview packages)
 ├── references/                 ← Domain knowledge (loaded on demand)
 │   ├── cases/                  ← 38 benchmark cases + index + frame assets
+│   ├── compilers/              ← 7 video model dialect adapters + auto-index (Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent)
+│   ├── channels/               ← 3 orthogonal delivery channel specs (api_bundle / studio_runbook / agent_handoff)
 │   ├── roles/                  ← 6 role documents
 │   ├── scenes/                 ← 4 scene templates + template for new scenes
 │   ├── pipelines/              ← 2 pipelines (default / fast-track)
-│   └── media/ · meta/ · *.md   ← Image-gen knowledge / checklists / routing & compiler docs
-├── scripts/                    ← 9 deterministic scripts (index / validate / assemble / export)
+│   └── media/ · meta/ · *.md   ← Image-gen knowledge / checklists / routing & compiler hub
+├── scripts/                    ← 11 deterministic scripts (index / validate / dry-run / handoff / console export)
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema (the only interface between roles)
 │   ├── templates/              ← Script / storyboard / export templates (4 export formats)
@@ -198,9 +200,10 @@ hermes skills install muse-video-skill
 ## Development Checks
 
 ```bash
-python scripts/build_index.py --check --deps   # index integrity + dead-link check (expect 0 errors)
+python scripts/build_index.py --check --deps   # cases + compilers index & dead-link check (expect 0 errors)
 python scripts/inventory.py --json             # file-level inventory (grouped by role)
 python scripts/validate_state.py --input <project-state.json> --phase 7   # phase-gate validation
+python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 dry-run validation
 python -m py_compile scripts/*.py              # all scripts compile
 ```
 
@@ -220,4 +223,4 @@ Cases cite their works and creators; technique breakdowns are for study and rese
 
 ## Version
 
-[v0.36.7](metadata/CHANGELOG.md) — Rendered shots (3 clips inline as GIF / MP4 online) + project showcase (screenshots & page previews); 38-case technique library × six-role crew × 8+1 phase pipeline; reference-asset registry, subtitles, audio routing and model compilation (Seedance 2.0).
+[v0.37.0](metadata/CHANGELOG.md) — Multi-model & multi-channel downstream compiler (Seedance 2.0/2.5 · Sand.ai MAGI-2 · Kling · Alibaba Wan · MiniMax Hailuo · Google Flow/Veo 3.1 dual-track · WorkBuddy/general agents) + interactive one-click-copy delivery console + deterministic dry-run validator & handoff exporter; 38-case library × six-role crew × 8+1 phase pipeline.

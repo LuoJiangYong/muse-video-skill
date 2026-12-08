@@ -6,6 +6,32 @@
 
 ---
 
+## [0.37.0] — 2026-12-08
+
+### 下游编译器升级：三层正交架构（多模型方言 × 三大交付载体 + 交互式一键复制控制台）
+
+**背景**：原 Phase 7.5 编译器与 Schema、HTML 模板深度绑定 Seedance 2.0（单值 enum、硬编码 `arkcli_command` / 5 槽 / 6 段式 / CNY），既难以扩展至 Seedance 2.5、Sand.ai MAGI-2、可灵 Kling、阿里通义万相 Wan、MiniMax 海螺、Google Flow/Veo 3.1 等多元视频生态，也无法自动化输出 Google Flow 网页工作台操作卡与 WorkBuddy 等通用执行 Agent 的一键复制分场任务书。
+
+**改动**：
+- **Schema & 字段元数据解耦（100% 向后兼容）**：
+  - `assets/schemas/project-state.json` & `metadata/fields.yaml`：`model_compilation.target_model` 改为自由字符串；新增 `provider`、`delivery_channel`（`api_bundle` / `studio_runbook` / `agent_handoff`）、`adapter_status`、`project_root`、`batch_groups`、`compilations` 多目标存储；`shots[]` 放宽 `duration` / `resolution` 约束并新增 `panel_ids`、`shot_intent`、`prompt_mode`（`motion_first` / `full_visual`）、`sub_model`、`negative_prompt`、`camera_control`、`ordered_assets`、`execution`、`cost_estimate`；`file_registry` 新增 `remote_refs` 多平台远程凭证映射。旧字段 `arkcli_command` / `estimated_tokens` / `estimated_cost_cny` 全保留双轨读取兼容。
+- **编译器按需拆分（薄中枢 + 7 适配器 + 3 载体）**：
+  - `references/model-compiler.md` 重构为薄中枢（通用语义 IR + 选模/选载体路由 + 确定性校验入口）；
+  - `references/compilers/`（新增 9 文件）：`_TEMPLATE.md`、`INDEX.md`（自动生成）、`seedance.md`（2.0 & 2.5）、`sand-magi2.md`（原生 `/v2/generations` + `/v1/assets` + Ark 兼容端点）、`kling.md`（2.5/3.0/Omni/4.0 + `camera_control` JSON）、`alibaba-wan.md`（Wan 2.6/2.7+ I2V/R2V 自动子路由 + `characterN` 标签 + Multi-Shot）、`minimax-hailuo.md`（15 官方方括号运镜表 + 1080P=6s 硬校验 + S2V 分流）、`google-flow-veo.md`（Flow Web 操作卡 + Veo 3.1 SDK 双轨）、`generic-agent.md`（固化 WorkBuddy 实测运动优先 + 优先级通道规则）；
+  - `references/channels/`（新增 3 文件）：`api-bundle.md`、`studio-runbook.md`、`agent-handoff.md`。
+- **确定性工具链 & 交互式交付控制台**：
+  - `scripts/validate_compilation.py`（新增）：读取适配器 YAML Frontmatter 能力边界，执行本地磁盘路径存在性、时长/分辨率/比例/槽位硬约束、原生音频冲突、JSON 语法与字幕挂载干跑校验；
+  - `scripts/export_handoff.py`（新增）：确定性生成带完整本机绝对路径的 WorkBuddy 分场/全片 Markdown 任务包、Google Flow Web 操作卡与 API 工程清单；
+  - `scripts/export_html.py`（v0.5.0）+ `assets/templates/export/script-compilation.html`：升级为单文件零依赖交互式交付控制台（三视图 Tab 切换、全局本机根路径实时重写、Prompt/路径/API/整场任务书一键复制按钮、XML 标签正确转义、`localStorage` 进度勾选）；
+  - `scripts/build_index.py`（v0.2.0）+ `scripts/inventory.py`：自动校验并生成 `references/compilers/INDEX.md`，新增 `compiler` / `channel` 分类。
+- **管线与文档同步**：更新 `references/pipelines/default.md`、`references/downstream-integration.md`、`references/media/tool-matrix.md`、`CONSTITUTION.md`、`SKILL.md`。
+
+**验证**：CI 三查（`compileall` / `build_index.py --check --deps` / JSON Schema meta-schema + 全部示例校验）+ `SKILL.md` ≤3000 字符检查 + `guangdong-slipper` 真实项目端到端校验与三载体导出 + 多目标（MAGI-2 / MiniMax / Wan / Kling / Google Flow）合成校验用例全通。
+
+**迁移**：既有 Seedance 2.0 项目零破坏，可直接运行新 `validate_compilation.py`、`export_html.py --compilation` 与 `export_handoff.py`。
+
+---
+
 ## [0.36.7] — 2026-09-30
 
 ### README 版式调整：实测成片前置

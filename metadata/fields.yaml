@@ -583,6 +583,16 @@ fields:
     version_added: "0.31.0"
     breaking_change: false
 
+  # --- file_registry.remote_refs (v0.37.0) ---
+  - path: file_registry.remote_refs
+    type: object
+    default: {}
+    description: "多平台远程文件引用映射（volcengine_file_id / sand_asset_id / public_url / oss_url）——与旧 file_id 双轨兼容"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
   # --- file_registry.asset (批次 F1 · v0.33.0) ---
   - path: file_registry.asset
     type: object
@@ -669,12 +679,48 @@ fields:
 
   # --- model_compilation ---
   - path: model_compilation.target_model
-    type: enum
-    default: "doubao-seedance-2-0-260128"
-    description: "目标 AI 视频模型 ID"
+    type: string
+    default: ""
+    description: "目标 AI 视频模型 ID 或编译器配置名（v0.37.0 起解耦为自由字符串，支持 Seedance 2.0/2.5 / MAGI-2 / Kling / Wan / MiniMax / Google Flow·Veo / WorkBuddy）"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.30.0"
+    breaking_change: false
+
+  - path: model_compilation.provider
+    type: string
+    default: ""
+    description: "模型族/适配器 ID（对应 references/compilers/<id>.md）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
+  - path: model_compilation.delivery_channel
+    type: enum
+    default: "api_bundle"
+    description: "正交交付载体：api_bundle（CLI/REST/SDK）/ studio_runbook（Web 工作台操作卡如 Flow）/ agent_handoff（WorkBuddy 等通用 Agent 任务书）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
+  - path: model_compilation.adapter_status
+    type: enum
+    default: "doc-inferred"
+    description: "适配器实测状态：measured（✅实测）/ doc-inferred（📄文档核实·未实测）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
+  - path: model_compilation.project_root
+    type: string
+    default: ""
+    description: "本地项目根路径（用于解析与展示一键复制所需的本机素材绝对路径）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
     breaking_change: false
 
   - path: model_compilation.file_registry
@@ -689,7 +735,7 @@ fields:
   - path: model_compilation.shots
     type: array<object>
     default: []
-    description: "编译后的镜头指令数组（含 compiled_prompt / prompt_trace / multimodal_refs / slot_allocation / arkcli_command）"
+    description: "编译后的镜头指令数组（含 compiled_prompt / prompt_mode / shot_intent / ordered_assets / execution / cost_estimate；兼容旧 arkcli_command）"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.30.0"
@@ -704,13 +750,76 @@ fields:
     version_added: "0.32.0"
     breaking_change: false
 
+  - path: model_compilation.shots[].panel_ids
+    type: array<integer>
+    default: []
+    description: "多镜合一时的 panel_id 列表（Seedance 2.5 / Wan multi-shot / Kling 3.0+ 预留）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
+  - path: model_compilation.shots[].shot_intent
+    type: enum
+    default: "first_frame_lock"
+    description: "镜头生成意图：first_frame_lock（首帧保真）/ subject_fidelity（角色或产品还原）/ multi_shot（多镜叙事）/ free_generation（自由生成）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
+  - path: model_compilation.shots[].prompt_mode
+    type: enum
+    default: "full_visual"
+    description: "Prompt 编译模式：motion_first（首帧已锁，聚焦运镜节奏与变化）/ full_visual（全量六要素视觉描述）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
+  - path: model_compilation.shots[].execution
+    type: object
+    default: {}
+    description: "多态执行载荷（format / endpoint / upload_steps / command_or_payload / output_filename / output_dir / handoff_group）——与旧 arkcli_command 双轨兼容"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
+  - path: model_compilation.shots[].cost_estimate
+    type: object
+    default: {}
+    description: "多币种/多计费单位成本估算（unit / amount / currency / approx_display）——与旧 estimated_tokens / estimated_cost_cny 双轨兼容"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
   - path: model_compilation.shot_chain
     type: object
     default: {}
-    description: "video_ref 镜头链（跨镜风格继承，Seedance 2.0 专用）"
+    description: "跨镜衔接拓扑（video_ref_chain / first_last_bridge / extend_chain / scenebuilder_jump / multi_shot_pack / independent_cuts）"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.30.0"
+    breaking_change: false
+
+  - path: model_compilation.batch_groups
+    type: array<object>
+    default: []
+    description: "按场/批次分组元数据（用于 agent_handoff 如 WorkBuddy 分场包或 studio_runbook 分组）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
+    breaking_change: false
+
+  - path: model_compilation.compilations
+    type: object
+    default: {}
+    description: "多目标编译快照映射（一次策划可保存多个 <provider>__<channel> 编译产物，互不覆盖）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.37.0"
     breaking_change: false
 
   # --- tuning_notes ---
