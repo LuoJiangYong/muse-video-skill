@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 if str(_SCRIPT_DIR) not in sys.path:
@@ -29,6 +29,7 @@ from export_handoff import (  # noqa: E402
     INTENT_LABELS,
     PROMPT_MODE_LABELS,
     build_agent_handoff_groups,
+    build_flow_chat_prompt,
     build_studio_drawer_assets,
     build_studio_runbook_markdown,
     derive_shot_assets,
@@ -162,11 +163,11 @@ def _format_asset_count_badge(assets: list, target_model: str = "") -> str:
         parts.append(f"参考 {ing}")
     detail = " + ".join(parts)
 
-    is_flow = ("flow" in target_model.lower()) or ("veo" in target_model.lower())
-    if is_flow and ing > 3:
-        return f"引用 {total} 张（{detail} · ⚠️ 超出参考上限 3）"
-    if is_flow and ing > 0:
-        return f"引用 {total} 张（{detail} / 参考上限 3）"
+    is_flow = ("flow" in target_model.lower()) or ("veo" in target_model.lower()) or ("omni" in target_model.lower())
+    if is_flow and total > 3:
+        return f"引用 {total} 张（{detail} · ⚠️ 超出 Flow 3 项上限）"
+    if is_flow:
+        return f"引用 {total} 张（{detail} / 总上限 3）"
     return f"引用 {total} 张（{detail}）"
 
 
@@ -652,8 +653,8 @@ def _build_shot_full_pack_text(
     lines.append(f"输出文件路径：{out_file_abs}")
     lines.append(f"输出所在目录：{out_dir_abs}")
     lines.append("")
-    lines.append("Prompt：")
-    lines.append((shot.get("compiled_prompt") or "").strip())
+    lines.append("Flow 对话指令（直接粘贴发送，零反问）：")
+    lines.append(build_flow_chat_prompt(shot, assets, aspect_ratio))
     if shot.get("negative_prompt"):
         lines.append("")
         lines.append(f"Negative Prompt：{shot['negative_prompt']}")
@@ -812,8 +813,9 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
         ff = [a for a in assets if a["role"] == "first_frame"]
         lf = [a for a in assets if a["role"] == "last_frame"]
         ing = [a for a in assets if a["role"] not in ("first_frame", "last_frame")]
-        mode = html_lib.escape(str(s.get("sub_model") or ("Frames to Video" if ff else "Ingredients to Video")))
+        mode = html_lib.escape(str(s.get("sub_model") or ("Reference to Video (Omni 1.2 Flash)" if (ff and ing) else ("Frames to Video" if ff else "Ingredients to Video"))))
         prompt_esc = s.get("_compiled_prompt_esc") or ""
+        flow_prompt_esc = html_lib.escape(build_flow_chat_prompt(s, assets, aspect_ratio))
         sb_preview = s.get("_sb_preview_html") or ""
         sb_jump = s.get("_sb_jump_href") or ""
         out_file_abs = s.get("_output_file_abs") or ""
@@ -844,22 +846,23 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
 
         path_lines = []
         if ff:
-            path_lines.append(_asset_line("Start Frame", ff[0]))
+            path_lines.append(_asset_line("分镜图 (图1)" if ing else "Start Frame", ff[0]))
         if lf:
             path_lines.append(_asset_line("End Frame", lf[0]))
         if ff and ing:
             path_lines.append(
-                '<div class="ref-row"><span class="ref-idx">💡 模式提示</span>'
-                '<span class="ref-meta">Google Flow 实测「首帧图生视频」与「参考图生视频」互斥：优先仅用上方 <b>Start Frame</b> 单图首帧生视频锁构图（Omni 1.2 Flash 先出 720p 再点 1080p 升频）；仅当中后段漂移时改切「参考图生视频」附带下方参考图兜底。</span></div>'
+                '<div class="ref-row"><span class="ref-idx">💡 实测打法</span>'
+                '<span class="ref-meta">S01 10/10 验证：在 Flow 对话框附上「分镜图 + 下方角色卡/产品图（总计 ≤3 项）」后，直接点下方 <b>「📋 复制 Flow 对话指令」</b> 粘贴发送即可（Omni 1.2 Flash 720p 约 3 点/秒；出片后右上角直接下载 <b>1080p 已高清重塑</b>）。</span></div>'
             )
-        for k, a in enumerate(ing[:3], 1):
+        ing_cap = 2 if ff else 3
+        for k, a in enumerate(ing[:ing_cap], 1):
             role_b = f' <span class="badge">{html_lib.escape(str(a.get("role") or "ref"))}</span>'
-            path_lines.append(_asset_line(f"Ingredient {k}", a, role_b))
-        if len(ing) > 3:
-            ov = html_lib.escape(", ".join(a["registry_key"] for a in ing[3:]))
+            path_lines.append(_asset_line(f"参考图 {k + (1 if ff else 0)}", a, role_b))
+        if len(ing) > ing_cap:
+            ov = html_lib.escape(", ".join(a["registry_key"] for a in ing[ing_cap:]))
             path_lines.append(
                 f'<div class="ref-row"><span class="ref-idx">⚠️ 溢出</span>'
-                f'<span class="ref-pend">超出 3 槽上限未勾选：{ov}</span></div>'
+                f'<span class="ref-pend">超出 Flow 总 3 项上限（已烘焙进分镜图可省略）：{ov}</span></div>'
             )
 
         sb_btn = f'<a class="btn" href="{sb_jump}">🖼 分镜 #{pid}</a>' if sb_jump else ""
@@ -890,9 +893,13 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
             f'</div>'
             f'{"".join(path_lines)}'
             f'<div class="block">'
-            f'<div class="block-head"><h3>一键复制 Prompt</h3>'
-            f'<button class="btn primary" type="button" onclick="copyFromSibling(this)">📋 复制 Prompt</button></div>'
-            f'<pre class="copy-target">{prompt_esc}</pre>'
+            f'<div class="block-head"><h3>一键复制 Flow 对话指令（含模式/时长/比例/720p · 零反问直发）</h3>'
+            f'<div style="display:flex;gap:0.4rem;flex-wrap:wrap">'
+            f'<button class="btn primary" type="button" onclick="copyFromSibling(this)">📋 复制 Flow 对话指令</button>'
+            f'<button class="btn" type="button" onclick="copyById(\'studio-raw-prompt-{sid}\', this)">📋 仅复制纯英文 Prompt</button>'
+            f'</div></div>'
+            f'<pre class="copy-target">{flow_prompt_esc}</pre>'
+            f'<pre id="studio-raw-prompt-{sid}" style="display:none">{prompt_esc}</pre>'
             f'</div></div></div>'
         )
     return "\n".join(cards)

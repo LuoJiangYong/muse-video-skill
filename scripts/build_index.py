@@ -885,7 +885,7 @@ def main():
             # Backup old file if it exists
             if output_path.exists():
                 backup_path = output_path.with_suffix(".md.bak")
-                output_path.rename(backup_path)
+                output_path.replace(backup_path)
                 if not args.quiet:
                     print(f"  Backed up old INDEX.md → {backup_path.name}", file=sys.stderr)
 

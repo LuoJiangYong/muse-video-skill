@@ -6,6 +6,19 @@
 
 ---
 
+## [0.37.3] — 2026-12-09
+
+### Google Flow S01 1080p 实拍出片反哺：零反问对话指令一键复制 + 3 点/秒精准计费
+
+**背景**：S01 在 Google Flow（`Omni 1.2 Flash`）通过「分镜图 + Flow 角色卡 `乌龙茶主角`」走参考图生视频一次过出片（`1920×1080, 24fps, 9.96 Mbps, AAC 48kHz` 立体声，4s 实扣 12 点数且内置 `1080p 已高清重塑`），但裸贴纯英文 Prompt 会触发 Flow 助手反复询问模式与参数。
+
+**改动**：
+- `scripts/export_handoff.py` & `scripts/export_html.py`（v0.6.1）& `assets/templates/export/script-compilation.html`：新增 `build_flow_chat_prompt()`，在交付控制台 Tab 3 与 Markdown 操作卡中默认提供 **「📋 复制 Flow 对话指令」**（自动拼接模式、Omni 1.2 Flash、首图构图锁定、时长、比例、720p、生成数量 1 个 + 英文 Prompt，贴入 Flow 对话框直接回车不触发反问），并保留 **「📋 仅复制纯英文 Prompt」** 按钮；同步修正 Flow 3 项总附图上限校验（分镜图 + 最多 2 项角色/产品参考）。
+- `references/compilers/google-flow-veo.md` & `references/channels/studio-runbook.md`：写入 S01 实拍成片验证结论（`3 Credits/s` 精确计费、Reference-to-Video 近 1:1 构图保真 + 角色卡绑定、下载内置 `1080p 已高清重塑`、首笔确认可点「在项目中一律批准」）。
+- `README.md` / `README.en.md` / `docs/preview/peach-oolong-wonderland/`：同步版本与在线预览控制台。
+
+---
+
 ## [0.37.2] — 2026-12-09
 
 ### Google Flow Web 实测规则回写（`google-flow-veo` 升至 `measured`）

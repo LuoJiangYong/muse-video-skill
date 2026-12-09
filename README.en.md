@@ -280,4 +280,4 @@ Cases cite their works and creators; technique breakdowns are for study and rese
 
 ## Version
 
-[v0.37.2](metadata/CHANGELOG.md) — Google Flow Web live-measured calibration (Omni 1.2 Flash 720p→1080p upscale / Start-Frame vs Reference mutex guidance / bulk drag-to-library workflow) + hybrid image-gen adapters (Seedream 5.5 + Google Nano Banana) + Phase 7.5 interactive multi-model delivery console bidirectionally synced with the 3×3 storyboard; 7 video adapters × 3 delivery channels; 38-case library × six-role crew × 8+1 phase pipeline.
+[v0.37.3](metadata/CHANGELOG.md) — Google Flow S01 1080p live-render calibration (zero-question Flow AI Chat one-click copy prompts / exact Omni 1.2 Flash 3 Credits/s pricing / Reference-to-Video + Character asset 1:1 layout lock / built-in 1080p upscale) + hybrid image-gen adapters (Seedream 5.5 + Google Nano Banana) + Phase 7.5 interactive console synced with 3×3 storyboard; 38-case library × six-role crew × 8+1 phase pipeline.

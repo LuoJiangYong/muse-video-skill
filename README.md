@@ -280,4 +280,4 @@ python -m py_compile scripts/*.py              # 全脚本可编译
 
 ## 版本
 
-[v0.37.2](metadata/CHANGELOG.md) — Google Flow Web 实测校准（Omni 1.2 Flash 720p→1080p 升频 / 首帧与参考图互斥策略 / 批量拖库动线）+ 生图混编适配（Seedream 5.5 + Google Nano Banana）+ Phase 7.5 交互式多模型交付控制台 × 3×3 分镜板双向实时联动；覆盖 7 大视频模型适配器 × 3 大交付载体；38 案例技法库 × 六角色 × 8+1 阶段管线。
+[v0.37.3](metadata/CHANGELOG.md) — Google Flow S01 1080p 实拍出片反哺（交付控制台零反问 Flow 对话指令一键复制 / Omni 1.2 Flash 3 点/秒精确计费 / 参考图+角色卡 1:1 构图锁定 / `1080p 已高清重塑`）+ 生图混编适配（Seedream 5.5 + Google Nano Banana）+ Phase 7.5 交互式多模型交付控制台 × 3×3 分镜板双向实时联动；38 案例技法库 × 六角色 × 8+1 阶段管线。

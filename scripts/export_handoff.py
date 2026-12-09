@@ -462,6 +462,40 @@ def build_agent_handoff_groups(
     return results
 
 
+def build_flow_chat_prompt(
+    shot: dict,
+    assets: list[dict],
+    aspect_ratio: str = "16:9",
+) -> str:
+    """Wrap compiled_prompt with a zero-question Google Flow AI Chat directive (live-measured v0.37.3)."""
+    raw = (shot.get("compiled_prompt") or "").strip()
+    if not raw:
+        return ""
+    if raw.startswith(("请使用", "请以附图", "请生成")):
+        return raw
+
+    dur = shot.get("duration") or 4
+    ff = [a for a in assets if a.get("role") == "first_frame"]
+    ing = [a for a in assets if a.get("role") not in ("first_frame", "last_frame")]
+
+    if ff and ing:
+        header = (
+            f"请使用参考图生视频模式（Omni 1.2 Flash），严格保持第一张分镜图的构图、机位与光影，"
+            f"并结合附带的角色/产品参考图保持外观一致，生成 {dur} 秒 {aspect_ratio} 720p 视频（1 个）："
+        )
+    elif ff:
+        header = (
+            f"请以附图作为首帧图（首帧图生视频模式，Omni 1.2 Flash），"
+            f"生成 {dur} 秒 {aspect_ratio} 720p 视频（1 个）："
+        )
+    else:
+        header = (
+            f"请使用参考图生视频模式（Omni 1.2 Flash），结合附带参考图，"
+            f"生成 {dur} 秒 {aspect_ratio} 720p 视频（1 个）："
+        )
+    return f"{header}\n\n{raw}"
+
+
 # ─── 2. Web Studio Runbook Builder (Google Flow / Web UIs) ────────────────────
 
 def build_studio_drawer_assets(
@@ -524,7 +558,7 @@ def build_studio_runbook_markdown(
         f"> **目标工作台/模型**：`{target_model}` ｜ **比例**：`{aspect_ratio}` ｜ **总镜数**：{len(shots)}",
         f"> **引用素材统计**：共 {len(drawer)} 张唯一素材（{len(ingredients)} 张全局 Ingredients + {len(frames)} 张分镜首/尾帧 · 累计 {total_refs_calls} 镜次引用）",
         f"> **视频输出根目录**：`{out_root}`",
-        "> **Web 沙盒实测动线**：浏览器端工作台无法直读 `D:\\...` 本地路径，请先全选 `frames/` 目录全部图片一次性拖入 Flow 画布/「库」；Flow 中「首帧图生视频」与「参考图生视频」互斥——已烘焙多参考的首帧优先走纯单张首帧生视频（Omni 1.2 Flash 先出 720p 满意后点 1080p 升频），仅当漂移时切参考图生视频兜底。",
+        "> **Web 沙盒实测动线（S01 10/10 验证）**：① 将主角三视图建入左侧「角色」，全选 `frames/` 其余图片批量拖入「库」；② 对话框附「分镜图 + 角色卡/产品图（总计 ≤3 项）」直接粘贴下方 **Flow 对话指令** 发送（Omni 1.2 Flash 720p 约 3 点/秒，首次可点「在项目中一律批准」）；③ 成片后右上角直接下载 **`1080p 已高清重塑`**。",
         "",
         "---",
         "",
@@ -573,22 +607,23 @@ def build_studio_runbook_markdown(
         if lf:
             lines.append(f"- **End Frame 路径**：`{lf[0]['abs_path']}`")
         if ing:
-            ing_top = ing[:3]
+            ing_cap = 2 if ff else 3
+            ing_top = ing[:ing_cap]
             if ff:
-                lines.append(f"- **兜底参考图 Ingredients（本镜 {len(ing)} 张，上限 3 张）**：*（💡 Flow 实测首帧与参考图互斥：优先仅用上方 Start Frame 单图首帧生视频；中后段漂移时再切「参考图生视频」附带以下参考图）*")
+                lines.append(f"- **同传角色/产品参考（与分镜图合计 ≤3 项，本镜附 {len(ing_top)} 项）**：")
             else:
                 lines.append(f"- **勾选 Ingredients（本镜 {len(ing)} 张，上限 3 张，按优先级）**：")
             for k, a in enumerate(ing_top, 1):
                 lines.append(f"  {k}. `{a['registry_key']}` → `{a['abs_path']}`")
-            if len(ing) > 3:
-                overflow_keys = ", ".join(a["registry_key"] for a in ing[3:])
-                lines.append(f"  - ⚠️ 超出 3 槽上限（已溢出）：{overflow_keys}")
-        lines.append(f"- **参数**：比例 `{aspect_ratio}` ｜ 时长 `{s.get('duration', 6)}s` ｜ 音频：{_audio_rule_line(state)}")
+            if len(ing) > ing_cap:
+                overflow_keys = ", ".join(a["registry_key"] for a in ing[ing_cap:])
+                lines.append(f"  - ⚠️ 超出总 3 项上限（已省略）：{overflow_keys}")
+        lines.append(f"- **参数**：比例 `{aspect_ratio}` ｜ 时长 `{s.get('duration', 6)}s` ｜ 生成 `720p` → 下载 **`1080p 已高清重塑`** ｜ 音频：{_audio_rule_line(state)}")
         lines.append(f"- **完整输出路径**：`{out_file}`（目录：`{out_dir}`）")
         lines.append("")
-        lines.append("**一键复制 Prompt**：")
+        lines.append("**一键复制 Flow 对话指令（直接粘贴发送，零反问）**：")
         lines.append("```")
-        lines.append((s.get("compiled_prompt") or "").strip())
+        lines.append(build_flow_chat_prompt(s, assets, aspect_ratio))
         lines.append("```")
         lines.append("")
 
