@@ -110,14 +110,34 @@ def resolve_local_path(
 
 
 def infer_project_dir(state: dict, input_path: Optional[Path], base_root: Path) -> Path:
-    """Infer the specific project directory (for default renders/sN output paths)."""
-    mc = state.get("model_compilation") or {}
-    if mc.get("output_root"):
-        out_p = Path(mc["output_root"])
-        return out_p if out_p.is_absolute() else (base_root / out_p).resolve()
+    """Infer the specific project directory (parent of project-state.json when known)."""
     if input_path:
         return input_path.resolve().parent
     return base_root
+
+
+def infer_output_root(state: dict, input_path: Optional[Path], base_root: Path) -> Path:
+    """Infer the renders output root directory without double-appending 'renders'."""
+    mc = state.get("model_compilation") or {}
+    if mc.get("output_root"):
+        out_p = Path(str(mc["output_root"]))
+        if out_p.is_absolute():
+            return out_p.resolve()
+        if str(mc["output_root"]).replace("\\", "/").startswith("projects/") or not input_path:
+            return (base_root / out_p).resolve()
+        return (input_path.resolve().parent / out_p).resolve()
+    return (infer_project_dir(state, input_path, base_root) / "renders").resolve()
+
+
+def resolve_output_dir(raw_dir: str, base_root: Path, input_path: Optional[Path] = None) -> Path:
+    """Resolve an output_dir field cleanly against base_root or project dir."""
+    p = Path(str(raw_dir))
+    if p.is_absolute():
+        return p.resolve()
+    norm = str(raw_dir).replace("\\", "/")
+    if norm.startswith("projects/") or not input_path:
+        return (base_root / p).resolve()
+    return (input_path.resolve().parent / p).resolve()
 
 
 def get_registry(state: dict) -> dict:
@@ -279,7 +299,7 @@ def build_agent_handoff_groups(
     shots = mc.get("shots") or []
     registry = get_registry(state)
     input_dir = input_path.resolve().parent if input_path else None
-    project_dir = infer_project_dir(state, input_path, base_root)
+    output_root = infer_output_root(state, input_path, base_root)
     scene_titles = _scene_title_map(state)
 
     project = state.get("project") or {}
@@ -297,10 +317,12 @@ def build_agent_handoff_groups(
             gid = str(bg.get("group_id") or "batch")
             g_shots = [shot_by_id[sid] for sid in (bg.get("shot_ids") or []) if sid in shot_by_id]
             if g_shots:
+                raw_od = bg.get("output_dir")
+                od = str(resolve_output_dir(raw_od, base_root, input_path)) if raw_od else str((output_root / gid).resolve())
                 grouped[gid] = {
                     "group_id": gid,
                     "title": bg.get("title") or gid.upper(),
-                    "output_dir": bg.get("output_dir") or str((project_dir / "renders" / gid).resolve()),
+                    "output_dir": od,
                     "shots": g_shots,
                     "global_rules": bg.get("global_rules") or [],
                 }
@@ -308,7 +330,7 @@ def build_agent_handoff_groups(
         grouped["all"] = {
             "group_id": "all",
             "title": project.get("title") or "全片任务包",
-            "output_dir": str((project_dir / "renders").resolve()),
+            "output_dir": str(output_root),
             "shots": [(i, s) for i, s in enumerate(shots, 1) if isinstance(s, dict)],
             "global_rules": [],
         }
@@ -327,7 +349,7 @@ def build_agent_handoff_groups(
                 grouped[gid] = {
                     "group_id": gid,
                     "title": f"S{sc_id}（{sc_title}）" if sc_id else sc_title,
-                    "output_dir": str((project_dir / "renders" / gid).resolve()),
+                    "output_dir": str((output_root / gid).resolve()),
                     "shots": sc_shots,
                     "global_rules": [],
                 }
@@ -338,7 +360,7 @@ def build_agent_handoff_groups(
                     grouped[gid] = {
                         "group_id": gid,
                         "title": f"S{sc_id}-{part.upper()}（{sc_title}）",
-                        "output_dir": str((project_dir / "renders" / f"s{sc_id}").resolve()),
+                        "output_dir": str((output_root / f"s{sc_id}").resolve()),
                         "shots": sc_shots[chunk_idx : chunk_idx + max_per_group],
                         "global_rules": [],
                     }
@@ -482,24 +504,31 @@ def build_studio_runbook_markdown(
     shots = mc.get("shots") or []
     registry = get_registry(state)
     input_dir = input_path.resolve().parent if input_path else None
-    project_dir = infer_project_dir(state, input_path, base_root)
+    output_root = infer_output_root(state, input_path, base_root)
     project = state.get("project") or {}
     target_model = mc.get("target_model") or "Google Flow (Veo 3.1)"
     aspect_ratio = project.get("aspect_ratio") or "16:9"
 
-    drawer = build_studio_drawer_assets(state, base_root, input_dir, skill_root)
+    drawer = build_studio_drawer_assets(state, base_root, input_path, skill_root)
     ingredients = [a for a in drawer if a["role"] not in ("first_frame", "last_frame")]
     frames = [a for a in drawer if a["role"] in ("first_frame", "last_frame")]
+    out_root = str(output_root)
+    total_refs_calls = sum(
+        len(derive_shot_assets(s, registry, base_root, input_dir, skill_root))
+        for s in shots if isinstance(s, dict)
+    )
 
     lines = [
         f"# Web 工作台操作卡 — {project.get('title') or 'Untitled'}",
         "",
         f"> **目标工作台/模型**：`{target_model}` ｜ **比例**：`{aspect_ratio}` ｜ **总镜数**：{len(shots)}",
+        f"> **引用素材统计**：共 {len(drawer)} 张唯一素材（{len(ingredients)} 张全局 Ingredients + {len(frames)} 张分镜首/尾帧 · 累计 {total_refs_calls} 镜次引用）",
+        f"> **视频输出根目录**：`{out_root}`",
         "> **效率提示（Windows）**：在浏览器「打开文件」选择框中，直接粘贴下方复制的完整本机路径并按回车即可秒传，无需逐级翻目录。",
         "",
         "---",
         "",
-        "## Step 0 · 资产抽屉上传清单（Ingredients / 全局参考）",
+        f"## Step 0 · 资产抽屉上传清单（{len(ingredients)} 张全局 Ingredients）",
         "",
     ]
 
@@ -528,9 +557,16 @@ def build_studio_runbook_markdown(
         ing = [a for a in assets if a["role"] not in ("first_frame", "last_frame")]
         mode = s.get("sub_model") or ("Frames to Video" if ff else "Ingredients to Video")
         fn = shot_output_filename(s, idx)
-        out_dir = str((project_dir / "renders" / f"s{s.get('scene_id') or 1}").resolve())
+        exec_obj = s.get("execution") if isinstance(s.get("execution"), dict) else {}
+        if exec_obj.get("output_dir"):
+            out_dir_p = resolve_output_dir(exec_obj["output_dir"], base_root, input_path)
+        else:
+            out_dir_p = (output_root / f"s{s.get('scene_id') or 1}").resolve()
+        out_dir = str(out_dir_p)
+        out_file = str(out_dir_p / fn)
+        ref_summary = f"共 {len(assets)} 张（首帧 {len(ff)}" + (f" + 尾帧 {len(lf)}" if lf else "") + f" + 参考 {len(ing)}）"
 
-        lines.append(f"### [ ] {s.get('shot_id', f'S{idx:02d}')} · {s.get('duration', 6)}s · 模式：`{mode}`")
+        lines.append(f"### [ ] {s.get('shot_id', f'S{idx:02d}')} · {s.get('duration', 6)}s · 模式：`{mode}` · 素材：{ref_summary}")
         lines.append("")
         if ff:
             lines.append(f"- **Start Frame 路径**：`{ff[0]['abs_path']}`")
@@ -538,14 +574,14 @@ def build_studio_runbook_markdown(
             lines.append(f"- **End Frame 路径**：`{lf[0]['abs_path']}`")
         if ing:
             ing_top = ing[:3]
-            lines.append("- **勾选 Ingredients（最多 3 项，按优先级）**：")
+            lines.append(f"- **勾选 Ingredients（本镜 {len(ing)} 张，上限 3 张，按优先级）**：")
             for k, a in enumerate(ing_top, 1):
                 lines.append(f"  {k}. `{a['registry_key']}` → `{a['abs_path']}`")
             if len(ing) > 3:
                 overflow_keys = ", ".join(a["registry_key"] for a in ing[3:])
                 lines.append(f"  - ⚠️ 超出 3 槽上限（已溢出）：{overflow_keys}")
         lines.append(f"- **参数**：比例 `{aspect_ratio}` ｜ 时长 `{s.get('duration', 6)}s` ｜ 音频：{_audio_rule_line(state)}")
-        lines.append(f"- **下载归档**：保存为 `{fn}` → `{out_dir}`")
+        lines.append(f"- **完整输出路径**：`{out_file}`（目录：`{out_dir}`）")
         lines.append("")
         lines.append("**一键复制 Prompt**：")
         lines.append("```")

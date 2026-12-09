@@ -4,7 +4,7 @@
 > **边界**：本文件定义选择与参数规范（含已验证命令模板）；实际生图调用由 Agent 在 Phase 3.5 / 6 / 7 序列中执行（调用用户配置的工具）。不持有执行逻辑。
 > **被依赖**：`pipelines/default.md`（Phase 3 步骤 4 / 3.5 / 6 步骤 5 / 7 选项 C）
 > **宪法位置**：`references/image-gen-routing.md` — 交叉关注点，放 references 根目录（镜像 `model-compiler.md` 的多模型适配模式）。
-> **最后更新**：2026-09-29 | v0.33.0
+> **最后更新**：2026-12-09 | v0.37.1
 
 ---
 
@@ -62,39 +62,39 @@
 
 ## 适配：Seedream（arkcli）
 
-> **调用工具**：`arkcli +gen --modality image`｜**实测状态**：✅ 2026-09-29 实测通过（单参考 + 双参考各 1 例）
+> **调用工具**：`arkcli +gen --modality image`｜**实测状态**：✅ 2026-12-09 实测通过（Seedream 5.5 16:9 `2560x1440` 实拍 VFX + 多参考图注入；2026-09-29 Seedream 4.5 单/双参考实测）
 
 ### 参考图能力矩阵
 
 | 能力 | 实测/说明 |
 |------|----------|
-| 参考图张数 | 多张（`--input` 可重复；2 张实测通过；上限以官方文档为准） |
-| 强度参数 | 无显式参数——参考强度经提示词措辞控制 |
-| 输入形式 | **`ref:file://D:/<正斜杠绝对路径>`（钉定通道）** / 公网 URL |
-| 输出尺寸 | `--size`（4.5 下限 ≈3.69M px，如 2048x2048） |
-| 输出格式 | `--output-format jpeg\|png`（未实测） |
-| 水印 | 强制「AI生成」标识（实测 `--watermark=false` 未能去除） |
+| 参考图张数 | 多张（`--input` 可重复；单/双/三参考实测可用；上限以官方文档为准） |
+| 强度参数 | 无显式参数——参考强度经提示词措辞与传入顺序控制 |
+| 输入形式 | **`ref:file://D:/<正斜杠绝对路径>`（钉定通道，含空格路径加双引号）** / 公网 URL |
+| 输出尺寸 | `--size`（最低 ≈3.69M px：`2048x2048` 1:1 / **`2560x1440` 16:9 2.5K 实测通过** / `1440x2560` 9:16） |
+| 输出格式 | **5.5 默认输出无损 PNG（`ark-gen.png`）**；4.5 默认输出 JPEG（`ark-gen.jpeg`） |
+| 水印 | 右下角默认带浅灰「AI生成」标识（后期合成或构图留边时留意） |
 
 ### 参数速查
 
 | 参数 | 用途 |
 |------|------|
 | `--modality image` | **必须**（否则默认走视频端点） |
-| `--input 'ref:file://D:/...'` | 参考图（可重复） |
-| `--size 2048x2048` | 输出尺寸 |
+| `--input "ref:file://D:/..."` | 参考图（可重复；路径含空格时用双引号） |
+| `--size 2560x1440` | 输出尺寸（16:9 实测主力：`2560x1440`；1:1：`2048x2048`） |
 | `--image-count/-n` | 多张输出（未实测） |
 | `--seed` | 可复现（未实测） |
-| `--save-to <dir>` | 输出目录（**固定文件名 `ark-gen.jpeg`——多次生成须独立目录或立即改名**） |
+| `--save-to <dir>` | 输出目录（**固定文件名 `ark-gen.png` / `ark-gen.jpeg`——批量生成须独立子目录或立即改名**） |
 | `--debug` | 显示请求/响应详情 |
 | `--dry-run` | 免费预览请求构造（⚠️ 不检验真实可跑性，见下） |
 
-### 已实测命令（2026-09-29）
+### 已实测命令（2026-12-09 · Seedream 5.5）
 
 ```bash
-arkcli +gen --model doubao-seedream-4-5-251128 --modality image --size 2048x2048 \
-  --input 'ref:file://D:/<绝对路径>/角色参考.jpg' \
-  --input 'ref:file://D:/<绝对路径>/场景参考.jpg' \
-  --save-to "<输出目录>" \
+arkcli +gen --model doubao-seedream-5-5-261028 --modality image --size 2560x1440 \
+  --input "ref:file://D:/<绝对路径>/char_lin_tao_3view.jpg" \
+  --input "ref:file://D:/<绝对路径>/prod_peach_oolong_bottle.jpg" \
+  --save-to "<独立输出子目录>" \
   "prompt..."
 ```
 
@@ -102,15 +102,43 @@ arkcli +gen --model doubao-seedream-4-5-251128 --modality image --size 2048x2048
 
 - **不要用 `@路径`**（反斜杠 / 正斜杠 / 相对路径 / MSYS 路径全部失败——`invalid port` bug，v1.0.1 未修复）
 - 三斜杠 `file:///D:/...` 也不可用（打开 `/D:/...` 失败）——**必须用两斜杠 + 盘符形式 `file://D:/...`**
-- 输出固定文件名 `ark-gen.jpeg`：批量生成时必须逐张改名 / 独立目录
-- dry-run `validated: true` ≠ 真实可跑（`@`形式 dry 全过、真跑全挂）
+- 输出固定文件名（5.5 为 `ark-gen.png`、4.5 为 `ark-gen.jpeg`）：批量生成时必须每张使用独立临时目录并立即改名
+- dry-run `validated: true` ≠ 真实可跑（`@` 形式 dry 全过、真跑全挂）
 
 ### 模型 ID
 
-| 模型 | ID | 备注 |
+| 模型 | ID | 实测状态 & 备注 |
 |------|-----|------|
-| Seedream 4.5（主力） | `doubao-seedream-4-5-251128` | 本次实测所用 |
-| Seedream 5.0 | `doubao-seedream-5-0-260128` | 同族；参数预计一致（未实测） |
+| **Seedream 5.5（最新主力）** | `doubao-seedream-5-5-261028` | ✅ 2026-12-09 实测通过（16:9 `2560x1440` 输出无损 PNG，实拍 VFX 与流体质感极强） |
+| Seedream 5.0 | `doubao-seedream-5-0-260128` | 同族（未单独实测） |
+| Seedream 4.5 | `doubao-seedream-4-5-251128` | ✅ 2026-09-29 实测通过（输出 `ark-gen.jpeg`） |
+
+---
+
+## 适配：Google Nano Banana（`gemini-nano-banana-2.1` / Antigravity 内置）
+
+> **调用通道**：① Antigravity 内置 `image-generator` subagent（免配 Key）；② Google 官方 Gemini API / `gemini-api image` CLI（需 `GEMINI_API_KEY`）｜**实测状态**：✅ 2026-12-09 实测通过（角色三视图 + 产品标准瓶含精准中文贴标）
+
+### 能力矩阵
+
+| 能力 | 实测/说明 |
+|------|----------|
+| **推荐模型 ID** | `gemini-nano-banana-2.1`（主力）/ `gemini-3-pro-image` / `gemini-3.1-flash-lite-image` |
+| **参考图输入** | 官方 API / `gemini-api image -i <file>` 支持多图参考注入（可重复 `-i`，单文件 ≤14MB）；内置 `image-generator` 支持直接读图编辑 |
+| **输出比例与尺寸** | 支持 `16:9` / `9:16` / `1:1` / `4:3` / `3:4` 等，官方 CLI 支持 `--image-size 512..4K` |
+| **核心优势** | 商业实拍人像三视图一致性极高、**中文包装贴标渲染清晰零乱码**、**无水印** |
+| **已知约束** | ① Antigravity 内置通道有单周期免费容量限流（连续 3–4 张可能触发 `HTTP 429 RESOURCE_EXHAUSTED` 冷却 ~4h，此时切官方 `GEMINI_API_KEY` 或 Seedream 5.5 备援）；② 写实项目提示词严禁混入 `concept art / Miyazaki` 等词，否则易漂移为 2D 动画插画风 |
+
+### 调用示例（官方 `gemini-api` CLI）
+
+```bash
+gemini-api image "16:9 photorealistic commercial still..." \
+  -m gemini-nano-banana-2.1 \
+  -i "D:/<绝对路径>/char_lin_tao_3view.jpg" \
+  -i "D:/<绝对路径>/prod_peach_oolong_bottle.jpg" \
+  --aspect-ratio 16:9 --image-size 2K \
+  --out "./frames/storyboard_p1.png"
+```
 
 ---
 

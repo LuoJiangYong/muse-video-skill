@@ -6,6 +6,24 @@
 
 ---
 
+## [0.37.1] — 2026-12-09
+
+### 实测反哺升级：生图模型适配器（Seedream 5.5 + Google Nano Banana）& 交付控制台 × 分镜板双向实时联动
+
+**背景**：在 Google Flow（Veo 3.1）真实项目实测中，验证了最新主力生图模型（火山引擎 Seedream 5.5 与 Google Nano Banana），同时发现了 Phase 7.5 交互式交付控制台与分镜板的 4 项实战 UX 痛点（缺少素材引用计数、缺少完整本地输出路径与复制、缺少控制台与分镜板双向联动且分镜板 `{{else}}` 存在重复占位框 Bug、缺少包含全部参考图/分镜图/输出路径/Prompt 的全套一键复制）。
+
+**改动**：
+- **生图模型适配更新（实测驱动）**：
+  - `references/image-gen-routing.md`、`references/media/image-gen-guide.md`、`references/volcano-engine-integration.md`：更新火山引擎默认主力生图模型为 **Seedream 5.5**（`doubao-seedream-5-5-261028`，实测支持 `--size 2560x1440`、无损 PNG `ark-gen.png` 输出与多参考图路径直传，保留 5.0-lite/4.5 降级）；新增 **Google Nano Banana**（Antigravity 内置 `image-generator` / Gemini API `gemini-nano-banana-2.1`）实测档，支持高保真中文包装排版与无水印资产输出，并沉淀「Nano Banana 锚点资产 + Seedream 5.5 批量多参考首帧」混合实测工作流。
+- **交付控制台 × 3×3 分镜板双向联动与一键复制升级（`export_html.py v0.6.0`）**：
+  - `scripts/export_html.py`：修复 `_fill_item()` 与顶层模板引擎 `{{#if}}...{{else}}...{{/if}}` 切分 Bug（消除分镜板已有图片时仍重复渲染 `🎬 待生成` / `⏳ 待审核` 占位块的问题）；新增同目录兄弟 HTML 自动发现与双向锚点链接（`storyboard.html#panel-N` ↔ `compilation-console-*.html#shot-S0N` / `#studio-S0N`）；新增素材引用计数徽标、完整本地输出路径/目录计算，以及全片级（`master-bundle-md` / `all-paths-txt`）与单镜级（`shot-pack-*` / `studio-pack-*`）一键复制载荷生成。
+  - `scripts/export_handoff.py`：新增 `infer_output_root()` / `resolve_output_dir()`，修复 `model_compilation.output_root` 已含 `renders` 时二次嵌套拼接 `renders/renders` 的隐患；`build_studio_runbook_markdown()` 同步补充全局素材引用统计、视频输出根目录与逐镜完整输出路径。
+  - `assets/templates/export/script-compilation.html` & `assets/templates/export/script-storyboard.html`：新增顶部互跳导航、全局素材统计徽标、输出根目录一键复制、全片完整执行包与全部路径清单一键复制按钮、单镜全套复制按钮、Google Flow 卡片 Start Frame / Ingredients 缩略图与独立路径复制按钮、分镜预览条，以及基于 `localStorage`（`muse_video_done::<title>`）的出片状态跨页实时同步。
+
+**验证**：`python -m compileall -q scripts`、`python scripts/build_index.py --check --deps --quiet`、`python scripts/validate_compilation.py` 全部通过；重新导出 9 镜项目 HTML 核验 0 未替换占位符、0 重复占位框、0 嵌套路径异常。
+
+---
+
 ## [0.37.0] — 2026-12-08
 
 ### 下游编译器升级：三层正交架构（多模型方言 × 三大交付载体 + 交互式一键复制控制台）

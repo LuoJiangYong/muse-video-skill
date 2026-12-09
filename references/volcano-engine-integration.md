@@ -167,8 +167,9 @@ image size must be at least 3686400 pixels
 |---|---|---|---|
 | **Seedance 2.0** | `doubao-seedance-2-0-260128` | 视频生成（4K） | --resolution 4k，~785K tokens/4s |
 | **Seedance 1.5 Pro** | `doubao-seedance-1-5-pro-251215` | 视频生成（draft） | draft + camera_fixed 支持 |
+| **Seedream 5.5** | `doubao-seedream-5-5-261028` | 图片生成（最新主力） | ✅ 2026-12-09 实测；必须 `--modality image`，16:9 用 `2560x1440`，输出 `ark-gen.png` |
 | **Seedream 5.0** | `doubao-seedream-5-0-260128` | 图片生成 | ⚠️ 必须 --modality image |
-| **Seedream 4.5** | `doubao-seedream-4-5-251128` | 图片生成（主力） | ⚠️ 必须 --modality image，≥2048×2048 |
+| **Seedream 4.5** | `doubao-seedream-4-5-251128` | 图片生成 | ⚠️ 必须 --modality image，≥2048×2048，输出 `ark-gen.jpeg` |
 
 ## 计费
 
