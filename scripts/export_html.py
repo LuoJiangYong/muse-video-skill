@@ -847,6 +847,11 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
             path_lines.append(_asset_line("Start Frame", ff[0]))
         if lf:
             path_lines.append(_asset_line("End Frame", lf[0]))
+        if ff and ing:
+            path_lines.append(
+                '<div class="ref-row"><span class="ref-idx">💡 模式提示</span>'
+                '<span class="ref-meta">Google Flow 实测「首帧图生视频」与「参考图生视频」互斥：优先仅用上方 <b>Start Frame</b> 单图首帧生视频锁构图（Omni 1.2 Flash 先出 720p 再点 1080p 升频）；仅当中后段漂移时改切「参考图生视频」附带下方参考图兜底。</span></div>'
+            )
         for k, a in enumerate(ing[:3], 1):
             role_b = f' <span class="badge">{html_lib.escape(str(a.get("role") or "ref"))}</span>'
             path_lines.append(_asset_line(f"Ingredient {k}", a, role_b))

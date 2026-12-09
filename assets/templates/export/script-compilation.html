@@ -493,8 +493,8 @@
   <section id="panel-studio" class="tab-panel {{compilation.tab_studio_active}}">
     <div class="card">
       <div class="card-head">
-        <b>Step 0 · 资产抽屉上传表（{{compilation.ingredient_count}} 张全局 Ingredients）</b>
-        <span class="shot-meta">Windows 技巧：点「📋 复制路径」→ 在浏览器文件选择框按 Ctrl+V 回车秒传</span>
+        <b>Step 0 · 批量入库 &amp; 全局参考抽屉（{{compilation.ingredient_count}} 张全局 Ingredients）</b>
+        <span class="shot-meta">💡 Web 沙盒最佳实践：全选 <code>frames/</code> 全部图片一次性拖入 Flow 画布/「库」（或单图复制路径 Ctrl+V 补传）；Omni 1.2 Flash 建议 720p 先出片再点 1080p 升频</span>
         <button class="btn primary" style="margin-left:auto" type="button" onclick="copyById('studio-full-md', this)">📋 一键复制完整 Flow 操作卡（含全部路径+Prompt）</button>
       </div>
       <pre id="studio-full-md" class="path-aware" style="display:none">{{compilation.studio_full_md_esc}}</pre>

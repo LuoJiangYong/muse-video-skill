@@ -1,12 +1,14 @@
 ---
 id: "google-flow-veo"
-name: "Google Flow / Veo 3.1（双轨：工作台操作卡 + API）"
+name: "Google Flow (Omni 1.2 Flash / Veo 3.1)（双轨：工作台操作卡 + API）"
 provider: "google-flow"
 models:
+  - "google-flow-omni1.2-flash"
   - "google-flow-veo3.1"
+  - "gemini-omni-1.2-flash"
   - "veo-3.1-generate-001"
   - "veo-3.1-fast-generate-001"
-adapter_status: "doc-inferred"
+adapter_status: "measured"
 default_channel: "studio_runbook"
 supported_channels:
   - "studio_runbook"
@@ -17,7 +19,7 @@ capabilities:
   min_duration: 4
   max_duration: 8
   durations: [4, 6, 8]
-  resolutions: ["720p", "1080p", "4k"]
+  resolutions: ["360p", "720p", "1080p", "4k"]
   aspect_ratios: ["16:9", "9:16"]
   max_image_refs: 3
   max_video_refs: 1
@@ -31,27 +33,28 @@ capabilities:
   supports_video_ref: true
   billing_unit: "credits"
   currency: "CREDITS"
-best_for: "电影级光影质感、浏览器端 Ingredients + Frames + SceneBuilder 导演精修，或 Gemini/Vertex Veo 3.1 API 批跑"
+best_for: "电影级光影质感、浏览器端批量入库 + 首帧锁定/参考图兜底 + SceneBuilder 导演精修，或 Gemini/Vertex Veo 3.1 API 批跑"
 ---
 
-# 模型适配：Google Flow / Veo 3.1（双轨适配）
+# 模型适配：Google Flow (Omni 1.2 Flash / Veo 3.1)（双轨适配）
 
 > **双轨定位**：
-> - **轨 A（默认）：`studio_runbook` — Google Flow Web 创作台操作卡**（无公开 Flow API；输出 Step 0 Ingredients 上传表 + 逐镜 Frames/Ingredients 一键复制卡 + SceneBuilder 衔接卡，全部自带本机绝对路径）。
-> - **轨 B：`api_bundle` — Veo 3.1 API（Gemini API / Vertex AI `google-genai` SDK）**，面向自动化批跑。
-> **实测状态**：📄 文档核实·未实测（2026-12-08 按官方文档整理；首镜试跑后升 ✅ 实测）
+> - **轨 A（默认）：`studio_runbook` — Google Flow Web 创作台操作卡**（纯云端 Web 应用，无本地文件直读能力；输出 Step 0 批量入库清单 + 逐镜首帧锁定/参考图兜底一键复制卡 + SceneBuilder 衔接卡，全部自带本机绝对路径）。
+> - **轨 B：`api_bundle` — Veo 3.1 / Omni API（Gemini API / Vertex AI `google-genai` SDK）**，面向自动化批跑。
+> **实测状态**：✅ Flow Web 轨已实测（2026-12-09 真实项目《桃韵奇境》浏览器实测校准：Omni 1.2 Flash 分辨率/升频规则、首帧与参考图互斥规则、Web 沙盒批量拖库动线）；轨 B API 仍为 📄 文档核实。
 
 ---
 
-## 1. 能力边界与硬约束
+## 1. 能力边界与硬约束（含 2026-12-09 Flow 实测校准）
 
-| 维度 | 约束 | 备注 |
+| 维度 | 约束 | 实测结论与备注 |
 |---|---|---|
 | **单次时长** | 离散档位 **`4s` / `6s` / `8s`** | 超过 8s 的镜头须拆镜或在 SceneBuilder / API 中走 **Extend** 延长 |
+| **分辨率与升频（实测）** | **Omni 1.2 Flash 原生 `720p` / `360p`**；Veo 3.1 档支持 `720p` / `1080p` / `4k` | Flow 默认模型 `Omni 1.2 Flash` **不支持直出 1080p**；推荐先 720p 批量抽卡选片，满意镜头在 Flow 界面一键 **1080p 升频** |
 | **画面比例** | **`16:9`**（横屏电影） / **`9:16`**（竖屏短视频） | 不支持 1:1 / 4:3 / 21:9（需按 16:9 或 9:16 生成后裁切） |
-| **Ingredients 参考上限** | **最多 3 张**参考资产图 | 从 `ordered_assets[]` 严格截取 Top 3（角色/产品锚 > 场景 mood > 风格）；其余写入 `slot_allocation.overflow` |
-| **Frames 首尾帧** | ✅ Start Frame + End Frame 插值 | 跨镜无痕转场推荐将上一镜尾帧作为下一镜 Start Frame |
-| **原生音画同步** | ✅ Veo 3.1 原生支持对白、环境音效与配乐 | 外部配乐项目可在 Prompt 中注明 `ambient sound only, no background music` 或后期静音轨替换 |
+| **首帧 vs 参考图互斥（实测关键！）** | **首帧图生视频仅支持单张首帧（不可同时叠加额外参考图）**；多图参考必须切「参考图生视频」（上限 ≤3 张） | **最佳实践**：Phase 6 用多参考生图（如 Seedream 5.5）把角色/产品提前烘焙进分镜首帧 → Flow 优先走 **纯单张首帧图生视频** 锁构图与人脸；仅当中后段出现漂移时，单镜切「参考图生视频（首帧 + 核心锚点双图）」兜底重抽 |
+| **本地文件交互（实测）** | **纯云端 Web 应用，无原生桌面 App** | Flow 对话助手受浏览器安全沙盒限制**无法读取 `D:\...` 本地路径**；Step 0 须一次性全选 `frames/` 全部素材拖入中间画布或左侧「库」，之后在对话中直接 `@文件名` / 选库引用 |
+| **原生音画同步** | ✅ 原生支持对白、环境音效与配乐 | 外部配乐项目可在 Prompt 中注明 `ambient sound only, no background music` 或后期静音轨替换 |
 
 ---
 
@@ -75,13 +78,14 @@ Veo 3.1 / Flow 对**连贯自然电影英语**响应最佳（无需 XML 标签�
 
 ## 3. 轨 A：Google Flow Web 工作台操作卡（`studio_runbook`，默认）
 
-遵循 `references/channels/studio-runbook.md` 三段动线：
-1. **Step 0 · Ingredients 资产抽屉**：由 `export_html.py` / `export_handoff.py` 自动去重列出全片所有非首尾帧参考图，带缩略图 + 本机 Windows 绝对路径 +「📋 复制路径」按钮。
-2. **Step 1..N · 逐镜卡片**：
-   - 自动判定 `sub_model`：有 `first_frame_ref` → **`Frames to Video`**；无锁定首帧但有角色/产品参考 → **`Ingredients to Video`**；
-   - 列出 Start Frame / End Frame 本机绝对路径一键复制；
-   - 列出勾选的 ≤3 张 Ingredients（标注溢出项）；
-   - 提供纯文本一键复制 Prompt 与 `shot_p<N>.mp4` 归档建议。
+遵循 `references/channels/studio-runbook.md` 三段实测动线：
+1. **Step 0 · 批量拖库入场（10 秒上传全片资产）**：
+   - 因浏览器沙盒无法让 Flow 对话助手读取 `D:\...` 路径，**直接打开 `frames/` 目录全选全部图片（全局参考图 + 全部分镜首帧），一次性拖拽到 Flow 画布「开始创建或拖放媒体」或左侧「库」**；
+   - `export_html.py` / `export_handoff.py` 同步列出全局参考资产抽屉与单图绝对路径复制按钮，供补传或核对。
+2. **Step 1..N · 逐镜卡片（首帧优先 + 参考图兜底）**：
+   - **默认主通道（有烘焙好的分镜首帧）→ 纯单张首帧图生视频（`Frames to Video`）**：仅附加 `storyboard_pN.png`，先用 **720p** 出片锁定构图与人脸，满意后再点 **1080p 升频**；
+   - **兜底通道（无锁定首帧，或首帧模式中后段人物/产品漂移）→ 参考图生视频（`Ingredients / Reference to Video`）**：从库中同时附加首帧 + ≤2 张核心锚点（总数 ≤3 张，按角色/产品 > 场景 mood 排序）；
+   - 卡片提供分镜预览、完整输出路径复制、单镜全套复制与纯文本一键复制 Prompt。
 3. **Step 末尾 · SceneBuilder 拼装卡**：
    - 在 `model_compilation.shot_chain` 中按镜标明 `Hard Cut` / `Extend`（>8s 续拍） / `Jump To`（场景无缝跳转）策略。
 

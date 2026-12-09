@@ -65,7 +65,7 @@ Full examples in [`assets/examples/`](assets/examples/) — a sci-fi short and a
 | Adapter / Target Model | Primary Channel | Key Compilation Capabilities | Status |
 |---|---|---|---|
 | **Seedance 2.0 / 2.5** (Volcengine Ark) | `api_bundle` (arkcli) | 6-part structured prompts + multimodal ref slots + token/cost estimation | ✅ Measured (2.0) / 📄 Doc-verified (2.5) |
-| **Google Flow / Veo 3.1** | `studio_runbook` + API dual-track | Step 0 global Ingredients drawer + per-shot Frames to Video thumbnails/copyable paths + discrete duration & 3-slot checks | 📄 Doc-verified · live testing |
+| **Google Flow (Omni 1.2 Flash / Veo 3.1)** | `studio_runbook` + API dual-track | Step 0 bulk drag-to-library + Start-Frame vs Reference mutex guidance + 720p→1080p upscale + copyable paths | ✅ Measured (Flow Web) / 📄 Doc-verified (API) |
 | **Sand.ai MAGI-2** | `api_bundle` (REST / Ark-compat) | Two-step asset upload (`/v1/assets`) + 4/8/16s discrete durations & native audio control | 📄 Doc-verified (API live-probed) |
 | **Kling** (2.5 / 3.0 / Omni / 4.0) | `api_bundle` (REST JSON) | Multi-image subject refs + structured `camera_control` JSON parameters | 📄 Doc-verified |
 | **Alibaba Wan** (2.6 / 2.7+) | `api_bundle` (DashScope) | Auto I2V/R2V sub-routing + `characterN` tokens + Multi-Shot narrative blocks | 📄 Doc-verified |
@@ -280,4 +280,4 @@ Cases cite their works and creators; technique breakdowns are for study and rese
 
 ## Version
 
-[v0.37.1](metadata/CHANGELOG.md) — Hybrid image-gen adapter upgrades (Seedream 5.5 + Google Nano Banana) + Phase 7.5 interactive multi-model delivery console bidirectionally synced with the 3×3 storyboard (asset counts / full output paths / 3-tier one-click copy / `localStorage` progress sync); supports Seedance 2.0/2.5 · Sand.ai MAGI-2 · Kling · Alibaba Wan · MiniMax Hailuo · Google Flow/Veo 3.1 · WorkBuddy/general agents; 38-case library × six-role crew × 8+1 phase pipeline.
+[v0.37.2](metadata/CHANGELOG.md) — Google Flow Web live-measured calibration (Omni 1.2 Flash 720p→1080p upscale / Start-Frame vs Reference mutex guidance / bulk drag-to-library workflow) + hybrid image-gen adapters (Seedream 5.5 + Google Nano Banana) + Phase 7.5 interactive multi-model delivery console bidirectionally synced with the 3×3 storyboard; 7 video adapters × 3 delivery channels; 38-case library × six-role crew × 8+1 phase pipeline.

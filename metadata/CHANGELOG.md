@@ -6,6 +6,19 @@
 
 ---
 
+## [0.37.2] — 2026-12-09
+
+### Google Flow Web 实测规则回写（`google-flow-veo` 升至 `measured`）
+
+**背景**：在《一口坠入桃韵奇境》真实项目浏览器联调 Google Flow 时，实测确认了 3 条与纸面假设不同的硬约束（纯 Web 沙盒无法直读本地磁盘路径、默认模型已升级为 `Omni 1.2 Flash` 仅原生支持 720p/360p 需界面 1080p 升频、「首帧图生视频」与「参考图生视频」互斥）。
+
+**改动**：
+- `references/compilers/google-flow-veo.md` & `references/compilers/INDEX.md`：`adapter_status` 升至 `measured`（标注 Flow Web 轨已实测 / Veo API 轨为文档核实）；补充 `google-flow-omni1.2-flash` / `gemini-omni-1.2-flash` 模型标识与 `360p` 分辨率项；固化「Step 0 批量拖库 → 优先纯单张首帧图生视频（720p 出片 + 1080p 升频）→ 漂移镜头切参考图生视频兜底」三步实测工作流。
+- `references/channels/studio-runbook.md`、`assets/templates/export/script-compilation.html`、`scripts/export_html.py`、`scripts/export_handoff.py`：在 Web 操作卡 Step 0 提示批量全选 `frames/` 拖入 Flow 画布/库，并在同时存在 Start Frame 与 Ingredients 的卡片上自动展示 Flow 互斥通道与升频提示。
+- `README.md` & `README.en.md` & `docs/preview/peach-oolong-wonderland/`：同步更新能力矩阵状态与在线交互预览包。
+
+---
+
 ## [0.37.1] — 2026-12-09
 
 ### 实测反哺升级：生图模型适配器（Seedream 5.5 + Google Nano Banana）& 交付控制台 × 分镜板双向实时联动

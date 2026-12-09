@@ -65,7 +65,7 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 | 适配器 / 目标模型 | 主交付载体 | 核心编译能力 | 状态 |
 |---|---|---|---|
 | **Seedance 2.0 / 2.5**（火山方舟） | `api_bundle`（arkcli） | 六段式结构化 Prompt + 多模态引用槽位 + Token/成本估算 | ✅ 实测 (2.0) / 📄 文档核实 (2.5) |
-| **Google Flow / Veo 3.1** | `studio_runbook` + API 双轨 | Step 0 全局 Ingredients 抽屉 + 逐镜 Frames to Video 缩略图/路径一键复制 + 离散时长/3 槽校验 | 📄 文档核实·联调中 |
+| **Google Flow (Omni 1.2 Flash / Veo 3.1)** | `studio_runbook` + API 双轨 | Step 0 批量拖库 + 纯首帧锁定/参考图兜底互斥策略 + 720p→1080p 升频 + 缩略图/路径一键复制 | ✅ 实测 (Flow Web) / 📄 文档核实 (API) |
 | **Sand.ai MAGI-2** | `api_bundle`（REST / Ark 兼容） | 两步资产上传（`/v1/assets`）+ 4/8/16s 离散时长与原生音画控制 | 📄 文档核实（API 探活已通） |
 | **可灵 Kling**（2.5 / 3.0 / Omni / 4.0） | `api_bundle`（REST JSON） | 多图主体参考 + 结构化 `camera_control` JSON 运镜参数 | 📄 文档核实 |
 | **阿里通义万相 Wan**（2.6 / 2.7+） | `api_bundle`（DashScope） | I2V / R2V 自动子路由 + `characterN` 标签 + Multi-Shot 多镜叙事 | 📄 文档核实 |
@@ -280,4 +280,4 @@ python -m py_compile scripts/*.py              # 全脚本可编译
 
 ## 版本
 
-[v0.37.1](metadata/CHANGELOG.md) — 生图混编适配升级（Seedream 5.5 + Google Nano Banana）+ Phase 7.5 交互式多模型交付控制台 × 3×3 分镜板双向实时联动（素材引用数 / 完整输出路径 / 三级一键复制 / `localStorage` 进度同步）；覆盖 Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 · WorkBuddy 通用 Agent；38 案例技法库 × 六角色 × 8+1 阶段管线。
+[v0.37.2](metadata/CHANGELOG.md) — Google Flow Web 实测校准（Omni 1.2 Flash 720p→1080p 升频 / 首帧与参考图互斥策略 / 批量拖库动线）+ 生图混编适配（Seedream 5.5 + Google Nano Banana）+ Phase 7.5 交互式多模型交付控制台 × 3×3 分镜板双向实时联动；覆盖 7 大视频模型适配器 × 3 大交付载体；38 案例技法库 × 六角色 × 8+1 阶段管线。

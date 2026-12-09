@@ -524,11 +524,11 @@ def build_studio_runbook_markdown(
         f"> **目标工作台/模型**：`{target_model}` ｜ **比例**：`{aspect_ratio}` ｜ **总镜数**：{len(shots)}",
         f"> **引用素材统计**：共 {len(drawer)} 张唯一素材（{len(ingredients)} 张全局 Ingredients + {len(frames)} 张分镜首/尾帧 · 累计 {total_refs_calls} 镜次引用）",
         f"> **视频输出根目录**：`{out_root}`",
-        "> **效率提示（Windows）**：在浏览器「打开文件」选择框中，直接粘贴下方复制的完整本机路径并按回车即可秒传，无需逐级翻目录。",
+        "> **Web 沙盒实测动线**：浏览器端工作台无法直读 `D:\\...` 本地路径，请先全选 `frames/` 目录全部图片一次性拖入 Flow 画布/「库」；Flow 中「首帧图生视频」与「参考图生视频」互斥——已烘焙多参考的首帧优先走纯单张首帧生视频（Omni 1.2 Flash 先出 720p 满意后点 1080p 升频），仅当漂移时切参考图生视频兜底。",
         "",
         "---",
         "",
-        f"## Step 0 · 资产抽屉上传清单（{len(ingredients)} 张全局 Ingredients）",
+        f"## Step 0 · 批量入库与全局参考清单（{len(ingredients)} 张全局 Ingredients）",
         "",
     ]
 
@@ -574,7 +574,10 @@ def build_studio_runbook_markdown(
             lines.append(f"- **End Frame 路径**：`{lf[0]['abs_path']}`")
         if ing:
             ing_top = ing[:3]
-            lines.append(f"- **勾选 Ingredients（本镜 {len(ing)} 张，上限 3 张，按优先级）**：")
+            if ff:
+                lines.append(f"- **兜底参考图 Ingredients（本镜 {len(ing)} 张，上限 3 张）**：*（💡 Flow 实测首帧与参考图互斥：优先仅用上方 Start Frame 单图首帧生视频；中后段漂移时再切「参考图生视频」附带以下参考图）*")
+            else:
+                lines.append(f"- **勾选 Ingredients（本镜 {len(ing)} 张，上限 3 张，按优先级）**：")
             for k, a in enumerate(ing_top, 1):
                 lines.append(f"  {k}. `{a['registry_key']}` → `{a['abs_path']}`")
             if len(ing) > 3:
