@@ -2,10 +2,10 @@
 
 # Muse Video — 视频创作虚拟剧组引擎
 
-产出一个视频开拍前需要的全部策划案：剧本、分镜、美术方向、提示词，并编译成下游视频模型可直接执行的调用指令。38 个标杆案例技法库 × 六角色协作，做你的「虚拟剧组」。
+产出一个视频开拍前需要的全部策划案：剧本、分镜、美术方向、提示词，并编译成下游视频模型可直接执行的调用指令与交互式一键复制交付控制台。38 个标杆案例技法库 × 六角色协作，做你的「虚拟剧组」。
 
-> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, prompts → model-ready call instructions. 38-case technique library × six-role crew × end-to-end review gates.
-> 状态：开发中 ｜ 通用 Agent Skills 格式（适配任何支持 skills 的 AI Agent）
+> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, prompts → multi-model interactive delivery console & copy-paste execution packs. 38-case technique library × six-role crew × end-to-end review gates.
+> 状态：开发中 ｜ 通用 Agent Skills 格式（适配 Antigravity / Claude Code / Hermes 等任何支持 skills 的 AI Agent）
 
 ---
 
@@ -13,11 +13,11 @@
 
 | 痛点 | Muse Video 怎么做 |
 |------|------------------|
-| 有创意但不会写专业分镜脚本 | 好莱坞格式剧本 + 6/9 宫格分镜 + 技术表——文学剧本 / 分镜卡片 / 编译预览 / 技术表四种成品一键导出 |
+| 有创意但不会写专业分镜脚本 | 好莱坞格式剧本 + 6/9 宫格分镜 + 技术表——文学剧本 / 分镜卡片 / 交互交付控制台 / 技术表四种成品一键导出 |
 | 想做某个风格但说不清楚 | 38 个标杆案例技法库——说「参考 Apple 1984」比描述「反乌托邦蓝灰色调」快 10 倍 |
 | 策划来回改、改完还是散 | 8+1 阶段管线，每阶段 Director 审核 ≤2 轮，产出全程 `_meta` 可追溯 |
-| 策划案再好，下游模型用不起来 | Phase 7.5 多模型·多载体编译：三层正交架构（通用 IR × 7 模型适配器 × 3 交付载体），输出 API/CLI、Google Flow 工作台操作卡、WorkBuddy 一键复制分场任务书 + 确定性干跑校验 |
-| 参考图满天飞、对不上号 | 参考图引用链 + 资产化（人物 / 产品主体 / 关键分镜 / 关键道具）——按资产 ID 全链引用，不转述 |
+| 策划案再好，下游模型用不起来 | Phase 7.5 多模型·多载体编译：三层正交架构（通用 IR × 7 模型适配器 × 3 交付载体），输出 API/CLI、Google Flow 工作台操作卡、WorkBuddy 一键复制分场任务书，并与 3×3 分镜板双向实时联动 |
+| 参考图满天飞、对不上号 | 参考图引用链 + 资产化（人物 / 产品主体 / 关键分镜 / 关键道具）——按资产 ID 全链引用，支持 Nano Banana + Seedream 5.5 混编生图，全套路径一键复制 |
 
 ---
 
@@ -33,7 +33,11 @@
 帮我构思科幻短片的故事板，想要银翼杀手那种巨物美学
 ```
 
-Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导出 Creative Package。
+```
+参考这条品牌美学广告做一个 45 秒蜜桃乌龙茶短片，用 Nano Banana + Seedream 5.5 出分镜，下游编译成 Google Flow 操作卡
+```
+
+Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导出 Creative Package 与交互式交付控制台。
 
 ---
 
@@ -41,21 +45,40 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 
 | 组成 | 内容 |
 |------|------|
-| 剧本 | 场景 / 对白 / 动作 / 镜头语言（文学剧本 HTML 导出，Courier 标准格式）|
-| 分镜 | 6/9 宫格分镜卡片：描述 / 机位 / 灯光 / 美术 / VFX / 生图 prompt |
-| 美术方向 | 色调板（hex + 成因字段）+ 风格参考 + 场景构成 + 角色设定 |
-| 提示词 | 每格分镜的 image_prompt、全片 video prompt 素材 |
+| 剧本 | 场景 / 对白 / 动作 / 镜头语言（文学剧本 HTML 导出，Courier 标准格式） |
+| 分镜 | 6/9 宫格分镜卡片：描述 / 机位 / 灯光 / 美术 / VFX / 生图 prompt / 引用素材数与输出路径；与交付控制台双向跳转并实时同步「已出片」进度 |
+| 美术方向 | 色调板（hex + 成因字段）+ 风格参考 + 场景构成 + 角色与产品锚点资产 |
+| 提示词 | 每格分镜的 image_prompt（适配 Seedream 5.5 / Nano Banana 等）、全片 video prompt 素材 |
 | 字幕层 | 文案（中 / 英 / 双语）× 字体族 × 位置——与画面 prompt 解耦，编译为烧录 spec |
-| 音频路线 | 配乐 / 配音 / 音效的路线选择 + 生成 brief（解耦，不代生成）|
-| 模型调用指令与交接包 | Phase 7.5 三层编译：已适配 **Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 · WorkBuddy 通用 Agent**；支持 API 工程包 / Web 操作卡 / Agent 任务书三载体一键复制（自带本机素材路径）+ 确定性干跑校验（[`references/compilers/INDEX.md`](references/compilers/INDEX.md)）|
+| 音频路线 | 配乐 / 配音 / 音效的路线选择 + 生成 brief（解耦，不代生成） |
+| 交付控制台 & 交接包 | Phase 7.5 三层编译：三视图单页 HTML 控制台（逐镜详单 & API / WorkBuddy 任务书 / Google Flow 操作卡），自带本机根路径实时重写、全片/单镜/单路径三级一键复制与 `validate_compilation.py` 确定性干跑校验 |
 
-完整成品见 [`assets/examples/`](assets/examples/)——科幻短片与棚拍广告两个全流程示例（含 HTML / Excel 导出）。真实项目的完整实测见下方「项目实测」。
+完整成品示例见 [`assets/examples/`](assets/examples/)（科幻短片与棚拍广告，含 HTML / Excel 导出）。真实项目的完整实测与在线交互预览见下方「实测成片」与「项目实测」。
+
+---
+
+## 多模型 · 多载体编译矩阵（Phase 7.5）
+
+- **上游生图混编适配**：**Google Nano Banana**（高保真中文包装与无水印人物/产品锚点资产）× **火山引擎 Seedream 5.5**（`doubao-seedream-5-5-261028`，支持多参考图注入的 16:9 批量分镜首帧）
+- **下游视频模型适配器（7 套方言 × 3 大正交交付载体）**：
+
+| 适配器 / 目标模型 | 主交付载体 | 核心编译能力 | 状态 |
+|---|---|---|---|
+| **Seedance 2.0 / 2.5**（火山方舟） | `api_bundle`（arkcli） | 六段式结构化 Prompt + 多模态引用槽位 + Token/成本估算 | ✅ 实测 (2.0) / 📄 文档核实 (2.5) |
+| **Google Flow / Veo 3.1** | `studio_runbook` + API 双轨 | Step 0 全局 Ingredients 抽屉 + 逐镜 Frames to Video 缩略图/路径一键复制 + 离散时长/3 槽校验 | 📄 文档核实·联调中 |
+| **Sand.ai MAGI-2** | `api_bundle`（REST / Ark 兼容） | 两步资产上传（`/v1/assets`）+ 4/8/16s 离散时长与原生音画控制 | 📄 文档核实（API 探活已通） |
+| **可灵 Kling**（2.5 / 3.0 / Omni / 4.0） | `api_bundle`（REST JSON） | 多图主体参考 + 结构化 `camera_control` JSON 运镜参数 | 📄 文档核实 |
+| **阿里通义万相 Wan**（2.6 / 2.7+） | `api_bundle`（DashScope） | I2V / R2V 自动子路由 + `characterN` 标签 + Multi-Shot 多镜叙事 | 📄 文档核实 |
+| **MiniMax 海螺 Hailuo** | `api_bundle`（REST JSON） | 15 项官方方括号运镜语法 + 1080P=6s 硬校验 + S2V 主体参考分流 | 📄 文档核实 |
+| **通用执行 Agent**（WorkBuddy / OpenClaw） | `agent_handoff`（分场任务书） | 运动优先 Prompt + 优先级通道声明 + 实机绝对路径与落盘命名契约 | ✅ 实测 |
+
+> 完整编译器注册表与三载体规范 → [`references/compilers/INDEX.md`](references/compilers/INDEX.md)
 
 ---
 
 ## 实测成片
 
-> 以下为实拍成片的 GIF 预览（静音循环）；点击观看 MP4 原片（浏览器直接播放，S2 / S3 含立体声）。
+> 以下为《把广东省拖拍成奢侈品大片》（Seedance 2.0）实拍成片的 GIF 预览（静音循环）；点击观看 MP4 原片（浏览器直接播放，S2 / S3 含立体声）。
 
 [![S1 · 镜头3 — 棚拍微距](docs/images/renders-01-s1-p3.gif)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s1/shot_p3.mp4)
 
@@ -73,31 +96,64 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 
 ## 项目实测
 
-> 以下 6 张实拍截图来自一次完整的 8+1 阶段管线实测——90 秒棚拍广告《把广东省拖拍成奢侈品大片》：从参考视频拆解（Phase 1）到模型编译（Phase 7.5），全部由本 Skill 产出。点击 01–04、06 可在浏览器中打开完整页面。
+### 案例一 · 新一代多模型交付控制台实测（v0.37.1）：《一口坠入桃韵奇境》
+
+> 46 秒 16:9 桂花蜜桃乌龙茶 AI 品牌美学广告（9 镜）：**Nano Banana 生成无水印角色三视图与中文包装产品瓶** + **Seedream 5.5 多参考图批量生成 9 张 2560×1440 分镜首帧** → 编译输出 **Google Flow (Veo 3.1) 工作台操作卡 + WorkBuddy 通用 Agent 任务书 + 双向联动 3×3 分镜板**。点击任意截图即可在浏览器打开在线交互页面，亲手体验 Tab 切换、一键复制与分镜板实时联动。
+
+[![桃韵奇境 3×3 分镜板](docs/images/peach-01-storyboard.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/storyboard.html)
+
+**01 · 3×3 分镜板（与交付控制台双向联动）** — 顶部汇总 12 张关联素材与实时出片进度；每镜展示首帧图、画面描述、引用素材数与输出路径，支持一键直达交付控制台对应镜头
+
+[![交付控制台总览与 Step 0 全局参考抽屉](docs/images/peach-02-console-flow-drawer.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html)
+
+**02 · 交付控制台总览 + Step 0 全局 Ingredients 上传表** — 顶部提供本机根路径实时重写、输出根目录复制，以及「全片完整执行包」与「12 张素材路径清单」一键复制；Step 0 集中列出 3 张全局锚点资产与调用镜次
+
+[![Google Flow 逐镜操作卡](docs/images/peach-03-console-flow-cards.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html)
+
+**03 · Google Flow 逐镜操作卡（Tab 3）** — 每镜内嵌分镜预览条、完整输出路径、Start Frame 与每项 Ingredient 的缩略图/一键复制路径，以及「一键复制本镜全套」与「复制 Prompt」
+
+[![逐镜详单与 API/CLI 视图](docs/images/peach-04-console-shots-api.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html)
+
+**04 · 逐镜详单 & API / CLI 视图（Tab 1）** — 9 镜折叠总览：出片进度勾选（同步到分镜板）、素材槽位上限徽标、首帧保真/运动优先意图标签与质量门评级
+
+[![通用 Agent 一键任务书 WorkBuddy](docs/images/peach-05-console-agent-handoff.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html)
+
+**05 · 通用 Agent 一键任务书（Tab 2 · WorkBuddy）** — 按场次自动拆分的可粘贴 Markdown 任务书，嵌入本机绝对路径、素材优先级与落盘文件名契约
+
+---
+
+### 案例二 · 完整 8+1 管线与 Seedance 2.0 实拍闭环：《把广东省拖拍成奢侈品大片》
+
+> 90 秒 19 镜棚拍广告：从参考视频拉片拆解（Phase 1）到 Seedance 2.0 编译与实拍成片（见上方「实测成片」），全部由本 Skill 产出。点击截图可在浏览器中打开完整页面。
 
 [![分镜总览](docs/images/gallery-01-storyboard-overview.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html)
 
 **01 · 分镜总览** — 19 镜 3×3 分镜网格；每格携带画面 / 描述 / 字幕 / 机位 / VFX / 审核状态
 
+[![参考视频拆解](docs/images/gallery-06-reference-deconstruction.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/reference/shotlist_v1.html)
+
+**02 · 参考视频拆解（Phase 1）** — 拉片表：80 帧逐镜拆解（镜头 / 光影 / 运镜 / 节奏 / 声音 / 字幕 / 技法）；技法摘要注入后续角色
+
+<details>
+<summary>展开查看该案例其余 4 张实测截图（分镜中段 / Seedance 编译预览 / 文学剧本 / 双封面）</summary>
+
 [![分镜中段](docs/images/gallery-02-storyboard-panels.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html)
 
-**02 · 分镜中段** — 微距 / 人物 / 街景多类型镜头，画面与描述层延续
+**03 · 分镜中段** — 微距 / 人物 / 街景多类型镜头，画面与描述层延续
 
 [![编译预览](docs/images/gallery-03-compilation-preview.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/compilation-preview.html)
 
-**03 · 编译预览（Phase 7.5）** — 六段式 prompt / 多模态引用映射（首帧 · 尾帧 · image_ref）/ arkcli 命令 / 成本估算（19 镜可逐镜展开核对）
+**04 · Seedance 2.0 编译预览（Phase 7.5）** — 六段式 prompt / 多模态引用映射（首帧 · 尾帧 · image_ref）/ arkcli 命令 / 成本估算（19 镜可逐镜展开核对）
 
 [![文学剧本](docs/images/gallery-04-script-literary.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/script-literary.html)
 
-**04 · 文学剧本** — 好莱坞 Courier 标准格式：标题页（Logline + 导演阐述）+ 场景与旁白
+**05 · 文学剧本** — 好莱坞 Courier 标准格式：标题页（Logline + 导演阐述）+ 场景与旁白
 
 ![成片封面](docs/images/gallery-05-covers.jpg)
 
-**05 · 成片封面** — Seedream 生成的竖版 / 横版双封面
+**06 · 成片封面** — Seedream 生成的竖版 / 横版双封面
 
-[![参考视频拆解](docs/images/gallery-06-reference-deconstruction.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/reference/shotlist_v1.html)
-
-**06 · 参考视频拆解（Phase 1）** — 拉片表：80 帧逐镜拆解（镜头 / 光影 / 运镜 / 节奏 / 声音 / 字幕 / 技法）；技法摘要注入后续角色
+</details>
 
 ---
 
@@ -109,14 +165,14 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
     ├─ 路由决策树 → 判场景类型（4 种模板 + 自定义）与复杂度
     ├─ 加载匹配案例技法 → 注入对应角色 prompt
     ├─ 8+1 阶段管线推进（角色产出 → Director 审核 → 下一阶段）
-    └─ 导出 Creative Package → 下游工具对接
+    └─ 导出 Creative Package + 交互式交付控制台 → 下游工具执行
 ```
 
 - **六角色虚拟剧组**：Director（导演）/ Writer（编剧）/ DP（摄影）/ Art Director（美术）/ VFX（特效）/ Sound Designer（声音）——每角色独立文档，按需加载
 - **两条管线**：Default（8 阶段 + 1 预留，完整创作）/ Fast-Track（合并阶段，简单需求一稿过）
 - **四种场景模板**：棚拍广告 / 产品演示 / LOGO 演绎 / 科幻设定——可扩展自定义
 
-**不做**：视频渲染/合成、AI 生图/生视频——本 Skill 产出策划案、调用指令与一键复制交接包，实际生成交给下游工具（Seedance / MAGI-2 / 可灵 / 通义万相 / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI 等）。
+**不做**：视频渲染/合成、自动扣费执行——本 Skill 产出策划案、调用指令与一键复制交接包，实际视频生成交给下游工具（Seedance / MAGI-2 / 可灵 / 通义万相 / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI 等）。
 
 ---
 
@@ -127,8 +183,8 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 | Phase 3.5 风格定样 | 看图确认色调 / 风格方向 | image_gen 不可用时跳过 |
 | Phase 3.5 资产生成门禁 | 决定关键资产（人物 / 产品）是否生成、生成范围 | 先出候选清单再询问 |
 | Phase 6 分镜 | 决定是否调用 image_gen 生成分镜图 | 显式询问 |
-| Phase 7 HTML 分镜 | **唯一最终确认关卡**：确认即锁定（四选项 + 默认）| 逐项核对后确认 |
-| Phase 7.5 编译交付控制台 | 选定目标模型与载体 → `validate_compilation.py` 干跑校验 → 交互控制台二次确认（支持一键复制 Prompt / 本机路径 / 整场任务书）| 导出控制台 HTML + 可复制交接包 |
+| Phase 7 HTML 分镜 | **唯一最终确认关卡**：确认即锁定（四选项 + 默认） | 逐项核对后确认 |
+| Phase 7.5 编译交付控制台 | 选定目标模型与载体 → `validate_compilation.py` 干跑校验 → 交互控制台二次确认（与分镜板双向联动，支持三级一键复制） | 导出控制台 HTML + 可复制交接包 |
 
 ---
 
@@ -142,7 +198,7 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 | 电影 | 4 | 银翼杀手 2049 / 花样年华 / 流浪地球 / 环太平洋 |
 | LOGO 演绎 | 3 | NIO 十周年 / Apple Event 合集 / Pixar Luxo Jr. |
 | 短片 | 2 | ACHROMA / Cosmos Laundromat |
-| 其他 | 4 | Piper（动画）/ Koyaanisqatsi（纪录片）/ Machine Hallucination（实验）/ The One Moment（MV）|
+| 其他 | 4 | Piper（动画）/ Koyaanisqatsi（纪录片）/ Machine Hallucination（实验）/ The One Moment（MV） |
 
 > 完整注册表 + 技法交叉索引 → [`references/cases/INDEX.md`](references/cases/INDEX.md)
 
@@ -157,7 +213,7 @@ muse-video-skill/
 ├── README.md / README.en.md    ← 项目页（中文 / English）
 ├── LICENSE                     ← MIT
 ├── .github/workflows/          ← CI 质量门（语法 / 索引 / 契约）
-├── docs/                       ← 项目实测画廊（实拍截图 + Pages 在线预览包）
+├── docs/                       ← 项目实测画廊（双案例实拍截图 + Pages 在线交互预览包）
 ├── references/                 ← 领域知识（按需加载）
 │   ├── cases/                  ← 38 标杆案例 + 索引 + 案例帧素材
 │   ├── compilers/              ← 7 套视频模型方言适配器 + 自动索引（Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent）
@@ -165,8 +221,8 @@ muse-video-skill/
 │   ├── roles/                  ← 6 角色文档
 │   ├── scenes/                 ← 4 场景模板 + 新场景模板
 │   ├── pipelines/              ← 2 管线（default / fast-track）
-│   └── media/ · meta/ · *.md   ← 生图知识 / 验证清单 / 路由与编译中枢
-├── scripts/                    ← 11 个确定性脚本（索引 / 校验 / 编译干跑 / 交接包 / 控制台导出）
+│   └── media/ · meta/ · *.md   ← 生图路由（Seedream 5.5 / Nano Banana）/ 验证清单 / 路由与编译中枢
+├── scripts/                    ← 11 个确定性脚本（索引 / 校验 / 编译干跑 / 交接包 / 双向联动控制台导出）
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema（角色间唯一接口）
 │   ├── templates/              ← 剧本 / 分镜 / 导出模板（4 种导出格式）
@@ -180,11 +236,12 @@ muse-video-skill/
 
 本 Skill 采用通用 Agent Skills 格式（`SKILL.md`），任何支持 skills 的 AI Agent 均可装载。
 
-**方式一 · 克隆（总是最新）：**
+**方式一 · 克隆（总是最新，推荐配合软链接/Junction 以仓库为唯一真源）：**
 
 ```bash
 git clone https://github.com/LuoJiangYong/muse-video-skill.git
-# 放入所用 Agent 的 skills 目录，例如：
+# 放入（或链接到）所用 Agent 的 skills 目录，例如：
+#   Antigravity  → ~/.gemini/config/skills/muse-video/
 #   Claude Code  → ~/.claude/skills/muse-video/
 #   Hermes Agent → ~/.hermes/skills/creative/muse-video/
 ```
@@ -223,4 +280,4 @@ python -m py_compile scripts/*.py              # 全脚本可编译
 
 ## 版本
 
-[v0.37.0](metadata/CHANGELOG.md) — 多模型·多载体下游编译架构（Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 双轨 · WorkBuddy 通用 Agent）+ 交互式一键复制交付控制台 + 确定性干跑校验与交接包导出；38 案例技法库 × 六角色 × 8+1 阶段管线。
+[v0.37.1](metadata/CHANGELOG.md) — 生图混编适配升级（Seedream 5.5 + Google Nano Banana）+ Phase 7.5 交互式多模型交付控制台 × 3×3 分镜板双向实时联动（素材引用数 / 完整输出路径 / 三级一键复制 / `localStorage` 进度同步）；覆盖 Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 · WorkBuddy 通用 Agent；38 案例技法库 × 六角色 × 8+1 阶段管线。

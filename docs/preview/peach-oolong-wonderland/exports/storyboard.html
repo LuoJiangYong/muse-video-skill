@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一口坠入桃韵奇境 — 桂花蜜桃乌龙茶 AI 品牌美学广告 — 分镜展示</title>
+<style>
+  /* ── 分镜卡片网格（与 Phase 7.5 交付控制台双向联动）── */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --bg: #faf9f5;
+    --card-bg: #ffffff;
+    --surface: #f5f3ef;
+    --text: #141413;
+    --text-secondary: #666;
+    --accent: #cc785c;
+    --accent-dark: #a95b41;
+    --ok: #1e7f46;
+    --ok-bg: #e6f4ea;
+    --border: #e0ddd5;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-hover: 0 4px 12px rgba(0,0,0,0.12);
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    padding: 2rem;
+  }
+
+  /* ── Header ── */
+  .header {
+    max-width: 1240px;
+    margin: 0 auto 1.6rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .header h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .header .subtitle { font-size: 0.9rem; color: var(--text-secondary); }
+
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-link.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .nav-link.primary:hover { background: var(--accent-dark); color: #fff; }
+
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-top: 0.75rem; }
+  .grid-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2em 0.8em;
+    background: var(--accent);
+    color: white;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2em 0.8em;
+    background: #f0ede6;
+    color: var(--text);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .chip.done-sync { background: var(--ok-bg); color: var(--ok); }
+
+  /* ── Grid ── */
+  .storyboard-grid {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card.is-rendered { border-color: #7cc496; }
+  .card.is-rendered .card-header { background: #eef6f0; }
+  .card.flash-target { box-shadow: 0 0 0 3px var(--accent), var(--shadow-hover); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .card-header .panel-id { font-weight: 700; font-size: 1.05rem; color: var(--accent); }
+  .card-header .scene-ref { font-size: 0.78rem; color: var(--text-secondary); margin-left: auto; }
+  .card-header .layout-badge {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    padding: 0.15em 0.5em;
+    background: var(--text);
+    color: white;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+  .render-pill {
+    display: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.12em 0.55em;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .card.is-rendered .render-pill { display: inline-block; }
+
+  .card-body { padding: 0.95rem; flex: 1; display: flex; flex-direction: column; }
+
+  .card-body .image-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #f0eee8;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .card-body .image-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .card-body .description { font-size: 0.92rem; margin-bottom: 0.7rem; line-height: 1.5; }
+
+  .compile-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+    padding: 0.45rem 0.6rem;
+    background: #f8f6f1;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+  .compile-strip code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
+
+  details.prompt-box { margin-bottom: 0.7rem; }
+  details.prompt-box summary {
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+  }
+  .card-body .prompt {
+    background: #f8f8f8;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    color: #555;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .card-body .subtitle-line {
+    background: #fffbe8;
+    border-left: 3px solid #e8c75a;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.78rem;
+    color: #6b5a1e;
+    margin-bottom: 0.7rem;
+    line-height: 1.45;
+  }
+
+  .card-body .tech-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.74rem; margin-top: auto; }
+  .card-body .tech-meta .tag { padding: 0.15em 0.5em; background: #eee; border-radius: 3px; color: #555; }
+
+  .card-footer {
+    padding: 0.6rem 0.95rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+  .jump-btn {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 0.2em 0.55em;
+    border-radius: 5px;
+    border: 1px solid #e7c8bc;
+    background: #fdf6f3;
+    transition: all 0.12s ease;
+  }
+  .jump-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .status-badge { padding: 0.15em 0.6em; border-radius: 10px; font-weight: 600; font-size: 0.7rem; }
+  .status-badge.approved { background: #d4edda; color: #155724; }
+  .status-badge.pending { background: #fff3cd; color: #856404; }
+
+  /* ── Sound design panel ── */
+  .sound-panel {
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+  }
+  .sound-panel h2 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--accent); }
+  .sound-panel .sound-row { display: flex; gap: 0.6rem; font-size: 0.85rem; margin-bottom: 0.35rem; line-height: 1.5; }
+  .sound-panel .sound-k { flex: 0 0 6.5em; color: var(--text-secondary); font-weight: 600; }
+
+  .footer {
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 960px) { .storyboard-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .storyboard-grid { grid-template-columns: 1fr; } body { padding: 1rem; } }
+</style>
+</head>
+<body data-project-title="一口坠入桃韵奇境 — 桂花蜜桃乌龙茶 AI 品牌美学广告">
+
+<!-- ═══ Header ═══ -->
+<header class="header">
+  <div class="header-top">
+    <div>
+      <h1>一口坠入桃韵奇境 — 桂花蜜桃乌龙茶 AI 品牌美学广告</h1>
+      <div class="subtitle">studio-ad · 46s · 16:9</div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link primary" href="compilation-console-flow.html">🚀 打开交付控制台</a><a class="nav-link" href="script-literary.html">📖 文学剧本</a>
+    </nav>
+  </div>
+  <div class="meta-bar">
+    <span class="grid-info">3×3 网格 · 9 镜</span>
+    <span class="chip">📎 关联素材 12 张（3 全局参考 + 9 分镜首帧）</span>
+    <span class="chip done-sync" id="sbDoneChip">✅ 已出片 0 / 9 镜（与交付控制台实时联动）</span>
+  </div>
+</header>
+
+<!-- ═══ Storyboard Grid ═══ -->
+<div class="storyboard-grid layout-3x3">
+
+
+  <article class="card" id="panel-1" data-shot-id="S01">
+    <header class="card-header">
+      <span class="panel-id">#1</span>
+      <span class="layout-badge">establishing</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 1</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p1.jpg" alt="【S01 · 4s 粉云茶坡摘桃】粉桃云海下的阳光绿坡，满树白桃与金桂，胖橘猫趴在干草垛边；林桃（参照 char_lin_tao_3view）提竹篮走上小路仰望枝头大白桃。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S01 · 4s 粉云茶坡摘桃】粉桃云海下的阳光绿坡，满树白桃与金桂，胖橘猫趴在干草垛边；林桃（参照 char_lin_tao_3view）提竹篮走上小路仰望枝头大白桃。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S01</b> · 4s · 📎 引用 2 张（首帧 1 + 参考 1 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s1/shot_p1.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic live-action commercial film still shot on ARRI Alexa 35, 35mm cinema lens. On a lush sunlit green tea-hill slope beneath billowing pastel peach-pink cumulus clouds, a giant peach tree heavy with fuzzy pink-white peaches and tiny golden osmanthus blossoms stands beside golden hay bales where a chubby orange-and-white tabby cat naps peacefully. The young woman from reference image char_lin_tao_3view (exact same face, peach-apricot puff-sleeve blouse, terracotta gingham headscarf, cream waist apron, butter-yellow pleated midi skirt, brown lace-up boots) walks up the dirt path holding a woven wicker basket, looking up joyfully at a ripe dewy peach hanging overhead. Warm 4800K afternoon side-backlight dappled through leaves, floating osmanthus petals, high-key luminous fairytale realism, zero 2D anime style, no text, no watermarks.</div>
+      </details>
+      
+
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 35mm 全景缓慢推进（Slow Dolly In），建立童话田园氛围</span>
+        <span class="tag">✨ 微风飘落零星金桂花瓣 + 远景蓬松粉桃云海</span>
+        <span class="tag">👤 角色 1, 2</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S01">🚀 去交付控制台 S01 →</a>
+      
+    </footer>
+  </article>
+
+  <article class="card" id="panel-2" data-shot-id="S02">
+    <header class="card-header">
+      <span class="panel-id">#2</span>
+      <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 1</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p2.jpg" alt="【S02 · 4s 追桃绊倒触发】极低草地视角，一颗沾满露珠的大水蜜桃沿绿草与落叶斜坡滚向镜头，林桃（参照 char_lin_tao_3view）俯身急追伸手猛抓，脚边原木桃箱近在咫尺。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S02 · 4s 追桃绊倒触发】极低草地视角，一颗沾满露珠的大水蜜桃沿绿草与落叶斜坡滚向镜头，林桃（参照 char_lin_tao_3view）俯身急追伸手猛抓，脚边原木桃箱近在咫尺。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S02</b> · 4s · 📎 引用 2 张（首帧 1 + 参考 1 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s1/shot_p2.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic live-action commercial film still, ultra-low grass-level tracking close-up shot on 50mm f/2.0 cinema lens. In the sharp foreground on lush green grass scattered with tiny golden osmanthus flowers, a glistening dewy fuzzy pink-white peach rolls dynamically toward camera with subtle motion energy. Just behind it, the young woman from reference image char_lin_tao_3view leans low and lunges forward desperately reaching one hand out toward the rolling peach, wide-eyed surprised expression, her hair and peach-apricot puff sleeves catching golden afternoon sun, a rustic wooden crate brimming with peaches visible at the right edge near her boots. Pastel pink clouds in bright sky behind the hilltop, crisp sunlit realism, no text, no watermarks.</div>
+      </details>
+      
+
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 50mm 极低草地机位低角度跟拍（Low-angle tracking），抓出失衡前瞬间张力</span>
+        <span class="tag">✨ 滚动水蜜桃表皮微距水珠闪光 + 飘起草屑与花瓣</span>
+        <span class="tag">👤 角色 1</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S02">🚀 去交付控制台 S02 →</a>
+      
+    </footer>
+  </article>
+
+  <article class="card" id="panel-3" data-shot-id="S03">
+    <header class="card-header">
+      <span class="panel-id">#3</span>
+      <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 2</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p3.jpg" alt="【S03 · 4s 失重穿云·产品初现】高空粉紫霞光中，林桃失重腾空伸手；前景左 1/3 大特写倾斜悬浮的「桃韵·桂花蜜桃乌龙」玻璃瓶（参照 prod_peach_oolong_bottle）与水蜜桃、金桂花瓣旋转掠过，四周粉桃云海翻涌。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S03 · 4s 失重穿云·产品初现】高空粉紫霞光中，林桃失重腾空伸手；前景左 1/3 大特写倾斜悬浮的「桃韵·桂花蜜桃乌龙」玻璃瓶（参照 prod_peach_oolong_bottle）与水蜜桃、金桂花瓣旋转掠过，四周粉桃云海翻涌。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S03</b> · 4s · 📎 引用 3 张（首帧 1 + 参考 2 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s2/shot_p3.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic live-action luxury beverage commercial still, dynamic slow-motion mid-air shot, 35mm cinema lens. In the crisp left foreground, the exact 330ml clear glass bottle from reference image prod_peach_oolong_bottle (glowing translucent amber-gold oolong tea, chilled condensation droplets, walnut cap, cream watercolor peach-and-osmanthus label) floats tilted heroically as golden backlit rays pierce the amber liquid. In the midground right, the young woman from reference image char_lin_tao_3view floats weightlessly mid-air reaching gracefully forward with delighted awe, her yellow pleated skirt and dark brown hair billowing in the wind, surrounded by floating fuzzy white peaches and golden osmanthus blossoms. Luminous pastel pink-lavender sunset cumulus clouds swirl around the edges ready to engulf the frame. Hyper-real cinema photography, no extra text, no watermarks.</div>
+      </details>
+      
+
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 35mm 慢动作失重跟拍推进，后半段粉云迎面全屏遮罩转场（Cloud Wipe）</span>
+        <span class="tag">✨ 零重力漂浮水蜜桃+金桂花瓣粒子+结尾蓬松粉云全屏遮罩</span>
+        <span class="tag">👤 角色 1</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S03">🚀 去交付控制台 S03 →</a>
+      
+    </footer>
+  </article>
+
+  <article class="card" id="panel-4" data-shot-id="S04">
+    <header class="card-header">
+      <span class="panel-id">#4</span>
+      <span class="layout-badge">wide</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 3</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p4.jpg" alt="【S04 · 6s 巨型桃叶滑梯坠入茶河】穿出粉云，林桃坐在一片巨型沾露翠绿桃叶上张开双臂迎风俯冲滑行，俯瞰下方金光粼粼的琥珀乌龙茶河、漂浮巨桃与矗立河畔的巨型「桃韵」产品瓶。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S04 · 6s 巨型桃叶滑梯坠入茶河】穿出粉云，林桃坐在一片巨型沾露翠绿桃叶上张开双臂迎风俯冲滑行，俯瞰下方金光粼粼的琥珀乌龙茶河、漂浮巨桃与矗立河畔的巨型「桃韵」产品瓶。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S04</b> · 6s · 📎 引用 4 张（首帧 1 + 参考 3 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s3/shot_p4.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic live-action VFX cinema wide shot, 24mm lens, sweeping aerial follow perspective. Emerging from fluffy pastel pink clouds, the young woman from reference image char_lin_tao_3view slides joyfully down a colossal curving emerald-green peach leaf covered in sparkling morning dew and tiny golden osmanthus blossoms, arms spread wide in exhilaration, her headscarf and long hair streaming in the wind. Below and ahead in the sunlit wonderland valley stretches a shimmering golden amber oolong tea river winding between emerald tea hills, with giant floating peaches and a monumental towering glass bottle matching reference image prod_peach_oolong_bottle standing majestically beside the glowing river. Bright 5200K dreamy daylight, photorealistic real-world leaf veins and water refraction, zero anime/cartoon lines, no watermarks.</div>
+      </details>
+      
+
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 24mm 广角后侧俯冲跟拍后拉升，完整建立奇境巨物尺度</span>
+        <span class="tag">✨ 巨型翠绿桃叶微距叶脉露珠 + 流动金色琥珀茶河与浮云</span>
+        <span class="tag">👤 角色 1</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S04">🚀 去交付控制台 S04 →</a>
+      
+    </footer>
+  </article>
+
+  <article class="card" id="panel-5" data-shot-id="S05">
+    <header class="card-header">
+      <span class="panel-id">#5</span>
+      <span class="layout-badge">medium-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 4</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p5.jpg" alt="【S05 · 6s 白桃过山车欢呼启程】正面动态跟拍，林桃坐进粉白水蜜桃造型过山车（车顶挂金桂绿叶），高举双手灿烂大笑欢呼，透明琥珀金色茶汤滑道水花在阳光逆光中璀璨飞溅，背景粉白云海与浮空茶岛。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S05 · 6s 白桃过山车欢呼启程】正面动态跟拍，林桃坐进粉白水蜜桃造型过山车（车顶挂金桂绿叶），高举双手灿烂大笑欢呼，透明琥珀金色茶汤滑道水花在阳光逆光中璀璨飞溅，背景粉白云海与浮空茶岛。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S05</b> · 6s · 📎 引用 3 张（首帧 1 + 参考 2 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s4/shot_p5.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic live-action commercial VFX medium close-up, front-facing dynamic tracking shot on 35mm lens. The young woman from reference image char_lin_tao_3view sits inside a whimsical glossy giant blush-white peach-shaped rollercoaster cart decorated with fresh green peach leaves and golden osmanthus sprigs arching overhead. Throwing both arms high into the air with an infectious ecstatic laugh, hair flying in the wind, she speeds along a crystal-clear translucent glowing amber-gold liquid tea rollercoaster track. Sparkling backlit amber tea splashes and droplets erupt around the cart with realistic Houdini fluid caustics. Background of towering sunlit pastel pink cumulus clouds and emerald floating tea islands. High-key 5500K commercial cinema lighting, zero anime look, no text, no watermarks.</div>
+      </details>
+      
+
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 35mm 正面车载动态跟拍，锁定少女极致感染力欢呼大笑</span>
+        <span class="tag">✨ Houdini 级透明琥珀茶液飞溅水花与阳光焦散高光</span>
+        <span class="tag">👤 角色 1</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S05">🚀 去交付控制台 S05 →</a>
+      
+    </footer>
+  </article>
+
+  <article class="card" id="panel-6" data-shot-id="S06">
+    <header class="card-header">
+      <span class="panel-id">#6</span>
+      <span class="layout-badge">wide</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 4</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p6.jpg" alt="【S06 · 6s POV 冲破透明茶浪隧道】第一人称主观视角（POV），双手紧握白桃车黄铜扶手全速冲过空中透明琥珀茶汤滑道，头顶晶莹金色茶浪拱门翻卷透射日光，前方粉云中矗立浮空茶岛、金色摩天轮与白桃缆车。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S06 · 6s POV 冲破透明茶浪隧道】第一人称主观视角（POV），双手紧握白桃车黄铜扶手全速冲过空中透明琥珀茶汤滑道，头顶晶莹金色茶浪拱门翻卷透射日光，前方粉云中矗立浮空茶岛、金色摩天轮与白桃缆车。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S06</b> · 6s · 📎 引用 3 张（首帧 1 + 参考 2 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s4/shot_p6.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic live-action VFX first-person POV shot from inside the peach rollercoaster cart, 18mm ultra-wide cinema lens. At the bottom foreground, two hands grip the gleaming brass safety bar of the peach-shaped cart as it rockets forward along an elevated winding ribbon track made of crystal-clear translucent amber-gold oolong tea. A dramatic arching wave of glowing golden liquid tea curls directly overhead like a sparkling glass tunnel, refracting bright 5500K sunlight and sending crisp splashes past the lens. Ahead across billowing pastel peach-pink clouds float lush emerald tea islands with a gleaming golden Ferris wheel, giant blush-white peach cable cars gliding on thin wires, and a towering hero bottle matching prod_peach_oolong_bottle on the distant island cliff. Pure hyper-real VFX film photography, no text, no watermarks.</div>
+      </details>
+      
+
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 18mm 超广角第一人称 POV 高速前冲，强透视代入感</span>
+        <span class="tag">✨ 半透明翻卷琥珀茶浪隧道折射 + 镜头前飞溅水珠 + 远景摩天轮与白桃缆车</span>
+        <span class="tag">👤 角色 1</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S06">🚀 去交付控制台 S06 →</a>
+      
+    </footer>
+  </article>
+
+  <article class="card" id="panel-7" data-shot-id="S07">
+    <header class="card-header">
+      <span class="panel-id">#7</span>
+      <span class="layout-badge">extreme-wide</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 4</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p7.jpg" alt="【S07 · 6s 上帝顶拍环绕巨瓶浮空岛】垂直上帝视角俯拍，透明琥珀茶汤过山车滑道如发光金带 360° 环绕翠绿浮空茶岛中心的巨型「桃韵·桂花蜜桃乌龙」瓶身与大水蜜桃，白桃过山车载着林桃沿环形液道高速滑行闪耀。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S07 · 6s 上帝顶拍环绕巨瓶浮空岛】垂直上帝视角俯拍，透明琥珀茶汤过山车滑道如发光金带 360° 环绕翠绿浮空茶岛中心的巨型「桃韵·桂花蜜桃乌龙」瓶身与大水蜜桃，白桃过山车载着林桃沿环形液道高速滑行闪耀。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S07</b> · 6s · 📎 引用 4 张（首帧 1 + 参考 3 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s4/shot_p7.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic live-action aerial VFX bird&#x27;s-eye top-down shot, 24mm cinema lens looking straight down. Centered on a lush circular emerald moss-and-tea floating island surrounded by fluffy sunlit pastel peach-pink clouds stands a colossal crystal-clear glass bottle matching reference image prod_peach_oolong_bottle surrounded by giant dewy white peaches and scattered golden osmanthus petals. A glowing ribbon-like translucent amber-gold liquid tea rollercoaster track spirals 360 degrees around the giant bottle on the island, glittering with sunlit caustics; the tiny peach-shaped cart carrying the young woman from char_lin_tao_3view speeds along the golden liquid loop leaving sparkling white-gold splashes. Hyper-real miniature-wonderland VFX photography, crisp sunlight, zero 2D cartoon look, no watermarks.</div>
+      </details>
+      
+
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 24mm 上帝垂直顶拍缓慢旋转俯冲（Top-down orbital descent），强化品牌巨瓶符号</span>
+        <span class="tag">✨ 360° 环形发光琥珀液态轨道焦散反光 + 飞溅水尾迹 + 四周体积粉云</span>
+        <span class="tag">👤 角色 1</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S07">🚀 去交付控制台 S07 →</a>
+      
+    </footer>
+  </article>
+
+  <article class="card" id="panel-8" data-shot-id="S08">
+    <header class="card-header">
+      <span class="panel-id">#8</span>
+      <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 5</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p8.jpg" alt="【S08 · 6s 金色逆光英雄畅饮】车速放缓，3200K 金色夕阳强逆光勾勒发丝与瓶身玻璃高光；林桃（参照 char_lin_tao_3view）在云端握着凝露的「桃韵·桂花蜜桃乌龙」（参照 prod_peach_oolong_bottle）畅饮一口后闭眼露出极度治愈的蜜桃红晕微笑，右侧温暖粉云准备扫屏转场。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S08 · 6s 金色逆光英雄畅饮】车速放缓，3200K 金色夕阳强逆光勾勒发丝与瓶身玻璃高光；林桃（参照 char_lin_tao_3view）在云端握着凝露的「桃韵·桂花蜜桃乌龙」（参照 prod_peach_oolong_bottle）畅饮一口后闭眼露出极度治愈的蜜桃红晕微笑，右侧温暖粉云准备扫屏转场。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S08</b> · 6s · 📎 引用 3 张（首帧 1 + 参考 2 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s5/shot_p8.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic luxury beverage commercial hero close-up shot, 85mm f/1.8 cinema lens with dreamy creamy bokeh. Warm 3200K golden-hour sun directly backlights the scene with delicate natural lens flare and glowing hair rim light. The young woman from reference image char_lin_tao_3view sits peacefully in the slowed peach cart high among glowing pastel pink clouds, holding the exact chilled 330ml glass bottle from reference image prod_peach_oolong_bottle (crystal-clear glowing amber tea, water droplets, clean label clearly visible facing camera) near her lips right after taking a refreshing sip, eyes gently closed in pure bliss with a radiant sunlit smile and warm peach-blush cheeks. Floating golden osmanthus sparkles drift through the warm haze, soft pink cloud wisp entering from the right edge. Ultra-photorealistic 35mm film grain warmth, no extra text, no watermarks.</div>
+      </details>
+      
+
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 85mm f/1.8 极浅景深英雄饮用特写，慢推微停，末段粉云从右侧横扫遮屏（Cloud Wipe）</span>
+        <span class="tag">✨ 3200K 金色镜头光晕 Halation + 悬浮微距金桂光点 + 末段粉云横扫遮屏</span>
+        <span class="tag">👤 角色 1</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S08">🚀 去交付控制台 S08 →</a>
+      
+    </footer>
+  </article>
+
+  <article class="card" id="panel-9" data-shot-id="S09">
+    <header class="card-header">
+      <span class="panel-id">#9</span>
+      <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
+      <span class="scene-ref">Scene 5</span>
+    </header>
+
+    <div class="card-body">
+      
+      <div class="image-placeholder">
+        <img src="../frames/storyboard_p9.jpg" alt="【S09 · 4s 草坡梦醒闭环 + 木箱群瓶落版】粉云散去回到最初的阳光桃树草坡：前景原木箱装满 4 瓶冰凉凝露的「桃韵·桂花蜜桃乌龙」（参照 prod_peach_oolong_bottle）、新鲜水蜜桃与金桂花枝；柔焦背景里林桃怀抱茶瓶靠干草垛含笑小憩，胖橘猫凑近轻嗅她的手。" loading="lazy">
+      </div>
+      
+
+      <div class="description">【S09 · 4s 草坡梦醒闭环 + 木箱群瓶落版】粉云散去回到最初的阳光桃树草坡：前景原木箱装满 4 瓶冰凉凝露的「桃韵·桂花蜜桃乌龙」（参照 prod_peach_oolong_bottle）、新鲜水蜜桃与金桂花枝；柔焦背景里林桃怀抱茶瓶靠干草垛含笑小憩，胖橘猫凑近轻嗅她的手。</div>
+
+      
+      <div class="compile-strip"><span>🎯 <b>S09</b> · 4s · 📎 引用 3 张（首帧 1 + 参考 2 / 参考上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s5/shot_p9.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">16:9 photorealistic luxury beverage commercial closing packshot, 50mm f/2.0 cinema lens with shallow depth of field. In the crisp sunlit foreground resting on lush green grass sits a rustic natural wood crate filled with four chilled 330ml clear glass bottles matching reference image prod_peach_oolong_bottle (glowing amber tea, glistening condensation droplets, clear botanical watercolor label), nestled among fresh fuzzy pink-white peaches and fragrant golden osmanthus flower sprigs, with one golden osmanthus petal drifting through the sunlit air. In the softly blurred golden-hour background beneath the peach tree, the young woman from char_lin_tao_3view reclines peacefully against a golden hay bale cradling a bottle with a gentle smile while the chubby orange-and-white tabby cat affectionately sniffs her outstretched hand. Warm nostalgic fairytale sunlight, clean center-top breathing space for post-production brand typography, strictly NO superimposed text, NO watermarks.</div>
+      </details>
+      
+
+      
+      <div class="subtitle-line">💬 字幕：桃韵植本 · 一口坠入桃韵奇境 / TAOYUN BOTANICAL · Dive Into Peach Oolong Wonderland（bilingual · serif · center）</div>
+      
+
+      <div class="tech-meta">
+        <span class="tag">📷 50mm f/2.0 慢推定格前景产品群像，保持画面中上方留白供后期烧录品牌花字</span>
+        <span class="tag">✨ 一片微距金桂花瓣缓缓飘过前景；画面严禁生成叠加文字（品牌花字走后期字幕层 sub_001）</span>
+        <span class="tag">👤 角色 1, 2</span>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
+      
+      <a class="jump-btn" href="compilation-console-flow.html#shot-S09">🚀 去交付控制台 S09 →</a>
+      
+    </footer>
+  </article>
+
+
+</div>
+
+
+<!-- ═══ Sound Design ═══ -->
+<section class="sound-panel">
+  <h2>声音设计（Sound Design）</h2>
+  <div class="sound-row"><span class="sound-k">🎵 配乐</span><span>轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾</span></div>
+  <div class="sound-row"><span class="sound-k">🎼 参考曲目</span><span>upbeat whimsical french jazz pizzicato commercial；playful bright brass adventure theme park pop；warm sunlit acoustic guitar summer tea jingle</span></div>
+  <div class="sound-row"><span class="sound-k">🎙 旁白</span><span>无旁白（Zero Voice-over）——全程靠音乐节奏、少女自然欢呼与环境拟音叙事 · zh-CN</span></div>
+  <div class="sound-row"><span class="sound-k">🔇 静默</span><span>S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感</span></div>
+  <div class="sound-row"><span class="sound-k">🔊 音效</span><span>S1: 午后微风树叶沙沙 + 胖橘猫清脆一声「喵呜」+ 沾露水蜜桃坠落滚草声 + 绊倒木箱声；S2: 失重上升气流 Riser + 穿云柔雾 Whoosh；S3: 巨叶高速滑行风声 + 欢呼声 + 远景茶河流淌声；S4: 液体过山车呼啸 + 晶莹水花飞溅 Foley + 少女爽朗欢呼笑声；S5: 拧开瓶盖清脆声 + 畅饮吞咽声 + 满足轻叹 + 粉云柔风 + 结尾橘猫「喵呜」首尾呼应</span></div>
+  <div class="sound-row"><span class="sound-k">🎚 音频路线</span><span>mixed</span></div>
+</section>
+
+
+<footer class="footer">
+  Generated by Muse Video Skill · 2026-12-09T09:31:40Z<br>
+  总镜数 9 · 网格 3×3
+</footer>
+
+<script>
+(function() {
+  const projTitle = document.body.getAttribute('data-project-title') || 'default';
+  const STORAGE_KEY = 'muse_video_done::' + projTitle;
+
+  function syncDoneState() {
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+    let done = 0, total = 0;
+    document.querySelectorAll('article.card[data-shot-id]').forEach(card => {
+      const sid = card.getAttribute('data-shot-id');
+      if (!sid) return;
+      total += 1;
+      const isDone = !!map[sid];
+      card.classList.toggle('is-rendered', isDone);
+      if (isDone) done += 1;
+    });
+    const chip = document.getElementById('sbDoneChip');
+    if (chip && total > 0) {
+      chip.textContent = '✅ 已出片 ' + done + ' / ' + total + ' 镜（与交付控制台实时联动）';
+    }
+  }
+
+  function highlightHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (!h) return;
+    const el = document.getElementById(h);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('flash-target');
+      setTimeout(() => el.classList.remove('flash-target'), 2000);
+    }
+  }
+
+  syncDoneState();
+  highlightHash();
+  window.addEventListener('storage', syncDoneState);
+  window.addEventListener('hashchange', highlightHash);
+})();
+</script>
+</body>
+</html>
