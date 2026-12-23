@@ -72,7 +72,19 @@ Full examples in [`assets/examples/`](assets/examples/) — a sci-fi short and a
 | **MiniMax Hailuo** | `api_bundle` (REST JSON) | 15 official `[Bracket]` camera moves + 1080P=6s guard + S2V routing | 📄 Doc-verified |
 | **General Agents** (WorkBuddy / OpenClaw) | `agent_handoff` (scene packs) | Motion-first prompts + priority channel hints + real local paths & file naming contracts | ✅ Measured |
 
-> Full compiler index & delivery channel specs → [`references/compilers/INDEX.md`](references/compilers/INDEX.md)
+> Full compiler index & delivery channel specs → [`references/compilers/INDEX.md`](references/compilers/INDEX.md) ｜ Execution provider registry → [`references/providers/INDEX.md`](references/providers/INDEX.md)
+
+### Execution Route Comparison: Official Direct vs Aggregators / Compute Relays
+
+Muse Video stays **non-exclusive and vendor-neutral** — the delivery console defaults to **Official Direct**, while supporting one-click switching to QA-verified aggregators/relays or any custom compatible endpoint:
+
+| Execution Route | Best For | Integration | Key Strengths | Typical Options |
+|---|---|---|---|---|
+| **Official Direct (Default First-Class)** | Production polish, enterprise compliance, existing cloud accounts | Native vendor API keys / CLI / Web | Zero middle hop, full native flags, direct SLA | Volcengine Ark (Seedance/Seedream), Alibaba DashScope (Wan), Kling, Sand.ai, Google Flow/Veo, MiniMax |
+| **Unified API Aggregator / Remote MCP** | Multi-model prototyping with one key, direct Agent calls | Single API key or one-line `mcpServers` config | No multi-platform signups, instant model A/B | QA-verified aggregator partners ([see Ecosystem & Sponsors](#ecosystem--sponsors)) |
+| **AI Video Compute / Compat Relay** | Cost-sensitive drafts, batch storyboard tests | OpenAI / unified async video protocol | Flexible tiered pricing, custom `BASE_URL` | QA-verified compute relay partners ([see Ecosystem & Sponsors](#ecosystem--sponsors)) |
+| **Custom Compatible Gateway (Built-in OSS)** | Self-hosted proxies, private gateways, any other endpoint | `MUSE_BASE_URL` + `MUSE_API_KEY` | Built-in [`adapters/providers/custom_openai.py`](adapters/providers/custom_openai.py), `--dry-run` default | Any OpenAI/async-REST compatible gateway |
+| **Web Studio / Desktop Agent / Local** | Visual timeline tuning or zero cloud API spend | Runbook cards / task packs / local workflow | No-code or fully local & private | Google Flow, WorkBuddy / OpenClaw, ComfyUI + HyperFrames |
 
 ---
 
@@ -157,6 +169,16 @@ Full examples in [`assets/examples/`](assets/examples/) — a sci-fi short and a
 
 ---
 
+## Ecosystem & Sponsors
+
+> **Neutrality & Verification Policy**: Muse Video is permanently **non-exclusive and vendor-neutral** — Official Direct routes (Volcengine Ark / Alibaba DashScope / Kling / Sand.ai / Google Flow, etc.) remain first-class defaults. Sponsorship slots are strictly capped at **2–3 partners**. Every third-party aggregator or compute relay **must pass the 5-case [Muse QA Benchmark](docs/PROVIDER_QA_BENCHMARK.md) (score ≥ 80/100 and 0 hard-veto violations)** before being listed in README or enabled in the delivery console, and may be delisted anytime on SLA or billing regression.
+
+- **Current Slot Status**: Initial ecosystem partner routes are undergoing standardized [QA Benchmark](docs/PROVIDER_QA_BENCHMARK.md) verification (`ffprobe` fidelity audit, multi-image ref passthrough, and failure-refund accounting). Verified status and community test-credit perks will be published here upon passing.
+- **Built-in Multi-Route Console & Runner**: The delivery console already supports live switching across *Official Direct*, *QA-verified routes*, and *Custom Compatible Endpoints + Remote MCP*, backed by the optional CLI runner [`adapters/runner.py`](adapters/README.md) (`--dry-run` by default, idempotent `--resume` manifest).
+- **For Platform Partners**: See [`docs/ADAPTER_SPEC.md`](docs/ADAPTER_SPEC.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) to submit a low-intrusion provider adapter PR.
+
+---
+
 ## Pipeline
 
 ```
@@ -210,19 +232,22 @@ Idea from the user
 muse-video-skill/
 ├── SKILL.md                    ← Routing hub (entry point)
 ├── CONSTITUTION.md             ← Design constitution (5 principles + data flow + forbidden patterns)
+├── CONTRIBUTING.md             ← Contribution & provider adapter PR guidelines
 ├── README.md / README.en.md    ← Project page (Chinese / English)
 ├── LICENSE                     ← MIT
-├── .github/workflows/          ← CI quality gate (syntax / index / contracts)
-├── docs/                       ← Project showcase (dual-case screenshots + GitHub Pages live preview packs)
+├── .github/                    ← CI quality gate (syntax / index / contracts / adapter security tests) + PR template
+├── docs/                       ← Showcase gallery + Pages previews + ADAPTER_SPEC + QA Benchmark
 ├── references/                 ← Domain knowledge (loaded on demand)
 │   ├── cases/                  ← 38 benchmark cases + index + frame assets
 │   ├── compilers/              ← 7 video model dialect adapters + auto-index (Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent)
 │   ├── channels/               ← 3 orthogonal delivery channel specs (api_bundle / studio_runbook / agent_handoff)
+│   ├── providers/              ← Execution provider declarations (official / custom-openai / verified partners + auto-index)
 │   ├── roles/                  ← 6 role documents
 │   ├── scenes/                 ← 4 scene templates + template for new scenes
 │   ├── pipelines/              ← 2 pipelines (default / fast-track)
 │   └── media/ · meta/ · *.md   ← Image-gen routing (Seedream 5.5 / Nano Banana) / checklists / compiler hub
 ├── scripts/                    ← 11 deterministic scripts (index / validate / dry-run / handoff / synced console export)
+├── adapters/                   ← Optional external CLI runner (--dry-run default, idempotent resume + contract tests; never auto-called by Skill)
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema (the only interface between roles)
 │   ├── templates/              ← Script / storyboard / export templates (4 export formats)
@@ -257,11 +282,12 @@ hermes skills install muse-video-skill
 ## Development Checks
 
 ```bash
-python scripts/build_index.py --check --deps   # cases + compilers index & dead-link check (expect 0 errors)
+python scripts/build_index.py --check --deps   # cases + compilers + providers index & dead-link check (expect 0 errors)
 python scripts/inventory.py --json             # file-level inventory (grouped by role)
 python scripts/validate_state.py --input <project-state.json> --phase 7   # phase-gate validation
 python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 dry-run validation
-python -m py_compile scripts/*.py              # all scripts compile
+python -m unittest discover -s adapters/tests -v                          # adapter contract & security tests (mocked)
+python -m compileall -q scripts adapters                                  # all scripts & adapters compile
 ```
 
 ---
@@ -280,4 +306,4 @@ Cases cite their works and creators; technique breakdowns are for study and rese
 
 ## Version
 
-[v0.37.3](metadata/CHANGELOG.md) — Google Flow S01 1080p live-render calibration (zero-question Flow AI Chat one-click copy prompts / exact Omni 1.2 Flash 3 Credits/s pricing / Reference-to-Video + Character asset 1:1 layout lock / built-in 1080p upscale) + hybrid image-gen adapters (Seedream 5.5 + Google Nano Banana) + Phase 7.5 interactive console synced with 3×3 storyboard; 38-case library × six-role crew × 8+1 phase pipeline.
+[v0.38.0](metadata/CHANGELOG.md) — Orthogonal Execution Provider Layer & Ecosystem Governance (`references/providers/` declarative registry + optional opt-in `adapters/` runner with `--dry-run` default and idempotent resume + Delivery Console live route switcher for Official Direct / QA-verified partners / Custom Endpoints + Remote MCP one-click config + `ADAPTER_SPEC`, `PROVIDER_QA_BENCHMARK`, and `CONTRIBUTING`); 38-case library × six-role crew × 8+1 phase pipeline.

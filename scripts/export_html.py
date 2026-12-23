@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-VERSION = "0.6.1"
+VERSION = "0.7.0"
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 if str(_SCRIPT_DIR) not in sys.path:
@@ -41,6 +41,125 @@ from export_handoff import (  # noqa: E402
     resolve_output_dir,
     shot_output_filename,
 )
+
+try:
+    import yaml  # type: ignore
+except ImportError:
+    yaml = None
+
+
+def _parse_yaml_frontmatter(filepath: Path) -> Optional[dict]:
+    if yaml is None:
+        return None
+    try:
+        content = filepath.read_text(encoding="utf-8")
+    except Exception:
+        return None
+    if not content.startswith("---"):
+        return None
+    nl = content.find("\n")
+    if nl == -1:
+        return None
+    rest = content[nl + 1 :]
+    m = re.search(r"(?m)^---\s*$", rest)
+    if not m:
+        return None
+    try:
+        parsed = yaml.safe_load(rest[: m.start()])
+        return parsed if isinstance(parsed, dict) else None
+    except Exception:
+        return None
+
+
+def _load_console_providers(skill_root: Path, include_sponsors: bool = True) -> list[dict]:
+    """Load verified, console-visible execution providers from references/providers/*.md."""
+    providers_dir = skill_root / "references" / "providers"
+    loaded: list[dict] = []
+    sponsor_count = 0
+
+    if providers_dir.exists():
+        for fp in sorted(providers_dir.glob("*.md")):
+            if fp.name.startswith("_") or fp.name == "INDEX.md":
+                continue
+            fm = _parse_yaml_frontmatter(fp)
+            if not fm or not fm.get("id"):
+                continue
+            if fm.get("verification_status") != "verified":
+                continue
+            if not fm.get("console_visible"):
+                continue
+            is_sponsored = bool(fm.get("sponsored"))
+            if is_sponsored and not include_sponsors:
+                continue
+            if is_sponsored:
+                if sponsor_count >= 3:
+                    continue
+                sponsor_count += 1
+            auth = fm.get("auth") if isinstance(fm.get("auth"), dict) else {}
+            loaded.append({
+                "id": str(fm["id"]),
+                "name": str(fm.get("name") or fm["id"]),
+                "category": str(fm.get("category") or "custom"),
+                "sponsored": is_sponsored,
+                "qa_date": str(fm.get("qa_date") or ""),
+                "protocols": list(fm.get("protocols") or []),
+                "auth": {
+                    "env_api_key": str(auth.get("env_api_key") or "MUSE_API_KEY"),
+                    "env_base_url": str(auth.get("env_base_url") or "MUSE_BASE_URL"),
+                    "default_base_url": str(auth.get("default_base_url") or ""),
+                    "mcp_endpoint": str(auth.get("mcp_endpoint") or ""),
+                },
+                "asset_upload_mode": str(fm.get("asset_upload_mode") or "public_url"),
+                "supported_models": fm.get("supported_models") if isinstance(fm.get("supported_models"), dict) else {},
+                "docs_url": str(fm.get("docs_url") or ""),
+                "pricing_url": str(fm.get("pricing_url") or ""),
+                "community_perk": str(fm.get("community_perk") or ""),
+                "summary": str(fm.get("summary") or ""),
+            })
+
+    # Fallback guarantee: always include official + custom-openai even if pyyaml unavailable
+    ids = {p["id"] for p in loaded}
+    if "official" not in ids:
+        loaded.append({
+            "id": "official",
+            "name": "官方直连（Official Direct）",
+            "category": "official",
+            "sponsored": False,
+            "qa_date": "",
+            "protocols": ["rest_async"],
+            "auth": {"env_api_key": "ARK_API_KEY", "env_base_url": "", "default_base_url": "", "mcp_endpoint": ""},
+            "asset_upload_mode": "multipart",
+            "supported_models": {},
+            "docs_url": "references/compilers/INDEX.md",
+            "pricing_url": "",
+            "community_perk": "默认一等通道 · 零中间跳",
+            "summary": "各模型厂商官方原生 API / CLI / Web 工作台直连",
+        })
+    if "custom-openai" not in ids:
+        loaded.append({
+            "id": "custom-openai",
+            "name": "自定义兼容 Endpoint（Custom Gateway）",
+            "category": "custom",
+            "sponsored": False,
+            "qa_date": "",
+            "protocols": ["openai_compat", "rest_async"],
+            "auth": {
+                "env_api_key": "MUSE_API_KEY",
+                "env_base_url": "MUSE_BASE_URL",
+                "default_base_url": "https://your-gateway.example.com/v1",
+                "mcp_endpoint": "",
+            },
+            "asset_upload_mode": "public_url",
+            "supported_models": {},
+            "docs_url": "docs/ADAPTER_SPEC.md",
+            "pricing_url": "",
+            "community_perk": "开源内置 · 适配任意自建网关",
+            "summary": "面向任意自建中转或兼容 OpenAI / 异步视频协议的自定义网关",
+        })
+
+    order_map = {"official": 0, "aggregator": 1, "compute_relay": 2, "custom": 3}
+    loaded.sort(key=lambda p: (order_map.get(p["category"], 9), p["id"]))
+    return loaded
 
 
 def safe_str(val, default: str = "—") -> str:
@@ -802,7 +921,8 @@ def _build_studio_drawer_html(drawer_assets: list, output_path: str) -> str:
     return '<div class="drawer-grid">' + "".join(items) + "</div>"
 
 
-def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: str) -> str:
+def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: str, target_model: str = "") -> str:
+    is_flow_target = any(k in target_model.lower() for k in ("flow", "veo", "omni"))
     cards = []
     for s in shots_view:
         sid = html_lib.escape(str(s.get("shot_id") or "?"))
@@ -813,9 +933,19 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
         ff = [a for a in assets if a["role"] == "first_frame"]
         lf = [a for a in assets if a["role"] == "last_frame"]
         ing = [a for a in assets if a["role"] not in ("first_frame", "last_frame")]
-        mode = html_lib.escape(str(s.get("sub_model") or ("Reference to Video (Omni 1.2 Flash)" if (ff and ing) else ("Frames to Video" if ff else "Ingredients to Video"))))
+        mode = html_lib.escape(str(s.get("sub_model") or ("Reference to Video (Omni 1.2 Flash)" if (is_flow_target and ff and ing) else ("Frames to Video" if ff else "Ingredients to Video"))))
         prompt_esc = s.get("_compiled_prompt_esc") or ""
-        flow_prompt_esc = html_lib.escape(build_flow_chat_prompt(s, assets, aspect_ratio))
+        flow_prompt_esc = html_lib.escape(build_flow_chat_prompt(s, assets, aspect_ratio)) if is_flow_target else prompt_esc
+        prompt_heading = (
+            "一键复制 Flow 对话指令（含模式/时长/比例/720p · 零反问直发）"
+            if is_flow_target
+            else "一键复制 Web 工作台 Prompt"
+        )
+        prompt_primary_btn = "📋 复制 Flow 对话指令" if is_flow_target else "📋 复制 Prompt"
+        raw_prompt_btn = (
+            f'<button class="btn" type="button" onclick="copyById(\'studio-raw-prompt-{sid}\', this)">📋 仅复制纯英文 Prompt</button>'
+            if is_flow_target else ""
+        )
         sb_preview = s.get("_sb_preview_html") or ""
         sb_jump = s.get("_sb_jump_href") or ""
         out_file_abs = s.get("_output_file_abs") or ""
@@ -849,7 +979,7 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
             path_lines.append(_asset_line("分镜图 (图1)" if ing else "Start Frame", ff[0]))
         if lf:
             path_lines.append(_asset_line("End Frame", lf[0]))
-        if ff and ing:
+        if is_flow_target and ff and ing:
             path_lines.append(
                 '<div class="ref-row"><span class="ref-idx">💡 实测打法</span>'
                 '<span class="ref-meta">S01 10/10 验证：在 Flow 对话框附上「分镜图 + 下方角色卡/产品图（总计 ≤3 项）」后，直接点下方 <b>「📋 复制 Flow 对话指令」</b> 粘贴发送即可（Omni 1.2 Flash 720p 约 3 点/秒；出片后右上角直接下载 <b>1080p 已高清重塑</b>）。</span></div>'
@@ -893,10 +1023,10 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
             f'</div>'
             f'{"".join(path_lines)}'
             f'<div class="block">'
-            f'<div class="block-head"><h3>一键复制 Flow 对话指令（含模式/时长/比例/720p · 零反问直发）</h3>'
+            f'<div class="block-head"><h3>{prompt_heading}</h3>'
             f'<div style="display:flex;gap:0.4rem;flex-wrap:wrap">'
-            f'<button class="btn primary" type="button" onclick="copyFromSibling(this)">📋 复制 Flow 对话指令</button>'
-            f'<button class="btn" type="button" onclick="copyById(\'studio-raw-prompt-{sid}\', this)">📋 仅复制纯英文 Prompt</button>'
+            f'<button class="btn primary" type="button" onclick="copyFromSibling(this)">{prompt_primary_btn}</button>'
+            f'{raw_prompt_btn}'
             f'</div></div>'
             f'<pre class="copy-target">{flow_prompt_esc}</pre>'
             f'<pre id="studio-raw-prompt-{sid}" style="display:none">{prompt_esc}</pre>'
@@ -923,6 +1053,8 @@ def export_compilation(
     agent_name: str = "WorkBuddy",
     storyboard_href: Optional[str] = None,
     literary_href: Optional[str] = None,
+    provider_id: Optional[str] = None,
+    include_sponsors: bool = True,
 ) -> None:
     """Render script-compilation.html — Phase 7.5 interactive multi-model delivery console."""
     script_dir = Path(__file__).resolve().parent.parent
@@ -1114,6 +1246,59 @@ def export_compilation(
     )
     all_paths_txt = _build_all_paths_txt(drawer_assets, shots_view, output_root_abs)
 
+    # Execution provider routes (default: official; neutral & data-driven from references/providers/*.md)
+    console_providers = _load_console_providers(script_dir, include_sponsors=include_sponsors)
+    exec_prov_obj = mc.get("execution_provider") if isinstance(mc.get("execution_provider"), dict) else {}
+    requested_provider = (provider_id or exec_prov_obj.get("id") or "official").strip() or "official"
+    available_pids = {p["id"] for p in console_providers}
+    active_provider = requested_provider if requested_provider in available_pids else "official"
+
+    state_input_rel = _rel_from_base(in_p, base_root) if in_p else "project-state.json"
+    shots_route_meta = []
+    for s in shots_view:
+        raw_a = s.get("_assets_raw") or []
+        shots_route_meta.append({
+            "shot_id": str(s.get("shot_id") or ""),
+            "scene_id": s.get("scene_id") or 1,
+            "panel_id": s.get("panel_id"),
+            "duration": s.get("duration") or 5,
+            "resolution": str(s.get("resolution") or "1080p"),
+            "sub_model": str(s.get("sub_model") or ""),
+            "output_file_rel": str(s.get("_output_file_rel") or ""),
+            "compiled_prompt": str(s.get("compiled_prompt") or "").strip(),
+            "negative_prompt": str(s.get("negative_prompt") or "").strip(),
+            "assets": [
+                {
+                    "role": str(a.get("role") or "reference_image"),
+                    "registry_key": str(a.get("registry_key") or ""),
+                    "rel_path": str(a.get("rel_path") or ""),
+                    "remote_url": str(
+                        (a.get("remote_refs") or {}).get("public_url")
+                        or (a.get("remote_refs") or {}).get("oss_url")
+                        or ""
+                    ),
+                }
+                for a in raw_a
+            ],
+        })
+
+    routes_payload = {
+        "default_provider": active_provider,
+        "state_input_rel": state_input_rel,
+        "target_model": target_model,
+        "aspect_ratio": aspect_ratio,
+        "generate_audio": ((project_state.get("audio_gen") or {}).get("route") == "native"),
+        "project_title": str((project_state.get("project") or {}).get("title") or "Untitled"),
+        "output_root_rel": output_root_rel,
+        "custom_defaults": {
+            "base_url": str(exec_prov_obj.get("base_url") or ""),
+            "model_override": str(exec_prov_obj.get("model_override") or ""),
+        },
+        "providers": console_providers,
+        "shots": shots_route_meta,
+    }
+    routes_json_safe = json.dumps(routes_payload, ensure_ascii=False).replace("</", "<\\/")
+
     simple_extra = {
         "compilation.nav_links_html": "".join(nav_parts),
         "compilation.target_model": html_lib.escape(safe_str(target_model)),
@@ -1132,6 +1317,7 @@ def export_compilation(
         "compilation.output_root_rel": html_lib.escape(output_root_rel),
         "compilation.master_bundle_md_esc": html_lib.escape(master_bundle_md),
         "compilation.all_paths_txt_esc": html_lib.escape(all_paths_txt),
+        "compilation.provider_routes_json": routes_json_safe,
         "compilation.tab_api_active": "active" if delivery_channel == "api_bundle" else "",
         "compilation.tab_agent_active": "active" if delivery_channel == "agent_handoff" else "",
         "compilation.tab_studio_active": "active" if delivery_channel == "studio_runbook" else "",
@@ -1139,7 +1325,7 @@ def export_compilation(
         "compilation.agent_groups_html": _build_agent_groups_html(agent_groups),
         "compilation.studio_full_md_esc": html_lib.escape(studio_full_md),
         "compilation.studio_drawer_html": _build_studio_drawer_html(drawer_assets, output_path),
-        "compilation.studio_cards_html": _build_studio_cards_html(shots_view, aspect_ratio, output_path),
+        "compilation.studio_cards_html": _build_studio_cards_html(shots_view, aspect_ratio, output_path, target_model=target_model),
         "compilation.shot_chain_html": _build_shot_chain_html(mc),
     }
 
@@ -1171,6 +1357,10 @@ def main():
                         help="Optional explicit href to storyboard HTML for bidirectional linkage")
     parser.add_argument("--compilation-href", type=str, default=None,
                         help="Optional explicit href to compilation console HTML for bidirectional linkage")
+    parser.add_argument("--provider", type=str, default=None,
+                        help="Default active execution provider route in compilation console (default: official)")
+    parser.add_argument("--no-sponsor-routes", action="store_true",
+                        help="Hide sponsored third-party routes in the compilation console (keeps Official Direct + Custom Endpoint only)")
     args = parser.parse_args()
 
     if not args.literary and not args.storyboard and not args.compilation and not args.all:
@@ -1204,6 +1394,8 @@ def main():
             agent_name=args.agent_name,
             storyboard_href=args.storyboard_href or args.storyboard,
             literary_href=args.literary,
+            provider_id=args.provider,
+            include_sponsors=not args.no_sponsor_routes,
         )
 
     if args.all:

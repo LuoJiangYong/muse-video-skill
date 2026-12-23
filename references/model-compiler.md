@@ -2,8 +2,8 @@
 
 > **角色**：读取 Project State 中所有创意角色的产出，按「**通用语义 IR → 模型方言适配器 → 交付载体发射器**」三层正交管线，编译为目标视频模型或执行工具的调用指令 / 操作卡 / Agent 任务书。
 > **边界声明**：本编译器只产出**可一键复制或落盘的执行交付物**（CLI 命令、API JSON、Python SDK、Web 工作台操作卡、通用 Agent 任务书），**不执行网络请求、不修改上游数据、不代生成视频/音频**。
-> **宪法位置**：`references/model-compiler.md` — 薄中枢；具体模型规则按需加载 `references/compilers/<id>.md`（能力总览查 `references/compilers/INDEX.md`）；载体格式按需加载 `references/channels/<channel>.md`。
-> **最后更新**：2026-12-08 | v0.37.0
+> **宪法位置**：`references/model-compiler.md` — 薄中枢；模型方言按需加载 `references/compilers/<id>.md`（`references/compilers/INDEX.md`）；载体按需加载 `references/channels/<channel>.md`；执行通道声明见 `references/providers/INDEX.md`（可选用户手动执行器见 `adapters/`，本编译器绝不自动调用）。
+> **最后更新**：2026-12-23 | v0.38.0
 
 ---
 
@@ -164,6 +164,9 @@ python scripts/export_html.py --input <project-state.json> --compilation <export
 
 # 3. 导出可复制 Markdown 任务包 / 操作卡 / API 脚本骨架
 python scripts/export_handoff.py --input <project-state.json> --out-dir <exports/>
+
+# 4. （可选，仅由用户在终端手动执行；默认 --dry-run 零费用预检）
+python adapters/runner.py --input <project-state.json> --provider <provider-id> --dry-run
 ```
 
 ---

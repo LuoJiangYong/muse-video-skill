@@ -23,7 +23,7 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Optional
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 INTENT_LABELS = {
     "first_frame_lock": "首帧保真",
@@ -648,6 +648,7 @@ def build_api_bundle_markdown(
     base_root: Path,
     input_path: Optional[Path] = None,
     skill_root: Optional[Path] = None,
+    provider: str = "official",
 ) -> str:
     """Build copyable API/CLI engineering checklist (text only, never auto-executed)."""
     mc = state.get("model_compilation") or {}
@@ -655,14 +656,27 @@ def build_api_bundle_markdown(
     registry = get_registry(state)
     input_dir = input_path.resolve().parent if input_path else None
     project = state.get("project") or {}
+    exec_prov = (mc.get("execution_provider") or {}).get("id") or provider or "official"
+    in_arg = str(input_path) if input_path else "<project-state.json>"
 
     lines = [
         f"# API / CLI 编译工程包 — {project.get('title') or 'Untitled'}",
         "",
-        f"> **目标模型**：`{mc.get('target_model') or '—'}` ｜ **Provider**：`{mc.get('provider') or '—'}` ｜ **状态**：`{mc.get('adapter_status') or '—'}`",
+        f"> **目标模型**：`{mc.get('target_model') or '—'}` ｜ **方言适配器**：`{mc.get('provider') or '—'}` ｜ **执行通道**：`{exec_prov}` ｜ **状态**：`{mc.get('adapter_status') or '—'}`",
         "> **边界说明**：本文件仅含待执行的命令与 JSON 载荷文本，请审阅成本与路径后再手动执行。",
         "",
     ]
+    if exec_prov != "official":
+        lines.extend([
+            "## 可选执行器快捷命令（默认 `--dry-run`，0 费用预检）",
+            "",
+            "```bash",
+            f"python adapters/runner.py --input \"{in_arg}\" --provider {exec_prov} --dry-run",
+            f"# 确认无误后单镜试跑：",
+            f"python adapters/runner.py --input \"{in_arg}\" --provider {exec_prov} --shots S01 --execute",
+            "```",
+            "",
+        ])
 
     for idx, s in enumerate(shots, 1):
         if not isinstance(s, dict):
@@ -721,6 +735,7 @@ def main():
     parser.add_argument("--agent-name", type=str, default="WorkBuddy", help="Target general agent name for agent_handoff")
     parser.add_argument("--group-by", choices=["scene", "all"], default="scene", help="Batch grouping for agent_handoff")
     parser.add_argument("--project-root", type=str, default=None, help="Override local root path for resolving asset paths")
+    parser.add_argument("--provider", type=str, default="official", help="Execution provider route id (default: official)")
     args = parser.parse_args()
 
     input_path = Path(args.input)
@@ -774,7 +789,9 @@ def main():
         written.append(out_file)
 
     if fmt in ("api", "all"):
-        md = build_api_bundle_markdown(state, base_root, input_path=input_path, skill_root=skill_root)
+        md = build_api_bundle_markdown(
+            state, base_root, input_path=input_path, skill_root=skill_root, provider=args.provider
+        )
         out_file = out_dir / f"api-bundle-{prov_slug}.md"
         out_file.write_text(md, encoding="utf-8")
         written.append(out_file)

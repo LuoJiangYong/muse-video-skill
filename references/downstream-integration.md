@@ -15,7 +15,19 @@
 
 ## AI 视频生成
 
-> 完整已适配编译器与正交交付载体能力矩阵见 `references/compilers/INDEX.md`（由 `scripts/build_index.py` 自动维护）。
+> 完整模型方言矩阵见 `references/compilers/INDEX.md`；执行通道（官方直连 / 已实测聚合与算力平台 / 自定义网关）矩阵见 `references/providers/INDEX.md`。
+
+### 执行通道选型对比（官方直连 vs 聚合 API / 算力平台）
+
+| 执行通道 | 适用场景 | 接入方式 | 核心特点 |
+|---|---|---|---|
+| **官方直连（`official` · 默认一等通道）** | 商业精出、企业合规、需原生最新参数 | 各厂商原生 API Key / CLI / Web | 零中间跳、参数完整、账单直连 |
+| **统一 API 聚合 / Remote MCP** | 单一 Key 试跑多模型、Agent 直连调用 | `MUSE_<PROVIDER>_API_KEY` 或 Remote MCP | 免多平台开号、跨模型对比快（上架前须过 `docs/PROVIDER_QA_BENCHMARK.md`） |
+| **AI 算力 / 兼容中转** | 批量草稿试片、预算弹性调配 | 兼容 OpenAI / 视频异步 REST | 统一协议、支持阶梯计费（上架前须过 QA 实测） |
+| **自定义兼容网关（`custom-openai`）** | 自建代理、私有部署、任意兼容网关 | `MUSE_BASE_URL` + `MUSE_API_KEY` | 开源内置范本 `adapters/providers/custom_openai.py`，默认 `--dry-run` |
+| **Web 工作台 / 通用 Agent / 本地开源** | 可视化精调 / 桌面 Agent / 零云费用 | 操作卡 / 分场任务书 / ComfyUI | 零代码或全本地可控 |
+
+### 已适配视频模型方言
 
 | 工具 / 模型族 | 交付载体 | 适用场景 | 前置条件 |
 |---|---|---|---|

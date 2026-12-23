@@ -109,6 +109,12 @@ muse-video/
 │   │   ├── studio-runbook.md    # Web Studio copy-paste cards (Google Flow / Web UIs)
 │   │   └── agent-handoff.md     # Copy-paste scene task packs with local abs paths (WorkBuddy etc.)
 │   │
+│   ├── providers/               ← Execution provider declarations (orthogonal to model dialects; official direct is default).
+│   │   ├── INDEX.md             # Auto-generated provider matrix (build_index.py — never edit manually)
+│   │   ├── _TEMPLATE.md         # Provider declaration template for PR submissions
+│   │   ├── official.md          # Default first-class official direct routes
+│   │   └── custom-openai.md     # Built-in OSS custom OpenAI/async-REST gateway
+│   │
 │   ├── media/                   ← Cross-cutting media generation knowledge.
 │   │   ├── case-study-workflow.md  # Case study creation — video analysis & candidate discovery
 │   │   ├── image-gen-guide.md   # Prompt engineering for AI image generation
@@ -128,7 +134,7 @@ muse-video/
 │   └── volcano-engine-integration.md  # Volcano Ark API guide (arkcli, Seedream / Seedance)
 │
 ├── scripts/                     ← DETERMINISTIC LOGIC. Agent calls, does not rewrite.
-│   ├── build_index.py           # Auto-generate cases/INDEX.md & compilers/INDEX.md from YAML frontmatter
+│   ├── build_index.py           # Auto-generate cases/INDEX.md, compilers/INDEX.md & providers/INDEX.md
 │   ├── inventory.py             # Dynamic file registry — replaces static registry.yaml
 │   ├── validate_state.py        # Input: Project State + phase → Output: PASS/BLOCKED gate verdict
 │   ├── validate_compilation.py  # Input: Project State → Output: PASS/FAIL deterministic Phase 7.5 dry-run check
@@ -139,6 +145,12 @@ muse-video/
 │   ├── export_html.py           # Input: Project State JSON → Output: literary / storyboard / compilation console HTML
 │   ├── export_handoff.py        # Input: Project State JSON → Output: WorkBuddy handoff / Flow runbook / API bundle MD
 │   └── export_xlsx.py           # Input: Project State JSON → Output: tech breakdown Excel
+│
+├── adapters/                    ← OPTIONAL EXTERNAL RUNNER (opt-in CLI only; Skill NEVER auto-calls or bills).
+│   ├── base.py                  # BaseVideoAdapter contract, error taxonomy, host allowlist
+│   ├── runner.py                # Defaults to --dry-run; idempotent renders/render-manifest.json on --execute/--resume
+│   ├── providers/               # Pluggable execution adapters (custom_openai.py reference + partner PRs)
+│   └── tests/                   # Zero-network mock contract & static security audit tests (CI gated)
 │
 ├── assets/                      ← TEMPLATES, SCHEMAS, EXAMPLES, FONTS.
 │   ├── templates/               ← Output templates. Agent fills in the blanks.
@@ -382,4 +394,4 @@ python scripts/build_index.py --check --deps
 
 ---
 
-*Last amended: 2026-12-08. Author: Director-Agent (Hermes). v0.37.0（多模型·多载体下游编译架构）—— Phase 7.5 升级为「通用语义 IR × 模型方言适配器（`references/compilers/`）× 交付载体发射器（`references/channels/`）」三层正交架构；Schema / fields.yaml 向后兼容解耦；首批落地 7 套适配器（Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 双轨 · WorkBuddy 通用执行 Agent）+ 3 大载体（API/CLI 工程包 · Web 工作台操作卡 · 通用 Agent 一键复制任务书）；新增确定性干跑校验 `validate_compilation.py` + 交接包发射器 `export_handoff.py`；`export_html.py` 升级为带一键复制、动态本机绝对路径与本地进度勾选的交互式交付控制台；`build_index.py` 扩展自动维护 `compilers/INDEX.md`。继承 v0.36.7（README 版式：实测成片前置）—— 实测成片节移至项目实测之前（双 README 节序互换）。继承 v0.36.6（实测成片上架）—— docs/preview/…/renders（MP4 原片 ×3）+ docs/images（成片 GIF ×3）+ README「实测成片」节 + .gitignore mp4 例外。继承 v0.36.5（拉片表上架）—— docs/preview/…/reference 预览包（shotlist_v1.html + 80 帧）+ README 06 升级为可点击完整页。继承 v0.36.4（项目实测画廊 + Pages 在线预览）—— docs/images 6 张实拍截图（单列画廊）+ docs/preview/guangdong-slipper 自包含预览包（分镜 / 编译预览 / 文学剧本 + 24 帧）+ .nojekyll + 目录树登记。继承 v0.36.3（仓库质量门·CI）—— .github/workflows/quality-gate.yml（语法 / 索引 / 契约三查）+ 目录树登记。继承 v0.36.2（仓库门面·README 双语）—— README 全量重写（38 案例 / 8+1 阶段 / 通用 Agent Skills 定位）+ README.en.md + MIT LICENSE + 仓库描述更新。继承 v0.36.1（债务清偿 D2·字幕软检查）—— validate_state 新增 check_subtitle_bindings（Phase 7 悬挂/未绑定，非阻塞——B-3 缓解第三腿补齐）。继承 v0.36.0（债务清偿 D1·示例枚举）—— storyboard[].layout enum additive 扩展（extreme-wide / extreme-close-up / medium-close-up，按示例实测值；生成门禁仅依赖 wide / establishing）。继承 v0.35.1（F3.1·音频适配回填）—— MiniMax Music 3.0（`music-3.0` 端点 / 参数 / 输出 + 2026-08-20 可用性公告与替代路径）与配音（火山 DoubaoVoice `seed-audio-1.0`）按官方文档回填 `audio-gen-routing.md`；下游工具表更新。继承 v0.35.0（批次 F3）audio-gen-routing + audio_gen + sound.narration + Phase 5/7.5 接入 + 声音命名修正 + v0.34.0（批次 F2）字幕解耦层 + v0.33.0（批次 F1）资产化 + v0.32.1（批次 E）债务清偿 + v0.32.0（批次 D）生图路由与适配 + 参考图注入 + 生图产物入编译链 + v0.31.0 参考图引用链 + 编译确认 + 模型选择前置 + v0.30.4 Schema 还债收尾 + v0.30.3 封面集成 + v0.30.2 导出顺序 + v0.30.1 确认门禁 + Phase 8 预留。*
+*Last amended: 2026-12-23. Author: Director-Agent (Hermes). v0.38.0（下游执行通道正交解耦、生态治理与控制台多路由升级）—— 将「模型方言（`references/compilers/`）」与「执行网关/通道（`references/providers/` + 可选外置执行器 `adapters/`）」彻底解耦，坚守官方直连默认一等公民与 Skill 本体零自动联网扣费宪法红线；新增 `CONTRIBUTING.md`、`docs/ADAPTER_SPEC.md`、`docs/PROVIDER_QA_BENCHMARK.md` 与 `.github/PULL_REQUEST_TEMPLATE/provider-adapter.md`；`build_index.py`（v0.3.0）扩展校验与自动生成 `references/providers/INDEX.md`（强制未实测禁止标 `sponsored`/`console_visible` 及赞助席位 ≤3 上限）；`adapters/runner.py` 默认 `--dry-run`、支持幂等 `render-manifest.json` 断点续传与 `ffprobe` 核验；交付控制台（`export_html.py` v0.7.0 + `script-compilation.html`）新增零依赖执行通道切换栏（官方直连 / 已实测通道 / 自定义 Endpoint + Remote MCP 一键配置与 Agent 批跑指令）与 `--no-sponsor-routes` 开关；`SKILL.md` 精简回 ≤3,000 字符宪法预算内；CI 质量门新增适配器合约与静态安全扫描。继承 v0.37.0（多模型·多载体下游编译架构）—— Phase 7.5 升级为「通用语义 IR × 模型方言适配器（`references/compilers/`）× 交付载体发射器（`references/channels/`）」三层正交架构；Schema / fields.yaml 向后兼容解耦；首批落地 7 套适配器（Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 双轨 · WorkBuddy 通用执行 Agent）+ 3 大载体（API/CLI 工程包 · Web 工作台操作卡 · 通用 Agent 一键复制任务书）；新增确定性干跑校验 `validate_compilation.py` + 交接包发射器 `export_handoff.py`；`export_html.py` 升级为带一键复制、动态本机绝对路径与本地进度勾选的交互式交付控制台；`build_index.py` 扩展自动维护 `compilers/INDEX.md`。继承 v0.36.7（README 版式：实测成片前置）—— 实测成片节移至项目实测之前（双 README 节序互换）。继承 v0.36.6（实测成片上架）—— docs/preview/…/renders（MP4 原片 ×3）+ docs/images（成片 GIF ×3）+ README「实测成片」节 + .gitignore mp4 例外。继承 v0.36.5（拉片表上架）—— docs/preview/…/reference 预览包（shotlist_v1.html + 80 帧）+ README 06 升级为可点击完整页。继承 v0.36.4（项目实测画廊 + Pages 在线预览）—— docs/images 6 张实拍截图（单列画廊）+ docs/preview/guangdong-slipper 自包含预览包（分镜 / 编译预览 / 文学剧本 + 24 帧）+ .nojekyll + 目录树登记。继承 v0.36.3（仓库质量门·CI）—— .github/workflows/quality-gate.yml（语法 / 索引 / 契约三查）+ 目录树登记。继承 v0.36.2（仓库门面·README 双语）—— README 全量重写（38 案例 / 8+1 阶段 / 通用 Agent Skills 定位）+ README.en.md + MIT LICENSE + 仓库描述更新。继承 v0.36.1（债务清偿 D2·字幕软检查）—— validate_state 新增 check_subtitle_bindings（Phase 7 悬挂/未绑定，非阻塞——B-3 缓解第三腿补齐）。继承 v0.36.0（债务清偿 D1·示例枚举）—— storyboard[].layout enum additive 扩展（extreme-wide / extreme-close-up / medium-close-up，按示例实测值；生成门禁仅依赖 wide / establishing）。继承 v0.35.1（F3.1·音频适配回填）—— MiniMax Music 3.0（`music-3.0` 端点 / 参数 / 输出 + 2026-08-20 可用性公告与替代路径）与配音（火山 DoubaoVoice `seed-audio-1.0`）按官方文档回填 `audio-gen-routing.md`；下游工具表更新。继承 v0.35.0（批次 F3）audio-gen-routing + audio_gen + sound.narration + Phase 5/7.5 接入 + 声音命名修正 + v0.34.0（批次 F2）字幕解耦层 + v0.33.0（批次 F1）资产化 + v0.32.1（批次 E）债务清偿 + v0.32.0（批次 D）生图路由与适配 + 参考图注入 + 生图产物入编译链 + v0.31.0 参考图引用链 + 编译确认 + 模型选择前置 + v0.30.4 Schema 还债收尾 + v0.30.3 封面集成 + v0.30.2 导出顺序 + v0.30.1 确认门禁 + Phase 8 预留。*

@@ -6,6 +6,30 @@
 
 ---
 
+## [0.38.0] — 2026-12-23
+
+### 下游执行通道正交解耦、生态赞助治理与交付控制台多路由升级（P0 + P1）
+
+**背景**：随着第三方多模态统一 API / Remote MCP 聚合平台与 AI 视频算力中转平台接入合作启动，原有 `references/compilers/*.md` 将「模型方言」与「厂商执行网关」耦合在一起，且缺乏标准化的合作方 PR 接入契约、上线前实测打分基准以及交付控制台内的多执行通道切换能力。
+
+**改动**：
+- **生态治理与标准契约（P0）**：
+  - 新增 [`CONTRIBUTING.md`](../CONTRIBUTING.md)、[`docs/ADAPTER_SPEC.md`](../docs/ADAPTER_SPEC.md)、[`docs/PROVIDER_QA_BENCHMARK.md`](../docs/PROVIDER_QA_BENCHMARK.md)（5 项基于 38 案例库的实测用例 + 100 分量化打分表 + 4 条一票否决红线）与 [`.github/PULL_REQUEST_TEMPLATE/provider-adapter.md`](../.github/PULL_REQUEST_TEMPLATE/provider-adapter.md)；预留本地赞助商 Logo 目录 `docs/images/sponsors/`。
+  - 更新双语 `README.md` / `README.en.md` 与 `references/downstream-integration.md`：在编译矩阵下新增中立的「下游执行通道选型对比表」（官方直连一等默认）；在「项目实测」之后、「工作流」之前落位「生态与赞助合作伙伴」治理区（明确限 2–3 席、先实测后上架、保留随时下架权，实测完成前不提前露出未验收合作方）。
+  - 精简 `SKILL.md` 至 ≤3,000 字符宪法预算内。
+- **执行通道声明层与自动索引（P1）**：
+  - 新增 `references/providers/`（`_TEMPLATE.md`、`official.md`、`custom-openai.md`）；扩展 `scripts/build_index.py`（v0.3.0）与 `scripts/inventory.py`（v0.2.0）自动校验并生成 `references/providers/INDEX.md`，强制门禁未通过 QA 的通道不可设 `sponsored: true` / `console_visible: true` 且活跃赞助席位 ≤3。
+- **可选外置执行器骨架与安全合约测试（P1）**：
+  - 新增 `adapters/`（`base.py`、`runner.py`、`providers/custom_openai.py`、`tests/test_adapter_contract.py`、`README.md`）：严格与 Skill 本体解耦，默认 `--dry-run`（0 网络请求/0 费用），显式 `--execute` 才提交，自动落盘幂等 `renders/render-manifest.json` 防止 `--resume` 重复扣费，支持域名白名单、密钥脱敏、标准化错误重试分类与 `ffprobe` 产物核验。
+  - 升级 `.github/workflows/quality-gate.yml`：将 `adapters/` 语法检查与纯 Mock 合约/静态安全测试纳入 CI 门禁。
+- **Schema 与交互式交付控制台配套（P1）**：
+  - `assets/schemas/project-state.json` & `metadata/fields.yaml`：向后兼容新增 `model_compilation.execution_provider` 可选字段。
+  - `scripts/export_html.py`（v0.7.0）+ `assets/templates/export/script-compilation.html` + `scripts/export_handoff.py`（v0.2.0）：在 Tab 1 新增零外部依赖「⚡ 执行通道切换栏」（默认 `官方直连`，从 `references/providers/` 自动注入已实测通道与 `自定义兼容 Endpoint`，支持 `--no-sponsor-routes` 隐藏赞助路由），并新增 **Remote MCP 一键配置（`mcpServers` JSON，仅用环境变量占位符）与 Agent MCP 批跑指令** 一键复制。
+
+**迁移**：100% 向后兼容存量 `project-state.json` 与官方直连工作流。
+
+---
+
 ## [0.37.3] — 2026-12-09
 
 ### Google Flow S01 1080p 实拍出片反哺：零反问对话指令一键复制 + 3 点/秒精准计费

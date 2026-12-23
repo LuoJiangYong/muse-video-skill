@@ -29,7 +29,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -715,6 +715,168 @@ def assemble_compilers_index(compilers: list[dict]) -> str:
     ])
 
 
+# ─── Execution provider adapters index builder ────────────────────────────────
+
+PROVIDER_REQUIRED_FIELDS = [
+    "id", "name", "category", "sponsored", "verification_status",
+    "console_visible", "protocols", "auth", "asset_upload_mode",
+    "allowed_hosts", "summary",
+]
+PROVIDER_CATEGORIES = ("official", "aggregator", "compute_relay", "custom")
+PROVIDER_STATUSES = ("verified", "pending-qa", "community", "suspended")
+PROVIDER_UPLOAD_MODES = ("multipart", "presigned_url", "public_url", "base64", "mcp_local")
+MAX_ACTIVE_SPONSORS = 3
+
+
+def load_all_providers(providers_dir: Path) -> tuple[list[dict], list[str], list[str]]:
+    """Scan references/providers/*.md and validate YAML frontmatter."""
+    providers: list[dict] = []
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if not providers_dir.exists():
+        return providers, errors, warnings
+
+    seen_ids: set[str] = set()
+    active_sponsors = 0
+    for filepath in sorted(providers_dir.glob("*.md")):
+        if filepath.name.startswith("_") or filepath.name == "INDEX.md":
+            continue
+        fm = parse_frontmatter(filepath)
+        if not isinstance(fm, dict):
+            errors.append(f"  ✗ providers/{filepath.name}: missing valid YAML frontmatter")
+            continue
+
+        for req in PROVIDER_REQUIRED_FIELDS:
+            if req not in fm or fm[req] is None or (isinstance(fm[req], str) and not fm[req].strip()):
+                errors.append(f"  ✗ providers/{filepath.name}: missing required field '{req}'")
+
+        pid = str(fm.get("id", "")).strip()
+        if pid:
+            if pid != filepath.stem:
+                errors.append(
+                    f"  ✗ providers/{filepath.name}: frontmatter id '{pid}' must match filename stem '{filepath.stem}'"
+                )
+            if pid in seen_ids:
+                errors.append(f"  ✗ Duplicate provider ID: '{pid}'")
+            seen_ids.add(pid)
+
+        cat = fm.get("category")
+        if cat and cat not in PROVIDER_CATEGORIES:
+            errors.append(f"  ✗ providers/{filepath.name}: invalid category '{cat}' (expected {PROVIDER_CATEGORIES})")
+
+        vstatus = fm.get("verification_status")
+        if vstatus and vstatus not in PROVIDER_STATUSES:
+            errors.append(
+                f"  ✗ providers/{filepath.name}: invalid verification_status '{vstatus}' (expected {PROVIDER_STATUSES})"
+            )
+
+        up_mode = fm.get("asset_upload_mode")
+        if up_mode and up_mode not in PROVIDER_UPLOAD_MODES:
+            errors.append(
+                f"  ✗ providers/{filepath.name}: invalid asset_upload_mode '{up_mode}' (expected {PROVIDER_UPLOAD_MODES})"
+            )
+
+        # Governance guardrails: unverified providers cannot be sponsored or console_visible
+        if fm.get("sponsored") is True and vstatus != "verified":
+            errors.append(
+                f"  ✗ providers/{filepath.name}: sponsored=true requires verification_status='verified' (got '{vstatus}')"
+            )
+        if fm.get("console_visible") is True and vstatus != "verified":
+            errors.append(
+                f"  ✗ providers/{filepath.name}: console_visible=true requires verification_status='verified' (got '{vstatus}')"
+            )
+        if fm.get("sponsored") is True:
+            active_sponsors += 1
+
+        if not isinstance(fm.get("allowed_hosts"), list):
+            errors.append(f"  ✗ providers/{filepath.name}: allowed_hosts must be a list")
+
+        fm["_filename"] = filepath.name
+        providers.append(fm)
+
+    if active_sponsors > MAX_ACTIVE_SPONSORS:
+        errors.append(
+            f"  ✗ Active sponsored providers ({active_sponsors}) exceeds redline cap ({MAX_ACTIVE_SPONSORS})"
+        )
+
+    return providers, errors, warnings
+
+
+def assemble_providers_index(providers: list[dict]) -> str:
+    """Generate references/providers/INDEX.md from execution provider frontmatter."""
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    cat_order = {"official": 0, "custom": 1, "aggregator": 2, "compute_relay": 3}
+    cat_labels = {
+        "official": "官方直连（默认）",
+        "custom": "开源自定义",
+        "aggregator": "统一 API / MCP 聚合",
+        "compute_relay": "AI 算力中转",
+    }
+    status_badges = {
+        "verified": "✅ 已实测",
+        "pending-qa": "⏳ 待实测",
+        "community": "🧩 社区适配",
+        "suspended": "⛔ 已下架",
+    }
+
+    headers = [
+        "ID", "通道名称", "类型", "状态", "赞助标注",
+        "协议", "资产传输", "说明", "规范文件",
+    ]
+    rows = []
+    sorted_p = sorted(
+        providers,
+        key=lambda x: (
+            cat_order.get(str(x.get("category", "")), 9),
+            0 if x.get("verification_status") == "verified" else 1,
+            str(x.get("id", "")),
+        ),
+    )
+    for p in sorted_p:
+        prots = ", ".join(f"`{x}`" for x in (p.get("protocols") or [])) or "—"
+        spon = "`Sponsored`" if p.get("sponsored") else "—"
+        rows.append([
+            f"`{p['id']}`",
+            p.get("name", p["id"]),
+            cat_labels.get(str(p.get("category", "")), str(p.get("category", "—"))),
+            status_badges.get(str(p.get("verification_status", "")), str(p.get("verification_status", "—"))),
+            spon,
+            prots,
+            f"`{p.get('asset_upload_mode', '—')}`",
+            p.get("summary", "—"),
+            f"`references/providers/{p['_filename']}`",
+        ])
+
+    return "\n".join([
+        "# 下游执行通道索引 — Execution Providers Index",
+        "",
+        "> 本文件由 `scripts/build_index.py --write` 从 `references/providers/<id>.md` 的 YAML Frontmatter 自动生成。",
+        "> **禁止手动编辑**——新增执行通道适配器请先阅读 [`docs/ADAPTER_SPEC.md`](../../docs/ADAPTER_SPEC.md) 与 [`docs/PROVIDER_QA_BENCHMARK.md`](../../docs/PROVIDER_QA_BENCHMARK.md)。",
+        "> **中立原则**：`official`（官方直连）始终为默认一等通道；第三方聚合/算力通道仅在通过 QA 实测验收后授予 `verified`。",
+        "",
+        "---",
+        "",
+        "## 已注册执行通道矩阵",
+        "",
+        md_table(headers, rows),
+        "",
+        "---",
+        "",
+        "## 可选执行器干跑命令（默认不产生费用）",
+        "",
+        "```bash",
+        "python adapters/runner.py --input <project-state.json> --provider <provider-id> --dry-run",
+        "```",
+        "",
+        "---",
+        "",
+        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 执行通道总数：{len(providers)}*",
+        "",
+    ])
+
+
 # ─── CLI ─────────────────────────────────────────────────────────────────────
 
 def check_deps(skill_root: Path) -> list[str]:
@@ -792,6 +954,10 @@ def main():
         "--compilers-only", action="store_true",
         help="Only validate/write references/compilers/INDEX.md without rewriting cases/INDEX.md",
     )
+    parser.add_argument(
+        "--providers-only", action="store_true",
+        help="Only validate/write references/providers/INDEX.md without rewriting cases/INDEX.md",
+    )
     args = parser.parse_args()
 
     # Determine paths
@@ -842,6 +1008,21 @@ def main():
     if compilers and not args.quiet:
         print(f"✓ Loaded {len(compilers)} compiler adapter(s) from {compilers_dir}", file=sys.stderr)
 
+    # Validate execution providers (if references/providers/ exists)
+    providers_dir = skill_root / "references" / "providers"
+    providers_index_path = providers_dir / "INDEX.md"
+    providers, prov_errors, prov_warnings = load_all_providers(providers_dir)
+    if prov_warnings and not args.quiet:
+        for w in prov_warnings:
+            print(w, file=sys.stderr)
+    if prov_errors:
+        print(f"\n❌ {len(prov_errors)} provider validation error(s):", file=sys.stderr)
+        for e in prov_errors:
+            print(e, file=sys.stderr)
+        sys.exit(1)
+    if providers and not args.quiet:
+        print(f"✓ Loaded {len(providers)} execution provider(s) from {providers_dir}", file=sys.stderr)
+
     # --deps: check cross-file references
     if args.deps:
         dep_errors = check_deps(skill_root)
@@ -856,11 +1037,15 @@ def main():
     # Generate
     new_index = assemble_index(cases)
     new_compilers_index = assemble_compilers_index(compilers) if compilers else ""
+    new_providers_index = assemble_providers_index(providers) if providers else ""
 
     # --check mode: exit here
     if args.check:
         if compilers and not compilers_index_path.exists():
             print(f"❌ Missing generated index: {compilers_index_path} (run --write)", file=sys.stderr)
+            sys.exit(1)
+        if providers and not providers_index_path.exists():
+            print(f"❌ Missing generated index: {providers_index_path} (run --write)", file=sys.stderr)
             sys.exit(1)
         print("✓ All checks passed. INDEX.md would be generated successfully.", file=sys.stderr)
         return
@@ -881,7 +1066,7 @@ def main():
 
     # --write mode: write file(s)
     if args.write:
-        if not args.compilers_only:
+        if not args.compilers_only and not args.providers_only:
             # Backup old file if it exists
             if output_path.exists():
                 backup_path = output_path.with_suffix(".md.bak")
@@ -894,11 +1079,17 @@ def main():
                 print(f"✅ INDEX.md generated → {output_path}", file=sys.stderr)
                 print(f"   {len(cases)} cases, {len(new_index.splitlines())} lines", file=sys.stderr)
 
-        if compilers:
+        if compilers and not args.providers_only:
             compilers_index_path.write_text(new_compilers_index, encoding="utf-8")
             if not args.quiet:
                 print(f"✅ compilers/INDEX.md generated → {compilers_index_path}", file=sys.stderr)
                 print(f"   {len(compilers)} compiler adapter(s)", file=sys.stderr)
+
+        if providers and not args.compilers_only:
+            providers_index_path.write_text(new_providers_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ providers/INDEX.md generated → {providers_index_path}", file=sys.stderr)
+                print(f"   {len(providers)} execution provider(s)", file=sys.stderr)
         return
 
     # Default: print to stdout

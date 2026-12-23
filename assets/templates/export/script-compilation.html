@@ -329,6 +329,89 @@
 
   .progress-bar { font-size: 0.82rem; color: var(--ok); font-weight: 700; margin-left: auto; }
   .foot { margin: 1.6rem auto 0; text-align: center; font-size: 0.78rem; color: var(--text-secondary); }
+
+  /* ── Execution Route Switcher (Neutral Default: Official Direct) ── */
+  .route-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .route-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .route-label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); margin-right: 0.25rem; }
+  .route-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .route-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .route-pill.active { background: #263238; color: #fff; border-color: #263238; }
+  .sponsor-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.06em 0.42em;
+    border-radius: 4px;
+    background: #f0ede6;
+    color: #666;
+  }
+  .route-pill.active .sponsor-tag { background: rgba(255,255,255,0.18); color: #f5f5f5; }
+  .route-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 0.5rem 0.7rem;
+    background: var(--surface);
+    border-radius: 8px;
+  }
+  .route-meta-bar a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+  .route-meta-bar a:hover { text-decoration: underline; }
+  .custom-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.55rem;
+    padding: 0.65rem 0.75rem;
+    background: #fbfaf7;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+  }
+  .custom-field { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.77rem; }
+  .custom-field label { font-weight: 600; color: var(--text-secondary); }
+  .custom-field input {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.79rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+  }
+  .route-tools { display: flex; flex-direction: column; gap: 0.6rem; }
+  .mcp-panel {
+    padding: 0.65rem 0.8rem;
+    background: #f5f8fc;
+    border: 1px solid #d5e2f2;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .route-hidden { display: none !important; }
 </style>
 </head>
 <body data-project-title="{{project.title}}">
@@ -386,6 +469,56 @@
 
   <!-- ══ TAB 1: Per-Shot Details & API/CLI ══ -->
   <section id="panel-shots" class="tab-panel {{compilation.tab_api_active}}">
+    <div class="route-box" id="executionRouteBox">
+      <div class="route-bar" id="routePills">
+        <span class="route-label">⚡ 执行通道：</span>
+      </div>
+      <div class="route-meta-bar" id="routeMetaBar"></div>
+
+      <div class="custom-fields route-hidden" id="customGatewayFields">
+        <div class="custom-field">
+          <label for="customBaseUrl">网关 Base URL（OpenAI / 兼容视频接口）</label>
+          <input id="customBaseUrl" type="text" placeholder="https://your-gateway.example.com/v1" />
+        </div>
+        <div class="custom-field">
+          <label for="customModelOverride">模型 ID 覆写（留空沿用编译目标）</label>
+          <input id="customModelOverride" type="text" placeholder="{{compilation.target_model}}" />
+        </div>
+        <div class="custom-field">
+          <label for="customEnvVar">API Key 环境变量名（仅填变量名，勿填真实密钥）</label>
+          <input id="customEnvVar" type="text" value="MUSE_API_KEY" />
+        </div>
+        <div class="custom-field">
+          <label for="customMcpUrl">可选 Remote MCP 端点（留空隐藏 MCP 面板）</label>
+          <input id="customMcpUrl" type="text" placeholder="https://mcp.example.com/sse" />
+        </div>
+      </div>
+
+      <div class="route-tools route-hidden" id="providerCliTools">
+        <div class="block">
+          <div class="block-head">
+            <h3>可选外置执行器 · 全片命令（默认 <code>--dry-run</code> 零费用预检，确认后再加 <code>--execute</code>）</h3>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+              <button class="btn primary" type="button" onclick="copyById('provider-batch-cli', this)">📋 复制全片干跑/执行命令</button>
+            </div>
+          </div>
+          <pre id="provider-batch-cli" class="copy-target"></pre>
+        </div>
+      </div>
+
+      <div class="mcp-panel route-hidden" id="providerMcpPanel">
+        <div class="block-head">
+          <h3>🔌 Remote MCP 一键接入（Antigravity / Claude Code / Hermes / WorkBuddy）</h3>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+            <button class="btn primary" type="button" onclick="copyById('provider-mcp-json', this)">📋 复制 mcpServers 配置</button>
+            <button class="btn dark" type="button" onclick="copyById('provider-mcp-prompt', this)">📋 复制 Agent MCP 批跑指令</button>
+          </div>
+        </div>
+        <pre id="provider-mcp-json" class="copy-target"></pre>
+        <pre id="provider-mcp-prompt" style="display:none"></pre>
+      </div>
+    </div>
+    <script type="application/json" id="providerRoutesData">{{compilation.provider_routes_json}}</script>
 {{#each model_compilation.shots}}
     <details class="shot" id="shot-{{shot_id}}" data-shot-id="{{shot_id}}" {{#if _quality_open}}open{{/if}}>
       <summary class="shot-head">
@@ -449,10 +582,10 @@
 
         <div class="block">
           <div class="block-head">
-            <h3>{{_exec_label}}</h3>
+            <h3 data-shot-exec-label="{{shot_id}}">{{_exec_label}}</h3>
             <button class="btn primary" type="button" onclick="copyFromSibling(this)">📋 复制执行指令</button>
           </div>
-          <pre class="copy-target path-aware">{{_exec_payload_esc}}</pre>
+          <pre class="copy-target path-aware" data-shot-exec="{{shot_id}}">{{_exec_payload_esc}}</pre>
         </div>
 
         {{#if _camera_control_esc}}
@@ -574,6 +707,7 @@
     if (!rootInput) return;
     rootInput.value = defaultRoot;
     applyRootPath();
+    rootInput.dispatchEvent(new Event('input'));
   };
 
   window.switchTab = function(panelId, btn) {
@@ -689,6 +823,258 @@
   jumpToHash();
   window.addEventListener('storage', refreshProgress);
   window.addEventListener('hashchange', jumpToHash);
+
+  // ── Execution Route Switcher (Zero external deps; Official Direct default) ──
+  const routesDataEl = document.getElementById('providerRoutesData');
+  if (routesDataEl) {
+    let routeCfg = null;
+    try { routeCfg = JSON.parse(routesDataEl.textContent || '{}'); } catch {}
+    if (routeCfg && Array.isArray(routeCfg.providers)) {
+      const pillsWrap = document.getElementById('routePills');
+      const metaBar = document.getElementById('routeMetaBar');
+      const customFields = document.getElementById('customGatewayFields');
+      const cliTools = document.getElementById('providerCliTools');
+      const batchCliEl = document.getElementById('provider-batch-cli');
+      const mcpPanel = document.getElementById('providerMcpPanel');
+      const mcpJsonEl = document.getElementById('provider-mcp-json');
+      const mcpPromptEl = document.getElementById('provider-mcp-prompt');
+
+      const customBaseIn = document.getElementById('customBaseUrl');
+      const customModelIn = document.getElementById('customModelOverride');
+      const customEnvIn = document.getElementById('customEnvVar');
+      const customMcpIn = document.getElementById('customMcpUrl');
+
+      if (customBaseIn && routeCfg.custom_defaults?.base_url) customBaseIn.value = routeCfg.custom_defaults.base_url;
+      if (customModelIn && routeCfg.custom_defaults?.model_override) customModelIn.value = routeCfg.custom_defaults.model_override;
+
+      // Preserve verbatim official command & label per shot
+      const origShotExec = new Map();
+      const origShotLabel = new Map();
+      document.querySelectorAll('[data-shot-exec]').forEach(el => {
+        const sid = el.getAttribute('data-shot-exec');
+        origShotExec.set(sid, el.textContent);
+      });
+      document.querySelectorAll('[data-shot-exec-label]').forEach(el => {
+        const sid = el.getAttribute('data-shot-exec-label');
+        origShotLabel.set(sid, el.textContent);
+      });
+
+      const shotMetaById = new Map();
+      (routeCfg.shots || []).forEach(s => shotMetaById.set(s.shot_id, s));
+
+      let activeProviderId = routeCfg.default_provider || 'official';
+
+      function getCurrentRoot() {
+        return (rootInput && rootInput.value.trim()) ? rootInput.value.trim() : defaultRoot;
+      }
+
+      function resolveShotAssetDisplay(relPath) {
+        if (!relPath) return '';
+        return normalizeSep(getCurrentRoot(), relPath);
+      }
+
+      function getProviderById(pid) {
+        return routeCfg.providers.find(p => p.id === pid) || routeCfg.providers[0];
+      }
+
+      function safeEnvName(raw) {
+        const cleaned = (raw || 'MUSE_API_KEY').replace(/[^A-Za-z0-9_]/g, '');
+        return cleaned || 'MUSE_API_KEY';
+      }
+
+      function resolveGatewayModel(prov, shotMeta) {
+        if (prov.id === 'custom-openai' && customModelIn && customModelIn.value.trim()) {
+          return customModelIn.value.trim();
+        }
+        const map = prov.supported_models || {};
+        if (shotMeta.sub_model && map[shotMeta.sub_model]) return map[shotMeta.sub_model];
+        if (routeCfg.target_model && map[routeCfg.target_model]) return map[routeCfg.target_model];
+        return shotMeta.sub_model || routeCfg.target_model || 'video-model';
+      }
+
+      function renderRoute() {
+        const prov = getProviderById(activeProviderId);
+        if (!prov) return;
+
+        pillsWrap.querySelectorAll('.route-pill').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-provider-id') === prov.id);
+        });
+
+        // Meta bar
+        const bits = [];
+        bits.push('<b>' + prov.name + '</b>');
+        if (prov.summary) bits.push('<span>' + prov.summary + '</span>');
+        if (prov.sponsored) {
+          bits.push('<span class="badge">Sponsored · 生态赞助</span>');
+        }
+        if (prov.qa_date) {
+          bits.push('<span class="badge" style="background:var(--ok-bg);color:var(--ok)">✅ QA 实测 ' + prov.qa_date + '</span>');
+        }
+        if (prov.community_perk) {
+          bits.push('<span>🎁 ' + prov.community_perk + '</span>');
+        }
+        if (prov.docs_url && /^https?:\/\//i.test(prov.docs_url)) {
+          bits.push('<a href="' + prov.docs_url + '" target="_blank" rel="noopener">查看文档 ↗</a>');
+        }
+        metaBar.innerHTML = bits.join(' · ');
+
+        const isOfficial = prov.id === 'official';
+        const isCustom = prov.id === 'custom-openai';
+        customFields.classList.toggle('route-hidden', !isCustom);
+        cliTools.classList.toggle('route-hidden', isOfficial);
+
+        const baseUrl = isCustom
+          ? ((customBaseIn && customBaseIn.value.trim()) || prov.auth?.default_base_url || 'https://your-gateway.example.com/v1')
+          : (prov.auth?.default_base_url || 'https://api.example.com/v1');
+        const envKey = isCustom
+          ? safeEnvName(customEnvIn ? customEnvIn.value : 'MUSE_API_KEY')
+          : safeEnvName(prov.auth?.env_api_key || 'MUSE_API_KEY');
+        const mcpUrl = isCustom
+          ? (customMcpIn ? customMcpIn.value.trim() : '')
+          : (prov.auth?.mcp_endpoint || '');
+        const hasMcp = !isOfficial && (Boolean(mcpUrl) || (prov.protocols || []).includes('remote_mcp'));
+
+        const statePath = normalizeSep(getCurrentRoot(), routeCfg.state_input_rel || 'project-state.json');
+        const outRootFull = normalizeSep(getCurrentRoot(), routeCfg.output_root_rel || 'renders');
+
+        if (!isOfficial) {
+          const baseFlag = isCustom ? (' --base-url "' + baseUrl + '"') : '';
+          const modelFlag = (isCustom && customModelIn && customModelIn.value.trim())
+            ? (' --model-override "' + customModelIn.value.trim() + '"')
+            : '';
+          batchCliEl.textContent = [
+            '# 1. 设置环境变量（仅在终端会话中注入，严禁写入代码或 JSON）',
+            'export ' + envKey + '="<YOUR_API_KEY>"',
+            '',
+            '# 2. 干跑预检（0 费用 / 0 网络请求，核对映射模型与本地素材路径）',
+            'python adapters/runner.py --input "' + statePath + '" --provider ' + prov.id + baseFlag + modelFlag + ' --dry-run',
+            '',
+            '# 3. 确认后先单镜试跑 S01（产物落盘 renders/s1/shot_p1.mp4，自动写 render-manifest.json）',
+            'python adapters/runner.py --input "' + statePath + '" --provider ' + prov.id + baseFlag + modelFlag + ' --shots S01 --execute',
+            '',
+            '# 4. 全片批跑 / 断网续传（已有 task_id 仅轮询，绝不重复扣费）',
+            'python adapters/runner.py --input "' + statePath + '" --provider ' + prov.id + baseFlag + modelFlag + ' --resume --execute',
+          ].join('\n');
+        }
+
+        // Remote MCP panel
+        mcpPanel.classList.toggle('route-hidden', !hasMcp);
+        if (hasMcp) {
+          const effMcp = mcpUrl || ('https://mcp.' + prov.id + '.example.com/sse');
+          const mcpObj = {
+            mcpServers: {
+              [prov.id + '-video']: {
+                url: effMcp,
+                headers: {
+                  Authorization: 'Bearer ${' + envKey + '}',
+                },
+              },
+            },
+          };
+          mcpJsonEl.textContent = JSON.stringify(mcpObj, null, 2);
+
+          const shotLines = (routeCfg.shots || []).map(sm => {
+            const outP = normalizeSep(getCurrentRoot(), sm.output_file_rel || ('renders/s' + sm.scene_id + '/shot_' + sm.shot_id + '.mp4'));
+            const assetList = (sm.assets || []).map(a => a.remote_url || resolveShotAssetDisplay(a.rel_path)).filter(Boolean);
+            return [
+              '- **' + sm.shot_id + '**（模型 `' + resolveGatewayModel(prov, sm) + '` · ' + sm.duration + 's · ' + sm.resolution + '）',
+              '  - 输出路径：`' + outP + '`',
+              assetList.length ? ('  - 参考素材：' + assetList.map(x => '`' + x + '`').join('、')) : '  - 参考素材：无（纯文生）',
+              '  - Prompt：' + sm.compiled_prompt,
+            ].join('\n');
+          });
+          mcpPromptEl.textContent = [
+            '请通过已挂载的 `' + prov.id + '-video` Remote MCP 工具，依次生成《' + routeCfg.project_title + '》以下 ' + (routeCfg.shots || []).length + ' 条镜头视频：',
+            '',
+            '- 通用约束：比例 `' + routeCfg.aspect_ratio + '`｜单镜独立生成（不要拼接）｜严禁画面文字/水印｜音频：' + (routeCfg.generate_audio ? '开启原生音频' : '静音输出'),
+            '- 输出根目录：`' + outRootFull + '`',
+            '- 请先跑 S01 试片并回报真实分辨率与耗时，确认后再继续其余镜头。',
+            '',
+            shotLines.join('\n\n'),
+          ].join('\n');
+        }
+
+        // Rewrite per-shot execution blocks in Tab 1
+        document.querySelectorAll('[data-shot-exec]').forEach(preEl => {
+          const sid = preEl.getAttribute('data-shot-exec');
+          const labelEl = document.querySelector('[data-shot-exec-label="' + sid + '"]');
+          if (isOfficial) {
+            let text = origShotExec.get(sid) || '';
+            const curRoot = getCurrentRoot();
+            if (defaultRoot && curRoot && curRoot !== defaultRoot) {
+              const altDefaultSlash = defaultRoot.replace(/\\/g, '/');
+              const newSlash = curRoot.replace(/\\/g, '/');
+              text = text.split(defaultRoot).join(curRoot);
+              if (altDefaultSlash !== defaultRoot) text = text.split(altDefaultSlash).join(newSlash);
+            }
+            preEl.textContent = text;
+            if (labelEl) labelEl.textContent = origShotLabel.get(sid) || '执行指令';
+            return;
+          }
+          const sm = shotMetaById.get(sid);
+          if (!sm) return;
+          const modelId = resolveGatewayModel(prov, sm);
+          const body = {
+            model: modelId,
+            prompt: sm.compiled_prompt,
+            duration: sm.duration,
+            resolution: sm.resolution,
+            aspect_ratio: routeCfg.aspect_ratio,
+            generate_audio: Boolean(routeCfg.generate_audio),
+          };
+          if (sm.negative_prompt) body.negative_prompt = sm.negative_prompt;
+          const ff = (sm.assets || []).find(a => a.role === 'first_frame');
+          const lf = (sm.assets || []).find(a => a.role === 'last_frame');
+          const refs = (sm.assets || []).filter(a => a.role !== 'first_frame' && a.role !== 'last_frame');
+          if (ff) body.first_frame_image = ff.remote_url || ('<UPLOAD:' + resolveShotAssetDisplay(ff.rel_path) + '>');
+          if (lf) body.last_frame_image = lf.remote_url || ('<UPLOAD:' + resolveShotAssetDisplay(lf.rel_path) + '>');
+          if (refs.length) body.reference_images = refs.map(a => a.remote_url || ('<UPLOAD:' + resolveShotAssetDisplay(a.rel_path) + '>'));
+
+          const baseFlag = isCustom ? (' --base-url "' + baseUrl + '"') : '';
+          const modelFlag = (isCustom && customModelIn && customModelIn.value.trim())
+            ? (' --model-override "' + customModelIn.value.trim() + '"')
+            : '';
+
+          preEl.textContent = [
+            '# 方式 A · 使用 Muse 可选执行器单镜干跑 / 实跑（推荐，自动轮询 + 幂等落盘）',
+            'python adapters/runner.py --input "' + statePath + '" --provider ' + prov.id + baseFlag + modelFlag + ' --shots ' + sid + ' --dry-run',
+            '',
+            '# 方式 B · 等价 REST 异步提交载荷（POST ' + baseUrl.replace(/\/+$/, '') + '/videos/generations）',
+            'curl -X POST "' + baseUrl.replace(/\/+$/, '') + '/videos/generations" \\',
+            '  -H "Authorization: Bearer $' + envKey + '" \\',
+            '  -H "Content-Type: application/json" \\',
+            "  -d '" + JSON.stringify(body, null, 2).replace(/'/g, "'\\''") + "'",
+          ].join('\n');
+          if (labelEl) {
+            labelEl.textContent = '执行指令 · ' + prov.name + '（仅文本，环境变量 $' + envKey + '）';
+          }
+        });
+      }
+
+      // Render pills
+      routeCfg.providers.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'route-pill';
+        btn.setAttribute('data-provider-id', p.id);
+        const icon = p.category === 'official' ? '🏛 ' : (p.category === 'aggregator' ? '🔌 ' : (p.category === 'compute_relay' ? '⚡ ' : '🛠 '));
+        const tag = p.sponsored ? ' <span class="sponsor-tag">Sponsored</span>' : '';
+        btn.innerHTML = icon + p.name + tag;
+        btn.addEventListener('click', () => {
+          activeProviderId = p.id;
+          renderRoute();
+        });
+        pillsWrap.appendChild(btn);
+      });
+
+      [customBaseIn, customModelIn, customEnvIn, customMcpIn].forEach(inp => {
+        if (inp) inp.addEventListener('input', renderRoute);
+      });
+      if (rootInput) rootInput.addEventListener('input', renderRoute);
+
+      renderRoute();
+    }
+  }
 })();
 </script>
 </body>

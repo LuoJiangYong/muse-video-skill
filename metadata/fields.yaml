@@ -723,6 +723,15 @@ fields:
     version_added: "0.37.0"
     breaking_change: false
 
+  - path: model_compilation.execution_provider
+    type: object
+    default: { "id": "official" }
+    description: "可选下游执行通道路由配置（id / base_url / protocol / model_override；与模型方言正交，默认 official 官方直连；严禁存真实 API Key）"
+    affected_roles: [model-compiler]
+    affected_phases: [7.5]
+    version_added: "0.38.0"
+    breaking_change: false
+
   - path: model_compilation.file_registry
     type: object
     default: {}

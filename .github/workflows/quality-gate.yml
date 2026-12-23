@@ -23,11 +23,14 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --quiet pyyaml jsonschema
 
-      - name: Syntax check — all scripts compile
-        run: python -m compileall -q scripts
+      - name: Syntax check — all scripts & adapters compile
+        run: python -m compileall -q scripts adapters
 
-      - name: Index and dead-link check
+      - name: Index and dead-link check (cases + compilers + providers)
         run: python scripts/build_index.py --check --deps
+
+      - name: Execution adapter contract & static security tests (mocked, zero network)
+        run: python -m unittest discover -s adapters/tests -v
 
       - name: Schema contracts — example projects
         run: |

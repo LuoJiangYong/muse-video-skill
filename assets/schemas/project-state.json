@@ -624,6 +624,16 @@
           "type": "string",
           "description": "Optional local output directory path where downstream renders should be saved (e.g., 'renders')."
         },
+        "execution_provider": {
+          "type": "object",
+          "description": "Optional execution gateway/provider routing profile (v0.38.0 additive; orthogonal to model dialect). Defaults to 'official' (direct vendor endpoints).",
+          "properties": {
+            "id": { "type": "string", "description": "Provider slug matching references/providers/<id>.md (e.g., 'official', 'custom-openai', or a verified aggregator/relay slug)." },
+            "base_url": { "type": "string", "description": "Optional custom gateway base URL (never store API keys here)." },
+            "protocol": { "type": "string", "enum": ["native", "rest_async", "openai_compat", "ark_compat", "remote_mcp"] },
+            "model_override": { "type": "string", "description": "Optional gateway-specific model ID override." }
+          }
+        },
         "file_registry": {
           "type": "object",
           "description": "Uploaded reference image file_id registry. Each entry maps a logical name to its Files API file_id and local path backup. Legacy path — dual-read compatible: v0.31.0 promoted this registry to the top-level file_registry (authoritative); compilers read top-level first, falling back here.",

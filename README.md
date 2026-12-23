@@ -72,7 +72,19 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 | **MiniMax 海螺 Hailuo** | `api_bundle`（REST JSON） | 15 项官方方括号运镜语法 + 1080P=6s 硬校验 + S2V 主体参考分流 | 📄 文档核实 |
 | **通用执行 Agent**（WorkBuddy / OpenClaw） | `agent_handoff`（分场任务书） | 运动优先 Prompt + 优先级通道声明 + 实机绝对路径与落盘命名契约 | ✅ 实测 |
 
-> 完整编译器注册表与三载体规范 → [`references/compilers/INDEX.md`](references/compilers/INDEX.md)
+> 完整编译器注册表与三载体规范 → [`references/compilers/INDEX.md`](references/compilers/INDEX.md) ｜ 执行通道矩阵 → [`references/providers/INDEX.md`](references/providers/INDEX.md)
+
+### 下游执行通道选型：官方直连 vs 聚合 API / 算力平台
+
+Muse Video 保持**非独家、技术中立**——交付控制台默认使用**官方直连**，并支持一键切换至已通过实测的聚合/算力通道或任意自定义兼容 Endpoint：
+
+| 执行通道 | 适用人群 | 接入方式 | 核心优势 | 典型代表 |
+|---|---|---|---|---|
+| **官方直连（默认一等通道）** | 生产级精出、企业合规、已有云账号 | 各厂商原生 API Key / CLI / Web | 零中间跳、原生全参数、SLA 明确 | 火山方舟（Seedance/Seedream）、阿里百炼（Wan）、可灵、Sand.ai、Google Flow/Veo、MiniMax |
+| **统一 API 聚合 / Remote MCP** | 单一 Key 试跑多模型、Agent 直连出片 | 单一 API Key 或一行 `mcpServers` 配置 | 免多平台开号、跨模型一键切换比对 | 通过 [Muse QA 实测](docs/PROVIDER_QA_BENCHMARK.md) 的生态聚合平台（[见下方生态区](#生态与赞助合作伙伴)） |
+| **AI 算力 / 兼容中转** | 预算敏感、批量跑分镜草稿与压测 | 兼容 OpenAI / 视频统一异步协议 | 统一接口、阶梯算力弹性计费 | 通过 [Muse QA 实测](docs/PROVIDER_QA_BENCHMARK.md) 的生态算力平台（[见下方生态区](#生态与赞助合作伙伴)） |
+| **自定义兼容网关（开源内置）** | 自建代理、私有部署、任意未内置网关 | `MUSE_BASE_URL` + `MUSE_API_KEY` | 内置 [`adapters/providers/custom_openai.py`](adapters/providers/custom_openai.py)，默认 `--dry-run` | 任意自建 / 兼容 OpenAI 视频协议网关 |
+| **Web 工作台 / 桌面 Agent / 本地** | 偏好可视化精调或零云端费用 | 操作卡 / 任务书 / 本地工作流 | 零代码或全本地可控 | Google Flow、WorkBuddy / OpenClaw、ComfyUI + HyperFrames |
 
 ---
 
@@ -157,6 +169,16 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 
 ---
 
+## 生态与赞助合作伙伴
+
+> **中立与实测声明**：Muse Video 始终保持**非独家、技术中立**，官方直连（火山方舟 / 阿里百炼 / 可灵 / Sand.ai / Google Flow 等）永久作为默认一等通道。本项目生态赞助位严格限制在 **2–3 席以内**，所有第三方聚合 API / 算力平台在正式上架推荐位及交付控制台可选通道前，**必须通过 [Muse QA Benchmark](docs/PROVIDER_QA_BENCHMARK.md) 5 项实测验收（≥ 80 分且 0 条红线）**；如后续出现稳定性或退费透明度下降，项目方保留随时下架权。
+
+- **当前赞助位状态**：首批生态合作通道正在按 [QA 实测基准](docs/PROVIDER_QA_BENCHMARK.md) 逐项验收中（含画质 `ffprobe` 验真、多图参考透传与失败退费核账）；验收通过后将在此公开实测状态与社区免费测试福利。
+- **开箱体验自定义通道**：交付控制台已原生支持「官方直连 / 已实测通道 / 自定义兼容 Endpoint + Remote MCP」一键切换，并附可选外置执行器 [`adapters/runner.py`](adapters/README.md)（默认 `--dry-run` 零费用预检，支持 `--resume` 防重复扣费）。
+- **面向平台合作方**：欢迎查阅 [`docs/ADAPTER_SPEC.md`](docs/ADAPTER_SPEC.md) 与 [`CONTRIBUTING.md`](CONTRIBUTING.md)，按标准合约提交低侵入的执行适配器 PR。
+
+---
+
 ## 工作流
 
 ```
@@ -210,19 +232,22 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 muse-video-skill/
 ├── SKILL.md                    ← 路由中枢（入口）
 ├── CONSTITUTION.md             ← 设计宪法（5 条原则 + 数据流 + 禁止模式）
+├── CONTRIBUTING.md             ← 贡献与合作方适配器 PR 指南
 ├── README.md / README.en.md    ← 项目页（中文 / English）
 ├── LICENSE                     ← MIT
-├── .github/workflows/          ← CI 质量门（语法 / 索引 / 契约）
-├── docs/                       ← 项目实测画廊（双案例实拍截图 + Pages 在线交互预览包）
+├── .github/                    ← CI 质量门（语法 / 索引 / 契约 / 适配器安全单测）+ PR 模板
+├── docs/                       ← 实测画廊 + Pages 在线预览 + ADAPTER_SPEC + QA Benchmark
 ├── references/                 ← 领域知识（按需加载）
 │   ├── cases/                  ← 38 标杆案例 + 索引 + 案例帧素材
 │   ├── compilers/              ← 7 套视频模型方言适配器 + 自动索引（Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent）
 │   ├── channels/               ← 3 大正交交付载体规范（api_bundle / studio_runbook / agent_handoff）
+│   ├── providers/              ← 下游执行通道声明层（official / custom-openai / 已实测聚合与算力平台 + 自动索引）
 │   ├── roles/                  ← 6 角色文档
 │   ├── scenes/                 ← 4 场景模板 + 新场景模板
 │   ├── pipelines/              ← 2 管线（default / fast-track）
 │   └── media/ · meta/ · *.md   ← 生图路由（Seedream 5.5 / Nano Banana）/ 验证清单 / 路由与编译中枢
 ├── scripts/                    ← 11 个确定性脚本（索引 / 校验 / 编译干跑 / 交接包 / 双向联动控制台导出）
+├── adapters/                   ← 可选外置执行器（默认 --dry-run，幂等断点续传 + 标准合约单测，Skill 不自动调用）
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema（角色间唯一接口）
 │   ├── templates/              ← 剧本 / 分镜 / 导出模板（4 种导出格式）
@@ -257,11 +282,12 @@ hermes skills install muse-video-skill
 ## 开发自检
 
 ```bash
-python scripts/build_index.py --check --deps   # 案例 + 编译器索引完整性与死链检查（期望 0 errors）
+python scripts/build_index.py --check --deps   # 案例 + 编译器 + 执行通道索引与死链检查（期望 0 errors）
 python scripts/inventory.py --json             # 文件级盘点（按角色分类）
 python scripts/validate_state.py --input <project-state.json> --phase 7   # 阶段门禁校验
 python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 编译干跑校验
-python -m py_compile scripts/*.py              # 全脚本可编译
+python -m unittest discover -s adapters/tests -v                          # 适配器合约与静态安全检查（零外网）
+python -m compileall -q scripts adapters                                  # 全脚本与适配器可编译
 ```
 
 ---
@@ -280,4 +306,4 @@ python -m py_compile scripts/*.py              # 全脚本可编译
 
 ## 版本
 
-[v0.37.3](metadata/CHANGELOG.md) — Google Flow S01 1080p 实拍出片反哺（交付控制台零反问 Flow 对话指令一键复制 / Omni 1.2 Flash 3 点/秒精确计费 / 参考图+角色卡 1:1 构图锁定 / `1080p 已高清重塑`）+ 生图混编适配（Seedream 5.5 + Google Nano Banana）+ Phase 7.5 交互式多模型交付控制台 × 3×3 分镜板双向实时联动；38 案例技法库 × 六角色 × 8+1 阶段管线。
+[v0.38.0](metadata/CHANGELOG.md) — 下游执行通道正交解耦与生态治理（`references/providers/` 声明层 + 可选外置执行器 `adapters/` 默认 `--dry-run` 与幂等断点续传 + 交付控制台「官方直连 / 已实测通道 / 自定义 Endpoint + Remote MCP」一键切换 + `ADAPTER_SPEC` / `PROVIDER_QA_BENCHMARK` / `CONTRIBUTING` 完整 PR 与实测验收标准）；38 案例技法库 × 六角色 × 8+1 阶段管线。
