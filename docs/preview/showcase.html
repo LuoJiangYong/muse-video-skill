@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse Video Skill — 实拍成片放映室 &amp; 交互交付总览 | Live Showcase</title>
+<style>
+  :root {
+    --bg: #0f1012;
+    --surface: #181a1f;
+    --surface-2: #21242b;
+    --border: #2d313b;
+    --text: #f3f1ec;
+    --muted: #9ca3af;
+    --accent: #d98265;
+    --accent-soft: rgba(217, 130, 101, 0.16);
+    --ok: #34d399;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand h1 { font-size: 1.38rem; font-weight: 700; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+  .nav-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #111; }
+  .btn.primary:hover { background: #e69579; color: #111; }
+
+  /* Cinema Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(290px, 1fr);
+    gap: 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    margin-bottom: 1.6rem;
+  }
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; }
+  }
+  .player-shell {
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #262930;
+  }
+  .player-shell video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+  .stage-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .pill.hot { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .pill.audio { color: var(--ok); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.08); }
+  .stage-info h2 { font-size: 1.2rem; line-height: 1.35; }
+  .stage-desc { font-size: 0.87rem; color: #d1d5db; }
+  .specs {
+    font-size: 0.79rem;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+  }
+  .specs div { margin-bottom: 0.22rem; }
+  .specs div:last-child { margin-bottom: 0; }
+  .specs b { color: var(--text); }
+  .deliverables { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.3rem; }
+
+  /* Clip Selector Grid */
+  .section-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .section-title span { font-size: 0.79rem; font-weight: 400; color: var(--muted); }
+  .clip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.8rem;
+  }
+  .clip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    text-align: left;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+  }
+  .clip-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .clip-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(217, 130, 101, 0.35);
+  }
+  .clip-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+  }
+  .clip-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play-badge {
+    position: absolute;
+    right: 0.55rem;
+    bottom: 0.5rem;
+    background: rgba(15, 16, 18, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.16rem 0.5rem;
+    border-radius: 6px;
+  }
+  .clip-body { padding: 0.72rem 0.85rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  .clip-kicker { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+  .clip-title { font-size: 0.88rem; font-weight: 700; }
+  .clip-sub { font-size: 0.77rem; color: var(--muted); }
+
+  /* Case Hub Cards */
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+  }
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .case-card h3 { font-size: 1rem; }
+  .case-card p { font-size: 0.82rem; color: var(--muted); }
+  .case-links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.2rem; }
+
+  .foot {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .foot a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1>🎬 Muse Video Skill — 实拍成片放映室 &amp; 交互交付总览</h1>
+      <p>Live MP4 Cinema &amp; Interactive Deliverables Hub · 从创意策划、分镜锚点到下游实拍成片的全链路在线验真</p>
+    </div>
+    <nav class="nav-btns">
+      <a class="btn" href="https://github.com/LuoJiangYong/muse-video-skill">← 返回 GitHub 仓库</a>
+      <a class="btn primary" href="peach-oolong-wonderland/exports/compilation-console-flow.html">🚀 打开最新交付控制台</a>
+    </nav>
+  </header>
+
+  <section class="stage" aria-label="Video Player Stage">
+    <div class="player-shell">
+      <video id="mainVideo" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="stage-info">
+      <div class="tag-row" id="stageTags"></div>
+      <h2 id="stageTitle">—</h2>
+      <p class="stage-desc" id="stageDesc">—</p>
+      <div class="specs" id="stageSpecs"></div>
+      <div class="deliverables" id="stageLinks"></div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <div>🎞 选择实拍成片（共 4 镜 · 点击立即播放 1080p 原片）</div>
+    <span>支持直链锚点分享，如 <code>#peach-s1-p2</code></span>
+  </div>
+  <div class="clip-grid" id="clipGrid"></div>
+
+  <div class="section-title">
+    <div>📦 两大实测项目完整在线交付物</div>
+    <span>所有 HTML 页面均为 Muse Video Skill 确定性脚本直接导出</span>
+  </div>
+  <div class="case-grid">
+    <div class="case-card">
+      <h3>🍑 案例一 · 《一口坠入桃韵奇境》（46s · 9 镜 · v0.37.3）</h3>
+      <p>Nano Banana 角色三视图与无水印中文瓶身 + Seedream 5.5 多参考首帧 → Google Flow (Omni 1.2 Flash) 1080p 实拍出片 + 双向联动交互交付控制台。</p>
+      <div class="case-links">
+        <a class="btn primary" href="peach-oolong-wonderland/exports/compilation-console-flow.html">🚀 交付控制台（3 视图）</a>
+        <a class="btn" href="peach-oolong-wonderland/exports/storyboard.html">🖼 3×3 分镜板</a>
+        <a class="btn" href="peach-oolong-wonderland/exports/script-literary.html">📖 文学剧本</a>
+      </div>
+    </div>
+    <div class="case-card">
+      <h3>🩴 案例二 · 《把广东省拖拍成奢侈品大片》（90s · 19 镜 · 8+1 全管线）</h3>
+      <p>从 80 帧参考视频拉片拆解（Phase 1）到 Seedance 2.0 六段式编译与多镜 1080p 立体声实拍闭环。</p>
+      <div class="case-links">
+        <a class="btn primary" href="guangdong-slipper/exports/storyboard.html">🖼 19 镜分镜板</a>
+        <a class="btn" href="guangdong-slipper/reference/shotlist_v1.html">🎞 80 帧拉片拆解</a>
+        <a class="btn" href="guangdong-slipper/exports/compilation-preview.html">⚡ Seedance 编译预览</a>
+        <a class="btn" href="guangdong-slipper/exports/script-literary.html">📖 文学剧本</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Powered by <a href="https://github.com/LuoJiangYong/muse-video-skill">LuoJiangYong/muse-video-skill</a> · Static GitHub Pages Cinema (Zero External JS)
+  </div>
+</div>
+
+<script>
+(function () {
+  const CLIPS = [
+    {
+      id: "peach-s1-p2",
+      kicker: "NEW · 桃韵奇境 · Google Flow",
+      title: "《一口坠入桃韵奇境》S1 · 镜头 2 — 追桃低机位跟拍",
+      sub: "Google Flow (Omni 1.2 Flash) · 1080p 立体声 · 3.9s",
+      desc: "极低草地视角 50mm 低角度跟拍：沾满露珠的水蜜桃沿绿草斜坡滚向镜头，主角林桃俯身急追伸手猛抓、扬起金桂花瓣与草屑。首帧由 Seedream 5.5 结合 Nano Banana 角色三视图生成，经交付控制台零反问指令在 Google Flow 出片并 1080p 高清重塑。",
+      video: "peach-oolong-wonderland/renders/s1/shot_p2.mp4",
+      poster: "peach-oolong-wonderland/frames/storyboard_p2.jpg",
+      tags: [
+        { text: "NEW 最新实拍", cls: "hot" },
+        { text: "Google Flow · Omni 1.2 Flash", cls: "" },
+        { text: "🔊 含原生立体声拟音", cls: "audio" }
+      ],
+      specs: [
+        ["下游通道", "Google Flow Web (Omni 1.2 Flash · Reference-to-Video → 1080p 高清重塑)"],
+        ["成片规格", "1920×1080 · 24fps · H.264 (10.9 Mbps) · AAC 48kHz Stereo · 3.92s"],
+        ["上游资产", "Nano Banana 角色三视图 (char_lin_tao_3view) + Seedream 5.5 首帧"]
+      ],
+      links: [
+        { label: "🚀 交付控制台 #S02", href: "peach-oolong-wonderland/exports/compilation-console-flow.html#shot-S02", primary: true },
+        { label: "🖼 分镜原卡 #2", href: "peach-oolong-wonderland/exports/storyboard.html#panel-2" },
+        { label: "⬇ 直链 MP4 原片", href: "peach-oolong-wonderland/renders/s1/shot_p2.mp4" }
+      ]
+    },
+    {
+      id: "slipper-s1-p3",
+      kicker: "广东省拖 · Seedance 2.0",
+      title: "《广东省拖》S1 · 镜头 3 — 棚拍微距",
+      sub: "火山方舟 Seedance 2.0 · 琉璃质感与琥珀棚拍光",
+      desc: "奢侈品级棚拍微距镜头：红色人字拖在深黑底布与琥珀色轮廓光下呈现半透明琉璃材质光泽，展示 Phase 3 visual_cause 光影翻译与 Phase 7.5 六段式编译的精准还原。",
+      video: "guangdong-slipper/renders/s1/shot_p3.mp4",
+      poster: "guangdong-slipper/frames/storyboard_p3.jpg",
+      tags: [
+        { text: "Seedance 2.0 (火山方舟)", cls: "" },
+        { text: "棚拍微距 · 材质光影", cls: "" }
+      ],
+      specs: [
+        ["下游通道", "火山方舟 Seedance 2.0 (arkcli · api_bundle)"],
+        ["对应分镜", "S1 · Panel #3（19 镜全流程棚拍广告）"]
+      ],
+      links: [
+        { label: "⚡ Seedance 编译预览", href: "guangdong-slipper/exports/compilation-preview.html", primary: true },
+        { label: "🖼 19 镜分镜板", href: "guangdong-slipper/exports/storyboard.html" },
+        { label: "⬇ 直链 MP4 原片", href: "guangdong-slipper/renders/s1/shot_p3.mp4" }
+      ]
+    },
+    {
+      id: "slipper-s2-p5",
+      kicker: "广东省拖 · Seedance 2.0",
+      title: "《广东省拖》S2 · 镜头 5 — 设计呈现",
+      sub: "火山方舟 Seedance 2.0 · 含立体声",
+      desc: "技术工程图纸上的红 / 白 / 绿三色人字拖概念设计稿缓缓推进，融合工业设计美学与商业奢侈品大片质感。",
+      video: "guangdong-slipper/renders/s2/shot_p5.mp4",
+      poster: "guangdong-slipper/frames/storyboard_p5.jpg",
+      tags: [
+        { text: "Seedance 2.0 (火山方舟)", cls: "" },
+        { text: "🔊 含立体声", cls: "audio" }
+      ],
+      specs: [
+        ["下游通道", "火山方舟 Seedance 2.0 (arkcli · api_bundle)"],
+        ["对应分镜", "S2 · Panel #5（设计叙事段）"]
+      ],
+      links: [
+        { label: "⚡ Seedance 编译预览", href: "guangdong-slipper/exports/compilation-preview.html", primary: true },
+        { label: "🎞 80 帧拉片拆解", href: "guangdong-slipper/reference/shotlist_v1.html" },
+        { label: "⬇ 直链 MP4 原片", href: "guangdong-slipper/renders/s2/shot_p5.mp4" }
+      ]
+    },
+    {
+      id: "slipper-s3-p10",
+      kicker: "广东省拖 · Seedance 2.0",
+      title: "《广东省拖》S3 · 镜头 10 — 海边微距",
+      sub: "火山方舟 Seedance 2.0 · 含立体声",
+      desc: "金色时刻逆光海滩微距，精准呈现细沙颗粒质感与夕阳边缘高光，验证户外自然光景的物理连贯性。",
+      video: "guangdong-slipper/renders/s3/shot_p10.mp4",
+      poster: "guangdong-slipper/frames/storyboard_p10.jpg",
+      tags: [
+        { text: "Seedance 2.0 (火山方舟)", cls: "" },
+        { text: "🔊 含立体声", cls: "audio" }
+      ],
+      specs: [
+        ["下游通道", "火山方舟 Seedance 2.0 (arkcli · api_bundle)"],
+        ["对应分镜", "S3 · Panel #10（户外金色时刻逆光）"]
+      ],
+      links: [
+        { label: "⚡ Seedance 编译预览", href: "guangdong-slipper/exports/compilation-preview.html", primary: true },
+        { label: "🖼 19 镜分镜板", href: "guangdong-slipper/exports/storyboard.html" },
+        { label: "⬇ 直链 MP4 原片", href: "guangdong-slipper/renders/s3/shot_p10.mp4" }
+      ]
+    }
+  ];
+
+  const videoEl = document.getElementById("mainVideo");
+  const tagsEl = document.getElementById("stageTags");
+  const titleEl = document.getElementById("stageTitle");
+  const descEl = document.getElementById("stageDesc");
+  const specsEl = document.getElementById("stageSpecs");
+  const linksEl = document.getElementById("stageLinks");
+  const gridEl = document.getElementById("clipGrid");
+
+  function selectClip(id, updateHash) {
+    const clip = CLIPS.find(c => c.id === id) || CLIPS[0];
+    if (updateHash) history.replaceState(null, "", "#" + clip.id);
+
+    videoEl.pause();
+    videoEl.poster = clip.poster;
+    videoEl.src = clip.video;
+    videoEl.load();
+
+    tagsEl.innerHTML = clip.tags
+      .map(t => '<span class="pill ' + (t.cls || "") + '">' + t.text + '</span>')
+      .join("");
+    titleEl.textContent = clip.title;
+    descEl.textContent = clip.desc;
+    specsEl.innerHTML = clip.specs
+      .map(row => '<div><b>' + row[0] + '：</b>' + row[1] + '</div>')
+      .join("");
+    linksEl.innerHTML = clip.links
+      .map(l => '<a class="btn ' + (l.primary ? "primary" : "") + '" href="' + l.href + '">' + l.label + '</a>')
+      .join("");
+
+    gridEl.querySelectorAll(".clip-card").forEach(card => {
+      card.classList.toggle("active", card.getAttribute("data-id") === clip.id);
+    });
+  }
+
+  CLIPS.forEach(c => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "clip-card";
+    btn.setAttribute("data-id", c.id);
+    btn.innerHTML =
+      '<div class="clip-thumb"><img src="' + c.poster + '" alt="' + c.title + '"><span class="play-badge">▶ 播放 MP4</span></div>' +
+      '<div class="clip-body"><div class="clip-kicker">' + c.kicker + '</div><div class="clip-title">' + c.title + '</div><div class="clip-sub">' + c.sub + '</div></div>';
+    btn.addEventListener("click", () => {
+      selectClip(c.id, true);
+      videoEl.play().catch(() => {});
+    });
+    gridEl.appendChild(btn);
+  });
+
+  function syncFromHash() {
+    const h = (location.hash || "").replace(/^#/, "");
+    selectClip(h || CLIPS[0].id, false);
+  }
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
+})();
+</script>
+</body>
+</html>

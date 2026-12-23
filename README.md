@@ -76,94 +76,187 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 
 ### 下游执行通道选型：官方直连 vs 聚合 API / 算力平台
 
-Muse Video 保持**非独家、技术中立**——交付控制台默认使用**官方直连**，并支持一键切换至已通过实测的聚合/算力通道或任意自定义兼容 Endpoint：
+Muse Video 保持**非独家、技术中立**——交付控制台默认使用**官方直连**，并支持一键切换至已实测聚合/算力通道或自定义 Endpoint：
 
-| 执行通道 | 适用人群 | 接入方式 | 核心优势 | 典型代表 |
-|---|---|---|---|---|
-| **官方直连（默认一等通道）** | 生产级精出、企业合规、已有云账号 | 各厂商原生 API Key / CLI / Web | 零中间跳、原生全参数、SLA 明确 | 火山方舟（Seedance/Seedream）、阿里百炼（Wan）、可灵、Sand.ai、Google Flow/Veo、MiniMax |
-| **统一 API 聚合 / Remote MCP** | 单一 Key 试跑多模型、Agent 直连出片 | 单一 API Key 或一行 `mcpServers` 配置 | 免多平台开号、跨模型一键切换比对 | 通过 [Muse QA 实测](docs/PROVIDER_QA_BENCHMARK.md) 的生态聚合平台（[见下方生态区](#生态与赞助合作伙伴)） |
-| **AI 算力 / 兼容中转** | 预算敏感、批量跑分镜草稿与压测 | 兼容 OpenAI / 视频统一异步协议 | 统一接口、阶梯算力弹性计费 | 通过 [Muse QA 实测](docs/PROVIDER_QA_BENCHMARK.md) 的生态算力平台（[见下方生态区](#生态与赞助合作伙伴)） |
-| **自定义兼容网关（开源内置）** | 自建代理、私有部署、任意未内置网关 | `MUSE_BASE_URL` + `MUSE_API_KEY` | 内置 [`adapters/providers/custom_openai.py`](adapters/providers/custom_openai.py)，默认 `--dry-run` | 任意自建 / 兼容 OpenAI 视频协议网关 |
-| **Web 工作台 / 桌面 Agent / 本地** | 偏好可视化精调或零云端费用 | 操作卡 / 任务书 / 本地工作流 | 零代码或全本地可控 | Google Flow、WorkBuddy / OpenClaw、ComfyUI + HyperFrames |
+| 执行通道 | 定位与核心优势 | 接入方式与典型代表 |
+|---|---|---|
+| **官方直连**（默认一等） | 生产精出与企业合规；零中间跳、原生全参数、SLA 明确 | 原生 Key / CLI / Web：火山方舟、阿里百炼、可灵、Sand.ai、Google Flow、MiniMax |
+| **统一聚合 / Remote MCP** | 单一 Key 试跑多模型、Agent 直连；免多平台开号、跨模型快比对 | 单一 Key 或 `mcpServers`：通过 [QA 实测](docs/PROVIDER_QA_BENCHMARK.md) 的生态聚合平台（[见生态区](#生态与赞助合作伙伴)） |
+| **AI 算力 / 兼容中转** | 预算敏感、批量跑分镜草稿与压测；统一异步协议、阶梯计费 | 兼容 OpenAI/视频协议：通过 [QA 实测](docs/PROVIDER_QA_BENCHMARK.md) 的生态算力平台（[见生态区](#生态与赞助合作伙伴)） |
+| **自定义网关**（开源内置） | 自建代理、私有部署或任意未内置兼容网关；默认 `--dry-run` | `MUSE_BASE_URL` + `MUSE_API_KEY`：内置 [`custom_openai.py`](adapters/providers/custom_openai.py) |
+| **Web / 桌面 Agent / 本地** | 可视化精调、桌面 Agent 批跑或零云端 API 费用 | 操作卡 / 任务书 / 本地：Google Flow、WorkBuddy、ComfyUI + HyperFrames |
 
 ---
 
 ## 实测成片
 
-> 以下为《把广东省拖拍成奢侈品大片》（Seedance 2.0）实拍成片的 GIF 预览（静音循环）；点击观看 MP4 原片（浏览器直接播放，S2 / S3 含立体声）。
+> 🎬 **[打开在线实拍放映室（4 镜 1080p 有声 MP4 播放 + 交互交付物一键直达）→](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html)**
+> 下方为静音循环 GIF 预览，点击任意画面进入放映室播放有声原片，或点击下方直链打开 MP4。
 
-[![S1 · 镜头3 — 棚拍微距](docs/images/renders-01-s1-p3.gif)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s1/shot_p3.mp4)
-
-**S1 · 镜头3 — 棚拍微距** — 红色人字拖的琉璃质感与琥珀棚拍光
-
-[![S2 · 镜头5 — 设计呈现](docs/images/renders-02-s2-p5.gif)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s2/shot_p5.mp4)
-
-**S2 · 镜头5 — 设计呈现** — 技术图纸上的红 / 白 / 绿三色设计稿
-
-[![S3 · 镜头10 — 海边微距](docs/images/renders-03-s3-p10.gif)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s3/shot_p10.mp4)
-
-**S3 · 镜头10 — 海边微距** — 金色时刻逆光与砂砾质感
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#peach-s1-p2">
+        <img src="docs/images/renders-04-peach-s1-p2.gif" alt="桃韵奇境 S1·镜头2 追桃低机位跟拍" width="100%">
+      </a>
+      <br>
+      <b>🆕 桃韵奇境 · S1 镜头 2 — 追桃低机位跟拍</b>（Google Flow 1080p 立体声）<br>
+      <sub>Nano Banana 角色三视图 + Seedream 5.5 首帧 → Flow 高清重塑 · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#peach-s1-p2">▶ 放映室</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/renders/s1/shot_p2.mp4">MP4 原片</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html#shot-S02">控制台 #S02</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s1-p3">
+        <img src="docs/images/renders-01-s1-p3.gif" alt="广东省拖 S1·镜头3 棚拍微距" width="100%">
+      </a>
+      <br>
+      <b>广东省拖 · S1 镜头 3 — 棚拍微距</b>（Seedance 2.0）<br>
+      <sub>红色人字拖的琉璃质感与琥珀棚拍光 · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s1-p3">▶ 放映室</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s1/shot_p3.mp4">MP4 原片</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s2-p5">
+        <img src="docs/images/renders-02-s2-p5.gif" alt="广东省拖 S2·镜头5 设计呈现" width="100%">
+      </a>
+      <br>
+      <b>广东省拖 · S2 镜头 5 — 设计呈现</b>（Seedance 2.0 · 含立体声）<br>
+      <sub>技术图纸上的红 / 白 / 绿三色设计稿 · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s2-p5">▶ 放映室</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s2/shot_p5.mp4">MP4 原片</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s3-p10">
+        <img src="docs/images/renders-03-s3-p10.gif" alt="广东省拖 S3·镜头10 海边微距" width="100%">
+      </a>
+      <br>
+      <b>广东省拖 · S3 镜头 10 — 海边微距</b>（Seedance 2.0 · 含立体声）<br>
+      <sub>金色时刻逆光与砂砾质感 · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s3-p10">▶ 放映室</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s3/shot_p10.mp4">MP4 原片</a></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## 项目实测
 
-### 案例一 · 新一代多模型交付控制台实测（v0.37.1）：《一口坠入桃韵奇境》
+### 案例一 · 多模型交付控制台实测：《一口坠入桃韵奇境》（46s · 9 镜）
 
-> 46 秒 16:9 桂花蜜桃乌龙茶 AI 品牌美学广告（9 镜）：**Nano Banana 生成无水印角色三视图与中文包装产品瓶** + **Seedream 5.5 多参考图批量生成 9 张 2560×1440 分镜首帧** → 编译输出 **Google Flow (Veo 3.1) 工作台操作卡 + WorkBuddy 通用 Agent 任务书 + 双向联动 3×3 分镜板**。点击任意截图即可在浏览器打开在线交互页面，亲手体验 Tab 切换、一键复制与分镜板实时联动。
+> **生图混编**：Nano Banana 角色三视图 & 中文瓶身 + Seedream 5.5 批量 9 镜首帧 → **下游编译**：Google Flow 操作卡 + WorkBuddy 任务书 + 双向联动分镜板。
+> 🔗 **在线交互直达**：[▶ 实拍成片 S1·P2](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#peach-s1-p2) ｜ [🚀 打开交互交付控制台](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html) ｜ [🖼 打开 3×3 分镜板](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/storyboard.html) ｜ [📖 文学剧本](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/script-literary.html)
 
-[![桃韵奇境 3×3 分镜板](docs/images/peach-01-storyboard.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/storyboard.html)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/storyboard.html">
+        <img src="docs/images/peach-01-storyboard.jpg" alt="桃韵奇境 3×3 分镜板" width="100%">
+      </a>
+      <br>
+      <b>01 · 3×3 分镜板（与控制台双向联动）</b><br>
+      <sub>顶部汇总 12 张关联素材与实时出片进度，每镜可一键直达控制台对应镜头</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html">
+        <img src="docs/images/peach-02-console-flow-drawer.jpg" alt="交付控制台总览与 Step 0 全局参考抽屉" width="100%">
+      </a>
+      <br>
+      <b>02 · 交付控制台总览 + Step 0 资产抽屉</b><br>
+      <sub>本机根路径实时重写、三级一键复制（全片/清单/单镜）与全局锚点调用统计</sub>
+    </td>
+  </tr>
+</table>
 
-**01 · 3×3 分镜板（与交付控制台双向联动）** — 顶部汇总 12 张关联素材与实时出片进度；每镜展示首帧图、画面描述、引用素材数与输出路径，支持一键直达交付控制台对应镜头
+<details>
+<summary>展开查看控制台其余 3 个视图（Flow 逐镜操作卡 / API·CLI 详单 / WorkBuddy 分场任务书）</summary>
 
-[![交付控制台总览与 Step 0 全局参考抽屉](docs/images/peach-02-console-flow-drawer.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html)
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html">
+        <img src="docs/images/peach-03-console-flow-cards.jpg" alt="Google Flow 逐镜操作卡" width="100%">
+      </a>
+      <br>
+      <b>03 · Flow 逐镜操作卡（Tab 3）</b><br>
+      <sub>内嵌分镜预览条、Start Frame / Ingredients 缩略图与一键复制路径/指令</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html">
+        <img src="docs/images/peach-04-console-shots-api.jpg" alt="逐镜详单与 API/CLI 视图" width="100%">
+      </a>
+      <br>
+      <b>04 · 逐镜详单 &amp; API/CLI（Tab 1）</b><br>
+      <sub>9 镜折叠总览、执行通道切换、槽位上限徽标、出片勾选与质量门评级</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html">
+        <img src="docs/images/peach-05-console-agent-handoff.jpg" alt="通用 Agent 一键任务书 WorkBuddy" width="100%">
+      </a>
+      <br>
+      <b>05 · WorkBuddy 任务书（Tab 2）</b><br>
+      <sub>按场次自动拆分的可粘贴 Markdown 任务书，内嵌绝对路径与落盘命名契约</sub>
+    </td>
+  </tr>
+</table>
 
-**02 · 交付控制台总览 + Step 0 全局 Ingredients 上传表** — 顶部提供本机根路径实时重写、输出根目录复制，以及「全片完整执行包」与「12 张素材路径清单」一键复制；Step 0 集中列出 3 张全局锚点资产与调用镜次
+</details>
 
-[![Google Flow 逐镜操作卡](docs/images/peach-03-console-flow-cards.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html)
+### 案例二 · 完整 8+1 管线与 Seedance 2.0 实拍闭环：《把广东省拖拍成奢侈品大片》（90s · 19 镜）
 
-**03 · Google Flow 逐镜操作卡（Tab 3）** — 每镜内嵌分镜预览条、完整输出路径、Start Frame 与每项 Ingredient 的缩略图/一键复制路径，以及「一键复制本镜全套」与「复制 Prompt」
+> 从 80 帧参考视频拉片拆解（Phase 1）到 Seedance 2.0 编译与实拍成片全流程产出。
+> 🔗 **在线交互直达**：[▶ 实拍成片 (3 镜)](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s1-p3) ｜ [🖼 19 镜分镜板](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html) ｜ [🎞 80 帧拉片拆解](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/reference/shotlist_v1.html) ｜ [⚡ Seedance 编译](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/compilation-preview.html) ｜ [📖 文学剧本](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/script-literary.html)
 
-[![逐镜详单与 API/CLI 视图](docs/images/peach-04-console-shots-api.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html)
-
-**04 · 逐镜详单 & API / CLI 视图（Tab 1）** — 9 镜折叠总览：出片进度勾选（同步到分镜板）、素材槽位上限徽标、首帧保真/运动优先意图标签与质量门评级
-
-[![通用 Agent 一键任务书 WorkBuddy](docs/images/peach-05-console-agent-handoff.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html)
-
-**05 · 通用 Agent 一键任务书（Tab 2 · WorkBuddy）** — 按场次自动拆分的可粘贴 Markdown 任务书，嵌入本机绝对路径、素材优先级与落盘文件名契约
-
----
-
-### 案例二 · 完整 8+1 管线与 Seedance 2.0 实拍闭环：《把广东省拖拍成奢侈品大片》
-
-> 90 秒 19 镜棚拍广告：从参考视频拉片拆解（Phase 1）到 Seedance 2.0 编译与实拍成片（见上方「实测成片」），全部由本 Skill 产出。点击截图可在浏览器中打开完整页面。
-
-[![分镜总览](docs/images/gallery-01-storyboard-overview.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html)
-
-**01 · 分镜总览** — 19 镜 3×3 分镜网格；每格携带画面 / 描述 / 字幕 / 机位 / VFX / 审核状态
-
-[![参考视频拆解](docs/images/gallery-06-reference-deconstruction.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/reference/shotlist_v1.html)
-
-**02 · 参考视频拆解（Phase 1）** — 拉片表：80 帧逐镜拆解（镜头 / 光影 / 运镜 / 节奏 / 声音 / 字幕 / 技法）；技法摘要注入后续角色
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html">
+        <img src="docs/images/gallery-01-storyboard-overview.jpg" alt="分镜总览" width="100%">
+      </a>
+      <br>
+      <b>01 · 19 镜 3×3 分镜总览</b><br>
+      <sub>每格携带画面 / 描述 / 字幕 / 机位 / VFX / 审核状态，点击打开完整页面</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/reference/shotlist_v1.html">
+        <img src="docs/images/gallery-06-reference-deconstruction.jpg" alt="参考视频拆解" width="100%">
+      </a>
+      <br>
+      <b>02 · 80 帧参考视频拉片拆解（Phase 1）</b><br>
+      <sub>逐镜拆解镜头 / 光影 / 运镜 / 节奏 / 声音 / 字幕 / 技法并注入后续角色</sub>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary>展开查看该案例其余 4 张实测截图（分镜中段 / Seedance 编译预览 / 文学剧本 / 双封面）</summary>
 
-[![分镜中段](docs/images/gallery-02-storyboard-panels.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html)
-
-**03 · 分镜中段** — 微距 / 人物 / 街景多类型镜头，画面与描述层延续
-
-[![编译预览](docs/images/gallery-03-compilation-preview.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/compilation-preview.html)
-
-**04 · Seedance 2.0 编译预览（Phase 7.5）** — 六段式 prompt / 多模态引用映射（首帧 · 尾帧 · image_ref）/ arkcli 命令 / 成本估算（19 镜可逐镜展开核对）
-
-[![文学剧本](docs/images/gallery-04-script-literary.jpg)](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/script-literary.html)
-
-**05 · 文学剧本** — 好莱坞 Courier 标准格式：标题页（Logline + 导演阐述）+ 场景与旁白
-
-![成片封面](docs/images/gallery-05-covers.jpg)
-
-**06 · 成片封面** — Seedream 生成的竖版 / 横版双封面
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html">
+        <img src="docs/images/gallery-02-storyboard-panels.jpg" alt="分镜中段" width="100%">
+      </a>
+      <br>
+      <b>03 · 分镜中段</b> — <sub>微距 / 人物 / 街景多类型镜头延续</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/compilation-preview.html">
+        <img src="docs/images/gallery-03-compilation-preview.jpg" alt="Seedance 2.0 编译预览" width="100%">
+      </a>
+      <br>
+      <b>04 · Seedance 2.0 编译预览</b> — <sub>六段式 Prompt / 多模态引用 / arkcli 与成本估算</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/script-literary.html">
+        <img src="docs/images/gallery-04-script-literary.jpg" alt="文学剧本" width="100%">
+      </a>
+      <br>
+      <b>05 · 文学剧本</b> — <sub>好莱坞 Courier 标准格式：标题页 + 场景与旁白</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/gallery-05-covers.jpg" alt="成片封面" width="100%">
+      <br>
+      <b>06 · 成片双封面</b> — <sub>Seedream 生成的竖版 / 横版双封面</sub>
+    </td>
+  </tr>
+</table>
 
 </details>
 
