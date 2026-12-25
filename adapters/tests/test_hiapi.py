@@ -261,6 +261,20 @@ class TestHiAPI(unittest.TestCase):
                 self.adapter.submit_shot(replace(self.shot, target_model=model), assets)
         self.http.assert_not_called()
 
+    def test_application_user_agent_on_upload_submit_and_poll(self):
+        path = self.root / "frame.png"
+        path.write_bytes(b"\x89PNG\r\n\x1a\n")
+        self.http.side_effect = [
+            io.BytesIO(json.dumps({"url": MEDIA + "frame.png"}).encode()),
+            response(taskId=TASK), response(taskId=TASK, status="queued"),
+        ]
+        frame = self.adapter.upload_asset(AssetRef("frame", "first_frame", path.name, str(path), True))
+        receipt = self.adapter.submit_shot(self.shot, [frame])
+        self.adapter.poll_task(receipt.task_id)
+        self.assertEqual(self.http.call_count, 3)
+        for request in self.http.call_args_list:
+            self.assertEqual(request.args[0].get_header("User-agent"), "muse-video-skill-adapter/0.1.0")
+
     def test_upload_multipart_and_over_limit_without_codec(self):
         path = self.root / "private-name.png"
         path.write_bytes(b"\x89PNG\r\n\x1a\n" + b"x" * (IMAGE_LIMIT - 8))

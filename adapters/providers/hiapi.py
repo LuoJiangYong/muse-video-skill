@@ -309,6 +309,7 @@ class HiAPIAdapter(BaseVideoAdapter):
         if not self.config.api_key:
             raise AuthError("Missing MUSE_HIAPI_API_KEY or MUSE_API_KEY")
         req = urllib.request.Request(url, data=body, headers=headers)
+        req.add_header("User-Agent", "muse-video-skill-adapter/0.1.0")
         req.add_unredirected_header("Authorization", f"Bearer {self.config.api_key}")
         try:
             with self._http.open(req, timeout=min(60, self.config.timeout_s)) as response:
