@@ -32,6 +32,34 @@ supported_models:
   pixverse-v7/text-to-video: "pixverse-v7/text-to-video"
   pixverse-v7/image-to-video: "pixverse-v7/image-to-video"
   pixverse-v7/reference-to-video: "pixverse-v7/reference-to-video"
+  kling-4.0-flash/image-to-video: "kling-4.0-flash/image-to-video"
+  kling-4.0-flash/reference-to-video: "kling-4.0-flash/reference-to-video"
+  kling-4.0-flash/text-to-video: "kling-4.0-flash/text-to-video"
+  kling-4.0/image-to-video: "kling-4.0/image-to-video"
+  kling-4.0/text-to-video: "kling-4.0/text-to-video"
+  minimax-h3: "minimax-h3"
+  minimax-h3-lite/image-to-video: "minimax-h3-lite/image-to-video"
+  minimax-h3-lite/reference-to-video: "minimax-h3-lite/reference-to-video"
+  minimax-h3-lite/text-to-video: "minimax-h3-lite/text-to-video"
+  minimax-h3-max-turbo/image-to-video: "minimax-h3-max-turbo/image-to-video"
+  minimax-h3-max-turbo/text-to-video: "minimax-h3-max-turbo/text-to-video"
+  minimax-h3-max/image-to-video: "minimax-h3-max/image-to-video"
+  minimax-h3-max/reference-to-video: "minimax-h3-max/reference-to-video"
+  minimax-h3-max/text-to-video: "minimax-h3-max/text-to-video"
+  seedance-2.5-flash/image-to-video: "seedance-2.5-flash/image-to-video"
+  seedance-2.5-flash/reference-to-video: "seedance-2.5-flash/reference-to-video"
+  seedance-2.5-flash/text-to-video: "seedance-2.5-flash/text-to-video"
+  seedance-2.5/image-to-video: "seedance-2.5/image-to-video"
+  seedance-2.5/reference-to-video: "seedance-2.5/reference-to-video"
+  seedance-2.5/text-to-video: "seedance-2.5/text-to-video"
+  veo-3.1-fast/image-to-video: "veo-3.1-fast/image-to-video"
+  veo-3.1-fast/text-to-video: "veo-3.1-fast/text-to-video"
+  veo-3.1-lite/image-to-video: "veo-3.1-lite/image-to-video"
+  veo-3.1-lite/text-to-video: "veo-3.1-lite/text-to-video"
+  veo-3.1/image-to-video: "veo-3.1/image-to-video"
+  veo-3.1/text-to-video: "veo-3.1/text-to-video"
+  wan3.0-video: "wan3.0-video"
+  wan3.0-video-prime: "wan3.0-video-prime"
   seedream-5.5: "seedream-5.5"
   doubao-seedream-5-5-261028: "seedream-5.5"
 allowed_hosts:
@@ -60,7 +88,9 @@ python adapters/runner.py --input project-state.json --provider hiapi --shots S0
 
 ## 模型与素材
 
-按 `--model-override`（或 `MUSE_MODEL_OVERRIDE`）、镜头 `sub_model`、项目 `model_compilation.target_model` 的顺序选择[模型](https://hiapi.ai/docs/models.json)。请显式选择版本，旧编译器 ID 不自动升级。视频模型可写族名，也可写完整 ID。无素材时追加 `/text-to-video`，有首帧时追加 `/image-to-video`，其余参考素材使用 `/reference-to-video`。指定完整 ID 时必须与素材模式匹配。
+按 `--model-override`（或 `MUSE_MODEL_OVERRIDE`）、镜头 `sub_model`、项目 `model_compilation.target_model` 的顺序选择[模型](https://hiapi.ai/docs/models.json)。请显式选择版本，旧编译器 ID 不自动升级。
+
+`wan3.0-video`、`wan3.0-video-prime` 和 `minimax-h3` 直接使用原 ID，不加模式后缀。其余视频模型可写族名或完整 ID。通常无素材时用 `/text-to-video`，有首帧时用 `/image-to-video`，其余参考素材用 `/reference-to-video`。完整 ID 要与素材模式匹配。仅接入生成任务，不接入编辑、续写或动作控制。
 
 | 模型族 | 首尾帧与参考模式 | 音频参数 |
 |---|---|---|
@@ -69,13 +99,24 @@ python adapters/runner.py --input project-state.json --provider hiapi --shots S0
 | `kling-4.5-preview` | 首帧、可选尾帧。仅支持 480p、1080p，无多参考模式 | 无开关 |
 | `happywan`、`happywan-prime` | 首帧、可选尾帧，参考模式最多 50 张图 | `audio` |
 | `pixverse-v7` | 仅首帧，参考模式最多 30 张图 | 无开关 |
+| `veo-3.1`、`veo-3.1-fast`、`veo-3.1-lite` | 文本或单首帧，4、6、8 秒，720p/1080p，标准版和 Fast 另有 4k。16:9 或 9:16，图生可用 auto | `generate_audio` |
+| `wan3.0-video`、`wan3.0-video-prime` | 2–30 秒，480P/720P/1080P。文本、首尾帧或参考图（最多 10 张），音频参考最多 5 条，须配图或视频。仅标准版接受视频参考（最多 5 条） | `audio` |
+| `minimax-h3` | 4–15 秒，仅 2K。文本、首尾帧或参考素材（图 5、视频 3、音频 3）。音频不能单独使用 | 无开关 |
+| `minimax-h3-lite` | 4–15 秒，480P/768P。文本、首尾帧或参考素材（图 9、视频 3、音频 3）。参考模式至少一图或一段视频 | 无开关 |
+| `minimax-h3-max` | 0.92–15 秒，480P/768P/1080P。文本、首帧或尾帧、参考素材（图 9、视频 3、音频 3）。混合帧与参考时用参考模式，传必填的 `prompt_expansion_mode: balanced` | 无开关 |
+| `minimax-h3-max-turbo` | 1–15 秒，480P/768P/1080P。文本或首帧，可附尾帧，无参考模式 | 无开关 |
+| `kling-4.0`、`kling-4.0-flash` | 标准版 3–30 秒，720p/1080p。Flash 3–20 秒，仅 720p。都接受文本或单首帧，仅 Flash 支持参考图（最多 10 张），图片须为 JPEG 或 PNG | 无开关 |
+| `seedance-2.5` | 4–30 秒，文本和首尾帧支持 720p/1080p。图生固定 `adaptive`，可附图和音频。参考模式另有 480p，必须带视频（最多 10 条），可附 30 张图和 10 条音频 | `generate_audio` |
+| `seedance-2.5-flash` | 4–30 秒，480p/720p。文本、首尾帧（固定 `adaptive`）或参考素材（图 10、视频 5、音频 5） | `generate_audio` |
 | `seedream-5.5` | 文生图或最多 10 张参考图，兼容 `doubao-seedream-5-5-261028` | 不适用 |
 
-- 首尾帧与普通参考图分开使用。参考图保留输入顺序，不传权重、独立负面提示词和结构化运镜。音视频参考仅接受已有 HTTPS URL。
+- 请在镜头中写明 `duration` 和 `resolution`。runner 缺省使用 5 秒和 1080p，部分模型不接受。适配器按模型转换分辨率大小写，不自动切换档位。H3 Max 和 Max Turbo 可用小数秒，项目 Schema 的镜头时长下限仍为 1 秒。
+- 除表中注明的情况，首尾帧和普通参考素材分开使用。参考素材按类型保留输入顺序，不传权重和结构化运镜，仅 Veo 传独立 `negative_prompt`。音视频参考仅接受已有 HTTPS URL，不会把参考音频当作替换音轨。请自行核对素材格式、尺寸和时长，适配器不下载远端素材做探测。
 - 优先使用已有的 HTTPS 素材地址，适配器不下载或重压远程文件。执行时本地 JPEG、PNG、WebP 经 [multipart 上传](https://hiapi.ai/en/docs/api-references/assets/uploads)，返回的公开链接有效期为 24 小时。超过 2 MiB 的图片使用环境中已有的 Pillow 在内存中压成 JPEG，可能缩小尺寸并丢失透明度。缺少编码器或压缩后仍超限时停止，请预先缩小图片。原文件保持不变。
 - 视频镜头的 `execution.output_filename` 必须以 `.mp4` 结尾，Seedream 必须以 `.png` 结尾，例如 `shot_p1.png`。预览和提交都会检查扩展名，不匹配时不提交任务。runner 沿用视频下载器，图片的 `mp4_ftyp_ok` 为假属预期。
 - [Seedream 5.5](https://hiapi.ai/models/seedream-5.5/llms.txt) 的 `resolution` 可填 `1K`、`1.5K` 或 `2K`。省略时不传 `size`，默认按 2K 计费，每张参考图另行计费。
 - 使用[标准版 Seedance 2.6](https://hiapi.ai/models/seedance-2.6-reference-to-video/llms.txt)、[HappyWan](https://hiapi.ai/models/happywan-reference-to-video/llms.txt) 或 [HappyWan Prime](https://hiapi.ai/models/happywan-prime-reference-to-video/llms.txt) 的参考模式时，参考视频总时长也计入费用。
+- [标准版 Seedance 2.5](https://hiapi.ai/models/seedance-2.5-reference-to-video/llms.txt)、[Wan 3.0 标准版](https://hiapi.ai/models/wan3.0-video/llms.txt)、[H3](https://hiapi.ai/models/minimax-h3/llms.txt) 和 [H3 Lite](https://hiapi.ai/models/minimax-h3-lite-reference-to-video/llms.txt) 同样计入参考视频秒数。Wan 3.0 参考视频合计最多 15 秒，连同输出最多 30 秒。[Seedance 2.5 Flash](https://hiapi.ai/models/seedance-2.5-flash-reference-to-video/llms.txt) 参考模式按是否带视频分档。[Veo](https://hiapi.ai/models/veo-3.1-lite-image-to-video/llms.txt) 请按音频开关、分辨率和时长核价。
 - **已知限制**：据项目作者反馈，HappyWan 和 HappyWan Prime 即使传 `audio: false`，成片仍可能有声音。我们未独立复现。需要静音时请检查音轨并在后期移除。Kling 和 PixVerse 的上述接口也无法保证静音。
 
 ## 轮询与恢复

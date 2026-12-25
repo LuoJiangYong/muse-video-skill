@@ -36,6 +36,61 @@ def asset(role, name="a.png"):
     return AssetRef(name, role, "", "", False, remote_url="https://example.org/" + name)
 
 
+def video_cases():
+    """Independent wire examples for 28 IDs, including three modes on each bare ID."""
+    first, last = asset("first_frame"), asset("last_frame", "b.png")
+    image, video, audio = asset("reference_image"), asset("video_ref", "v.mp4"), asset("audio_ref", "a.wav")
+    frames = {"first_frame_url": first.remote_url, "last_frame_url": last.remote_url}
+    h3_frames = {"first_frame_image": first.remote_url, "last_frame_image": last.remote_url}
+    refs = {"reference_image_urls": [image.remote_url], "reference_audio_urls": [audio.remote_url]}
+    all_refs = {**refs, "reference_video_urls": [video.remote_url]}
+
+    for family in ("veo-3.1", "veo-3.1-fast", "veo-3.1-lite"):
+        base = dict(duration=6, resolution="720p", generate_audio=True, negative_prompt="blur")
+        yield family + "/text-to-video", [], dict(base, aspect_ratio="16:9")
+        yield family + "/image-to-video", [first], dict(base, aspect_ratio="auto", image_url=first.remote_url)
+
+    for model in ("wan3.0-video", "wan3.0-video-prime"):
+        base = dict(duration=2, resolution="480P", audio=True, aspect_ratio="9:16")
+        yield model, [], base
+        yield model, [first, last], dict(base, **frames)
+        if model == "wan3.0-video":
+            yield model, [image, audio, video], dict(base, **all_refs)
+        else:
+            yield model, [image, audio], dict(base, **refs)
+
+    base = dict(duration=4, resolution="2K")
+    yield "minimax-h3", [], dict(base, aspect_ratio="16:9")
+    yield "minimax-h3", [first, last], dict(base, **h3_frames)
+    yield "minimax-h3", [image, audio, video], dict(base, aspect_ratio="adaptive", image_urls=[image.remote_url],
+                                                 audio_urls=[audio.remote_url], video_urls=[video.remote_url])
+    for family, seconds in (("minimax-h3-lite", 4), ("minimax-h3-max", 1.25), ("minimax-h3-max-turbo", 1.5)):
+        base = dict(duration=seconds, resolution="768P")
+        yield family + "/text-to-video", [], dict(base, aspect_ratio="1:1")
+        if family.endswith("-turbo"):
+            yield family + "/image-to-video", [first, last], dict(base, image_url=first.remote_url,
+                                                                   end_image_url=last.remote_url)
+        else:
+            yield family + "/image-to-video", [first, last], dict(base, **h3_frames)
+            extra = {"prompt_expansion_mode": "balanced"} if family.endswith("-max") else {}
+            yield family + "/reference-to-video", [image, audio, video], dict(base, aspect_ratio="4:3",
+                                                                             **all_refs, **extra)
+
+    for family in ("kling-4.0", "kling-4.0-flash"):
+        base = dict(duration=3, resolution="720p")
+        yield family + "/text-to-video", [], dict(base, aspect_ratio="21:9")
+        shape = {} if family.endswith("-flash") else {"aspect_ratio": "1:1"}
+        yield family + "/image-to-video", [first], dict(base, image_urls=[first.remote_url], **shape)
+    yield "kling-4.0-flash/reference-to-video", [image], dict(base, aspect_ratio="auto", image_urls=[image.remote_url])
+
+    for family in ("seedance-2.5", "seedance-2.5-flash"):
+        base = dict(duration=4, resolution="720p", generate_audio=True)
+        yield family + "/text-to-video", [], dict(base, aspect_ratio="16:9")
+        yield family + "/image-to-video", [first, last], dict(base, aspect_ratio="adaptive", **frames)
+        yield family + "/reference-to-video", [image, audio, video], dict(base, resolution="480p",
+                                                                        aspect_ratio="9:16", **all_refs)
+
+
 class TestHiAPI(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -56,6 +111,97 @@ class TestHiAPI(unittest.TestCase):
     def payload(self, model, *assets, **changes):
         shot = replace(self.shot, target_model=model, **changes)
         return self.adapter._payload(shot, list(assets))
+
+    def test_video_request_matrix(self):
+        ids = set()
+        for model, assets, fields in video_cases():
+            with self.subTest(model=model, roles=[a.role for a in assets]):
+                ids.add(model)
+                shot = replace(self.shot, target_model=model, duration=fields["duration"],
+                               resolution=fields["resolution"].lower(), aspect_ratio=fields.get("aspect_ratio", "16:9"),
+                               negative_prompt="blur", generate_audio=True)
+                expected = {"model": model, "input": {"prompt": shot.compiled_prompt, **fields}}
+                self.assertEqual(self.adapter.build_request_preview(shot, assets)["payload"], expected)
+                self.http.return_value = response(taskId=TASK)
+                receipt = self.adapter.submit_shot(shot, assets)
+                self.assertEqual(receipt.remote_model, model)
+                self.assertEqual(json.loads(self.http.call_args.args[0].data), expected)
+                self.assertEqual(self.payload(model.split("/")[0], *assets, duration=shot.duration,
+                                              resolution=shot.resolution, aspect_ratio=shot.aspect_ratio,
+                                              negative_prompt="blur", generate_audio=True), expected)
+        self.assertEqual(len(ids), 28)
+        self.assertTrue(ids <= self.adapter.supported_models.keys())
+
+    def test_each_video_id_rejects_invalid_parameters_and_image_output(self):
+        for model, assets, fields in video_cases():
+            shot = replace(self.shot, target_model=model, duration=fields["duration"], resolution=fields["resolution"],
+                           aspect_ratio=fields.get("aspect_ratio", "16:9"))
+            invalid = [dict(duration=31), dict(resolution="8K"),
+                       dict(output_path=shot.output_path.with_suffix(".png"), output_filename="shot_p1.png")]
+            fixed_ratio = model.startswith("seedance-") and model.endswith("/image-to-video")
+            if "aspect_ratio" in fields and not fixed_ratio:
+                invalid.append(dict(aspect_ratio="2.39:1"))
+            for change in invalid:
+                with self.subTest(model=model, change=change):
+                    bad = replace(shot, **change)
+                    self.assertIn("error", self.adapter.build_request_preview(bad, assets))
+                    with self.assertRaises(InvalidParamError):
+                        self.adapter.submit_shot(bad, assets)
+        self.http.assert_not_called()
+
+    def test_video_results_use_the_shared_task_endpoint(self):
+        for model in sorted({model for model, _, _ in video_cases()}):
+            with self.subTest(model=model):
+                self.http.return_value = response(taskId=TASK, status="success", model=model, output=[
+                    {"type": "first_frame", "url": MEDIA + "still.png"},
+                    {"type": "video", "url": MEDIA + "clip.mp4"},
+                ])
+                status = self.adapter.poll_task(TASK)
+                req = self.http.call_args.args[0]
+                self.assertEqual((req.get_method(), req.full_url), ("GET", "https://api.hiapi.sh/v1/tasks/" + TASK))
+                self.assertEqual((status.status, status.video_url), ("succeeded", MEDIA + "clip.mp4"))
+
+    def test_video_mode_constraints(self):
+        first, last = asset("first_frame"), asset("last_frame", "b.png")
+        image, audio, video = asset("reference_image"), asset("audio_ref", "a.wav"), asset("video_ref", "v.mp4")
+        for model, assets, changes in [
+            ("veo-3.1", [], {"duration": 5}), ("veo-3.1-fast", [first, last], {}),
+            ("veo-3.1-lite", [], {"resolution": "4K"}), ("veo-3.1", [], {"aspect_ratio": "auto"}),
+            ("veo-3.1/image-to-video", [], {}), ("veo-3.1", [image], {}),
+            ("wan3.0-video-prime", [video], {}), ("wan3.0-video", [first, image], {}),
+            ("wan3.0-video", [video], {"duration": 30}), ("wan3.0-video", [audio], {}),
+            ("wan3.0-video/text-to-video", [], {}), ("wan3.0-video-prime", [last], {}),
+            ("minimax-h3", [image] * 6, {"resolution": "2K"}),
+            ("minimax-h3", [audio], {"resolution": "2K"}), ("minimax-h3-lite", [audio], {"resolution": "768P"}),
+            ("minimax-h3-max", [image], {"compiled_prompt": "x" * 4001}),
+            ("minimax-h3-max", [], {"duration": 0.91}), ("minimax-h3-max-turbo", [image], {}),
+            ("kling-4.0", [image], {}), ("kling-4.0-flash", [image] * 11, {}),
+            ("kling-4.0-flash", [], {"compiled_prompt": ""}), ("kling-4.0", [], {"compiled_prompt": "x" * 2501}),
+            ("seedance-2.5", [image], {}), ("seedance-2.5", [], {"resolution": "480p"}),
+            ("seedance-2.5-flash", [image] * 11, {}), ("seedance-2.5-flash", [first], {"duration": -1}),
+            ("seedance-2.5/extend-video", [video], {}), ("kling-4.0/motion-control", [video], {}),
+            ("minimax-h3/edit-video", [video], {"resolution": "2K"}),
+        ]:
+            args = {"duration": 4, "resolution": "720p", **changes}
+            if model.startswith("minimax-h3-max"):
+                args["resolution"] = "768P"
+            with self.subTest(model=model, fields=list(changes)), self.assertRaises(InvalidParamError):
+                self.adapter.submit_shot(replace(self.shot, target_model=model, **args), assets)
+        self.http.assert_not_called()
+
+    def test_mode_specific_fields(self):
+        first, last = asset("first_frame"), asset("last_frame", "b.png")
+        image, video = asset("reference_image"), asset("video_ref", "v.mp4")
+        optional = self.payload("kling-4.0-flash", first, compiled_prompt="", resolution="720p")["input"]
+        self.assertNotIn("prompt", optional)
+        self.assertNotIn("aspect_ratio", optional)
+        self.assertEqual(self.payload("minimax-h3-max", last, duration=0.92)["input"]["last_frame_image"], last.remote_url)
+        mixed = self.payload("minimax-h3-max", first, image)["input"]
+        self.assertEqual(mixed["image_url"], first.remote_url)
+        self.assertEqual(mixed["prompt_expansion_mode"], "balanced")
+        self.assertEqual(self.payload("seedance-2.5", first, image)["input"]["reference_image_urls"], [image.remote_url])
+        self.assertEqual(self.payload("seedance-2.5", video, duration=-1)["input"]["duration"], -1)
+        self.assertFalse(self.payload("veo-3.1", duration=8, resolution="4K")["input"]["generate_audio"])
 
     def test_dry_run_and_configuration(self):
         self.assertEqual(self.adapter.validate_config(), [])
