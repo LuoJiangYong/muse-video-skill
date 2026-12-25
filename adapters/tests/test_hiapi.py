@@ -215,6 +215,43 @@ class TestHiAPI(unittest.TestCase):
             self.assertFalse(ctx.exception.retryable)
             sleep.assert_not_called()
 
+    def test_model_switch_rejects_stale_output_filename_in_preview_and_submit(self):
+        for override, previous, suffix, expected in [
+            ("happywan", "seedream-5.5", ".png", ".mp4"),
+            ("seedream-5.5", "happywan", ".mp4", ".png"),
+            ("pixverse-v7/text-to-video", "happywan", ".mov", ".mp4"),
+        ]:
+            with self.subTest(override=override):
+                self.adapter.config.model_override = override
+                dest = self.shot.output_path.with_suffix(suffix)
+                shot = replace(self.shot, target_model=previous, output_path=dest, output_filename=dest.name)
+                preview = self.adapter.build_request_preview(shot, [])
+                self.assertIn(expected, preview["error"])
+                self.assertEqual(preview["payload"], {})
+                with self.assertRaises(InvalidParamError) as error:
+                    self.adapter.submit_shot(shot, [])
+                self.assertEqual(str(error.exception), preview["error"])
+        self.http.assert_not_called()
+
+    def test_video_override_preserves_existing_png(self):
+        state = {"model_compilation": {"target_model": "seedream-5.5", "shots": [
+            {"shot_id": "S01", "compiled_prompt": "A turning wheel.",
+             "execution": {"output_filename": "shot_p1.png"}},
+        ]}}
+        items, out = load_normalized_shots(state, self.root / "state.json", self.root)
+        dest = items[0][0].output_path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        original = b"\x89PNG\r\n\x1a\noriginal"
+        dest.write_bytes(original)
+        self.adapter.config.model_override = "happywan"
+        download = Mock()
+        report = run_shots(self.adapter, items, out, execute=True, resume=False, downloader=download)
+        self.assertEqual(report["failed"], 1)
+        self.assertEqual(report["shots"][0]["error_code"], "INVALID_PARAM")
+        self.http.assert_not_called()
+        download.assert_not_called()
+        self.assertEqual(dest.read_bytes(), original)
+
     def test_seedream_png_and_resume(self):
         shot = replace(self.shot, sub_model="doubao-seedream-5-5-261028", resolution="2K")
         with self.assertRaises(InvalidParamError):

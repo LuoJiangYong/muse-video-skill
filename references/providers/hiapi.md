@@ -73,11 +73,15 @@ python adapters/runner.py --input project-state.json --provider hiapi --shots S0
 
 - 首尾帧与普通参考图分开使用。参考图保留输入顺序，不传权重、独立负面提示词和结构化运镜。音视频参考仅接受已有 HTTPS URL。
 - 优先使用已有的 HTTPS 素材地址，适配器不下载或重压远程文件。执行时本地 JPEG、PNG、WebP 经 [multipart 上传](https://hiapi.ai/en/docs/api-references/assets/uploads)，返回的公开链接有效期为 24 小时。超过 2 MiB 的图片使用环境中已有的 Pillow 在内存中压成 JPEG，可能缩小尺寸并丢失透明度。缺少编码器或压缩后仍超限时停止，请预先缩小图片。原文件保持不变。
-- Seedream 请设置镜头 `execution.output_filename` 为 `shot_p1.png` 等 PNG 文件名，`resolution` 可填 `1K`、`1.5K`、`2K` 或省略。runner 沿用视频下载器，图片的 `mp4_ftyp_ok` 为假属预期。
-- **已知限制**：HappyWan 和 HappyWan-Prime 即使传 `audio: false`，成片仍可能有声音。需要静音时请检查音轨并在后期移除。Kling 和 PixVerse 的上述接口也无法保证静音。
+- 视频镜头的 `execution.output_filename` 必须以 `.mp4` 结尾，Seedream 必须以 `.png` 结尾，例如 `shot_p1.png`。预览和提交都会检查扩展名，不匹配时不提交任务。runner 沿用视频下载器，图片的 `mp4_ftyp_ok` 为假属预期。
+- [Seedream 5.5](https://hiapi.ai/models/seedream-5.5/llms.txt) 的 `resolution` 可填 `1K`、`1.5K` 或 `2K`。省略时不传 `size`，默认按 2K 计费，每张参考图另行计费。
+- 使用[标准版 Seedance 2.6](https://hiapi.ai/models/seedance-2.6-reference-to-video/llms.txt)、[HappyWan](https://hiapi.ai/models/happywan-reference-to-video/llms.txt) 或 [HappyWan Prime](https://hiapi.ai/models/happywan-prime-reference-to-video/llms.txt) 的参考模式时，参考视频总时长也计入费用。
+- **已知限制**：据项目作者反馈，HappyWan 和 HappyWan Prime 即使传 `audio: false`，成片仍可能有声音。我们未独立复现。需要静音时请检查音轨并在后期移除。Kling 和 PixVerse 的上述接口也无法保证静音。
 
 ## 轮询与恢复
 
-[提交任务](https://hiapi.ai/en/docs/api-references/media-generation/create-task)时，同一进程内同一镜头的自动重试复用 `Idempotency-Key`。拿到 `data.taskId` 后只[查询状态](https://hiapi.ai/en/docs/api-references/media-generation/get-task)。runner 首次立即查询，之后按 8–20 秒指数退避。仅查询阶段对瞬时 403 和 429 等错误做有限重试，默认每次最多重试两次，可用 `--max-retries` 调整。提交时 401、403 直接失败。
+[提交任务](https://hiapi.ai/en/docs/api-references/media-generation/create-task)遇到 429 时由 runner 有限重试，401、403 直接失败。同一进程内同一次提交的自动重试复用 `Idempotency-Key`。拿到 `data.taskId` 后立即[查询状态](https://hiapi.ai/en/docs/api-references/media-generation/get-task)，后续轮询间隔默认从 8 秒开始指数增长，最多 20 秒。轮询遇到瞬时 403、429 等错误会有限重试，默认每次最多重试两次，可用 `--max-retries` 调整。
 
-`--resume` 仅续查账本中状态为 `queued` 或 `running` 的任务。轮询超时或重试耗尽时 runner 会记为 `failed`，请先凭任务 ID 核对平台状态再决定是否重跑。新进程会生成新的幂等键，重跑可能重复计费。按[异步接口说明](https://hiapi.ai/en/docs/api-references/media-generation/create-task)，平台终态为 `fail` 时退回预留款项，本地超时不代表平台失败。实际费用和退款以账单为准。
+**重复计费风险**：本地超时、连续查询失败或下载失败后，即使用 `--resume` 也可能再次提交并重复计费。重跑前先凭 `taskId`（账本中的 `task_id`）查询远端状态。长视频建议按时长调大 `--timeout`。按[异步接口总览](https://hiapi.ai/en/docs/api-guides/media-generation)，远端终态为 `fail` 时退回预留款项，本地超时无法确认远端失败。
+
+runner 仅续查账本中状态为 `queued` 或 `running` 的任务。续查按镜头 ID 匹配，跳过提交前校验，也不核对模型和输出路径。请为图片和视频使用不同的镜头 ID 和输出目录，避免旧任务覆盖当前文件。

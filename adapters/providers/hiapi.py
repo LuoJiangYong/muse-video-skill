@@ -115,6 +115,12 @@ class HiAPIAdapter(BaseVideoAdapter):
     def _payload(self, shot: NormalizedShot, assets: list[AssetRef], preview=False) -> dict:
         model = self.map_model(shot.target_model, shot.sub_model)
         family, separator, mode = model.partition("/")
+        if model != "seedream-5.5" and family not in VIDEO:
+            raise InvalidParamError("Unsupported HiAPI model. Select a documented --model-override.")
+        suffix = ".png" if model == "seedream-5.5" else ".mp4"
+        if shot.output_path.suffix.lower() != suffix:
+            raise InvalidParamError(f"Set execution.output_filename to a {suffix} file for {family}")
+
         refs = {"image": [], "audio": [], "video": []}
         frames = {}
         for asset in assets:
@@ -135,8 +141,6 @@ class HiAPIAdapter(BaseVideoAdapter):
         if model == "seedream-5.5":
             if frames or refs["audio"] or refs["video"] or len(assets) > 10:
                 raise InvalidParamError("Seedream accepts up to ten image references only")
-            if not preview and shot.output_path.suffix.lower() != ".png":
-                raise InvalidParamError("Set execution.output_filename to a .png file for Seedream")
             params["output_format"] = "png"
             if shot.resolution.upper() in ("1K", "1.5K", "2K"):
                 params["size"] = shot.resolution.upper()
@@ -146,8 +150,6 @@ class HiAPIAdapter(BaseVideoAdapter):
                 params["image_urls"] = refs["image"]
             return {"model": model, "input": params}
 
-        if family not in VIDEO:
-            raise InvalidParamError("Unsupported HiAPI model. Select a documented --model-override.")
         max_duration, resolutions, max_images = VIDEO[family]
         if not float(shot.duration).is_integer() or not 4 <= shot.duration <= max_duration:
             raise InvalidParamError(f"Expected 4–{max_duration} whole seconds")
@@ -200,10 +202,7 @@ class HiAPIAdapter(BaseVideoAdapter):
                    "headers": {"Authorization": "Bearer $MUSE_HIAPI_API_KEY",
                                "Idempotency-Key": "<per-submission>", "Content-Type": "application/json"}}
         try:
-            payload = self._payload(shot, assets, preview=True)
-            if payload["model"] == "seedream-5.5" and shot.output_path.suffix.lower() != ".png":
-                preview["error"] = "Set execution.output_filename to a .png file for Seedream"
-            return {**preview, "payload": payload}
+            return {**preview, "payload": self._payload(shot, assets, preview=True)}
         except InvalidParamError as exc:
             return {**preview, "payload": {}, "error": str(exc)}
 
