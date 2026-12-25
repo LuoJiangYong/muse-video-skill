@@ -235,9 +235,9 @@ class HiAPIAdapter(BaseVideoAdapter):
             if family in ("wan3.0-video", "wan3.0-video-prime", "minimax-h3", "minimax-h3-lite"):
                 if not refs["image"] and not refs["video"]:
                     raise InvalidParamError("Pair reference audio with an image or video")
-            # Each Wan reference video must be at least one second. The service measures the actual duration.
-            if family == "wan3.0-video" and shot.duration + len(refs["video"]) > 30:
-                raise InvalidParamError("Output and reference videos must fit within 30 seconds")
+            # Wan enforces a 2 s minimum per clip. URLs alone give only a lower bound.
+            if family == "wan3.0-video" and shot.duration + 2 * len(refs["video"]) > 30:
+                raise InvalidParamError("Output plus at least 2 seconds per reference video exceeds 30 seconds")
             prefix = "" if family in ("minimax-h3", "pixverse-v7", "kling-4.0-flash") else "reference_"
             for kind, limit in zip(("image", "video", "audio"), spec.refs):
                 if len(refs[kind]) > limit:

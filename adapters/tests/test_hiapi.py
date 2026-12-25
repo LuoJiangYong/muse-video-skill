@@ -145,6 +145,18 @@ class TestHiAPI(unittest.TestCase):
                     self.assertNotIn("negative_prompt", sent["input"])
                     self.assertEqual(sent["input"]["prompt"], shot.compiled_prompt)
 
+    def test_wan_reference_duration_lower_bound(self):
+        video = asset("video_ref", "v.mp4")
+        for count in (1, 2, 5):
+            with self.subTest(references=count):
+                longest = 30 - 2 * count
+                shot = replace(self.shot, target_model="wan3.0-video", duration=longest)
+                preview = self.adapter.build_request_preview(shot, [video] * count)
+                self.assertEqual(preview["payload"]["input"]["duration"], longest)
+                with self.assertRaises(InvalidParamError):
+                    self.adapter.submit_shot(replace(shot, duration=longest + 1), [video] * count)
+        self.http.assert_not_called()
+
     def test_each_video_id_rejects_invalid_parameters_and_image_output(self):
         for model, assets, fields in video_cases():
             shot = replace(self.shot, target_model=model, duration=fields["duration"], resolution=fields["resolution"],

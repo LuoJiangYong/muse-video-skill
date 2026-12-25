@@ -118,7 +118,8 @@ python adapters/runner.py --input project-state.json --provider hiapi --shots S0
 - 视频镜头的 `execution.output_filename` 必须以 `.mp4` 结尾，Seedream 必须以 `.png` 结尾，例如 `shot_p1.png`。预览和提交都会检查扩展名，不匹配时不提交任务。runner 沿用视频下载器，图片的 `mp4_ftyp_ok` 为假属预期。
 - [Seedream 5.5](https://hiapi.ai/models/seedream-5.5/llms.txt) 的 `resolution` 可填 `1K`、`1.5K` 或 `2K`。省略时不传 `size`，默认按 2K 计费，每张参考图另行计费。
 - 使用[标准版 Seedance 2.6](https://hiapi.ai/models/seedance-2.6-reference-to-video/llms.txt)、[HappyWan](https://hiapi.ai/models/happywan-reference-to-video/llms.txt) 或 [HappyWan Prime](https://hiapi.ai/models/happywan-prime-reference-to-video/llms.txt) 的参考模式时，参考视频总时长也计入费用。
-- [标准版 Seedance 2.5](https://hiapi.ai/models/seedance-2.5-reference-to-video/llms.txt)、[Wan 3.0 标准版](https://hiapi.ai/models/wan3.0-video/llms.txt)、[H3](https://hiapi.ai/models/minimax-h3/llms.txt) 和 [H3 Lite](https://hiapi.ai/models/minimax-h3-lite-reference-to-video/llms.txt) 同样计入参考视频秒数。Wan 3.0 参考视频合计最多 15 秒，连同输出最多 30 秒。[Seedance 2.5 Flash](https://hiapi.ai/models/seedance-2.5-flash-reference-to-video/llms.txt) 参考模式按是否带视频分档。[Veo](https://hiapi.ai/models/veo-3.1-lite-image-to-video/llms.txt) 请按音频开关、分辨率和时长核价。
+- [标准版 Seedance 2.5](https://hiapi.ai/models/seedance-2.5-reference-to-video/llms.txt)、[Wan 3.0 标准版](https://hiapi.ai/models/wan3.0-video/llms.txt)、[H3](https://hiapi.ai/models/minimax-h3/llms.txt) 和 [H3 Lite](https://hiapi.ai/models/minimax-h3-lite-reference-to-video/llms.txt) 同样计入参考视频秒数。[Seedance 2.5 Flash](https://hiapi.ai/models/seedance-2.5-flash-reference-to-video/llms.txt) 参考模式按是否带视频分档。[Veo](https://hiapi.ai/models/veo-3.1-lite-image-to-video/llms.txt) 请按音频开关、分辨率和时长核价。
+- Wan 3.0 标准版的公开文档写明每段参考视频为 1–15 秒，实测接口拒绝了 1.2 秒的素材，返回的范围是 2–30 秒。建议每段用 **2–15 秒**，参考视频合计不超过 15 秒，连同输出不超过 30 秒。适配器只按每段至少 2 秒排除必然超限的组合，不读取远程视频时长。请在提交前核对实际时长。
 - **已知限制**：据项目作者反馈，HappyWan 和 HappyWan Prime 即使传 `audio: false`，成片仍可能有声音。我们未独立复现。需要静音时请检查音轨并在后期移除。Kling 和 PixVerse 的上述接口也无法保证静音。
 
 ## 轮询与恢复
