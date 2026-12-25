@@ -275,8 +275,6 @@ class HiAPIAdapter(BaseVideoAdapter):
             params["prompt"] = prompt
         if spec.audio:
             params[spec.audio] = shot.generate_audio
-        if family.startswith("veo-") and shot.negative_prompt:
-            params["negative_prompt"] = shot.negative_prompt
 
         ratios = spec.ratios
         if expected == "image-to-video":

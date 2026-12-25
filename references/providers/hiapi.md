@@ -112,7 +112,8 @@ python adapters/runner.py --input project-state.json --provider hiapi --shots S0
 | `seedream-5.5` | 文生图或最多 10 张参考图，兼容 `doubao-seedream-5-5-261028` | 不适用 |
 
 - 请在镜头中写明 `duration` 和 `resolution`。runner 缺省使用 5 秒和 1080p，部分模型不接受。适配器按模型转换分辨率大小写，不自动切换档位。H3 Max 和 Max Turbo 可用小数秒，项目 Schema 的镜头时长下限仍为 1 秒。
-- 除表中注明的情况，首尾帧和普通参考素材分开使用。参考素材按类型保留输入顺序，不传权重和结构化运镜，仅 Veo 传独立 `negative_prompt`。音视频参考仅接受已有 HTTPS URL，不会把参考音频当作替换音轨。请自行核对素材格式、尺寸和时长，适配器不下载远端素材做探测。
+- 除表中注明的情况，首尾帧和普通参考素材分开使用。参考素材按类型保留输入顺序，不传权重和结构化运镜。音视频参考仅接受已有 HTTPS URL，不会把参考音频当作替换音轨。请自行核对素材格式、尺寸和时长，适配器不下载远端素材做探测。
+- 适配器不单独传 `negative_prompt`，也不把它拼入正向提示词。[Veo 3.1 Lite 文生视频文档](https://hiapi.ai/models/veo-3.1-lite-text-to-video/llms.txt)列出了该字段，但实测请求被拒绝。为兼容起见，标准版、Fast 和图生模式也省略该字段。只有 Lite 文生视频实测确认了拒绝行为。
 - 优先使用已有的 HTTPS 素材地址，适配器不下载或重压远程文件。执行时本地 JPEG、PNG、WebP 经 [multipart 上传](https://hiapi.ai/en/docs/api-references/assets/uploads)，返回的公开链接有效期为 24 小时。超过 2 MiB 的图片使用环境中已有的 Pillow 在内存中压成 JPEG，可能缩小尺寸并丢失透明度。缺少编码器或压缩后仍超限时停止，请预先缩小图片。原文件保持不变。
 - 视频镜头的 `execution.output_filename` 必须以 `.mp4` 结尾，Seedream 必须以 `.png` 结尾，例如 `shot_p1.png`。预览和提交都会检查扩展名，不匹配时不提交任务。runner 沿用视频下载器，图片的 `mp4_ftyp_ok` 为假属预期。
 - [Seedream 5.5](https://hiapi.ai/models/seedream-5.5/llms.txt) 的 `resolution` 可填 `1K`、`1.5K` 或 `2K`。省略时不传 `size`，默认按 2K 计费，每张参考图另行计费。

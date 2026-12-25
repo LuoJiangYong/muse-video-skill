@@ -46,7 +46,7 @@ def video_cases():
     all_refs = {**refs, "reference_video_urls": [video.remote_url]}
 
     for family in ("veo-3.1", "veo-3.1-fast", "veo-3.1-lite"):
-        base = dict(duration=6, resolution="720p", generate_audio=True, negative_prompt="blur")
+        base = dict(duration=6, resolution="720p", generate_audio=True)
         yield family + "/text-to-video", [], dict(base, aspect_ratio="16:9")
         yield family + "/image-to-video", [first], dict(base, aspect_ratio="auto", image_url=first.remote_url)
 
@@ -131,6 +131,19 @@ class TestHiAPI(unittest.TestCase):
                                               negative_prompt="blur", generate_audio=True), expected)
         self.assertEqual(len(ids), 28)
         self.assertTrue(ids <= self.adapter.supported_models.keys())
+
+    def test_veo_omits_negative_prompt_without_changing_the_prompt(self):
+        for family in ("veo-3.1", "veo-3.1-fast", "veo-3.1-lite"):
+            for assets in ([], [asset("first_frame")]):
+                with self.subTest(family=family, frames=len(assets)):
+                    shot = replace(self.shot, target_model=family, duration=4, negative_prompt="blur")
+                    preview = self.adapter.build_request_preview(shot, assets)
+                    self.http.return_value = response(taskId=TASK)
+                    self.adapter.submit_shot(shot, assets)
+                    sent = json.loads(self.http.call_args.args[0].data)
+                    self.assertEqual(sent, preview["payload"])
+                    self.assertNotIn("negative_prompt", sent["input"])
+                    self.assertEqual(sent["input"]["prompt"], shot.compiled_prompt)
 
     def test_each_video_id_rejects_invalid_parameters_and_image_output(self):
         for model, assets, fields in video_cases():
