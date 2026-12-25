@@ -64,6 +64,7 @@ supported_models:
   doubao-seedream-5-5-261028: "seedream-5.5"
 allowed_hosts:
   - "api.hiapi.sh"
+  - "uploads.hiapi.sh"
   - "temp.hiapi.sh"
   - "temp.hiapi.ai"
   - "cdn.hiapi.ai"

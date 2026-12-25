@@ -292,6 +292,21 @@ class TestHiAPI(unittest.TestCase):
             self.adapter.upload_asset(local)
         self.http.assert_called_once()
 
+    def test_upload_accepts_current_temporary_host_but_not_lookalikes(self):
+        path = self.root / "frame.png"
+        path.write_bytes(b"\x89PNG\r\n\x1a\n")
+        frame = AssetRef("frame", "first_frame", path.name, str(path), True)
+        url = "https://uploads.hiapi.sh/ref.png"
+        self.http.side_effect = [
+            io.BytesIO(json.dumps({"url": url}).encode()),
+            io.BytesIO(b'{"url":"https://uploads.hiapi.sh.invalid/ref.png"}'),
+        ]
+        self.assertEqual(self.adapter.upload_asset(frame).remote_url, url)
+        with self.assertRaises(HostNotAllowedError):
+            self.adapter.upload_asset(frame)
+        for request in self.http.call_args_list:
+            self.assertEqual(request.args[0].full_url, "https://api.hiapi.sh/v1/uploads")
+
     def test_large_image_compression(self):
         path = self.root / "large.png"
         path.write_bytes(b"x" * (IMAGE_LIMIT + 1))

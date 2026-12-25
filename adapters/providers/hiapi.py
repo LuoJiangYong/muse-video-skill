@@ -142,7 +142,7 @@ class HiAPIAdapter(BaseVideoAdapter):
     env_api_key = "MUSE_HIAPI_API_KEY"
     env_base_url = "MUSE_HIAPI_BASE_URL"
     default_base_url = "https://api.hiapi.sh/v1"
-    allowed_hosts = ("api.hiapi.sh", "temp.hiapi.sh", "temp.hiapi.ai", "cdn.hiapi.ai")
+    allowed_hosts = ("api.hiapi.sh", "uploads.hiapi.sh", "temp.hiapi.sh", "temp.hiapi.ai", "cdn.hiapi.ai")
     supported_models = {
         f"{family}/{mode}": f"{family}/{mode}"
         for family, spec in VIDEO.items() if family not in _BARE_IDS
