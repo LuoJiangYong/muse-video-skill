@@ -37,7 +37,7 @@ from adapters.base import (  # noqa: E402
     list_registered_adapters,
 )
 from adapters.providers.custom_openai import CustomOpenAIVideoAdapter  # noqa: E402
-from adapters.runner import load_normalized_shots, run_shots  # noqa: E402
+from adapters.runner import download_video, load_normalized_shots, run_shots  # noqa: E402
 
 
 FORBIDDEN_CALLS = {"eval", "exec", "compile", "__import__"}
@@ -278,6 +278,170 @@ class TestRunnerDryRunAndIdempotentResume(unittest.TestCase):
                 mock_poll.assert_called_once_with("existing-task-999")
                 self.assertEqual(exec_rep["succeeded"], 1)
                 self.assertTrue((out_root / "s1" / "shot_p1.mp4").exists())
+
+    def test_resume_after_timeout_and_download_failure_never_resubmits(self):
+        """Regression test for Issue #3 (1): local timeout / download failure must not trigger second POST."""
+        import io
+
+        def _make_adapter():
+            return CustomOpenAIVideoAdapter(
+                AdapterConfig("custom-openai", base_url="https://example.invalid/v1", timeout_s=600, max_retries=0)
+            )
+
+        state = {
+            "model_compilation": {
+                "target_model": "demo",
+                "shots": [{"shot_id": "S01", "compiled_prompt": "A turning wheel."}],
+            }
+        }
+        mp4_bytes = b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 2048
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            items, out = load_normalized_shots(state, tmp / "state.json", tmp)
+            manifest = out / "render-manifest.json"
+
+            # 1) Poll timeout on task A, followed by --resume completing task A with 1-byte broken download,
+            #    followed by --resume downloading task A cleanly -> MUST have only 1 POST across all 3 runs!
+            side_effects = [
+                io.BytesIO(json.dumps({"id": "A"}).encode()),
+                io.BytesIO(json.dumps({"status": "running"}).encode()),
+                # Run 2 (--resume): poll A -> succeeded, download returns 1 byte (fails locally)
+                io.BytesIO(json.dumps({"status": "succeeded", "video_url": "https://example.invalid/a.mp4"}).encode()),
+                io.BytesIO(b"x"),
+                # Run 3 (--resume): poll A -> succeeded, download returns valid MP4
+                io.BytesIO(json.dumps({"status": "succeeded", "video_url": "https://example.invalid/a.mp4"}).encode()),
+                io.BytesIO(mp4_bytes),
+            ]
+            with patch("urllib.request.urlopen", side_effect=side_effects) as http, \
+                 patch("adapters.runner.probe_video_ffprobe", return_value={"size_bytes": len(mp4_bytes)}):
+                with patch("adapters.runner.time.monotonic", side_effect=[0, 601]):
+                    rep1 = run_shots(_make_adapter(), items, out, execute=True, resume=False, sleep_fn=lambda _: None)
+                self.assertEqual(rep1["failed"], 1)
+                self.assertEqual(rep1["shots"][0]["error_code"], "POLL_TIMEOUT")
+                entry1 = json.loads(manifest.read_text(encoding="utf-8"))["shots"]["S01"]
+                self.assertEqual(entry1["task_id"], "A")
+                self.assertEqual(entry1["status"], "running")
+                self.assertEqual(entry1["local_state"], "poll_timeout")
+
+                # Run 2: --resume polls A (no POST), download fails on 1-byte payload
+                rep2 = run_shots(_make_adapter(), items, out, execute=True, resume=True, sleep_fn=lambda _: None)
+                self.assertEqual(rep2["failed"], 1)
+                self.assertEqual(rep2["shots"][0]["error_code"], "DOWNLOAD_FAILED")
+                entry2 = json.loads(manifest.read_text(encoding="utf-8"))["shots"]["S01"]
+                self.assertEqual(entry2["task_id"], "A")
+                self.assertEqual(entry2["status"], "succeeded")
+                self.assertEqual(entry2["local_state"], "download_failed")
+
+                # Run 3: --resume polls A (still no POST), downloads valid MP4
+                rep3 = run_shots(_make_adapter(), items, out, execute=True, resume=True, sleep_fn=lambda _: None)
+                self.assertEqual(rep3["succeeded"], 1)
+                entry3 = json.loads(manifest.read_text(encoding="utf-8"))["shots"]["S01"]
+                self.assertEqual(entry3["task_id"], "A")
+                self.assertEqual(entry3["local_state"], "downloaded")
+
+                methods = [c.args[0].get_method() for c in http.call_args_list]
+                self.assertEqual(methods.count("POST"), 1, f"Expected exactly 1 POST, got {methods}")
+                self.assertEqual(items[0][0].output_path.read_bytes(), mp4_bytes)
+
+    def test_resume_rejects_mismatched_model_or_path_and_preserves_existing_file(self):
+        """Regression test for Issue #3 (2): mismatched model/path on --resume must not overwrite files."""
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            manifest = tmp / "renders" / "render-manifest.json"
+            manifest.parent.mkdir(parents=True, exist_ok=True)
+            orig_manifest = {
+                "schema_version": "1.0",
+                "shots": {
+                    "S01": {
+                        "shot_id": "S01",
+                        "provider": "custom-openai",
+                        "remote_model": "video-model-a",
+                        "task_id": "A",
+                        "status": "queued",
+                        "output_path": str((tmp / "renders" / "s1" / "shot_p1.mp4").resolve()),
+                    }
+                },
+            }
+            manifest.write_text(json.dumps(orig_manifest), encoding="utf-8")
+
+            # Change model AND output filename to an existing PNG
+            still_png = tmp / "renders" / "s1" / "still.png"
+            still_png.parent.mkdir(parents=True, exist_ok=True)
+            original_png_bytes = b"\x89PNG\r\n\x1a\nORIGINAL_PNG_DATA"
+            still_png.write_bytes(original_png_bytes)
+
+            state = {
+                "model_compilation": {
+                    "target_model": "image-model-b",
+                    "shots": [{
+                        "shot_id": "S01",
+                        "scene_id": 1,
+                        "compiled_prompt": "A still frame.",
+                        "execution": {"output_filename": "still.png"},
+                    }],
+                }
+            }
+            items, out = load_normalized_shots(state, tmp / "state.json", tmp)
+            adapter = CustomOpenAIVideoAdapter(AdapterConfig("custom-openai", base_url="https://example.invalid/v1"))
+
+            with patch.object(adapter, "submit_shot", side_effect=AssertionError("submit should not run")), \
+                 patch.object(adapter, "poll_task", side_effect=AssertionError("poll should not run")):
+                rep = run_shots(adapter, items, out, execute=True, resume=True)
+
+            self.assertEqual(rep["failed"], 1)
+            self.assertEqual(rep["shots"][0]["error_code"], "RESUME_MISMATCH")
+            self.assertEqual(still_png.read_bytes(), original_png_bytes)
+            self.assertEqual(json.loads(manifest.read_text(encoding="utf-8")), orig_manifest)
+
+    def test_download_video_blocks_disallowed_redirect_before_second_connect(self):
+        """Regression test for Issue #3 (3): redirect hops must be validated against allowed_hosts."""
+        import io
+        import urllib.response
+        from email.message import Message
+
+        class StrictAdapter(CustomOpenAIVideoAdapter):
+            provider_id = "strict-dl"
+            allowed_hosts = ("media.example.invalid",)
+
+        adapter = StrictAdapter(AdapterConfig("strict-dl", base_url="https://media.example.invalid/v1"))
+        opened_urls: list[str] = []
+
+        def _fake_https_open(self_handler, req):
+            opened_urls.append(req.full_url)
+            hdrs = Message()
+            hdrs["Location"] = (
+                "http://media.example.invalid/downgrade.mp4"
+                if "downgrade" in req.full_url
+                else "https://other.example.invalid/evil.mp4"
+            )
+            resp = urllib.response.addinfourl(io.BytesIO(b""), hdrs, req.full_url, code=302)
+            resp.msg = "Found"
+            return resp
+
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / "out.mp4"
+            with patch("urllib.request.HTTPSHandler.https_open", new=_fake_https_open):
+                with self.assertRaises(HostNotAllowedError):
+                    download_video(
+                        "https://media.example.invalid/a.mp4",
+                        dest,
+                        validate_url=adapter.assert_allowed_host,
+                    )
+                with self.assertRaises(HostNotAllowedError):
+                    download_video(
+                        "https://media.example.invalid/downgrade-src.mp4",
+                        dest,
+                        validate_url=adapter.assert_allowed_host,
+                    )
+            self.assertEqual(
+                opened_urls,
+                [
+                    "https://media.example.invalid/a.mp4",
+                    "https://media.example.invalid/downgrade-src.mp4",
+                ],
+            )
+            self.assertFalse(dest.exists())
 
 
 if __name__ == "__main__":

@@ -22,10 +22,13 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from http.client import HTTPException
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Callable, Optional
+from urllib.parse import urljoin, urlparse
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(_REPO_ROOT) not in sys.path:
@@ -40,6 +43,7 @@ from adapters.base import (  # noqa: E402
     AdapterError,
     AssetRef,
     BaseVideoAdapter,
+    HostNotAllowedError,
     NormalizedShot,
     create_adapter,
     get_adapter_class,
@@ -198,27 +202,127 @@ def probe_video_ffprobe(video_path: Path) -> Optional[dict[str, Any]]:
         return None
 
 
-def download_video(video_url: str, dest_path: Path) -> dict[str, Any]:
+class _SafeDownloadRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Validate every redirect hop against the provider allowlist and block HTTPS downgrades."""
+
+    def __init__(self, *, validate_url: Optional[Callable[[str], None]] = None, max_redirects: int = 5):
+        self._validate_url = validate_url
+        self._max_redirects = max_redirects
+        self._hops = 0
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self._hops += 1
+        if self._hops > self._max_redirects:
+            raise AdapterError(
+                f"Download exceeded maximum redirects ({self._max_redirects})",
+                error_code="TOO_MANY_REDIRECTS",
+            )
+        target = urljoin(req.full_url, newurl)
+        src_scheme = urlparse(req.full_url).scheme.lower()
+        dst_scheme = urlparse(target).scheme.lower()
+        if src_scheme == "https" and dst_scheme != "https":
+            raise HostNotAllowedError(f"Refusing HTTPS downgrade redirect to {target!r}")
+        if self._validate_url is not None:
+            self._validate_url(target)
+        redirected = super().redirect_request(req, fp, code, msg, headers, target)
+        if redirected is not None:
+            redirected.remove_header("Authorization")
+        return redirected
+
+
+def download_video(
+    video_url: str,
+    dest_path: Path,
+    *,
+    validate_url: Optional[Callable[[str], None]] = None,
+    max_redirects: int = 5,
+) -> dict[str, Any]:
+    if validate_url is not None:
+        validate_url(video_url)
     dest_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = dest_path.with_suffix(".mp4.part")
+    tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
     req = urllib.request.Request(video_url, headers={"User-Agent": "muse-video-skill-adapter/0.1.0"})
-    with urllib.request.urlopen(req, timeout=180) as resp, open(tmp_path, "wb") as out_f:
-        shutil.copyfileobj(resp, out_f)
+
+    # Respect unittest mocks on urllib.request.urlopen while using a strict redirect-checked opener in live runs.
+    urlopen_fn = urllib.request.urlopen
+    if getattr(urlopen_fn, "__module__", "") == "urllib.request":
+        opener = urllib.request.build_opener(
+            _SafeDownloadRedirectHandler(validate_url=validate_url, max_redirects=max_redirects)
+        )
+        open_ctx = opener.open(req, timeout=180)
+    else:
+        open_ctx = urlopen_fn(req, timeout=180)
+
+    try:
+        with open_ctx as resp, open(tmp_path, "wb") as out_f:
+            shutil.copyfileobj(resp, out_f)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
     size = tmp_path.stat().st_size
     if size < 1024:
         tmp_path.unlink(missing_ok=True)
-        raise AdapterError(f"Downloaded video file is suspiciously small ({size} bytes)")
+        raise AdapterError(
+            f"Downloaded media file is suspiciously small ({size} bytes)",
+            error_code="DOWNLOAD_FAILED",
+        )
     with open(tmp_path, "rb") as f:
         header = f.read(32)
-    if b"ftyp" not in header:
-        # Warn via metadata rather than deleting WebM/MOV containers
-        container_ok = False
-    else:
-        container_ok = True
+    container_ok = b"ftyp" in header
     tmp_path.replace(dest_path)
     meta = probe_video_ffprobe(dest_path) or {"size_bytes": size}
     meta["mp4_ftyp_ok"] = container_ok
     return meta
+
+
+def _resolve_expected_model(adapter: BaseVideoAdapter, shot: NormalizedShot, assets: list[AssetRef]) -> str:
+    try:
+        preview = adapter.build_request_preview(shot, assets)
+        payload = preview.get("payload") if isinstance(preview, dict) else None
+        if isinstance(payload, dict) and payload.get("model"):
+            return str(payload["model"])
+    except Exception:
+        pass
+    return adapter.map_model(shot.target_model, shot.sub_model)
+
+
+def _check_resume_mismatch(
+    existing: dict[str, Any],
+    adapter: BaseVideoAdapter,
+    shot: NormalizedShot,
+    resolved_model: str,
+) -> Optional[str]:
+    prev_provider = existing.get("provider")
+    if prev_provider and prev_provider != adapter.provider_id:
+        return f"Manifest provider {prev_provider!r} does not match current provider {adapter.provider_id!r}"
+    prev_model = existing.get("remote_model")
+    if prev_model and prev_model != resolved_model:
+        return f"Manifest model {prev_model!r} does not match current model {resolved_model!r}"
+    prev_out = existing.get("output_path")
+    if prev_out:
+        try:
+            if Path(prev_out).resolve() != shot.output_path.resolve():
+                return f"Manifest output_path {prev_out!r} does not match current output_path {str(shot.output_path.resolve())!r}"
+        except OSError:
+            if str(prev_out) != str(shot.output_path):
+                return f"Manifest output_path {prev_out!r} does not match current output_path {str(shot.output_path)!r}"
+    return None
+
+
+def _is_resumable_task(existing: dict[str, Any]) -> bool:
+    if not existing.get("task_id"):
+        return False
+    remote_status = existing.get("status")
+    local_state = existing.get("local_state")
+    if local_state in ("poll_timeout", "poll_error", "download_failed"):
+        return True
+    if remote_status in ("queued", "running", "succeeded"):
+        return True
+    # Backward compatibility with older manifests where local timeouts overwrote status="failed"
+    if remote_status == "failed" and existing.get("error_code") in ("POLL_TIMEOUT", "DOWNLOAD_FAILED"):
+        return True
+    return False
 
 
 def call_with_retry(fn, *, max_retries: int, base_delay: float = 2.0):
@@ -272,17 +376,38 @@ def run_shots(
             })
             continue
 
-        if existing and existing.get("status") == "succeeded" and shot.output_path.exists():
+        resolved_model = _resolve_expected_model(adapter, shot, assets)
+        if existing:
+            mismatch = _check_resume_mismatch(existing, adapter, shot, resolved_model)
+            if mismatch:
+                # Preserve existing manifest entry and output file untouched on mismatch.
+                report["failed"] += 1
+                report["shots"].append({
+                    "shot_id": shot.shot_id,
+                    "task_id": str(existing.get("task_id") or ""),
+                    "status": "failed",
+                    "error_code": "RESUME_MISMATCH",
+                    "error_message": mismatch,
+                })
+                continue
+
+        if (
+            existing
+            and existing.get("status") == "succeeded"
+            and existing.get("local_state", "downloaded") != "download_failed"
+            and shot.output_path.exists()
+        ):
             report["skipped"] += 1
             report["shots"].append({"shot_id": shot.shot_id, "status": "skipped_existing", "output_path": str(shot.output_path)})
             continue
 
         task_id = ""
-        remote_model = adapter.map_model(shot.target_model, shot.sub_model)
+        remote_model = resolved_model
         try:
-            # Idempotent resume: if task_id already exists from prior run, NEVER re-submit!
-            if existing and existing.get("task_id") and existing.get("status") in ("queued", "running"):
+            # Idempotent resume: if a non-terminal or locally-failed task_id exists, NEVER re-submit!
+            if existing and _is_resumable_task(existing):
                 task_id = str(existing["task_id"])
+                remote_model = str(existing.get("remote_model") or resolved_model)
                 print(f"🔄 {shot.shot_id}: resuming existing task_id={task_id} (no re-submission)", file=sys.stderr)
             else:
                 prepared_assets = [adapter.upload_asset(a) for a in assets]
@@ -298,30 +423,93 @@ def run_shots(
                     "remote_model": remote_model,
                     "task_id": task_id,
                     "status": "queued",
+                    "local_state": "submitted",
                     "submitted_at": _utc_now(),
-                    "output_path": str(shot.output_path),
+                    "output_path": str(shot.output_path.resolve()),
                 }
                 save_manifest(manifest_path, manifest)
 
-            # Poll until terminal state or timeout
+            entry = manifest["shots"][shot.shot_id]
+            # Poll until terminal remote state or local timeout
             deadline = time.monotonic() + adapter.config.timeout_s
             interval = max(1.0, float(adapter.config.poll_interval_s))
             while True:
-                status = call_with_retry(
-                    lambda: adapter.poll_task(task_id),
-                    max_retries=adapter.config.max_retries,
-                )
-                manifest["shots"][shot.shot_id]["status"] = status.status
-                manifest["shots"][shot.shot_id]["last_polled_at"] = _utc_now()
+                try:
+                    status = call_with_retry(
+                        lambda: adapter.poll_task(task_id),
+                        max_retries=adapter.config.max_retries,
+                    )
+                except AdapterError as poll_exc:
+                    # Keep authoritative remote status (queued/running) so --resume polls without double-billing.
+                    entry["local_state"] = "poll_error"
+                    entry["error_code"] = poll_exc.error_code
+                    entry["error_message"] = adapter.redact_secret(str(poll_exc))
+                    save_manifest(manifest_path, manifest)
+                    report["failed"] += 1
+                    report["shots"].append({
+                        "shot_id": shot.shot_id,
+                        "task_id": task_id,
+                        "status": "failed",
+                        "error_code": poll_exc.error_code,
+                        "error_message": adapter.redact_secret(str(poll_exc)),
+                    })
+                    break
+
+                entry["status"] = status.status
+                entry["last_polled_at"] = _utc_now()
                 if status.cost_reported is not None:
-                    manifest["shots"][shot.shot_id]["cost_reported"] = status.cost_reported
+                    entry["cost_reported"] = status.cost_reported
 
                 if status.status == "succeeded":
                     if not status.video_url:
-                        raise AdapterError(f"Task {task_id} succeeded but returned no video_url")
-                    dl_meta = downloader(status.video_url, shot.output_path)
-                    manifest["shots"][shot.shot_id]["ffprobe"] = dl_meta
-                    manifest["shots"][shot.shot_id]["completed_at"] = _utc_now()
+                        entry["local_state"] = "download_failed"
+                        entry["error_code"] = "DOWNLOAD_FAILED"
+                        entry["error_message"] = f"Task {task_id} succeeded but returned no video_url"
+                        save_manifest(manifest_path, manifest)
+                        report["failed"] += 1
+                        report["shots"].append({
+                            "shot_id": shot.shot_id,
+                            "task_id": task_id,
+                            "status": "failed",
+                            "error_code": "DOWNLOAD_FAILED",
+                            "error_message": entry["error_message"],
+                        })
+                        break
+
+                    entry["video_url"] = status.video_url
+                    save_manifest(manifest_path, manifest)
+                    try:
+                        if downloader is download_video:
+                            dl_meta = download_video(
+                                status.video_url,
+                                shot.output_path,
+                                validate_url=adapter.assert_allowed_host,
+                            )
+                        else:
+                            dl_meta = downloader(status.video_url, shot.output_path)
+                    except (AdapterError, OSError, urllib.error.URLError, HTTPException) as dl_exc:
+                        # Preserve remote status="succeeded" so --resume retries download without re-submitting!
+                        err_code = getattr(dl_exc, "error_code", "DOWNLOAD_FAILED")
+                        err_msg = adapter.redact_secret(str(dl_exc))
+                        entry["local_state"] = "download_failed"
+                        entry["error_code"] = err_code
+                        entry["error_message"] = err_msg
+                        save_manifest(manifest_path, manifest)
+                        report["failed"] += 1
+                        report["shots"].append({
+                            "shot_id": shot.shot_id,
+                            "task_id": task_id,
+                            "status": "failed",
+                            "error_code": err_code,
+                            "error_message": err_msg,
+                        })
+                        break
+
+                    entry["local_state"] = "downloaded"
+                    entry["ffprobe"] = dl_meta
+                    entry["completed_at"] = _utc_now()
+                    entry.pop("error_code", None)
+                    entry.pop("error_message", None)
                     save_manifest(manifest_path, manifest)
                     report["succeeded"] += 1
                     report["shots"].append({
@@ -334,8 +522,9 @@ def run_shots(
                     break
 
                 if status.status in ("failed", "canceled"):
-                    manifest["shots"][shot.shot_id]["error_code"] = status.error_code
-                    manifest["shots"][shot.shot_id]["error_message"] = adapter.redact_secret(status.error_message)
+                    entry["local_state"] = "remote_failed"
+                    entry["error_code"] = status.error_code
+                    entry["error_message"] = adapter.redact_secret(status.error_message)
                     save_manifest(manifest_path, manifest)
                     report["failed"] += 1
                     report["shots"].append({
@@ -347,12 +536,27 @@ def run_shots(
                     })
                     break
 
+                entry["local_state"] = "polling"
                 save_manifest(manifest_path, manifest)
                 if time.monotonic() >= deadline:
-                    raise AdapterError(
-                        f"Polling timed out after {adapter.config.timeout_s}s for task_id={task_id} (re-run with --resume)",
-                        error_code="POLL_TIMEOUT",
+                    # Keep remote status (queued/running) intact so --resume polls the existing task_id!
+                    err_msg = (
+                        f"Polling timed out after {adapter.config.timeout_s}s for task_id={task_id} "
+                        f"(remote task may still be running; re-run with --resume to poll without resubmitting)"
                     )
+                    entry["local_state"] = "poll_timeout"
+                    entry["error_code"] = "POLL_TIMEOUT"
+                    entry["error_message"] = err_msg
+                    save_manifest(manifest_path, manifest)
+                    report["failed"] += 1
+                    report["shots"].append({
+                        "shot_id": shot.shot_id,
+                        "task_id": task_id,
+                        "status": "failed",
+                        "error_code": "POLL_TIMEOUT",
+                        "error_message": err_msg,
+                    })
+                    break
                 sleep_fn(interval)
                 interval = min(20.0, interval * 1.3)
 
@@ -360,7 +564,10 @@ def run_shots(
             entry = manifest["shots"].setdefault(shot.shot_id, {"shot_id": shot.shot_id, "provider": adapter.provider_id})
             if task_id:
                 entry["task_id"] = task_id
-            entry["status"] = "failed"
+                entry["local_state"] = "poll_error"
+            else:
+                entry["status"] = "failed"
+                entry["local_state"] = "submit_failed"
             entry["error_code"] = exc.error_code
             entry["error_message"] = adapter.redact_secret(str(exc))
             save_manifest(manifest_path, manifest)
