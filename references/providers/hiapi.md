@@ -3,8 +3,8 @@ id: "hiapi"
 name: "HiAPI"
 category: "aggregator"
 sponsored: false
-verification_status: "pending-qa"
-qa_date: ""
+verification_status: "verified"
+qa_date: "2026-12-25"
 console_visible: false
 protocols:
   - "rest_async"
@@ -126,6 +126,6 @@ python adapters/runner.py --input project-state.json --provider hiapi --shots S0
 
 [提交任务](https://hiapi.ai/en/docs/api-references/media-generation/create-task)遇到 429 时由 runner 有限重试，401、403 直接失败。同一进程内同一次提交的自动重试复用 `Idempotency-Key`。拿到 `data.taskId` 后立即[查询状态](https://hiapi.ai/en/docs/api-references/media-generation/get-task)，后续轮询间隔默认从 8 秒开始指数增长，最多 20 秒。轮询遇到瞬时 403、429 等错误会有限重试，默认每次最多重试两次，可用 `--max-retries` 调整。
 
-**重复计费风险**：本地超时、连续查询失败或下载失败后，即使用 `--resume` 也可能再次提交并重复计费。重跑前先凭 `taskId`（账本中的 `task_id`）查询远端状态。长视频建议按时长调大 `--timeout`。按[异步接口总览](https://hiapi.ai/en/docs/api-guides/media-generation)，远端终态为 `fail` 时退回预留款项，本地超时无法确认远端失败。
+**超时与断点恢复**：共享 runner 已将本地轮询超时 / 下载失败与远端终态解耦，并会在 `--resume` 前校验 `provider`、`remote_model` 与输出路径。长视频仍建议按时长调大 `--timeout`；重跑前如需人工确认，也可凭账本中的 `task_id` 查询远端状态。按[异步接口总览](https://hiapi.ai/en/docs/api-guides/media-generation)，远端终态为 `fail` 时自动退回预留款项。
 
-runner 仅续查账本中状态为 `queued` 或 `running` 的任务。续查按镜头 ID 匹配，跳过提交前校验，也不核对模型和输出路径。请为图片和视频使用不同的镜头 ID 和输出目录，避免旧任务覆盖当前文件。
+请为图片和视频分别使用不同的镜头 ID 与输出目录；若切换模型或输出路径，runner 会在 `--resume` 时中止并报 `RESUME_MISMATCH` 以保护现有文件。

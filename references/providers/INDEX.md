@@ -12,6 +12,7 @@
 |------|------|------|------|------|------|------|------|------|
 | `official` | 官方直连（Official Direct） | 官方直连（默认） | ✅ 已实测 | — | `rest_async`, `ark_compat` | `multipart` | 各模型厂商官方原生 API / CLI / Web 工作台直连（默认一等通道，零代理开销） | `references/providers/official.md` |
 | `custom-openai` | 自定义兼容 Endpoint（Custom Gateway） | 开源自定义 | ✅ 已实测 | — | `openai_compat`, `rest_async` | `public_url` | 面向任意自建中转、私有部署或兼容 OpenAI / 异步视频协议的自定义网关 | `references/providers/custom-openai.md` |
+| `hiapi` | HiAPI | 统一 API / MCP 聚合 | ✅ 已实测 | — | `rest_async` | `multipart` | 通过 HiAPI 异步任务生成视频或 Seedream 参考图 | `references/providers/hiapi.md` |
 
 ---
 
@@ -23,4 +24,4 @@ python adapters/runner.py --input <project-state.json> --provider <provider-id> 
 
 ---
 
-*自动生成于 2026-12-23 | build_index.py v0.3.0 | 执行通道总数：2*
+*自动生成于 2026-12-26 | build_index.py v0.3.0 | 执行通道总数：3*
