@@ -16,31 +16,32 @@
 
 | 痛点 | Muse Video 怎么做 |
 |------|------------------|
-| 有创意但不会写专业分镜脚本 | 好莱坞格式剧本 + 6/9 宫格分镜 + 技术表——文学剧本 / 分镜卡片 / 交互交付控制台 / 技术表四种成品一键导出 |
-| 想做某个风格但说不清楚 | 44 个分级标杆案例 + 16 份导演风格 DNA（支持混合创作）——说「参考 Apple 1984」或「韦斯·安德森构图 × 苹果节奏」比空泛描述快 10 倍 |
-| 策划来回改、改完还是散 | 8+1 阶段管线，每阶段 Director 审核 ≤2 轮，产出全程 `_meta` 可追溯 |
-| 策划案再好，下游模型用不起来 | Phase 7.5 多模型·多载体编译：三层正交架构（通用 IR × 7 模型适配器 × 3 交付载体），输出 API/CLI、Google Flow 工作台操作卡、WorkBuddy 一键复制分场任务书，并与 3×3 分镜板双向实时联动 |
-| 参考图满天飞、对不上号 | 参考图引用链 + 资产化（人物 / 产品主体 / 关键分镜 / 关键道具）——按资产 ID 全链引用，支持 Nano Banana + Seedream 5.5 混编生图，全套路径一键复制 |
+| 有创意但不会写专业分镜脚本 | 好莱坞格式剧本 + 6/9 宫格分镜 + **零元离线 Animatic 动态预演** + 技术表 + **FCPXML / 剪映 / HyperFrames 剪辑交接工程**一键导出 |
+| 想做某个风格但说不清楚 | **44 个分级标杆案例 + 16 份导演风格 DNA（支持混合创作）+ 131 条电影技法原子配方**——直接用「灵感选片台」勾选组合，说「韦斯·安德森构图 × 苹果节奏」比空泛描述快 10 倍，且自动做**去导演名物理光学转译**防风格漂移 |
+| AI 写的剧本满嘴翻案腔、出片老翻车 | **零 LLM 确定性检查器（`lint_creative.py` 18 条规则）+ 四席多智能体评审会 + 14 条实战失败经验与避坑指南**，前置拦截「不是…而是…」AI 味、2D 漂移、轨道死胡同与越轴穿帮 |
+| 策划案再好，下游模型用不起来 | Phase 7.5 多模型·多载体编译（通用 IR × 7 模型适配器 × 3 交付载体）+ **Phase 8 拍片复盘矩阵（`take_review.py`）**，科学分流「0 算力裁切 / 局部编辑 / 重生成」，不盲目烧积分 |
+| 参考图满天飞、同一品牌多期画风割裂 | 参考图引用链 + 资产化（人物 / 产品 / 关键分镜 / 道具）+ **`brand-kits/` 品牌长期档案**（跨期锁定色板、默认 DNA 与红线禁区），配合 Nano Banana + Seedream 5.5 混编生图 |
+| 知识库一大就撑爆 Agent 上下文 | 内置零依赖 **SQLite FTS5/BM25 本地检索引擎（`kb_search.py`）**，支持案例与导演 DNA **按角色切片注入**，单次读取节省 **70%–95% 上下文** |
 
 ---
 
 ## 怎么用
 
-在任何支持 Agent Skills 的 AI Agent 中，像这样说话：
+在任何支持 Agent Skills 的 AI Agent 中，直接自然语言开拍（或先在苹果美学 **[灵感选片台](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)** 勾选 DNA / 案例 / 品牌库一键复制开拍指令）：
 
 ```
-帮我策划一个产品广告，风格参考 Apple Don't Blink
-```
-
-```
-帮我构思科幻短片的故事板，想要银翼杀手那种巨物美学
+帮我策划一支 45 秒新中式茶饮广告，70% 韦斯·安德森构图色彩 × 30% Apple 极简节奏，绑定 peach-oolong-tea 品牌档案，跑完四席评审后导出 Animatic 预演和 Google Flow 操作卡
 ```
 
 ```
-参考这条品牌美学广告做一个 45 秒蜜桃乌龙茶短片，用 Nano Banana + Seedream 5.5 出分镜，下游编译成 Google Flow 操作卡
+帮我构思科幻短片的故事板，参考《银翼杀手 2049》巨物美学，筛 AI 可拍度 ≥4 星的分镜与布光配方
 ```
 
-Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导出 Creative Package 与交互式交付控制台。
+```
+[单模块直入] 我已有定稿分镜 JSON，请直接调用 muse-review-council 做四席评审和去 AI 味检查，再导出 DaVinci/Final Cut 可导入的 FCPXML 与剪映时间轴
+```
+
+Agent 会自动通过本地 FTS5 检索匹配案例/导演 DNA/避坑指南 → 按角色切片注入 → 走全流程或独立子技能 → 导出 Animatic 预演、交付控制台与剪辑交接工程。
 
 ---
 
@@ -300,7 +301,7 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 </td>
 <td>
   <p><b>HiAPI｜分镜定稿后，一个 Key 出分镜图、跑视频、配声音</b></p>
-  <p>六角色剧组把分镜写完，剩下的出图、出片、配声音，不用逐家开号充值。HiAPI 一个 Key 覆盖 150+ 模型，同一个镜头可以换几个模型各跑一版，挑最好的留下：</p>
+  <p>八角色剧组把分镜写完，剩下的出图、出片、配声音，不用逐家开号充值。HiAPI 一个 Key 覆盖 150+ 模型，同一个镜头可以换几个模型各跑一版，挑最好的留下：</p>
   <ul>
     <li><b>📝 写剧本、拆分镜</b>：Claude、GPT、Gemini、DeepSeek 等文本模型</li>
     <li><b>🎨 出分镜图、角色图</b>：Seedream 5.5（&#36;0.0156/张起）、Nano Banana 3（&#36;0.0286/张起）、GPT Image 2.6（&#36;0.017/张起）</li>
@@ -325,21 +326,22 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 ## 工作流
 
 ```
-用户描述想法（或调用 skills/ 单模块独立子技能直入）
+用户描述想法（或在「灵感选片台」一键导出开拍指令 / 调用 skills/ 单模块独立子技能直入）
     │
-    ├─ 路由决策树 → 判场景类型（7 种商业/美学模板 + 自定义）与复杂度
-    ├─ 本地 FTS5 检索引擎（kb_search.py）→ 召回案例角色切片 + 131 条电影技法配方 + 实战避坑胶囊
-    ├─ 8+1 阶段管线推进（八角色按需协同 → 零 LLM 反 AI 味 lint → 四席评审会仲裁 → Director 锁定）
-    └─ 导出 Creative Package + 交互式交付控制台 → 下游工具执行
+    ├─ 路由决策树 → 判场景类型（7 种商业/美学模板 + 自定义）、绑定品牌档案（brand-kits/）与导演 DNA 混合创作
+    ├─ 本地 FTS5 引擎（kb_search.py）→ 按角色切片召回 44 案例 + 16 导演 DNA + 131 工艺配方 + 14 避坑指南（省 70–95% 上下文）
+    ├─ Phase 1–7 策划与质检（八角色协同 → 零 LLM Linter 18 规则 → 四席评审会仲裁 → HTML Animatic 零元动态预演锁定）
+    ├─ Phase 7.5 多模型编译（7 模型方言 × 3 载体 × 多执行通道交互交付控制台）
+    └─ Phase 8 拍片复盘与交接（take_review.py 省算力修片矩阵 → FCPXML / 剪映骨架 / HyperFrames 合成清单）
 ```
 
 - **八角色虚拟剧组**：Director（导演兼制片预估）/ Writer（编剧）/ DP（摄影）/ Art Director（美术）/ VFX（特效）/ Sound Designer（声音）/ **Continuity Supervisor（场记与连续性总监）** / **Editor（剪辑节奏指导）**——每角色独立文档，按需加载
-- **四席多智能体评审会（[`review-council.md`](references/pipelines/review-council.md)）**：品牌导演 / DP 调度 / 连贯性物理 / 反套路工艺四席并行或分步审片，配合零 LLM 检查器 `scripts/lint_creative.py`，P0 问题清零方可放行至 Phase 7
+- **四席多智能体评审会（[`review-council.md`](references/pipelines/review-council.md)）**：品牌导演 / DP 调度 / 连贯性物理 / 反套路工艺四席并行或分步审片，配合零 LLM 检查器 `scripts/lint_creative.py`（覆盖反 AI 味、2D 漂移、物理拓扑、导演 DNA 禁拍运镜与品牌禁区共 18 条规则），P0 问题清零方可放行至 Phase 7
 - **混合模式独立子技能（[`skills/INDEX.md`](skills/INDEX.md)）**：除主控 `SKILL.md` 一体化全流程外，提供 5 个薄封装独立子技能（`muse-deconstruct` 拉片 / `muse-storyboard-dp` 分镜与灯光 / `muse-continuity` 物理与连贯性审计 / `muse-review-council` 四席评审 / `muse-compiler` 多模型编译）
-- **两条管线**：Default（8 阶段 + 1 预留，完整创作）/ Fast-Track（合并阶段，简单需求一稿过）
+- **两条管线**：Default（Phase 1–8 全生命周期闭环：前期策划 → Animatic 预演 → 多模型编译 → 拍片复盘与 NLE 交接）/ Fast-Track（合并阶段，简单需求一稿过）
 - **七种场景模板**：棚拍广告 / 产品演示 / LOGO 演绎 / 科幻设定 / **城市文旅非遗** / **叙事短片微电影** / **SaaS·AI 发布会**——可扩展自定义
 
-**不做**：视频渲染/合成、自动扣费执行——本 Skill 产出策划案、调用指令与一键复制交接包，实际视频生成交给下游工具（Seedance / MAGI-2 / 可灵 / 通义万相 / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI 等）。
+**不做**：视频渲染/合成、自动扣费执行——本 Skill 产出策划案、Animatic 预演、调用指令、修片诊断与 NLE 工程交接包，实际视频生成与成片剪辑交给下游工具（Seedance / MAGI-2 / 可灵 / 通义万相 / MiniMax / Google Flow·Veo / WorkBuddy / Final Cut Pro / DaVinci Resolve / 剪映 / HyperFrames / ComfyUI 等）。
 
 ---
 
@@ -347,15 +349,21 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 
 | 触发点 | 你的动作 | 默认 |
 |--------|---------|------|
-| Phase 3.5 风格定样 | 看图确认色调 / 风格方向 | image_gen 不可用时跳过 |
-| Phase 3.5 资产生成门禁 | 决定关键资产（人物 / 产品）是否生成、生成范围 | 先出候选清单再询问 |
-| Phase 6 分镜 | 决定是否调用 image_gen 生成分镜图 | 显式询问 |
-| Phase 7 HTML 分镜 | **唯一最终确认关卡**：确认即锁定（四选项 + 默认） | 逐项核对后确认 |
-| Phase 7.5 编译交付控制台 | 选定目标模型与载体 → `validate_compilation.py` 干跑校验 → 交互控制台二次确认（与分镜板双向联动，支持三级一键复制） | 导出控制台 HTML + 可复制交接包 |
+| Phase 3.5 风格定样与资产门禁 | 看图确认色调/风格方向，决定关键资产（人物/产品）生成范围 | 先出候选清单再询问；无 image_gen 时跳过 |
+| Phase 6 质检、拓扑与四席评审 | 决定是否生成分镜图；运行 `lint_creative.py` + 场记物理拓扑预审 + 四席评审会 | P0 阻塞项必须清零方可进入 Phase 7 |
+| Phase 7 HTML 分镜 + Animatic 预演 | **唯一最终锁定关卡**：点击「▶ 动态预演」0 元验收全片节奏与字幕，确认即锁定 | 逐项核对后确认 |
+| Phase 7.5 编译交付控制台 | 选定目标模型、载体与执行通道 → `validate_compilation.py` 干跑 → 交互控制台二次确认 | 导出控制台 HTML + 可复制交接包 |
+| Phase 8 拍片复盘与 NLE 交接 | 回填 `renders/take-log.csv` → `take_review.py --diagnose` 分流裁切/修片 → 导出 NLE 工程 | 输出修片行动单 + FCPXML / 剪映 / HyperFrames |
 
 ---
 
 ## 案例库 2.0、导演风格 DNA 与避坑指南
+
+<a href="https://luojiangyong.com/muse-video-skill/docs/gallery/index.html">
+  <img src="docs/images/gallery-inspiration-hub.jpg" alt="Muse Video 苹果美学离线灵感选片台" width="100%">
+</a>
+
+<sub>🎨 <b>点击上图打开在线交互「Muse 灵感选片台」</b>（苹果极简风格 · 支持深空黑切换 · 自由组合品牌档案 + 多导演 DNA 混合创作 + 标杆案例 + 电影技法配方，一键导出开拍指令与 Reference Brief JSON）</sub>
 
 - **44 个分级标杆案例（`T1 逐帧实证` / `T2 实片分析` / `T3 资料综述`）**：覆盖全部 7 大场景模板，含 AI 可拍度评级（1–5★）与六组受控规范技法交叉索引（叙事 / 镜头 / 色彩美术 / 特效 / 声音 / 创意广告）：
 
@@ -369,10 +377,11 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 
 - **16 份导演风格 DNA 活体档案（[`references/directors/INDEX.md`](references/directors/INDEX.md)）**：预置商业流派（`apple-marcom` / `wieden-kennedy` / `luxury-maison` / `spike-jonze` / `jonathan-glazer`）、大师 DNA（`wes-anderson` / `denis-villeneuve` / `wong-kar-wai` / `david-fincher` / `christopher-nolan` / `ridley-scott`）、东方美学（`zhang-yimou` / `hou-hsiao-hsien` / `oriental-neo-craft`）与动态美学（`makoto-shinkai` / `satoshi-kon`）；支持**按角色切片注入、去导演名物理光学转译、多风格按角色混合创作**，并可通过 `muse-deconstruct` 拉片持续增量扩容。
 - **14 条失败经验与避坑指南（[`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) · [`references/capsules/INDEX.md`](references/capsules/INDEX.md)）**：含 6 例真实翻车前后对照（轨道死胡同、脏参考污染、2D 漂移、光流锁死、越轴/拧盖穿帮、AI 翻案腔）+ 8 条实战避坑胶囊，与 Linter 规则联动拦截。
+- **跨期品牌长期档案库（[`references/brand-kits/INDEX.md`](references/brand-kits/INDEX.md)）**：沉淀品牌锁定色板（60-30-10）、默认导演 DNA 混合配方、Logo/包装保护区与禁用文案/视觉红线（预置新中式茶饮 `peach-oolong-tea` 与极简 SaaS `minimalist-tech-saas` 两套样板），跨期做同品牌新一期广告时一键沿用并由 `BRAND-001/002` 自动守门。
 
-> 🎨 **[在线交互选片台（自由组合导演 DNA 混合创作 + 案例 + 工艺配方，一键导出开拍指令）→](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)**
+> 🎨 **[在线交互选片台（苹果美学单页 · 自由组合品牌档案 + 导演 DNA 混合创作 + 案例 + 工艺配方，一键导出开拍指令）→](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)**
 >
-> 完整案例索引 → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ 导演 DNA → [`references/directors/INDEX.md`](references/directors/INDEX.md) ｜ 电影技法原子库（131 配方）→ [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ 失败经验案例 → [`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) ｜ 实战避坑胶囊 → [`references/capsules/INDEX.md`](references/capsules/INDEX.md)
+> 完整案例索引 → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ 导演 DNA → [`references/directors/INDEX.md`](references/directors/INDEX.md) ｜ 品牌档案库 → [`references/brand-kits/INDEX.md`](references/brand-kits/INDEX.md) ｜ 电影技法原子库（131 配方）→ [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ 失败经验案例 → [`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) ｜ 实战避坑胶囊 → [`references/capsules/INDEX.md`](references/capsules/INDEX.md)
 
 ---
 
@@ -420,10 +429,12 @@ muse-video-skill/
 
 ```bash
 git clone https://github.com/LuoJiangYong/muse-video-skill.git
-# 放入（或链接到）所用 Agent 的 skills 目录，例如：
+# 1) 一体化全流程主控（推荐）：将仓库根目录链接至 Agent skills 目录：
 #   Antigravity  → ~/.gemini/config/skills/muse-video/
 #   Claude Code  → ~/.claude/skills/muse-video/
 #   Hermes Agent → ~/.hermes/skills/creative/muse-video/
+#
+# 2) Hybrid 独立子技能（可选）：亦可将 skills/muse-<name>/ 单独挂载，按需直入拉片/分镜/连贯性/评审/编译模块（见 skills/INDEX.md）
 ```
 
 **方式二 · Hermes Skills Hub：**

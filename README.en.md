@@ -16,31 +16,32 @@ Everything a video needs before it shoots: script, storyboard, art direction, an
 
 | Pain point | How Muse Video handles it |
 |------------|---------------------------|
-| Great idea, but no professional storyboard skills | Hollywood-format script + 6/9-grid storyboard + interactive delivery console + tech breakdown — four export formats in one pass |
-| You know the style you want but can't describe it | 44 graded cases + 16 Director Style DNAs (mix & blend) — saying "like Apple 1984" or "Wes Anderson framing × Apple pacing" beats vague mood adjectives |
-| Endless revision rounds, and it still sprawls | An 8+1 phase pipeline — Director reviews ≤2 rounds per phase, every output traceable via `_meta` |
-| A beautiful treatment a model still can't run | Phase 7.5 Multi-Model & Multi-Channel Compiler: orthogonal IR × 7 model adapters × 3 delivery channels (API/CLI, Google Flow Studio runbook, WorkBuddy copy-paste task packs), bidirectionally synced with the 3×3 storyboard |
-| Reference images everywhere, mismatched | Reference-image chain + asset registry (characters / products / key shots / props) — cited by asset ID end-to-end with Nano Banana + Seedream 5.5 hybrid image gen and one-click path copying |
+| Great idea, but no professional storyboard skills | Hollywood-format script + 6/9-grid storyboard + **zero-cost offline Animatic preview** + tech breakdown + **FCPXML / Jianying / HyperFrames NLE exports** in one pass |
+| You know the style you want but can't describe it | **44 graded cases + 16 Director Style DNAs (multi-style mixing) + 131 atomic craft recipes** — pick visually in the Inspiration Gallery and auto-translate to name-drop-free physical optics |
+| AI scripts sound clichéd and renders keep glitching | **Zero-LLM deterministic linter (`lint_creative.py`, 18 rules) + 4-seat Review Council + 14 real failure postmortems & pitfall guides** catch AI slop, 2D drift, track dead-ends, and axis jumps before spending a credit |
+| A beautiful treatment a model still can't run | Phase 7.5 Multi-Model Compiler (IR × 7 model adapters × 3 delivery channels) + **Phase 8 Repair Matrix (`take_review.py`)** routes takes across zero-cost trim, local edit, or targeted regen |
+| Reference images clash and brand style drifts across campaigns | Reference-image chain + asset registry + **cross-campaign `brand-kits/`** (locked palettes, default DNA mix & forbidden taboos enforced by `BRAND-001/002`), paired with Nano Banana + Seedream 5.5 hybrid image gen |
+| Large knowledge bases blow up Agent context | Built-in zero-dependency **SQLite FTS5/BM25 local search (`kb_search.py`)** with **role-scoped slicing** for cases & Director DNAs, saving **70%–95% context tokens** per call |
 
 ---
 
 ## How to Use
 
-In any agent that supports Agent Skills, just talk to it:
+Talk directly to any Agent Skills-capable AI (or pick DNAs / Cases / Brand Kits in the Apple-aesthetic **[Inspiration Gallery](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)** and paste the one-click brief):
 
 ```
-Plan a product ad for me, in the style of Apple "Don't Blink"
-```
-
-```
-Help me develop a storyboard for a sci-fi short — that Blade Runner sense of monumentality
+Plan a 45s modern tea-brand commercial mixing 70% Wes Anderson framing & color × 30% Apple pacing, bound to the peach-oolong-tea brand kit, with 4-seat review, Animatic preview, and a Google Flow runbook
 ```
 
 ```
-Create a 45s aesthetic tea-brand commercial using Nano Banana + Seedream 5.5 for reference assets & frames, and compile a Google Flow Studio runbook
+Develop a sci-fi short storyboard inspired by Blade Runner 2049 monumentality, filtering cinema shot & lighting recipes with AI feasibility ≥ 4/5
 ```
 
-The agent matches case techniques → injects role prompts → runs the pipeline → exports the Creative Package and interactive delivery console.
+```
+[Modular direct entry] Run muse-review-council on my existing storyboard project-state.json for anti-slop & continuity audit, then export FCPXML and Jianying timeline skeletons
+```
+
+The agent queries local FTS5 knowledge → injects role-sliced DNA/techniques → runs the full pipeline or standalone sub-skill → exports the Animatic storyboard, interactive delivery console, and NLE handoff packs.
 
 ---
 
@@ -325,21 +326,22 @@ Muse Video stays **non-exclusive and vendor-neutral** — the delivery console d
 ## Pipeline
 
 ```
-Idea from the user (or direct modular entry via skills/*)
+Idea from the user (or Inspiration Gallery one-click brief / direct modular entry via skills/*)
     │
-    ├─ Routing tree → scene type (7 commercial/aesthetic templates + custom) & complexity
-    ├─ Local FTS5 search (kb_search.py) → role-sliced case techniques + 131 craft recipes + pitfall capsules
-    ├─ 8+1 phase pipeline (8 roles → zero-LLM anti-slop lint → 4-seat Review Council → Director sign-off)
-    └─ Export Creative Package + interactive delivery console → downstream tools
+    ├─ Routing tree → scene type (7 templates + custom), Brand Kit binding & multi-director Style DNA mixing
+    ├─ Local FTS5 search (kb_search.py) → role-sliced 44 cases + 16 DNAs + 131 craft recipes + 14 pitfall guides (saves 70–95% context)
+    ├─ Phase 1–7 pre-production & QA (8 roles → 18-rule zero-LLM linter → 4-seat Review Council → offline Animatic preview gate)
+    ├─ Phase 7.5 multi-model compilation (7 dialects × 3 channels × multi-route interactive delivery console)
+    └─ Phase 8 post-render loop (take_review.py repair matrix → FCPXML v1.10 / Jianying / HyperFrames NLE handoffs)
 ```
 
 - **Eight-role virtual crew**: Director (with Line Producer feasibility pre-check) / Writer / DP / Art Director / VFX / Sound Designer / **Continuity Supervisor** / **Editor** — each role documented independently, loaded on demand
-- **4-Seat Multi-Agent Review Council ([`review-council.md`](references/pipelines/review-council.md))**: Brand Director, DP Blocking, Continuity & Physics, and Anti-Slop Craft critics running in parallel or staged review alongside `scripts/lint_creative.py`; all P0 blockers must clear before Phase 7
+- **4-Seat Multi-Agent Review Council ([`review-council.md`](references/pipelines/review-council.md))**: Brand Director, DP Blocking, Continuity & Physics, and Anti-Slop Craft critics running in parallel or staged review alongside the 18-rule zero-LLM linter (`scripts/lint_creative.py`); all P0 blockers must clear before Phase 7
 - **Hybrid Standalone Sub-Skills ([`skills/INDEX.md`](skills/INDEX.md))**: Alongside the end-to-end `SKILL.md` conductor, 5 thin standalone sub-skills (`muse-deconstruct`, `muse-storyboard-dp`, `muse-continuity`, `muse-review-council`, `muse-compiler`) share the same single source of truth with zero prose duplication
-- **Two pipelines**: Default (8 phases + 1 reserved, full creative process) / Fast-Track (merged phases for simple requests)
+- **Two pipelines**: Default (Phase 1–8 end-to-end lifecycle: pre-production → Animatic preview → multi-model console → take review & NLE handoff) / Fast-Track (merged phases for simple requests)
 - **Seven scene templates**: Studio Ad / Product Demo / Logo Animation / Sci-Fi / **City & Cultural Heritage** / **Narrative Short** / **SaaS & AI Launch** — extensible
 
-**Not doing**: video rendering/compositing or automatic paid generation — this Skill delivers treatments, call instructions, and copy-paste handoff packs; actual generation belongs to downstream tools (Seedance / MAGI-2 / Kling / Alibaba Wan / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI, etc.).
+**Not doing**: video rendering/compositing or automatic paid generation — this Skill delivers treatments, Animatic previews, call instructions, repair triage, and NLE handoff packs; actual generation and final editing belong to downstream tools (Seedance / MAGI-2 / Kling / Alibaba Wan / MiniMax / Google Flow·Veo / WorkBuddy / Final Cut Pro / DaVinci Resolve / CapCut / HyperFrames / ComfyUI, etc.).
 
 ---
 
@@ -347,15 +349,21 @@ Idea from the user (or direct modular entry via skills/*)
 
 | Trigger | Your call | Default |
 |---------|-----------|---------|
-| Phase 3.5 style proof | Approve palette / style direction from generated images | Skipped if image_gen is unavailable |
-| Phase 3.5 asset gate | Whether & which key assets (characters / products) to generate | Candidate list first, then ask |
-| Phase 6 storyboard | Whether to generate storyboard images via image_gen | Explicitly asked |
-| Phase 7 HTML storyboard | **The single final gate** — confirm to lock (four options + default) | Review, then confirm |
-| Phase 7.5 compilation console | Pick model & delivery channel → `validate_compilation.py` dry-run → interactive console confirmation (synced with storyboard, 3-tier one-click copy) | Interactive HTML console + handoff packs |
+| Phase 3.5 style proof & asset gate | Approve palette/style direction and key character/product anchor generation scope | Candidate list first; skipped if no image_gen |
+| Phase 6 QA, topology & Review Council | Whether to generate storyboard frames; run `lint_creative.py` + topology pre-flight + 4-seat review | All P0 blockers must clear before Phase 7 |
+| Phase 7 HTML storyboard + Animatic | **The single final lock gate** — click "▶ Animatic" for zero-cost pacing & subtitle review, then lock | Review, then confirm |
+| Phase 7.5 compilation console | Pick model, delivery channel & route → `validate_compilation.py` dry-run → interactive console confirmation | Interactive HTML console + handoff packs |
+| Phase 8 take review & NLE handoff | Log takes in `renders/take-log.csv` → `take_review.py --diagnose` → export NLE timelines | Actionable repair plan + FCPXML / Jianying / HyperFrames |
 
 ---
 
 ## Case Library 2.0, Director Style DNA & Pitfall Guides
+
+<a href="https://luojiangyong.com/muse-video-skill/docs/gallery/index.html">
+  <img src="docs/images/gallery-inspiration-hub.jpg" alt="Muse Video Apple-Aesthetic Interactive Inspiration Gallery" width="100%">
+</a>
+
+<sub>🎨 <b>Click image to open the live Interactive Inspiration Gallery</b> (Apple minimal aesthetic with optional Space Black mode — mix Brand Kit + multi-director Style DNAs + benchmark cases + cinema craft recipes, and copy a ready-to-run launch brief or Reference Brief JSON in one click)</sub>
 
 - **44 Graded Benchmark Cases (`T1_frame_verified` / `T2_video_analyzed` / `T3_secondary_research`)** covering all 7 scene templates with AI replicability scores (1–5★) and six controlled role-oriented technique indexes:
 
@@ -369,10 +377,11 @@ Idea from the user (or direct modular entry via skills/*)
 
 - **16 Living Director Style DNA Profiles ([`references/directors/INDEX.md`](references/directors/INDEX.md))**: Commercial houses (`apple-marcom`, `wieden-kennedy`, `luxury-maison`, `spike-jonze`, `jonathan-glazer`), signature auteurs (`wes-anderson`, `denis-villeneuve`, `wong-kar-wai`, `david-fincher`, `christopher-nolan`, `ridley-scott`), oriental aesthetics (`zhang-yimou`, `hou-hsiao-hsien`, `oriental-neo-craft`), and surreal motion (`makoto-shinkai`, `satoshi-kon`) — featuring role-scoped slicing, name-drop-free optical prompt translation, cross-role Style DNA mixing (`director_notes.style_dna`), and continuous evolution via `muse-deconstruct`.
 - **14 Failure Postmortems & Pitfall Guides ([`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) · [`references/capsules/INDEX.md`](references/capsules/INDEX.md))**: 6 real AI production Before/After failure breakdowns + 8 battle-tested pitfall capsules wired directly into the zero-LLM linter.
+- **Cross-Campaign Brand Kits ([`references/brand-kits/INDEX.md`](references/brand-kits/INDEX.md))**: Persistent brand archives locking 60-30-10 palettes, default Director DNA mixes, logo/packaging guards, and forbidden copy/visual taboos (seeded with `peach-oolong-tea` and `minimalist-tech-saas`), enforced automatically by `BRAND-001/002`.
 
-> 🎨 **[Open Interactive Inspiration Gallery →](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)**
+> 🎨 **[Open Interactive Inspiration Gallery (Apple-aesthetic offline selector — mix Brand Kit + Director DNAs + Cases + Craft → one-click launch brief) →](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)**
 >
-> Cases → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Director DNA → [`references/directors/INDEX.md`](references/directors/INDEX.md) ｜ Cinema Craft (131) → [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ Failure Postmortems → [`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) ｜ Pitfall Capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md)
+> Cases → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Director DNA → [`references/directors/INDEX.md`](references/directors/INDEX.md) ｜ Brand Kits → [`references/brand-kits/INDEX.md`](references/brand-kits/INDEX.md) ｜ Cinema Craft (131) → [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ Failure Postmortems → [`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) ｜ Pitfall Capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md)
 
 ---
 
@@ -420,10 +429,12 @@ This Skill uses the universal Agent Skills format (`SKILL.md`) — any skills-ca
 
 ```bash
 git clone https://github.com/LuoJiangYong/muse-video-skill.git
-# Drop or link it into your agent's skills directory, e.g.:
+# 1) End-to-end master skill (recommended): link repo root into your agent's skills directory:
 #   Antigravity  → ~/.gemini/config/skills/muse-video/
 #   Claude Code  → ~/.claude/skills/muse-video/
 #   Hermes Agent → ~/.hermes/skills/creative/muse-video/
+#
+# 2) Hybrid standalone sub-skills (optional): link any skills/muse-<name>/ individually for direct modular entry (see skills/INDEX.md)
 ```
 
 **Option 2 · Hermes Skills Hub:**

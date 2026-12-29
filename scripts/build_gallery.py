@@ -536,6 +536,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     box-shadow: 0 0 0 1.5px var(--accent), var(--shadow-card);
   }
   .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-head > .badge { white-space: nowrap; flex-shrink: 0; }
   .card-title {
     margin: 0;
     font-size: 16px;
