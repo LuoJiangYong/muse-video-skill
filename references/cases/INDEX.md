@@ -285,4 +285,4 @@ python scripts/build_index.py --check
 
 ---
 
-*自动生成于 2026-12-29 | build_index.py v0.4.0 | 案例总数：38（—）*
+*自动生成于 2026-12-29 | build_index.py v0.5.0 | 案例总数：38（—）*

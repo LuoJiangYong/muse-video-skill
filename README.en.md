@@ -2,9 +2,9 @@
 
 # Muse Video — Virtual Film-Crew Engine for Video Creation
 
-Everything a video needs before it shoots: script, storyboard, art direction, and prompts — compiled into model-ready call instructions and an interactive one-click-copy delivery console for downstream video models. A 38-case technique library × a six-role crew, as your virtual film crew.
+Everything a video needs before it shoots: script, storyboard, art direction, and prompts — compiled into model-ready call instructions and an interactive one-click-copy delivery console for downstream video models. A 38-case technique library × 131 cinema craft recipes × an 8-role virtual crew × a 4-seat multi-agent Review Council, usable either as an end-to-end master skill or via 5 standalone sub-skills.
 
-> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, prompts → multi-model interactive delivery console & copy-paste execution packs. 38-case technique library × six-role crew × end-to-end review gates.
+> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, continuity & 4-seat review council → multi-model interactive delivery console & copy-paste execution packs. 38-case library × 131 craft recipes × 8-role crew × Hybrid standalone sub-skills.
 > Status: under development ｜ Universal Agent Skill (works with Antigravity, Claude Code, Hermes, and any skills-capable AI agent)
 
 ---
@@ -322,17 +322,19 @@ Muse Video stays **non-exclusive and vendor-neutral** — the delivery console d
 ## Pipeline
 
 ```
-Idea from the user
+Idea from the user (or direct modular entry via skills/*)
     │
-    ├─ Routing tree → scene type (4 templates + custom) & complexity
-    ├─ Load matching case techniques → inject role prompts
-    ├─ 8+1 phase pipeline (role output → Director review → next phase)
+    ├─ Routing tree → scene type (7 commercial/aesthetic templates + custom) & complexity
+    ├─ Local FTS5 search (kb_search.py) → role-sliced case techniques + 131 craft recipes + pitfall capsules
+    ├─ 8+1 phase pipeline (8 roles → zero-LLM anti-slop lint → 4-seat Review Council → Director sign-off)
     └─ Export Creative Package + interactive delivery console → downstream tools
 ```
 
-- **Six-role virtual crew**: Director / Writer / DP / Art Director / VFX / Sound Designer — each role documented independently, loaded on demand
+- **Eight-role virtual crew**: Director (with Line Producer feasibility pre-check) / Writer / DP / Art Director / VFX / Sound Designer / **Continuity Supervisor** / **Editor** — each role documented independently, loaded on demand
+- **4-Seat Multi-Agent Review Council ([`review-council.md`](references/pipelines/review-council.md))**: Brand Director, DP Blocking, Continuity & Physics, and Anti-Slop Craft critics running in parallel or staged review alongside `scripts/lint_creative.py`; all P0 blockers must clear before Phase 7
+- **Hybrid Standalone Sub-Skills ([`skills/INDEX.md`](skills/INDEX.md))**: Alongside the end-to-end `SKILL.md` conductor, 5 thin standalone sub-skills (`muse-deconstruct`, `muse-storyboard-dp`, `muse-continuity`, `muse-review-council`, `muse-compiler`) share the same single source of truth with zero prose duplication
 - **Two pipelines**: Default (8 phases + 1 reserved, full creative process) / Fast-Track (merged phases for simple requests)
-- **Four scene templates**: Studio Ad / Product Demo / Logo Animation / Sci-Fi — extensible
+- **Seven scene templates**: Studio Ad / Product Demo / Logo Animation / Sci-Fi / **City & Cultural Heritage** / **Narrative Short** / **SaaS & AI Launch** — extensible
 
 **Not doing**: video rendering/compositing or automatic paid generation — this Skill delivers treatments, call instructions, and copy-paste handoff packs; actual generation belongs to downstream tools (Seedance / MAGI-2 / Kling / Alibaba Wan / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI, etc.).
 
@@ -362,7 +364,7 @@ Idea from the user
 | Short film | 2 | ACHROMA / Cosmos Laundromat |
 | Others | 4 | Piper (animation) / Koyaanisqatsi (documentary) / Machine Hallucination (experimental) / The One Moment (music video) |
 
-> Full registry + controlled canonical technique cross-reference (92 canonical techniques, 0 warnings) → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Battle-tested pitfall capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md) ｜ Zero-dependency local search → `python scripts/kb_search.py "<query>"`
+> Full registry + controlled canonical technique cross-reference (92 canonical techniques, 0 warnings) → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Cinema Craft Atomic Library (131 recipes + 3 guides) → [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ Battle-tested pitfall capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md) ｜ Zero-dependency local search → `python scripts/kb_search.py "<query>"`
 
 ---
 
@@ -379,15 +381,17 @@ muse-video-skill/
 ├── docs/                       ← Showcase gallery + Pages previews + ADAPTER_SPEC + QA Benchmark
 ├── references/                 ← Domain knowledge (loaded on demand)
 │   ├── cases/                  ← 38 benchmark cases + canonical index + frame assets
+│   ├── craft/                  ← Cinema craft atomic library (60 shot + 25 lighting + 30 look + 12 hooks + 4 beats + 3 guides)
 │   ├── capsules/               ← 8 verified production pitfall capsules + auto-index (topology, ref-isolation, Flow/Seedream)
 │   ├── compilers/              ← 7 video model dialect adapters + auto-index (Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent)
 │   ├── channels/               ← 3 orthogonal delivery channel specs (api_bundle / studio_runbook / agent_handoff)
 │   ├── providers/              ← Execution provider declarations (official / custom-openai / verified partners + auto-index)
-│   ├── roles/                  ← 6 role documents
-│   ├── scenes/                 ← 4 scene templates + template for new scenes
-│   ├── pipelines/              ← 2 pipelines (default / fast-track)
-│   └── media/ · meta/ · *.md   ← Image-gen routing (Seedream 5.5 / Nano Banana) / checklists / compiler hub
-├── scripts/                    ← 12 deterministic scripts (FTS5 search & role slicing / index / validate / dry-run / handoff / synced console)
+│   ├── roles/                  ← 8 role documents (incl. Continuity Supervisor & Editor)
+│   ├── scenes/                 ← 7 scene templates (incl. city-culture / narrative-short / saas-launch) + template
+│   ├── pipelines/              ← 3 pipeline protocols (default / fast-track / 4-seat review-council)
+│   └── media/ · meta/ · *.md   ← Image-gen routing / anti-slop rubric / checklists / compiler hub
+├── skills/                     ← Hybrid Mode 5 standalone sub-skills (deconstruct / storyboard-dp / continuity / council / compiler)
+├── scripts/                    ← 13 deterministic scripts (FTS5 search / zero-LLM anti-slop lint / index / validate / dry-run / console)
 ├── adapters/                   ← Optional external CLI runner (--dry-run default, idempotent resume + contract tests; never auto-called by Skill)
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema (the only interface between roles)
@@ -423,16 +427,18 @@ hermes skills install muse-video-skill
 ## Development Checks
 
 ```bash
-python scripts/build_index.py --check --deps   # cases + taxonomy + compilers + providers + capsules & dead-link check (0 errors / 0 warnings)
-python scripts/kb_search.py "cyberpunk single light" --role dp            # zero-dependency local FTS5/BM25 search
-python scripts/kb_search.py --case PUDONG-CAT --role art-director         # role-scoped case slice (saves 80–95% context)
-python scripts/kb_search.py --domain capsules --phase 6                   # recall verified production pitfall capsules
+python scripts/build_index.py --check --deps   # cases + taxonomy + craft + skills + compilers + providers + capsules & dead-link check
+python scripts/kb_search.py "cyberpunk single light" --role dp                 # zero-dependency local FTS5/BM25 case search
+python scripts/kb_search.py --domain craft --sub shot "backlight" --ai-min 4   # search AI-feasible cinema shot recipes
+python scripts/kb_search.py --case PUDONG-CAT --role art-director              # role-scoped case slice (saves 80–95% context)
+python scripts/kb_search.py --domain capsules --phase 6                        # recall verified production pitfall capsules
+python scripts/lint_creative.py --input <project-state.json>                   # zero-LLM commercial anti-slop & physics linter
 python scripts/inventory.py --json             # file-level inventory (grouped by role)
-python scripts/validate_state.py --input <project-state.json> --phase 7   # phase-gate validation
-python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 dry-run validation
-python -m unittest discover -s scripts/tests -v                           # KB search, taxonomy & constitution tests
-python -m unittest discover -s adapters/tests -v                          # adapter contract & security tests (mocked)
-python -m compileall -q scripts adapters                                  # all scripts & adapters compile
+python scripts/validate_state.py --input <project-state.json> --phase 7        # phase-gate validation
+python scripts/validate_compilation.py --input <project-state.json>            # Phase 7.5 dry-run validation
+python -m unittest discover -s scripts/tests -v                                # KB, craft, linter & sub-skill tests
+python -m unittest discover -s adapters/tests -v                               # adapter contract & security tests (mocked)
+python -m compileall -q scripts adapters                                       # all scripts & adapters compile
 ```
 
 ---
@@ -451,4 +457,4 @@ Cases cite their works and creators; technique breakdowns are for study and rese
 
 ## Version
 
-[v0.39.0](metadata/CHANGELOG.md) — Knowledge Base Search Engine, Controlled Technique Taxonomy & Verified Experience Capsules (`metadata/taxonomy.yaml` 92 canonical techniques resolving 180 index warnings to 0 + zero-dependency SQLite FTS5/BM25 `scripts/kb_search.py` with role-scoped case slicing cutting context by 80–95% + 8 battle-tested `references/capsules/` production rules + 2026 media/sound doc refresh + 11 CI KB tests); 38-case library × six-role crew × 8+1 phase pipeline × orthogonal multi-model delivery console.
+[v0.40.0](metadata/CHANGELOG.md) — Crew Specialization, 4-Seat Multi-Agent Review Council, Cinema Craft Atomic Library, Zero-LLM Anti-Slop Linter & Hybrid Standalone Sub-Skills (8-role virtual crew + `review-council.md` P0/P1/P2 arbitration + 131-item `references/craft/` FTS5 library + `scripts/lint_creative.py` 14 rules + 5 thin `skills/` standalone sub-skills + 3 new commercial/aesthetic scene templates); 38-case library × 8-role crew × 8+1 phase pipeline × orthogonal multi-model delivery console.

@@ -13,10 +13,10 @@ Phase 1: 需求沟通          → Director 访谈用户，确定基础参数
 Phase 2: 内容梳理          → Writer 生成叙事结构，Director 审核
 Phase 3: 视觉开发          → Art Director 定色调/风格/场景搭建，Director 审核
 Phase 3.5: 风格定样          → 先选生图模型（见 references/image-gen-routing.md）→ image_gen 生成场景 moodboard + 角色概念图，用户看图确认（条件性子阶段）
-Phase 4: 脚本              → Writer→DP→Director 链式产出，含镜头语言
-Phase 5: 声音方向          → Sound Designer 定配乐/音效/旁白基调
-Phase 6: 分镜              → Storyboard 组装 + 生图（注入参考图 → 登记 file_registry）→ Director 审核
-Phase 7: 组装+调优         → prompt_assembler.py 产出 Creative Pack → HTML storyboard 确认门禁
+Phase 4: 脚本              → Writer→DP→Director 链式产出，含镜头语言与起-中-终画框（触发 Review Council 阶段审稿）
+Phase 5: 声音与剪辑节奏    → Sound Designer + Editor 定配乐/音效/旁白与剪辑节奏/J·L-cut/AI 裁切余量
+Phase 6: 分镜与预审        → Storyboard 组装 + VFX + 生图 → Continuity Supervisor 连续性台账与拓扑预审 → Review Council + lint_creative.py
+Phase 7: 组装+调优         → prompt_assembler.py 产出 Creative Pack → HTML storyboard 人类确认锁定门禁
 Phase 7.5: 模型编译        → Model Compiler 多模型·多载体编译（7 模型方言 × 3 交付载体，见 references/model-compiler.md）
 Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（不执行）
 ```
@@ -37,7 +37,7 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
 ### 操作序列
 
 1. Director 加载 `references/roles/director.md` → vision 模板
-2. Director 访谈用户，逐项确认：画幅比例 / 预估时长 / 类型 / 情绪基调 / 目标平台
+2. Director 访谈用户，逐项确认：画幅比例 / 预估时长 / 类型 / 情绪基调 / 目标平台 / **制片可行性前置（目标模型档位、拆镜预算上限、槽位限制，写入 `director_notes.production_feasibility`）**
 
 2.5 **【参考视频拆解】** 如用户提供参考视频（消息中含本地文件路径 `*.mp4/*.mov` 或 YouTube/Bilibili 等可下载 URL）→ 触发以下子流程。文字描述不走此分支，走步骤 3 案例匹配。
 
@@ -249,6 +249,7 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
 1. Sound Designer 加载 `references/roles/sound-designer.md`
 2. 读取每个场景的情绪基调 → 匹配配乐风格 → 映射音效类型
 3. 产出声音方向（不是最终音轨，是方向性指导）
+3a. **【剪辑节奏协同】** 多镜头商业广告/品牌美学短片按需加载 `references/roles/editor.md`，基于剧本情绪曲线、DP 景别运镜与配乐 BPM，产出 `editorial.*`（全片节奏曲线、切镜动机、J/L-cut、Spotting Sheet 与 AI 裁切余量），确保拍得出来也剪得顺畅
 3b. **【音频路线询问 — 批次 F3】**（Phase 5 末尾）按 `references/audio-gen-routing.md` §音频路线选择 询问音频路线：R1 视频模型原生（Seedance 2.0/2.5、MAGI-2、Veo 3.1、Wan 2.6/2.7+、Kling 3.0+ 等原生音画同步，零额外成本；Phase 7.5 选模时由 `validate_compilation.py` 自动核对原生音频兼容性）/ R2 外部生成（音乐 + 配音）/ R3 无音频 / R4 混合（须明示分工）。选择写入 `audio_gen.route`（+ `_meta`）；R2 / R4 的模型选择在 Phase 7.5 编译后询问引导（步骤 7b）
 4. Director 审核：声音方向是否增强而非分散注意力？
    - 如有角色需求，额外检查：配乐动机是否从 character_bible[].voice 推导（非 visual_profile 逆推）？每个角色是否有独立声音签名？
@@ -295,9 +296,12 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
    - 选择「**跳过**」→ 继续。Phase 7 HTML storyboard 将使用文字占位符
    - 提示：如跳过，Phase 7 确认时仍可返回本步骤定向重生成（不丢失已确认的剧本和分镜结构）
 5b. **【产物登记 — 原子动作，不可跳过】** 每个生成成功的 panel 图：保存/改名到 `projects/<name>/frames/` → 写入 `storyboard[panel].generated_url`（本地相对路径）→ **登记顶层 `file_registry`**：`first_frame_p<panel_id>`（role: "first_frame"；source: "generated"；file_id: "PENDING"）→ 记录注入的参考图逻辑名到 `storyboard[panel].refs_used` → 追加 `asset` 键（批次 F1）：`{asset_type: "key_shot", asset_id: "shot_p<panel_id>", is_canonical: true}`（关键分镜资产）
-6. Director 审核：分镜是否讲清楚了故事？画面构图是否一致？
-   - **Approve** → 进入 Phase 7
-   - **Revise** → 调整 panel 描述/prompt
+6. **【场记连续性与拓扑预审 + 多智能体评审团】**
+   - 多镜头/连续空间项目加载 `references/roles/continuity-supervisor.md`，产出 `continuity_ledger[]`，逐镜核验 180° 轴线、道具状态继承、参考图污染隔离（`CAP-003`）与首帧动力学拓扑（`CAP-001/002/007`）；
+   - 运行确定性反 AI 味与质量审计：`python scripts/lint_creative.py --input <project-state.json>`；
+   - 按 `references/pipelines/review-council.md` 启动四席评审团（宿主支持 Subagent 时并行隔离审稿）交叉审计，Director 裁决并记录 `review_council[]`：
+   - **Approve**（0 个未闭环 P0）→ 进入 Phase 7
+   - **Revise** → 调整 panel 描述/prompt 或重生成拓扑有硬伤的首帧图
    - **Reject** → 回到 Phase 4 重写关键场景
 
 ---
@@ -471,11 +475,25 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
 | Art Director | — | — | 🟢 产出 | — | — | — | — | — | — | — |
 | DP | — | — | — | — | 🟢 产出 | — | — | — | — | — |
 | Sound Designer | — | — | — | — | — | 🟢 产出 | — | — | — | — |
+| Editor（按需） | — | — | — | — | — | 🟢 节奏/切点 | 🟡 复核 | — | — | — |
 | VFX | — | — | — | — | — | — | 🟢 产出 | — | — | — |
+| Continuity Supervisor（按需） | — | — | — | — | 🟡 轴线 | — | 🟢 台账/拓扑 | — | — | — |
+| Review Council（4席并行/串行） | — | — | — | 🟡 定样 | 🟡 交叉审 | — | 🟡 总审 | 🟡 终审 | — | — |
 | Model Compiler | — | — | — | — | — | — | — | — | 🟢 执行 | — |
 | Tool Guide | — | — | — | — | — | — | — | — | — | 🔵 预留 |
 
 🟢 = 执行/产出 &nbsp;&nbsp; 🟡 = 审核 &nbsp;&nbsp; — = 不激活
+
+---
+
+## 混合模式局部切入（Modular Direct-Entry）
+
+> 当用户已持有部分现成材料（剧本 / 参考视频 / 分镜 / Project State），无需从 Phase 1 重走全流程——可通过根目录路由或独立子技能（`skills/INDEX.md`）直接切入：
+> - 仅拉片拆解参考视频 → `skills/muse-deconstruct/SKILL.md`
+> - 已有剧本直接做分镜与摄影配方 → `skills/muse-storyboard-dp/SKILL.md`
+> - 仅做场记连戏与首帧拓扑预审 → `skills/muse-continuity/SKILL.md`
+> - 仅请四席多智能体评审团挑刺审计 → `skills/muse-review-council/SKILL.md`
+> - 已有定稿分镜直接编译多模型控制台 → `skills/muse-compiler/SKILL.md`
 
 ---
 

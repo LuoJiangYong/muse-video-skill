@@ -6,6 +6,35 @@
 
 ---
 
+## [0.40.0] — 2026-12-29
+
+### 剧组专业化升级、四席评审多智能体协同、电影技法原子库、零 LLM 反 AI 味检查与混合模式独立子技能（Milestone 2）
+
+**背景**：在完成知识库检索底座（v0.39.0）后，围绕商业广告与品牌美学短片主轴，补齐传统虚拟剧组长期缺失的四项高阶电影工业能力：（1）连续性场记与剪辑节奏两项专职岗位；（2）多角色交叉评审仲裁机制与零 LLM 确定性反 AI 味静态检查；（3）可按 AI 可拍性检索的电影技法原子配方库；（4）兼顾「全流程主控」与「单模块直入」的混合模式独立子技能体系，并新增三大高频商业/美学场景模板。
+
+**改动**：
+- **八角色专业剧组与四席多智能体评审会**：
+  - 新增 [`references/roles/continuity-supervisor.md`](../references/roles/continuity-supervisor.md)（180° 轴线锁定、前后镜 `state_in/out` 交接表、参考图污染隔离、Phase 6 物理拓扑死胡同预审）与 [`references/roles/editor.md`](../references/roles/editor.md)（商业节奏曲线、BPM→单镜时长对照、剪辑动机矩阵、AI 首尾 Head/Action/Tail 冗余剪辑缓冲）。
+  - 新增 [`references/pipelines/review-council.md`](../references/pipelines/review-council.md)：四席商业/美学评审会协议（`brand_director_critic` / `dp_blocking_critic` / `continuity_physics_auditor` / `anti_slop_craft_critic`），支持并行 subagent（Mode A）、单会话分步（Mode B）与 Fast-Track 精简（Mode C）三档运行，固化 P0/P1/P2 否决与冲突仲裁规则。
+  - 升级 `director.md`（Phase 1 制片可行性预估、表演与机内调度指南、人/Agent 双层审批状态 `agent_selected` vs `human_approved`/`locked`、评审会总控）、`dp.md`（接入轴线/运镜诊断指南与 `kb_search --domain craft`）、`vfx.md`（明确与 `editor.md` 的光学转场/节奏剪辑边界）与 `pipelines/default.md`（贯通 8 角色与模块化直入）。
+- **三大商业/美学新场景模板**：
+  - 新增 [`references/scenes/city-culture.md`](../references/scenes/city-culture.md)（城市文旅/非遗/地标美学）、[`references/scenes/narrative-short.md`](../references/scenes/narrative-short.md)（叙事短片/微电影/品牌情感故事）与 [`references/scenes/saas-launch.md`](../references/scenes/saas-launch.md)（SaaS/AI 产品发布会与功能大片），在 `SKILL.md` 注册全部 8 类场景路由。
+- **电影技法原子库与检索引擎升级（`kb_search.py` v0.2.0）**：
+  - 新增 [`references/craft/`](../references/craft/INDEX.md)：3 份专业指南（`framing-and-axis.md` / `camera-motion-diagnostics.md` / `performance-blocking.md`）+ 4 个机器可读原子数据集（`shot-recipes.csv` 60 条分镜配方含 `ai_feasibility` 1–5 与降级方案、`lighting-recipes.csv` 25 条布光配方、`look-recipes.csv` 30 条调色光学配方、`hook-beat-blueprints.yaml` 12 条商业钩子与 4 条节奏骨架，总计 131 条配方）。
+  - 升级 [`scripts/kb_search.py`](../scripts/kb_search.py)（v0.2.0）：将 131 条技法配方建入 `craft_fts` 倒排索引，新增 `--domain craft`（支持 `--sub shot|lighting|look|hooks` 与 `--ai-min <1-5>` 过滤）并接入 `--domain all` 全局检索。
+- **商业反 AI 味规范与零 LLM 确定性检查器**：
+  - 新增 [`references/meta/anti-slop-rubric.md`](../references/meta/anti-slop-rubric.md) 与纯标准库检查脚本 [`scripts/lint_creative.py`](../scripts/lint_creative.py)（v0.1.0）：零 API 消耗检测中文 AI 反转套话、空洞质感词、写实片 2D 风格漂移、360° 环绕人脸等高风险运镜、连续 3 镜同景别/同运镜单调性、轨道物理拓扑与未清零 P0 评审项（`COPY/VIS/DYN/GOV` 共 14 条规则，支持 `--strict` 与 `--json`）。
+- **混合模式独立子技能生态（`skills/`）**：
+  - 新增 5 个零正文复制、每个 ≤3,000 字符的薄封装独立子技能：[`skills/muse-deconstruct/SKILL.md`](../skills/muse-deconstruct/SKILL.md)、[`skills/muse-storyboard-dp/SKILL.md`](../skills/muse-storyboard-dp/SKILL.md)、[`skills/muse-continuity/SKILL.md`](../skills/muse-continuity/SKILL.md)、[`skills/muse-review-council/SKILL.md`](../skills/muse-review-council/SKILL.md) 与 [`skills/muse-compiler/SKILL.md`](../skills/muse-compiler/SKILL.md)，均共享本仓唯一真源 `references/` 与 `scripts/`。
+- **向后兼容 Schema、元数据、索引与单测升级**：
+  - 扩展 `assets/schemas/project-state.json` 与 `metadata/fields.yaml`（纯增补 3 个 `scene_type` 枚举 + `production_feasibility` / `approval_status` / `space_contract` / `prop_assets` / `editorial` / `continuity_ledger` / `review_council` 可选字段）。
+  - 升级 `scripts/build_index.py`（v0.5.0：自动校验并生成 `skills/INDEX.md` 与 `references/craft/INDEX.md`，扩展 `skills/` 与 `.csv` 死链检查）与 `scripts/inventory.py`（v0.4.0：识别 `craft` 与 `sub-skill`）。
+  - 新增 [`scripts/tests/test_v040_suite.py`](../scripts/tests/test_v040_suite.py) 覆盖技法检索、Linter 规则、子技能预算与 v0.40.0 Schema 合约。
+
+**迁移**：100% 向后兼容存量 `project-state.json` 与全部导出/编译脚本；现有项目可直接运行 `scripts/lint_creative.py` 与 `scripts/kb_search.py --domain craft`。
+
+---
+
 ## [0.39.0] — 2026-12-29
 
 ### 知识库检索底座、受控技法本体、实战避坑胶囊与技术债清零（Milestone 1）

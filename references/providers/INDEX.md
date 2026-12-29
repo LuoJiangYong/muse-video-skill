@@ -24,4 +24,4 @@ python adapters/runner.py --input <project-state.json> --provider <provider-id> 
 
 ---
 
-*自动生成于 2026-12-29 | build_index.py v0.4.0 | 执行通道总数：3*
+*自动生成于 2026-12-29 | build_index.py v0.5.0 | 执行通道总数：3*

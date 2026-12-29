@@ -39,4 +39,4 @@ python scripts/export_handoff.py --input <project-state.json> --out-dir <exports
 
 ---
 
-*自动生成于 2026-12-29 | build_index.py v0.4.0 | 编译器适配器总数：7*
+*自动生成于 2026-12-29 | build_index.py v0.5.0 | 编译器适配器总数：7*

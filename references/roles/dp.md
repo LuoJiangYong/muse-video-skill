@@ -153,7 +153,8 @@
 
 ### 构图决策树
 
-> **前置消费**：DP 在做构图决策前，应先读取 `visual_dev.scene_composition[]` 中每个场景的「视觉重心」和「空间布局」——这是 Director 在 Phase 3 已确定的画面基础结构，构图决策在其上叠加而非重定义。
+> **前置消费**：DP 在做构图决策前，应先读取 `visual_dev.scene_composition[]` 中每个场景的「视觉重心」「空间布局」与 `space_contract`（方位/出入口/反打锚点）——这是 Phase 3 已确定的画面基础结构，构图决策在其上叠加而非重定义。
+> **电影专业工艺与 AI 运镜边界**：多镜头叙事/正反打必须同步加载 `references/craft/framing-and-axis.md`（180° 轴线、视线匹配、起-中-终三态画框）；选定运镜前必须核对 `references/craft/camera-motion-diagnostics.md`（避开 AI 必崩红区运镜并准备降级替代），或用 `python scripts/kb_search.py --domain craft --sub shot "<场景情绪>" --ai-min 4` 直取高可拍性原子镜头配方卡。
 
 ```
 场景情绪是什么？
@@ -237,6 +238,7 @@
 - 使用构图决策树确定每个镜头的构图方法
 - 使用运镜决策树决定是否需要运动及运动类型
 - 如有角色需求 → 读取 visual_dev.characters[]：参照 §角色体型与构图角度 调整构图，参照 §角色材质与灯光 调整灯光方案，读取 wardrobe.color_palette 判断服装与场景的色调关系
+- 选定运镜前核对 `references/craft/camera-motion-diagnostics.md`，避免给 AI 视频模型安排高崩坏运镜（如连续 360° 绕拍人脸、穿越多扇门）却不提供降级方案；为关键镜头标注「起-中-终三态画框」（见 `references/craft/framing-and-axis.md`）
 - 产出写入 Project State JSON → cinematography.*
 - 加载 scene doc 获取场景特定灯光参数（§灯光策略），与通用技法结合使用
 

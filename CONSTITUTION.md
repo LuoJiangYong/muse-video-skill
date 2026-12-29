@@ -67,20 +67,35 @@ muse-video/
 ├── LICENSE                      ← MIT License.
 │
 ├── references/                  ← THICK RADIATION. Domain knowledge, loaded on demand.
-│   ├── roles/                   ← Each role's expertise, prompt templates, quality standards.
-│   │   ├── director.md          # Vision setting, review criteria, iteration strategy
+│   ├── roles/                   ← Each role's expertise, prompt templates, quality standards (8 roles).
+│   │   ├── director.md          # Vision, feasibility pre-check, performance blocking, Review Council
 │   │   ├── writer.md            # Narrative structures, dialogue craft, emotional pacing
 │   │   ├── dp.md                # Camera language, lighting setups, composition grids
-│   │   ├── art-director.md      # Color theory, style library, world-building visuals
-│   │   ├── vfx.md               # Materials, particles, transitions, compositing
-│   │   └── sound-designer.md    # Music direction, SFX mapping, narration tone
+│   │   ├── art-director.md      # Color theory, style library, space contracts, prop assets
+│   │   ├── vfx.md               # Materials, particles, optical transitions, compositing
+│   │   ├── sound-designer.md    # Music direction, SFX mapping, 5-tier genre mixing, narration tone
+│   │   ├── continuity-supervisor.md  # 180° axis lock, state_in/out, ref contamination & topology audit
+│   │   └── editor.md            # Pacing curves, BPM cut cadence, cut motivation, AI Head/Tail buffers
 │   │
-│   ├── scenes/                  ← Scene-type-specific templates and constraints.
+│   ├── scenes/                  ← Scene-type-specific templates and constraints (7 templates + custom).
 │   │   ├── _TEMPLATE.md         # Scene file template — copy and fill for each new scene type
 │   │   ├── studio-ad.md         # Studio advertising: lighting, camera, props, talent
 │   │   ├── logo-animation.md    # Logo motion: material types, dynamic rhythm, brand rules
 │   │   ├── product-demo.md      # Product showcase: feature→shot mapping, B-roll, CTA
-│   │   └── sci-fi.md            # Sci-fi world-building: tech rules, VFX language, alienation
+│   │   ├── sci-fi.md            # Sci-fi world-building: tech rules, VFX language, alienation
+│   │   ├── city-culture.md      # City branding / intangible heritage / landmark aesthetic films
+│   │   ├── narrative-short.md   # Micro-films & emotional brand shorts (three-act / subtext)
+│   │   └── saas-launch.md       # SaaS / AI product launch teasers & keynote openers
+│   │
+│   ├── craft/                   ← Cinema craft atomic library (131 structured items + 3 craft guides).
+│   │   ├── INDEX.md             # Auto-generated craft library summary (build_index.py — never edit manually)
+│   │   ├── framing-and-axis.md  # Shot-scale grammar, 180°/30° rules, screen direction, eyeline match
+│   │   ├── camera-motion-diagnostics.md  # Movement mechanics, AI feasibility matrix, fallback ladders
+│   │   ├── performance-blocking.md       # In-frame staging, micro-acting cues, gaze & hand control
+│   │   ├── shot-recipes.csv     # 60 atomic shot/blocking recipes (SHOT-01..60, AI feasibility 1–5)
+│   │   ├── lighting-recipes.csv # 25 lighting setup recipes (LIT-01..25)
+│   │   ├── look-recipes.csv     # 30 color grade & optical look recipes (LOOK-01..30)
+│   │   └── hook-beat-blueprints.yaml     # 12 commercial opening hooks + 4 pacing beat blueprints
 │   │
 │   ├── cases/                   ← Case studies: films + commercials analyzed by role dimension.
 │   │   ├── INDEX.md             # Multi-dimensional cross-reference (受控规范技法×场景×风格×角色)
@@ -96,7 +111,8 @@ muse-video/
 │   │
 │   ├── pipelines/               ← WHEN to activate roles, in what order, with what loop rules.
 │   │   ├── default.md           # Standard pipeline (8 phases + 1 reserved; full creative process)
-│   │   └── fast-track.md        # Accelerated pipeline for simple/single-scene requests
+│   │   ├── fast-track.md        # Accelerated pipeline for simple/single-scene requests
+│   │   └── review-council.md    # 4-seat Multi-Agent Review Council protocol (P0/P1/P2 arbitration)
 │   │
 │   ├── compilers/               ← Model dialect adapters (YAML frontmatter + prompt/constraint rules, loaded on demand).
 │   │   ├── INDEX.md             # Auto-generated capability matrix (build_index.py — never edit manually)
@@ -127,7 +143,8 @@ muse-video/
 │   │   └── tool-matrix.md       # When to use ComfyUI vs Kling vs Runway vs HyperFrames
 │   │
 │   ├── meta/                    ← Process quality gates — self-verification before delivery.
-│   │   └── verification-checklist.md  # Director's pre-delivery verification checklist
+│   │   ├── verification-checklist.md  # Director's pre-delivery verification checklist
+│   │   └── anti-slop-rubric.md        # Commercial anti-slop rubric (copy, visual, dynamics, governance)
 │   │
 │   ├── audio-gen-routing.md     # Audio-gen model routing — selection + adapters (music / voice)
 │   ├── cover-design-guide.md    # Video cover design spec (WeChat Channels / RED covers)
@@ -138,9 +155,18 @@ muse-video/
 │   ├── reference-image-over-text.md  # Reference image over text — citation discipline (authoritative source)
 │   └── volcano-engine-integration.md  # Volcano Ark API guide (arkcli, Seedream / Seedance)
 │
+├── skills/                      ← HYBRID MODE SUB-SKILLS (thin wrappers ≤3000 chars, zero prose duplication).
+│   ├── INDEX.md                 # Auto-generated sub-skill directory (build_index.py — never edit manually)
+│   ├── muse-deconstruct/SKILL.md    # Standalone video deconstruction & frame-grounded shotlist engine
+│   ├── muse-storyboard-dp/SKILL.md  # Standalone DP shotlist, lighting & camera-motion planner
+│   ├── muse-continuity/SKILL.md     # Standalone continuity ledger, axis & AI topology auditor
+│   ├── muse-review-council/SKILL.md # Standalone 4-seat Multi-Agent Review Council & anti-slop gate
+│   └── muse-compiler/SKILL.md       # Standalone Phase 7.5 multi-model compiler & delivery console
+│
 ├── scripts/                     ← DETERMINISTIC LOGIC. Agent calls, does not rewrite.
-│   ├── build_index.py           # Auto-generate cases/compilers/providers/capsules INDEX.md & taxonomy validation
-│   ├── kb_search.py             # Zero-dependency SQLite FTS5/BM25 search & role-scoped case slice extractor
+│   ├── build_index.py           # Auto-generate cases/compilers/providers/capsules/craft/skills INDEX.md & checks
+│   ├── kb_search.py             # Zero-dependency SQLite FTS5/BM25 search (cases/capsules/taxonomy/craft) + slicing
+│   ├── lint_creative.py         # Zero-LLM anti-slop & physics-risk linter (COPY/VIS/DYN/GOV rules, --strict/--json)
 │   ├── inventory.py             # Dynamic file registry — replaces static registry.yaml
 │   ├── validate_state.py        # Input: Project State + phase → Output: PASS/BLOCKED gate verdict
 │   ├── validate_compilation.py  # Input: Project State → Output: PASS/FAIL deterministic Phase 7.5 dry-run check
@@ -260,21 +286,25 @@ USER: "帮我做一支赛博朋克手机广告"
                        │
                        ▼
 ┌──────────────────────────────────────────────────────┐
-│ PHASE 5: 声音方向 (Sound Designer → Director)         │
+│ PHASE 5: 声音与剪辑 (Sound Designer + Editor)         │
 │ SD reads script + tone + visual_dev → produces:      │
 │   sound.music_style, sfx_notes[], narration_tone     │
 │   sound.silence_usage, music_refs[]                  │
+│ Editor defines pacing_curve, cut_motivations[],      │
+│   trim_buffers (AI Head/Action/Tail) → editorial.*   │
 │                                                       │
 │ Director review → Phase 6                             │
 └──────────────────────┬───────────────────────────────┘
                        │
                        ▼
 ┌──────────────────────────────────────────────────────┐
-│ PHASE 6: 分镜 (Storyboard Assembly + VFX → Director)  │
+│ PHASE 6: 分镜与质检 (Storyboard + VFX + Continuity)   │
 │ 集成全部前置产出 → 生成分镜 panel[]                    │
-│   每 panel 含: description / camera / lighting        │
-│               art_direction / vfx_notes / image_prompt│
-│   VFX 为需要特效的 panel 补充材质/粒子/转场            │
+│   VFX 补充材质/粒子/光学转场；Continuity 产出          │
+│   continuity_ledger[]（180°轴线/状态交接/物理拓扑预审） │
+│ 自动化去 AI 味静态检查: scripts/lint_creative.py      │
+│ 四席评审会: references/pipelines/review-council.md    │
+│   (P0 问题必须返修归零后方可进入 Phase 7)              │
 │                                                       │
 │ Director review → Phase 7                             │
 └──────────────────────┬───────────────────────────────┘
@@ -401,4 +431,4 @@ python scripts/build_index.py --check --deps
 
 ---
 
-*Last amended: 2026-12-29. Author: Director-Agent (Antigravity). v0.39.0（知识库检索底座、受控技法本体与实战避坑胶囊）—— 新建 `metadata/taxonomy.yaml` 受控技法词表（92 条六角色规范技法 × 全量历史别名映射）并完成 38 案例 frontmatter 规范化，`build_index.py`（v0.4.0）校验告警从 180 条归零、`cases/INDEX.md` 从 1,025 行精简至 288 行、孤儿技法率从 94.7% 降至 0%；新增零依赖本地检索引擎 `scripts/kb_search.py`（Python 标准库 SQLite FTS5 + CJK 双字切分 BM25，支持案例/胶囊/词表多维检索与按角色切片提取，单次读取省 80–95% 上下文）；新增实战避坑经验胶囊库 `references/capsules/`（首批 8 条经《桃韵奇境》等真实出片验证的拓扑/参考图隔离/Flow·Seedream 硬规则 + 自动索引 `capsules/INDEX.md`）；全面清理代际漂移文档（`character-consistency.md` / `tool-matrix.md` / `image-gen-guide.md` / `sound-designer.md` 混音配比 / `default.md` / `art-director.md`）与 4 案例本机路径残留；新增 `scripts/tests/test_kb_search.py`（11 项零外网单测，含 `SKILL.md ≤3000` 字符守卫）纳入 CI 门禁。继承 v0.38.0（下游执行通道正交解耦、生态治理与控制台多路由升级）—— 将「模型方言（`references/compilers/`）」与「执行网关/通道（`references/providers/` + 可选外置执行器 `adapters/`）」彻底解耦，坚守官方直连默认一等公民与 Skill 本体零自动联网扣费宪法红线；新增 `CONTRIBUTING.md`、`docs/ADAPTER_SPEC.md`、`docs/PROVIDER_QA_BENCHMARK.md` 与 `.github/PULL_REQUEST_TEMPLATE/provider-adapter.md`；`build_index.py`（v0.3.0）扩展校验与自动生成 `references/providers/INDEX.md`（强制未实测禁止标 `sponsored`/`console_visible` 及赞助席位 ≤3 上限）；`adapters/runner.py` 默认 `--dry-run`、支持幂等 `render-manifest.json` 断点续传与 `ffprobe` 核验；交付控制台（`export_html.py` v0.7.0 + `script-compilation.html`）新增零依赖执行通道切换栏（官方直连 / 已实测通道 / 自定义 Endpoint + Remote MCP 一键配置与 Agent 批跑指令）与 `--no-sponsor-routes` 开关；`SKILL.md` 精简回 ≤3,000 字符宪法预算内；CI 质量门新增适配器合约与静态安全扫描。继承 v0.37.0（多模型·多载体下游编译架构）—— Phase 7.5 升级为「通用语义 IR × 模型方言适配器（`references/compilers/`）× 交付载体发射器（`references/channels/`）」三层正交架构；Schema / fields.yaml 向后兼容解耦；首批落地 7 套适配器（Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 双轨 · WorkBuddy 通用执行 Agent）+ 3 大载体（API/CLI 工程包 · Web 工作台操作卡 · 通用 Agent 一键复制任务书）；新增确定性干跑校验 `validate_compilation.py` + 交接包发射器 `export_handoff.py`；`export_html.py` 升级为带一键复制、动态本机绝对路径与本地进度勾选的交互式交付控制台；`build_index.py` 扩展自动维护 `compilers/INDEX.md`。继承 v0.36.7（README 版式：实测成片前置）—— 实测成片节移至项目实测之前（双 README 节序互换）。继承 v0.36.6（实测成片上架）—— docs/preview/…/renders（MP4 原片 ×3）+ docs/images（成片 GIF ×3）+ README「实测成片」节 + .gitignore mp4 例外。继承 v0.36.5（拉片表上架）—— docs/preview/…/reference 预览包（shotlist_v1.html + 80 帧）+ README 06 升级为可点击完整页。继承 v0.36.4（项目实测画廊 + Pages 在线预览）—— docs/images 6 张实拍截图（单列画廊）+ docs/preview/guangdong-slipper 自包含预览包（分镜 / 编译预览 / 文学剧本 + 24 帧）+ .nojekyll + 目录树登记。继承 v0.36.3（仓库质量门·CI）—— .github/workflows/quality-gate.yml（语法 / 索引 / 契约三查）+ 目录树登记。继承 v0.36.2（仓库门面·README 双语）—— README 全量重写（38 案例 / 8+1 阶段 / 通用 Agent Skills 定位）+ README.en.md + MIT LICENSE + 仓库描述更新。继承 v0.36.1（债务清偿 D2·字幕软检查）—— validate_state 新增 check_subtitle_bindings（Phase 7 悬挂/未绑定，非阻塞——B-3 缓解第三腿补齐）。继承 v0.36.0（债务清偿 D1·示例枚举）—— storyboard[].layout enum additive 扩展（extreme-wide / extreme-close-up / medium-close-up，按示例实测值；生成门禁仅依赖 wide / establishing）。继承 v0.35.1（F3.1·音频适配回填）—— MiniMax Music 3.0（`music-3.0` 端点 / 参数 / 输出 + 2026-08-20 可用性公告与替代路径）与配音（火山 DoubaoVoice `seed-audio-1.0`）按官方文档回填 `audio-gen-routing.md`；下游工具表更新。继承 v0.35.0（批次 F3）audio-gen-routing + audio_gen + sound.narration + Phase 5/7.5 接入 + 声音命名修正 + v0.34.0（批次 F2）字幕解耦层 + v0.33.0（批次 F1）资产化 + v0.32.1（批次 E）债务清偿 + v0.32.0（批次 D）生图路由与适配 + 参考图注入 + 生图产物入编译链 + v0.31.0 参考图引用链 + 编译确认 + 模型选择前置 + v0.30.4 Schema 还债收尾 + v0.30.3 封面集成 + v0.30.2 导出顺序 + v0.30.1 确认门禁 + Phase 8 预留。*
+*Last amended: 2026-12-29. Author: Director-Agent (Antigravity). v0.40.0（剧组专业化升级、四席评审多智能体协同、电影技法原子库、零 LLM 反 AI 味检查与混合模式子技能生态）—— 扩充虚拟剧组至 8 角色（新增 `references/roles/continuity-supervisor.md` 场记/连续性总监与 `references/roles/editor.md` 剪辑节奏指导；强化 `director.md` 制片可行性预审、表演调度与人/Agent 双层审批、`dp.md` 轴线/运镜诊断链接、`vfx.md` 剪辑边界）；落地商业广告与品牌美学短片四席多智能体评审协议 `references/pipelines/review-council.md`（品牌导演/DP 调度/连贯性物理/反套路四席，支持并行 subagent、单会话分步与 Fast-Track 三档运行模式与 P0/P1/P2 否决仲裁）；新增 3 套商业/美学新场景模板（`city-culture.md` 城市文旅非遗 / `narrative-short.md` 叙事短片微电影 / `saas-launch.md` SaaS 与 AI 发布会）并在 `SKILL.md` 注册全部 8 类路由；新建电影技法原子库 `references/craft/`（3 份深度指南 `framing-and-axis.md`/`camera-motion-diagnostics.md`/`performance-blocking.md` + `shot-recipes.csv` 60 条分镜配方 + `lighting-recipes.csv` 25 条布光配方 + `look-recipes.csv` 30 条调色光学配方 + `hook-beat-blueprints.yaml` 12 条商业钩子与 4 条节奏骨架，共 131 条结构化配方全部接入 `scripts/kb_search.py` v0.2.0 `--domain craft` 与 `--ai-min` 过滤）；新增商业反 AI 味规范 `references/meta/anti-slop-rubric.md` 与纯标准库确定性检查器 `scripts/lint_creative.py`（COPY/VIS/DYN/GOV 14 条规则，支持 `--strict` 与 `--json`）；落地混合模式独立子技能生态 `skills/`（`muse-deconstruct`/`muse-storyboard-dp`/`muse-continuity`/`muse-review-council`/`muse-compiler` 共 5 个薄封装子技能，零正文复制、每个 ≤3,000 字符）；向后兼容扩展 `project-state.json`、`metadata/fields.yaml`、`build_index.py`（v0.5.0 自动维护 `skills/INDEX.md` 与 `references/craft/INDEX.md`）与 `inventory.py`（v0.4.0）。继承 v0.39.0（知识库检索底座、受控技法本体与实战避坑胶囊）—— 新建 `metadata/taxonomy.yaml` 受控技法词表（92 条六角色规范技法 × 全量历史别名映射）并完成 38 案例 frontmatter 规范化，`build_index.py`（v0.4.0）校验告警从 180 条归零、`cases/INDEX.md` 从 1,025 行精简至 288 行、孤儿技法率从 94.7% 降至 0%；新增零依赖本地检索引擎 `scripts/kb_search.py`（Python 标准库 SQLite FTS5 + CJK 双字切分 BM25，支持案例/胶囊/词表多维检索与按角色切片提取，单次读取省 80–95% 上下文）；新增实战避坑经验胶囊库 `references/capsules/`（首批 8 条经《桃韵奇境》等真实出片验证的拓扑/参考图隔离/Flow·Seedream 硬规则 + 自动索引 `capsules/INDEX.md`）；全面清理代际漂移文档（`character-consistency.md` / `tool-matrix.md` / `image-gen-guide.md` / `sound-designer.md` 混音配比 / `default.md` / `art-director.md`）与 4 案例本机路径残留；新增 `scripts/tests/test_kb_search.py`（11 项零外网单测，含 `SKILL.md ≤3000` 字符守卫）纳入 CI 门禁。继承 v0.38.0（下游执行通道正交解耦、生态治理与控制台多路由升级）—— 将「模型方言（`references/compilers/`）」与「执行网关/通道（`references/providers/` + 可选外置执行器 `adapters/`）」彻底解耦，坚守官方直连默认一等公民与 Skill 本体零自动联网扣费宪法红线；新增 `CONTRIBUTING.md`、`docs/ADAPTER_SPEC.md`、`docs/PROVIDER_QA_BENCHMARK.md` 与 `.github/PULL_REQUEST_TEMPLATE/provider-adapter.md`；`build_index.py`（v0.3.0）扩展校验与自动生成 `references/providers/INDEX.md`（强制未实测禁止标 `sponsored`/`console_visible` 及赞助席位 ≤3 上限）；`adapters/runner.py` 默认 `--dry-run`、支持幂等 `render-manifest.json` 断点续传与 `ffprobe` 核验；交付控制台（`export_html.py` v0.7.0 + `script-compilation.html`）新增零依赖执行通道切换栏（官方直连 / 已实测通道 / 自定义 Endpoint + Remote MCP 一键配置与 Agent 批跑指令）与 `--no-sponsor-routes` 开关；`SKILL.md` 精简回 ≤3,000 字符宪法预算内；CI 质量门新增适配器合约与静态安全扫描。继承 v0.37.0（多模型·多载体下游编译架构）—— Phase 7.5 升级为「通用语义 IR × 模型方言适配器（`references/compilers/`）× 交付载体发射器（`references/channels/`）」三层正交架构；Schema / fields.yaml 向后兼容解耦；首批落地 7 套适配器（Seedance 2.0/2.5 · Sand.ai MAGI-2 · 可灵 Kling · 阿里通义万相 Wan · MiniMax 海螺 · Google Flow/Veo 3.1 双轨 · WorkBuddy 通用执行 Agent）+ 3 大载体（API/CLI 工程包 · Web 工作台操作卡 · 通用 Agent 一键复制任务书）；新增确定性干跑校验 `validate_compilation.py` + 交接包发射器 `export_handoff.py`；`export_html.py` 升级为带一键复制、动态本机绝对路径与本地进度勾选的交互式交付控制台；`build_index.py` 扩展自动维护 `compilers/INDEX.md`。继承 v0.36.7（README 版式：实测成片前置）—— 实测成片节移至项目实测之前（双 README 节序互换）。继承 v0.36.6（实测成片上架）—— docs/preview/…/renders（MP4 原片 ×3）+ docs/images（成片 GIF ×3）+ README「实测成片」节 + .gitignore mp4 例外。继承 v0.36.5（拉片表上架）—— docs/preview/…/reference 预览包（shotlist_v1.html + 80 帧）+ README 06 升级为可点击完整页。继承 v0.36.4（项目实测画廊 + Pages 在线预览）—— docs/images 6 张实拍截图（单列画廊）+ docs/preview/guangdong-slipper 自包含预览包（分镜 / 编译预览 / 文学剧本 + 24 帧）+ .nojekyll + 目录树登记。继承 v0.36.3（仓库质量门·CI）—— .github/workflows/quality-gate.yml（语法 / 索引 / 契约三查）+ 目录树登记。继承 v0.36.2（仓库门面·README 双语）—— README 全量重写（38 案例 / 8+1 阶段 / 通用 Agent Skills 定位）+ README.en.md + MIT LICENSE + 仓库描述更新。继承 v0.36.1（债务清偿 D2·字幕软检查）—— validate_state 新增 check_subtitle_bindings（Phase 7 悬挂/未绑定，非阻塞——B-3 缓解第三腿补齐）。继承 v0.36.0（债务清偿 D1·示例枚举）—— storyboard[].layout enum additive 扩展（extreme-wide / extreme-close-up / medium-close-up，按示例实测值；生成门禁仅依赖 wide / establishing）。继承 v0.35.1（F3.1·音频适配回填）—— MiniMax Music 3.0（`music-3.0` 端点 / 参数 / 输出 + 2026-08-20 可用性公告与替代路径）与配音（火山 DoubaoVoice `seed-audio-1.0`）按官方文档回填 `audio-gen-routing.md`；下游工具表更新。继承 v0.35.0（批次 F3）audio-gen-routing + audio_gen + sound.narration + Phase 5/7.5 接入 + 声音命名修正 + v0.34.0（批次 F2）字幕解耦层 + v0.33.0（批次 F1）资产化 + v0.32.1（批次 E）债务清偿 + v0.32.0（批次 D）生图路由与适配 + 参考图注入 + 生图产物入编译链 + v0.31.0 参考图引用链 + 编译确认 + 模型选择前置 + v0.30.4 Schema 还债收尾 + v0.30.3 封面集成 + v0.30.2 导出顺序 + v0.30.1 确认门禁 + Phase 8 预留。*

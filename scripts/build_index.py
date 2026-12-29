@@ -29,7 +29,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -47,7 +47,10 @@ def parse_scene_types_from_skill_md(skill_md_path: Path) -> list[str]:
     Reads lines matching:  │   scene-id: "中文触发词"
     Falls back to hardcoded list on any failure.
     """
-    hardcoded = ["studio-ad", "logo-animation", "product-demo", "sci-fi", "custom"]
+    hardcoded = [
+        "studio-ad", "logo-animation", "product-demo", "sci-fi",
+        "city-culture", "narrative-short", "saas-launch", "custom",
+    ]
 
     try:
         content = skill_md_path.read_text(encoding="utf-8")
@@ -1046,6 +1049,175 @@ def assemble_capsules_index(capsules: list[dict]) -> str:
     ])
 
 
+# ─── Hybrid standalone sub-skills index builder ───────────────────────────────
+
+SUBSKILL_REQUIRED_FIELDS = ["name", "description", "version", "parent_skill"]
+
+
+def load_all_subskills(skills_dir: Path) -> tuple[list[dict], list[str]]:
+    """Scan skills/*/SKILL.md and validate frontmatter & size budget."""
+    subskills: list[dict] = []
+    errors: list[str] = []
+
+    if not skills_dir.exists():
+        return subskills, errors
+
+    seen_names: set[str] = set()
+    for skill_md in sorted(skills_dir.glob("*/SKILL.md")):
+        fm = parse_frontmatter(skill_md)
+        if not isinstance(fm, dict):
+            errors.append(f"  ✗ skills/{skill_md.parent.name}/SKILL.md: missing valid YAML frontmatter")
+            continue
+        for req in SUBSKILL_REQUIRED_FIELDS:
+            if req not in fm or not str(fm[req]).strip():
+                errors.append(f"  ✗ skills/{skill_md.parent.name}/SKILL.md: missing required field '{req}'")
+        name = str(fm.get("name", "")).strip()
+        if name:
+            if name != skill_md.parent.name:
+                errors.append(
+                    f"  ✗ skills/{skill_md.parent.name}/SKILL.md: frontmatter name '{name}' must match folder '{skill_md.parent.name}'"
+                )
+            if name in seen_names:
+                errors.append(f"  ✗ Duplicate sub-skill name: '{name}'")
+            seen_names.add(name)
+        chars = len(skill_md.read_text(encoding="utf-8"))
+        if chars > 3000:
+            errors.append(
+                f"  ✗ skills/{skill_md.parent.name}/SKILL.md exceeds 3000-char budget ({chars} chars)"
+            )
+        fm["_folder"] = skill_md.parent.name
+        fm["_chars"] = chars
+        subskills.append(fm)
+
+    return subskills, errors
+
+
+def assemble_subskills_index(subskills: list[dict]) -> str:
+    """Generate skills/INDEX.md for Hybrid Mode standalone sub-skills."""
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    headers = ["子技能 ID", "版本", "定位与独立触发场景", "字符数", "入口文件"]
+    rows = []
+    for s in sorted(subskills, key=lambda x: str(x["name"])):
+        rows.append([
+            f"`{s['name']}`",
+            f"v{s.get('version', '—')}",
+            str(s.get("description", "—")).replace("|", "｜"),
+            f"{s['_chars']} / 3000",
+            f"`skills/{s['_folder']}/SKILL.md`",
+        ])
+
+    return "\n".join([
+        "# Hybrid 混合模式独立子技能目录 — Standalone Sub-Skills Index",
+        "",
+        "> 本文件由 `scripts/build_index.py --write` 从 `skills/*/SKILL.md` 自动生成。",
+        "> **混合模式架构（v0.40.0）**：根目录 `SKILL.md` 作为全流程总控；下方 5 个薄子技能共享仓库 `references/` 与 `scripts/` 单一真源（零重复拷贝），既可在全流程中被单呼，也可按需单独安装或半途切入。",
+        "",
+        "---",
+        "",
+        "## 一、已注册独立子技能清单",
+        "",
+        md_table(headers, rows),
+        "",
+        "---",
+        "",
+        "## 二、两种安装方式",
+        "",
+        "- **一体化总控模式（默认推荐）**：链接整个 `muse-video-skill/` 仓库至 Agent skills 目录。",
+        "- **独立子技能模式（Hybrid 模块化）**：将 `skills/muse-<name>/` 单独链接至宿主 Agent skills 目录（确保可访问仓库根目录脚本与参考文档）。",
+        "",
+        "---",
+        "",
+        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 独立子技能总数：{len(subskills)}*",
+        "",
+    ])
+
+
+# ─── Cinema Craft library index builder ───────────────────────────────────────
+
+def load_craft_summary(craft_dir: Path) -> tuple[dict, list[str]]:
+    """Validate CSV/YAML files in references/craft/ and return counts."""
+    import csv as _csv
+    summary = {"shot": 0, "lighting": 0, "look": 0, "hooks": 0, "beats": 0, "guides": []}
+    errors: list[str] = []
+    if not craft_dir.exists():
+        return summary, errors
+
+    for key, fname, req_cols in [
+        ("shot", "shot-recipes.csv", ["id", "name", "scene_fit", "ai_feasibility", "prompt_tokens"]),
+        ("lighting", "lighting-recipes.csv", ["id", "name", "contrast_ratio", "visual_cause_template"]),
+        ("look", "look-recipes.csv", ["id", "name", "primary_hex", "anti_slop_note"]),
+    ]:
+        fp = craft_dir / fname
+        if not fp.exists():
+            continue
+        seen = set()
+        with fp.open("r", encoding="utf-8", newline="") as f:
+            reader = _csv.DictReader(f)
+            cols = reader.fieldnames or []
+            for rc in req_cols:
+                if rc not in cols:
+                    errors.append(f"  ✗ craft/{fname}: missing required column '{rc}'")
+            for row in reader:
+                rid = (row.get("id") or "").strip()
+                if not rid:
+                    continue
+                if rid in seen:
+                    errors.append(f"  ✗ craft/{fname}: duplicate recipe ID '{rid}'")
+                seen.add(rid)
+        summary[key] = len(seen)
+
+    hooks_fp = craft_dir / "hook-beat-blueprints.yaml"
+    if hooks_fp.exists():
+        try:
+            hd = yaml.safe_load(hooks_fp.read_text(encoding="utf-8")) or {}
+            summary["hooks"] = len(hd.get("hooks") or [])
+            summary["beats"] = len(hd.get("beat_blueprints") or [])
+        except yaml.YAMLError as e:
+            errors.append(f"  ✗ craft/hook-beat-blueprints.yaml: YAML error {e}")
+
+    for md in sorted(craft_dir.glob("*.md")):
+        if md.name == "INDEX.md":
+            continue
+        summary["guides"].append(md.name)
+
+    return summary, errors
+
+
+def assemble_craft_index(summary: dict) -> str:
+    """Generate references/craft/INDEX.md."""
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    total_recipes = summary["shot"] + summary["lighting"] + summary["look"] + summary["hooks"] + summary["beats"]
+    rows = [
+        ["原子镜头配方卡（含 AI 可拍度 1–5）", str(summary["shot"]), "`references/craft/shot-recipes.csv`", '`python scripts/kb_search.py --domain craft --sub shot "逆光" --ai-min 4`'],
+        ["电影与商业棚拍布光配方卡", str(summary["lighting"]), "`references/craft/lighting-recipes.csv`", '`python scripts/kb_search.py --domain craft --sub lighting "伦勃朗"`'],
+        ["色彩科学与胶片影调配方卡（60-30-10）", str(summary["look"]), "`references/craft/look-recipes.csv`", '`python scripts/kb_search.py --domain craft --sub look "奢华"`'],
+        ["黄金 3 秒钩子 & 节拍蓝图", f"{summary['hooks']} 钩子 + {summary['beats']} 蓝图", "`references/craft/hook-beat-blueprints.yaml`", '`python scripts/kb_search.py --domain craft --sub hooks "3秒"`'],
+    ]
+    guide_lines = [f"- `references/craft/{g}`" for g in summary["guides"]]
+    return "\n".join([
+        "# 专业影视工艺原子库索引 — Cinema Craft Index",
+        "",
+        "> 本文件由 `scripts/build_index.py --write` 自动生成。全部结构化配方已接入 `scripts/kb_search.py --domain craft`（SQLite FTS5/BM25 零依赖毫秒检索）。",
+        "",
+        "---",
+        "",
+        "## 一、结构化原子配方数据库",
+        "",
+        md_table(["工艺子库", "条目数", "数据真源", "按需检索示例"], rows),
+        "",
+        "---",
+        "",
+        "## 二、专项工艺规范手册（按角色按需加载）",
+        "",
+        *guide_lines,
+        "",
+        "---",
+        "",
+        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 结构化工艺配方总数：{total_recipes}*",
+        "",
+    ])
+
+
 # ─── CLI ─────────────────────────────────────────────────────────────────────
 
 def check_deps(skill_root: Path) -> list[str]:
@@ -1055,12 +1227,15 @@ def check_deps(skill_root: Path) -> list[str]:
     or `metadata/taxonomy.yaml` and verifies they exist on disk.
     """
     errors = []
-    ref_pattern = re.compile(r'`((?:references|metadata|scripts)/[^`]+\.(?:md|py|yaml|json))`')
+    ref_pattern = re.compile(r'`((?:references|metadata|scripts|skills)/[^`]+\.(?:md|py|yaml|json|csv))`')
 
     files_to_scan = []
     skill_md = skill_root / "SKILL.md"
     if skill_md.exists():
         files_to_scan.append(skill_md)
+    skills_dir = skill_root / "skills"
+    if skills_dir.exists():
+        files_to_scan.extend(sorted(skills_dir.rglob("*.md")))
     refs_dir = skill_root / "references"
     if refs_dir.exists():
         files_to_scan.extend(sorted(refs_dir.rglob("*.md")))
@@ -1209,25 +1384,53 @@ def main():
     if capsules and not args.quiet:
         print(f"✓ Loaded {len(capsules)} experience capsule(s) from {capsules_dir}", file=sys.stderr)
 
-    # --deps: check cross-file references
-    if args.deps:
-        dep_errors = check_deps(skill_root)
-        if dep_errors:
-            print(f"\n❌ {len(dep_errors)} dead link(s):", file=sys.stderr)
-            for e in dep_errors:
-                print(e, file=sys.stderr)
-            sys.exit(1)
-        if not args.quiet:
-            print("✓ Dependency check passed (0 dead links)", file=sys.stderr)
+    # Validate Hybrid standalone sub-skills (if skills/ exists)
+    skills_dir = skill_root / "skills"
+    skills_index_path = skills_dir / "INDEX.md"
+    subskills, sub_errors = load_all_subskills(skills_dir)
+    if sub_errors:
+        print(f"\n❌ {len(sub_errors)} sub-skill validation error(s):", file=sys.stderr)
+        for e in sub_errors:
+            print(e, file=sys.stderr)
+        sys.exit(1)
+    if subskills and not args.quiet:
+        print(f"✓ Loaded {len(subskills)} standalone sub-skill(s) from {skills_dir}", file=sys.stderr)
+
+    # Validate Cinema Craft recipes (if references/craft/ exists)
+    craft_dir = skill_root / "references" / "craft"
+    craft_index_path = craft_dir / "INDEX.md"
+    craft_summary, craft_errors = load_craft_summary(craft_dir)
+    if craft_errors:
+        print(f"\n❌ {len(craft_errors)} craft validation error(s):", file=sys.stderr)
+        for e in craft_errors:
+            print(e, file=sys.stderr)
+        sys.exit(1)
+    craft_total = craft_summary["shot"] + craft_summary["lighting"] + craft_summary["look"] + craft_summary["hooks"] + craft_summary["beats"]
+    if craft_total and not args.quiet:
+        print(f"✓ Loaded {craft_total} structured craft recipe(s) from {craft_dir}", file=sys.stderr)
 
     # Generate
     new_index = assemble_index(cases)
     new_compilers_index = assemble_compilers_index(compilers) if compilers else ""
     new_providers_index = assemble_providers_index(providers) if providers else ""
     new_capsules_index = assemble_capsules_index(capsules) if capsules else ""
+    new_skills_index = assemble_subskills_index(subskills) if subskills else ""
+    new_craft_index = assemble_craft_index(craft_summary) if craft_total else ""
+
+    def _run_deps_check():
+        if args.deps:
+            dep_errors = check_deps(skill_root)
+            if dep_errors:
+                print(f"\n❌ {len(dep_errors)} dead link(s):", file=sys.stderr)
+                for e in dep_errors:
+                    print(e, file=sys.stderr)
+                sys.exit(1)
+            if not args.quiet:
+                print("✓ Dependency check passed (0 dead links)", file=sys.stderr)
 
     # --check mode: exit here
     if args.check:
+        _run_deps_check()
         if compilers and not compilers_index_path.exists():
             print(f"❌ Missing generated index: {compilers_index_path} (run --write)", file=sys.stderr)
             sys.exit(1)
@@ -1237,11 +1440,18 @@ def main():
         if capsules and not capsules_index_path.exists():
             print(f"❌ Missing generated index: {capsules_index_path} (run --write)", file=sys.stderr)
             sys.exit(1)
+        if subskills and not skills_index_path.exists():
+            print(f"❌ Missing generated index: {skills_index_path} (run --write)", file=sys.stderr)
+            sys.exit(1)
+        if craft_total and not craft_index_path.exists():
+            print(f"❌ Missing generated index: {craft_index_path} (run --write)", file=sys.stderr)
+            sys.exit(1)
         print("✓ All checks passed. INDEX.md would be generated successfully.", file=sys.stderr)
         return
 
     # --diff mode: show diff
     if args.diff:
+        _run_deps_check()
         old_content = ""
         if output_path.exists():
             old_content = output_path.read_text(encoding="utf-8")
@@ -1254,7 +1464,7 @@ def main():
         sys.stdout.writelines(diff)
         return
 
-    # --write mode: write file(s)
+    # --write mode: write file(s) first, then run --deps check
     if args.write:
         if not args.compilers_only and not args.providers_only:
             output_path.write_text(new_index, encoding="utf-8")
@@ -1279,8 +1489,23 @@ def main():
             if not args.quiet:
                 print(f"✅ capsules/INDEX.md generated → {capsules_index_path}", file=sys.stderr)
                 print(f"   {len(capsules)} experience capsule(s)", file=sys.stderr)
+
+        if subskills and not args.compilers_only and not args.providers_only:
+            skills_index_path.write_text(new_skills_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ skills/INDEX.md generated → {skills_index_path}", file=sys.stderr)
+                print(f"   {len(subskills)} standalone sub-skill(s)", file=sys.stderr)
+
+        if craft_total and not args.compilers_only and not args.providers_only:
+            craft_index_path.write_text(new_craft_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ craft/INDEX.md generated → {craft_index_path}", file=sys.stderr)
+                print(f"   {craft_total} structured craft recipe(s)", file=sys.stderr)
+
+        _run_deps_check()
         return
 
+    _run_deps_check()
     # Default: print to stdout
     print(new_index)
 

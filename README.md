@@ -2,9 +2,9 @@
 
 # Muse Video — 视频创作虚拟剧组引擎
 
-产出一个视频开拍前需要的全部策划案：剧本、分镜、美术方向、提示词，并编译成下游视频模型可直接执行的调用指令与交互式一键复制交付控制台。38 个标杆案例技法库 × 六角色协作，做你的「虚拟剧组」。
+产出一个视频开拍前需要的全部策划案：剧本、分镜、美术方向、提示词，并编译成下游视频模型可直接执行的调用指令与交互式一键复制交付控制台。38 个标杆案例技法库 × 131 条电影技法原子配方 × 八角色虚拟剧组 × 四席多智能体评审会，支持「一体化主控 + 5 个独立子技能」混合调用。
 
-> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, prompts → multi-model interactive delivery console & copy-paste execution packs. 38-case technique library × six-role crew × end-to-end review gates.
+> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, continuity & 4-seat review council → multi-model interactive delivery console & copy-paste execution packs. 38-case library × 131 craft recipes × 8-role crew × Hybrid standalone sub-skills.
 > 状态：开发中 ｜ 通用 Agent Skills 格式（适配 Antigravity / Claude Code / Hermes 等任何支持 skills 的 AI Agent）
 
 ---
@@ -322,17 +322,19 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 ## 工作流
 
 ```
-用户描述想法
+用户描述想法（或调用 skills/ 单模块独立子技能直入）
     │
-    ├─ 路由决策树 → 判场景类型（4 种模板 + 自定义）与复杂度
-    ├─ 加载匹配案例技法 → 注入对应角色 prompt
-    ├─ 8+1 阶段管线推进（角色产出 → Director 审核 → 下一阶段）
+    ├─ 路由决策树 → 判场景类型（7 种商业/美学模板 + 自定义）与复杂度
+    ├─ 本地 FTS5 检索引擎（kb_search.py）→ 召回案例角色切片 + 131 条电影技法配方 + 实战避坑胶囊
+    ├─ 8+1 阶段管线推进（八角色按需协同 → 零 LLM 反 AI 味 lint → 四席评审会仲裁 → Director 锁定）
     └─ 导出 Creative Package + 交互式交付控制台 → 下游工具执行
 ```
 
-- **六角色虚拟剧组**：Director（导演）/ Writer（编剧）/ DP（摄影）/ Art Director（美术）/ VFX（特效）/ Sound Designer（声音）——每角色独立文档，按需加载
+- **八角色虚拟剧组**：Director（导演兼制片预估）/ Writer（编剧）/ DP（摄影）/ Art Director（美术）/ VFX（特效）/ Sound Designer（声音）/ **Continuity Supervisor（场记与连续性总监）** / **Editor（剪辑节奏指导）**——每角色独立文档，按需加载
+- **四席多智能体评审会（[`review-council.md`](references/pipelines/review-council.md)）**：品牌导演 / DP 调度 / 连贯性物理 / 反套路工艺四席并行或分步审片，配合零 LLM 检查器 `scripts/lint_creative.py`，P0 问题清零方可放行至 Phase 7
+- **混合模式独立子技能（[`skills/INDEX.md`](skills/INDEX.md)）**：除主控 `SKILL.md` 一体化全流程外，提供 5 个薄封装独立子技能（`muse-deconstruct` 拉片 / `muse-storyboard-dp` 分镜与灯光 / `muse-continuity` 物理与连贯性审计 / `muse-review-council` 四席评审 / `muse-compiler` 多模型编译）
 - **两条管线**：Default（8 阶段 + 1 预留，完整创作）/ Fast-Track（合并阶段，简单需求一稿过）
-- **四种场景模板**：棚拍广告 / 产品演示 / LOGO 演绎 / 科幻设定——可扩展自定义
+- **七种场景模板**：棚拍广告 / 产品演示 / LOGO 演绎 / 科幻设定 / **城市文旅非遗** / **叙事短片微电影** / **SaaS·AI 发布会**——可扩展自定义
 
 **不做**：视频渲染/合成、自动扣费执行——本 Skill 产出策划案、调用指令与一键复制交接包，实际视频生成交给下游工具（Seedance / MAGI-2 / 可灵 / 通义万相 / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI 等）。
 
@@ -362,7 +364,7 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 | 短片 | 2 | ACHROMA / Cosmos Laundromat |
 | 其他 | 4 | Piper（动画）/ Koyaanisqatsi（纪录片）/ Machine Hallucination（实验）/ The One Moment（MV） |
 
-> 完整注册表 + 受控规范技法交叉索引（92 规范技法 × 0 碎片告警）→ [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ 实战避坑胶囊 → [`references/capsules/INDEX.md`](references/capsules/INDEX.md) ｜ 零依赖本地检索 → `python scripts/kb_search.py "<关键词>"`
+> 完整注册表 + 受控规范技法交叉索引（92 规范技法 × 0 碎片告警）→ [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ 电影技法原子库（131 配方 + 3 指南）→ [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ 实战避坑胶囊 → [`references/capsules/INDEX.md`](references/capsules/INDEX.md) ｜ 零依赖本地检索 → `python scripts/kb_search.py "<关键词>"`
 
 ---
 
@@ -379,15 +381,17 @@ muse-video-skill/
 ├── docs/                       ← 实测画廊 + Pages 在线预览 + ADAPTER_SPEC + QA Benchmark
 ├── references/                 ← 领域知识（按需加载）
 │   ├── cases/                  ← 38 标杆案例 + 受控词表索引 + 案例帧素材
+│   ├── craft/                  ← 电影技法原子库（60 分镜 + 25 布光 + 30 调色 + 12 钩子 + 4 节奏骨架 + 轴线/运镜/表演指南）
 │   ├── capsules/               ← 8 条实战避坑经验胶囊 + 自动索引（拓扑预审/参考图隔离/Flow·Seedream 实测法则）
 │   ├── compilers/              ← 7 套视频模型方言适配器 + 自动索引（Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent）
 │   ├── channels/               ← 3 大正交交付载体规范（api_bundle / studio_runbook / agent_handoff）
 │   ├── providers/              ← 下游执行通道声明层（official / custom-openai / 已实测聚合与算力平台 + 自动索引）
-│   ├── roles/                  ← 6 角色文档
-│   ├── scenes/                 ← 4 场景模板 + 新场景模板
-│   ├── pipelines/              ← 2 管线（default / fast-track）
-│   └── media/ · meta/ · *.md   ← 生图路由（Seedream 5.5 / Nano Banana）/ 验证清单 / 路由与编译中枢
-├── scripts/                    ← 12 个确定性脚本（FTS5 检索与角色切片 / 索引 / 校验 / 干跑 / 交接包 / 双向联动控制台）
+│   ├── roles/                  ← 8 角色文档（含场记连贯性总监 & 剪辑节奏指导）
+│   ├── scenes/                 ← 7 场景模板（含城市文旅 / 叙事短片 / SaaS 发布会）+ 新场景模板
+│   ├── pipelines/              ← 3 管线协议（default / fast-track / 四席多智能体评审会 review-council）
+│   └── media/ · meta/ · *.md   ← 生图路由 / 反 AI 味红线（anti-slop-rubric）/ 验证清单 / 编译中枢
+├── skills/                     ← 混合模式 5 个独立子技能（拉片 / 分镜灯光 / 连贯性 / 评审会 / 编译器）+ 自动索引
+├── scripts/                    ← 13 个确定性脚本（FTS5 检索引擎 / 零 LLM 去 AI 味 lint / 索引 / 校验 / 干跑 / 交接包 / 控制台）
 ├── adapters/                   ← 可选外置执行器（默认 --dry-run，幂等断点续传 + 标准合约单测，Skill 不自动调用）
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema（角色间唯一接口）
@@ -423,14 +427,16 @@ hermes skills install muse-video-skill
 ## 开发自检
 
 ```bash
-python scripts/build_index.py --check --deps   # 案例 + 词表 + 编译器 + 通道 + 胶囊索引与死链检查（期望 0 errors / 0 warnings）
-python scripts/kb_search.py "赛博朋克 单一光源" --role dp                 # 零依赖本地 FTS5/BM25 知识检索
+python scripts/build_index.py --check --deps   # 案例 + 词表 + 技法库 + 子技能 + 编译器 + 通道 + 胶囊与死链检查（0 errors / 0 warnings）
+python scripts/kb_search.py "赛博朋克 单一光源" --role dp                 # 零依赖本地 FTS5/BM25 案例检索
+python scripts/kb_search.py --domain craft --sub shot "逆光 饮料" --ai-min 4  # 检索高 AI 可拍性电影分镜配方
 python scripts/kb_search.py --case PUDONG-CAT --role art-director        # 按角色切片读取案例（省 80–95% 上下文）
 python scripts/kb_search.py --domain capsules --phase 6                  # 按阶段/模型召回实战避坑胶囊
+python scripts/lint_creative.py --input <project-state.json>             # 零 LLM 商业反 AI 味与物理风险静态检查
 python scripts/inventory.py --json             # 文件级盘点（按角色分类）
 python scripts/validate_state.py --input <project-state.json> --phase 7   # 阶段门禁校验
 python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 编译干跑校验
-python -m unittest discover -s scripts/tests -v                           # 知识库检索、受控词表与宪法门禁单测
+python -m unittest discover -s scripts/tests -v                           # 知识库、技法库、Linter 与子技能全量单测
 python -m unittest discover -s adapters/tests -v                          # 适配器合约与静态安全检查（零外网）
 python -m compileall -q scripts adapters                                  # 全脚本与适配器可编译
 ```
@@ -451,4 +457,4 @@ python -m compileall -q scripts adapters                                  # 全�
 
 ## 版本
 
-[v0.39.0](metadata/CHANGELOG.md) — 知识库检索底座、受控技法本体与实战避坑胶囊（`metadata/taxonomy.yaml` 92 规范技法词表归零 180 条索引告警 + 零依赖 SQLite FTS5/BM25 检索引擎 `scripts/kb_search.py` 支持案例按角色切片提取省 80–95% 上下文 + 首批 8 条实战避坑经验胶囊 `references/capsules/` + 2026 媒体与混音指南代际对齐 + 11 项 CI 知识库单测）；38 案例技法库 × 六角色 × 8+1 阶段管线 × 三层正交编译与交付控制台。
+[v0.40.0](metadata/CHANGELOG.md) — 剧组专业化升级、四席评审多智能体协同、电影技法原子库、零 LLM 反 AI 味检查与混合模式独立子技能（8 角色虚拟剧组 + `review-council.md` 四席评审仲裁 + `references/craft/` 131 条电影技法配方接入 FTS5 + `scripts/lint_creative.py` 14 条反套路/物理规则 + `skills/` 5 个混合模式独立子技能 + 3 套商业/美学新场景模板）；38 案例技法库 × 8 角色 × 8+1 阶段管线 × 三层正交编译与交付控制台。

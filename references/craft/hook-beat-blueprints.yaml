@@ -1,0 +1,157 @@
+# 商业广告与品牌美学片：黄金 3 秒钩子 12 式 & 节拍蓝图
+# 供 Writer（Phase 2/4）、Director（评审团立意席）与 Editor（Phase 5）按需检索
+
+version: "1.0.0"
+
+hooks:
+  - id: HOOK-01
+    name: 视觉奇观直出
+    en: Instant Visual Spectacle
+    best_for: [studio-ad, city-culture, sci-fi]
+    duration_s: "0–3s"
+    mechanism: 开屏第 1 帧即呈现超常规尺度、流体折射或高饱和色彩奇观，零前戏直接抓眼球。
+    example_cases: [SONY-BALLS, VOLCENGINE-FL, BR2049]
+    anti_slop_note: 奇观必须直接锚定品牌情绪或产品核心意象，忌无意义爆炸/粒子堆砌。
+
+  - id: HOOK-02
+    name: 微距材质悬念
+    en: Macro Texture Mystery
+    best_for: [studio-ad, product-demo, logo-animation]
+    duration_s: "0–3s"
+    mechanism: 极近微距凝视凝露、拉丝金属、液态波纹或织物肌理，让观众猜“这是什么”，第 3 秒拉远揭示。
+    example_cases: [IPHONE17PRO, IPHONE-AIR, HONDA-COG, NIO-10TH-LOGO]
+    anti_slop_note: 必须给明确物理光源高光与 ASMR 材质拟音，画面清晰锐利。
+
+  - id: HOOK-03
+    name: 非人类/动物主观切入
+    en: Animal / Non-Human POV Entry
+    best_for: [city-culture, studio-ad, narrative-short]
+    duration_s: "0–3s"
+    mechanism: 以橘猫爪摊开地图、雨燕俯冲或拟人台灯视角开场，0.5 秒瓦解观众对广告的戒心。
+    example_cases: [PUDONG-CAT, BJIFF-SWIFT, LOUVRE-MAP, IKEA-LAMP]
+    anti_slop_note: 保持动物真实物理比例，靠精准行为与拟人拟音而非廉价卡通配音取胜。
+
+  - id: HOOK-04
+    name: 打破第四面墙挑衅
+    en: Fourth-Wall Provocation
+    best_for: [studio-ad, saas-launch]
+    duration_s: "0–3s"
+    mechanism: 主角直视镜头抛出一句反常识发问或自嘲，强行拉观众入局对话。
+    example_cases: [OLDSPICE-MAN, IKEA-LAMP]
+    anti_slop_note: 口语极简（≤10 字），严禁油腻推销口吻或主播喊麦腔。
+
+  - id: HOOK-05
+    name: 动作中段切入（In Medias Res）
+    en: Mid-Action Entry
+    best_for: [narrative-short, studio-ad, sci-fi]
+    duration_s: "0–3s"
+    mechanism: 跳过平淡开场，直接从逃离现场、滚落瞬间或关键冲突正在发生的第 2 秒切入。
+    example_cases: [CHANEL-NO5-FILM, APPLE-1984]
+    anti_slop_note: 首帧必须清晰表达空间关系，让观众 1 秒看懂“谁在干嘛”。
+
+  - id: HOOK-06
+    name: 声音先入与寂静反差
+    en: Sonic Pre-Lap & Silence Hook
+    best_for: [narrative-short, studio-ad, sci-fi]
+    duration_s: "0–3s"
+    mechanism: 黑场或极简静帧先响起一声清脆开盖/心跳/低频嗡鸣，再骤然放开画面与空间声景。
+    example_cases: [BR2049, GUINNESS-SURFER, MACBOOK-NEO]
+    anti_slop_note: 声音必须与产品/场景强物理关联，忌滥用廉价影院低音炮（Braam）。
+
+  - id: HOOK-07
+    name: 痛点共鸣极简大字报
+    en: Sharp Pain-Point Kinetic Title
+    best_for: [saas-launch, product-demo]
+    duration_s: "0–3s"
+    mechanism: 纯净基底上 1 秒弹出直击行业痛点的极简短句（≤8 字），随即切入丝滑解法。
+    example_cases: [APPLE-DB, APPLE-FLASH]
+    anti_slop_note: 禁用空洞口号（“赋能未来”），只写具体日常糟心事。
+
+  - id: HOOK-08
+    name: 极简对称仪式构图
+    en: Symmetrical Ritual Opening
+    best_for: [city-culture, studio-ad, logo-animation]
+    duration_s: "0–3s"
+    mechanism: 绝对对称的门扉开启、桌面俯拍或人物居中站位，瞬间建立强视觉秩序与高级审美品味。
+    example_cases: [PUDONG-CAT, VOLVO-SPLIT, PIXAR-LOGO]
+    anti_slop_note: 须有 1 个打破绝对静态的小动态元素（花瓣飘落/门缓开/眨眼）。
+
+  - id: HOOK-09
+    name: 反常物理/重力颠覆
+    en: Surreal Physics Subversion
+    best_for: [studio-ad, product-demo, sci-fi]
+    duration_s: "0–3s"
+    mechanism: 失重悬浮、空间拉伸、倒流水幕或微缩城市苏醒，用违背重力常识的画面瞬间锁屏。
+    example_cases: [APPLE-WH, IPHONE-AIR, LJZ-COFFEE]
+    anti_slop_note: 光影和材质反射必须保持 100% 真实物理，越写实越震撼。
+
+  - id: HOOK-10
+    name: 情绪反差陷阱
+    en: Emotional Contrast Trap
+    best_for: [studio-ad, narrative-short]
+    duration_s: "0–4s"
+    mechanism: 故意用极度催泪/严肃/宏大包装一件日常小事，为中后段反转埋下喜剧或温情伏笔。
+    example_cases: [IKEA-LAMP, JOHNLEWIS-PENGUIN]
+    anti_slop_note: 前期铺垫必须演得 100% 真诚，绝不能提前露馅耍滑头。
+
+  - id: HOOK-11
+    name: 连锁触发第一击
+    en: First Domino Trigger
+    best_for: [product-demo, studio-ad]
+    duration_s: "0–3s"
+    mechanism: 一个微小零件轻滚撞击下一元件，瞬间启动精密多米诺悬念。
+    example_cases: [HONDA-COG, OKGO-TOM]
+    anti_slop_note: 节奏由慢渐快，第一击必须干净利落配清晰拟音。
+
+  - id: HOOK-12
+    name: 极限信任挑衅演示
+    en: Extreme Proof Opening
+    best_for: [product-demo, studio-ad]
+    duration_s: "0–4s"
+    mechanism: 静态中近景稳住悬念人物，缓缓拉远揭示惊人极限处境（如两车之间一字马），以事实碾压说教。
+    example_cases: [VOLVO-SPLIT, IPHONE17PRO]
+    anti_slop_note: 全程保持极度冷静与安静配乐，越克制越显得真实可信。
+
+beat_blueprints:
+  - id: BEAT-15S-FLASH
+    name: 15s 社交快闪美学蓝图
+    duration_s: 15
+    target_shots: "5–7 镜"
+    beats:
+      - { range: "0–3s", role: "钩子定调", value_shift: "平淡 → 好奇锁定" }
+      - { range: "3–10s", role: "高密美学/核心卖点连击", value_shift: "好奇 → 感官愉悦" }
+      - { range: "10–13s", role: "峰终视觉记忆点", value_shift: "愉悦 → 渴望" }
+      - { range: "13–15s", role: "干净产品与 Logo 落版", value_shift: "渴望 → 品牌锚定" }
+
+  - id: BEAT-30S-TVC
+    name: 30s 标准商业 TVC 蓝图
+    duration_s: 30
+    target_shots: "7–10 镜"
+    beats:
+      - { range: "0–3s", role: "强钩子入戏", value_shift: "日常 → 悬念/惊艳" }
+      - { range: "3–12s", role: "痛点/世界观展开与主角登场", value_shift: "悬念 → 代入共鸣" }
+      - { range: "12–21s", role: "产品/核心魔法介入与感官爆发", value_shift: "代入 → 情绪拉升" }
+      - { range: "21–26s", role: "高潮定格与情感释放", value_shift: "拉升 → 满足峰值" }
+      - { range: "26–30s", role: "余韵收束 + 品牌落版/CTA", value_shift: "峰值 → 记忆留白" }
+
+  - id: BEAT-45S-AESTHETIC
+    name: 45–60s 品牌奇境/美学大片蓝图（9–12 镜黄金 AI 预算）
+    duration_s: 45
+    target_shots: "9–12 镜（AI 原生 4–6s/镜高密度名场面）"
+    beats:
+      - { range: "0–8s", role: "第一幕：真实日常 + 异常契机（2 镜）", value_shift: "平静日常 → 奇遇触发" }
+      - { range: "8–16s", role: "第二幕：入口转场与奇境揭示（2 镜，含遮挡/云幕转场）", value_shift: "现实 → 震撼入境" }
+      - { range: "16–32s", role: "第三幕：高能感官巡礼/流体奇观（3–4 镜）", value_shift: "新奇 → 极致畅快" }
+      - { range: "32–40s", role: "第四幕：逆光品尝/情感升华特写（1–2 镜）", value_shift: "畅快 → 感官回甘" }
+      - { range: "40–45s", role: "第五幕：回环落版与记忆锚定（1 镜）", value_shift: "梦境 → 现实回味" }
+
+  - id: BEAT-90S-STORY
+    name: 90s 品牌微电影五拍蓝图
+    duration_s: 90
+    target_shots: "16–22 镜"
+    beats:
+      - { range: "0–14s", role: "处境钩子与人物困境", value_shift: "陌生 → 好奇担忧" }
+      - { range: "14–40s", role: "障碍升级与潜台词冲突", value_shift: "担忧 → 紧张压抑" }
+      - { range: "40–54s", role: "静默拐点与内心松动（必含 2s 静默）", value_shift: "压抑 → 触动翻转" }
+      - { range: "54–78s", role: "情感释放与行动兑现", value_shift: "触动 → 温暖释放" }
+      - { range: "78–90s", role: "余韵留白与品牌克制落版", value_shift: "释放 → 长尾铭记" }

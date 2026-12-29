@@ -28,6 +28,7 @@ Usage:
 """
 
 import argparse
+import csv
 import json
 import re
 import sqlite3
@@ -37,7 +38,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 # ─── Role alias normalization & H2 heading mapping ───────────────────────────
 
@@ -250,6 +251,7 @@ class MuseKnowledgeBase:
         self.cases: dict[str, dict] = {}
         self.capsules: dict[str, dict] = {}
         self.taxonomy_items: list[dict] = []
+        self.craft_items: dict[str, dict] = {}
         self._init_schema()
         self._load_all()
 
@@ -290,6 +292,15 @@ class MuseKnowledgeBase:
                 desc_tok,
                 tokenize='unicode61'
             );
+
+            CREATE VIRTUAL TABLE craft_fts USING fts5(
+                craft_id UNINDEXED,
+                sub_domain UNINDEXED,
+                title_tok,
+                meta_tok,
+                body_tok,
+                tokenize='unicode61'
+            );
             """
         )
 
@@ -297,6 +308,7 @@ class MuseKnowledgeBase:
         self._load_cases()
         self._load_capsules()
         self._load_taxonomy()
+        self._load_craft()
 
     def _load_cases(self):
         cases_dir = self.skill_root / "references" / "cases"
@@ -467,6 +479,113 @@ class MuseKnowledgeBase:
                         tokenize_text(" ".join(aliases)),
                         tokenize_text(desc),
                     ),
+                )
+
+    def _load_craft(self):
+        """Load structured CSV/YAML atomic craft recipes from references/craft/."""
+        craft_dir = self.skill_root / "references" / "craft"
+        if not craft_dir.exists():
+            return
+        cur = self.conn.cursor()
+
+        csv_specs = [
+            ("shot", craft_dir / "shot-recipes.csv"),
+            ("lighting", craft_dir / "lighting-recipes.csv"),
+            ("look", craft_dir / "look-recipes.csv"),
+        ]
+        for sub, fp in csv_specs:
+            if not fp.exists():
+                continue
+            with fp.open("r", encoding="utf-8", newline="") as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    cid = (row.get("id") or "").strip()
+                    if not cid:
+                        continue
+                    ai_feas = None
+                    if row.get("ai_feasibility"):
+                        try:
+                            ai_feas = int(str(row["ai_feasibility"]).strip())
+                        except ValueError:
+                            ai_feas = None
+                    scenes = [s.strip().lower() for s in (row.get("scene_fit") or "").split("|") if s.strip()]
+                    rec = {
+                        "id": cid,
+                        "sub": sub,
+                        "name": (row.get("name") or cid).strip(),
+                        "scene_fit": scenes,
+                        "mood": (row.get("mood") or "").strip(),
+                        "ai_feasibility": ai_feas,
+                        "fields": {k: (v or "").strip() for k, v in row.items() if k not in ("id", "name")},
+                        "source": str(fp.relative_to(self.skill_root)).replace("\\", "/"),
+                    }
+                    self.craft_items[cid] = rec
+                    title_s = f"{cid} {rec['name']} {row.get('category', '')} {row.get('style_family', '')}"
+                    meta_s = f"{row.get('scene_fit', '')} {row.get('mood', '')} {row.get('shot_type', '')} {row.get('movement', '')} {row.get('ref_cases', '')}"
+                    body_s = " ".join(v for v in rec["fields"].values())
+                    cur.execute(
+                        "INSERT INTO craft_fts(craft_id, sub_domain, title_tok, meta_tok, body_tok) VALUES (?,?,?,?,?)",
+                        (cid, sub, tokenize_text(title_s), tokenize_text(meta_s), tokenize_text(body_s)),
+                    )
+
+        hooks_fp = craft_dir / "hook-beat-blueprints.yaml"
+        if hooks_fp.exists():
+            data = yaml.safe_load(hooks_fp.read_text(encoding="utf-8")) or {}
+            for h in (data.get("hooks") or []):
+                cid = str(h.get("id", "")).strip()
+                if not cid:
+                    continue
+                scenes = [str(s).lower() for s in (h.get("best_for") or [])]
+                rec = {
+                    "id": cid,
+                    "sub": "hooks",
+                    "name": str(h.get("name", cid)),
+                    "scene_fit": scenes,
+                    "mood": str(h.get("en", "")),
+                    "ai_feasibility": None,
+                    "fields": {
+                        "en": str(h.get("en", "")),
+                        "duration_s": str(h.get("duration_s", "")),
+                        "mechanism": str(h.get("mechanism", "")),
+                        "anti_slop_note": str(h.get("anti_slop_note", "")),
+                        "example_cases": "|".join(str(x) for x in (h.get("example_cases") or [])),
+                    },
+                    "source": str(hooks_fp.relative_to(self.skill_root)).replace("\\", "/"),
+                }
+                self.craft_items[cid] = rec
+                cur.execute(
+                    "INSERT INTO craft_fts(craft_id, sub_domain, title_tok, meta_tok, body_tok) VALUES (?,?,?,?,?)",
+                    (
+                        cid,
+                        "hooks",
+                        tokenize_text(f"{cid} {rec['name']} {rec['mood']}"),
+                        tokenize_text(" ".join(scenes + (h.get("example_cases") or []))),
+                        tokenize_text(f"{rec['fields']['mechanism']} {rec['fields']['anti_slop_note']}"),
+                    ),
+                )
+            for b in (data.get("beat_blueprints") or []):
+                cid = str(b.get("id", "")).strip()
+                if not cid:
+                    continue
+                beats_txt = " ; ".join(f"{x.get('range')} {x.get('role')}({x.get('value_shift')})" for x in (b.get("beats") or []))
+                rec = {
+                    "id": cid,
+                    "sub": "hooks",
+                    "name": str(b.get("name", cid)),
+                    "scene_fit": ["studio-ad", "product-demo", "city-culture", "narrative-short", "saas-launch"],
+                    "mood": f"{b.get('duration_s', '')}s",
+                    "ai_feasibility": None,
+                    "fields": {
+                        "duration_s": str(b.get("duration_s", "")),
+                        "target_shots": str(b.get("target_shots", "")),
+                        "beats": beats_txt,
+                    },
+                    "source": str(hooks_fp.relative_to(self.skill_root)).replace("\\", "/"),
+                }
+                self.craft_items[cid] = rec
+                cur.execute(
+                    "INSERT INTO craft_fts(craft_id, sub_domain, title_tok, meta_tok, body_tok) VALUES (?,?,?,?,?)",
+                    (cid, "hooks", tokenize_text(f"{cid} {rec['name']}"), tokenize_text(str(b.get("target_shots", ""))), tokenize_text(beats_txt)),
                 )
 
     # ─── Search Operations ───────────────────────────────────────────────────
@@ -751,6 +870,61 @@ class MuseKnowledgeBase:
 
         return results[:top]
 
+    def search_craft(
+        self,
+        query: str = "",
+        sub: Optional[str] = None,
+        scene: Optional[str] = None,
+        ai_min: Optional[int] = None,
+        top: int = 6,
+    ) -> list[dict]:
+        """Search atomic cinema craft recipes (shot / lighting / look / hooks)."""
+        fts_q = build_fts_query(query)
+        scores: dict[str, float] = {}
+        if fts_q:
+            if sub:
+                rows = self.conn.execute(
+                    """
+                    SELECT craft_id, -bm25(craft_fts, 4.0, 3.0, 1.5) AS score
+                    FROM craft_fts
+                    WHERE sub_domain = ? AND craft_fts MATCH ?
+                    ORDER BY score DESC
+                    """,
+                    (sub.lower(), fts_q),
+                ).fetchall()
+            else:
+                rows = self.conn.execute(
+                    """
+                    SELECT craft_id, -bm25(craft_fts, 4.0, 3.0, 1.5) AS score
+                    FROM craft_fts
+                    WHERE craft_fts MATCH ?
+                    ORDER BY score DESC
+                    """,
+                    (fts_q,),
+                ).fetchall()
+            for r in rows:
+                scores[r["craft_id"]] = float(r["score"])
+        else:
+            for cid in self.craft_items:
+                scores[cid] = 1.0
+
+        results = []
+        for cid, base_score in scores.items():
+            it = self.craft_items.get(cid)
+            if not it:
+                continue
+            if sub and it["sub"] != sub.lower():
+                continue
+            if scene and it["scene_fit"] and scene.lower() not in it["scene_fit"]:
+                continue
+            if ai_min is not None:
+                if it["ai_feasibility"] is None or it["ai_feasibility"] < ai_min:
+                    continue
+            results.append({**it, "score": round(base_score, 3)})
+
+        results.sort(key=lambda x: (-x["score"], -(x["ai_feasibility"] or 0), x["id"]))
+        return results[:top]
+
 
 # ─── CLI Output Formatters ───────────────────────────────────────────────────
 
@@ -800,6 +974,34 @@ def print_taxonomy_results(results: list[dict]):
         print(f"  {r['desc']}")
 
 
+def print_craft_results(results: list[dict]):
+    if not results:
+        print("未命中影视工艺配方卡。尝试放宽 --sub / --scene / --ai-min 条件。")
+        return
+    print(f"🎬 命中 {len(results)} 张影视工艺配方卡（来源：`references/craft/`）：\n")
+    for r in results:
+        f = r["fields"]
+        ai_tag = f" ｜ AI可拍:{'★' * r['ai_feasibility']}({r['ai_feasibility']}/5)" if r["ai_feasibility"] else ""
+        print(f"- **[{r['sub'].upper()}] {r['id']} · {r['name']}** (`{r['mood']}`{ai_tag}) [score={r['score']}]")
+        if r["sub"] == "shot":
+            print(f"  景别/焦段/运镜：{f.get('shot_type')} · {f.get('lens_mm')} · {f.get('movement')} ｜ 构图：{f.get('framing_rule')}")
+            print(f"  起-中-终：{f.get('start_mid_end')}")
+            print(f"  Prompt：`{f.get('prompt_tokens')}` ｜ 降级：{f.get('fallback_recipe')}")
+        elif r["sub"] == "lighting":
+            print(f"  主光：{f.get('key_light')} ｜ 反差比：{f.get('contrast_ratio')} ｜ 色温：{f.get('color_temp')}")
+            print(f"  visual_cause：{f.get('visual_cause_template')}")
+            print(f"  Prompt：`{f.get('prompt_tokens')}`")
+        elif r["sub"] == "look":
+            print(f"  色板：{f.get('primary_hex')} / {f.get('secondary_hex')} / {f.get('accent_hex')} ({f.get('ratio_60_30_10')}) ｜ {f.get('value_key')}")
+            print(f"  反AI味：{f.get('anti_slop_note')} ｜ Prompt：`{f.get('prompt_tokens')}`")
+        else:
+            if f.get("mechanism"):
+                print(f"  机制：{f.get('mechanism')} ｜ 反AI味：{f.get('anti_slop_note')}")
+            if f.get("beats"):
+                print(f"  节奏({f.get('target_shots')})：{f.get('beats')}")
+        print()
+
+
 # ─── Entrypoint ──────────────────────────────────────────────────────────────
 
 def main():
@@ -809,10 +1011,12 @@ def main():
     parser.add_argument("query", nargs="?", default="", help="Natural language or keyword query (Chinese/English)")
     parser.add_argument(
         "--domain",
-        choices=["cases", "capsules", "taxonomy", "all"],
+        choices=["cases", "capsules", "taxonomy", "craft", "all"],
         default="cases",
         help="Knowledge domain to search (default: cases)",
     )
+    parser.add_argument("--sub", choices=["shot", "lighting", "look", "hooks"], default=None, help="Sub-domain filter when --domain craft")
+    parser.add_argument("--ai-min", dest="ai_min", type=int, default=None, help="Minimum AI feasibility rating (1-5) for craft shot recipes")
     parser.add_argument("--case", dest="case_id", type=str, default=None, help="Extract a role-scoped slice from a specific case ID")
     parser.add_argument("--role", type=str, default=None, help="Target role (writer/dp/art-director/vfx/sound/creative/director/all)")
     parser.add_argument("--with-frames", action="store_true", help="Include shotlist key-frame table when extracting a case slice")
@@ -881,9 +1085,16 @@ def main():
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:
             print_taxonomy_results(res)
+    elif args.domain == "craft":
+        res = kb.search_craft(query=args.query, sub=args.sub, scene=args.scene, ai_min=args.ai_min, top=args.top)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print_craft_results(res)
     else:  # all
         payload = {
             "cases": kb.search_cases(query=args.query, scene=args.scene, role=args.role, top=args.top),
+            "craft": kb.search_craft(query=args.query, sub=args.sub, scene=args.scene, ai_min=args.ai_min, top=args.top),
             "capsules": kb.search_capsules(query=args.query, phase=args.phase, model=args.model, scene=args.scene, top=args.top),
             "taxonomy": kb.search_taxonomy(query=args.query, role=args.role, top=args.top),
         }
@@ -891,6 +1102,8 @@ def main():
             print(json.dumps(payload, ensure_ascii=False, indent=2))
         else:
             print_case_results(payload["cases"])
+            print("-" * 60)
+            print_craft_results(payload["craft"])
             print("-" * 60)
             print_capsule_results(payload["capsules"])
             print("-" * 60)

@@ -14,7 +14,7 @@
         "title": { "type": "string", "description": "Project working title." },
         "scene_type": { 
           "type": "string", 
-          "enum": ["studio-ad", "logo-animation", "product-demo", "sci-fi", "custom"],
+          "enum": ["studio-ad", "logo-animation", "product-demo", "sci-fi", "city-culture", "narrative-short", "saas-launch", "custom"],
           "description": "Scene type — determines which references/scenes/<type>.md to load."
         },
         "aspect_ratio": { "type": "string", "examples": ["16:9", "9:16", "1:1", "21:9"] },
@@ -52,12 +52,25 @@
           "type": ["boolean", "null"],
           "description": "Character presence — tri-state: true / false / uncertain (=null). Extracted during Phase 1 from the vision template (default.md §Phase 1 step 4b)."
         },
+        "production_feasibility": {
+          "type": "object",
+          "description": "Phase 1 Line Producer pre-check (v0.40.0): target model tier, discrete shot duration, slot ceiling, and recommended shot budget (CAP-008).",
+          "properties": {
+            "target_model_tier": { "type": "string" },
+            "max_ref_slots": { "type": "integer" },
+            "target_shot_count": { "type": "integer" },
+            "budget_tier": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
         "_meta": {
           "type": "object",
           "properties": {
             "role": { "type": "string", "default": "director" },
             "revision": { "type": "integer", "default": 1 },
-            "director_approved": { "type": "boolean", "default": true }
+            "director_approved": { "type": "boolean", "default": true },
+            "approval_status": { "type": "string", "enum": ["agent_selected", "human_approved", "locked"] },
+            "approved_by": { "type": "string", "enum": ["agent_director", "human"] }
           }
         }
       }
@@ -292,7 +305,34 @@
                 }
               },
               "depth_strategy": { "type": "string", "description": "Depth strategy — shallow-DOF layering / linear perspective / color depth / atmospheric perspective / occlusion stacking." },
+              "space_contract": {
+                "type": "object",
+                "description": "Optional spatial orientation & shot-reverse-shot contract (v0.40.0) locking light direction, entrances, landmarks, and forbidden swaps.",
+                "properties": {
+                  "orientation_anchor": { "type": "string" },
+                  "primary_view_bg": { "type": "string" },
+                  "reverse_view_bg": { "type": "string" },
+                  "entrances_exits": { "type": "array", "items": { "type": "string" } },
+                  "fixed_landmarks": { "type": "array", "items": { "type": "string" } },
+                  "forbidden_swaps": { "type": "array", "items": { "type": "string" } }
+                }
+              },
               "rationale": { "type": "string", "description": "Why this spatial design — narrative / emotional link." }
+            }
+          }
+        },
+        "prop_assets": {
+          "type": "array",
+          "description": "Optional formal prop/product contracts (v0.40.0): physical scale, movable states (e.g., bottle cap open/closed), and typography protection zones.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "prop_id": { "type": "string" },
+              "name": { "type": "string" },
+              "scale_ref": { "type": "string" },
+              "materials": { "type": "array", "items": { "type": "string" } },
+              "states": { "type": "array", "items": { "type": "string" } },
+              "text_guard": { "type": "string" }
             }
           }
         },
@@ -830,6 +870,101 @@
           "type": "object",
           "description": "Optional multi-target compilation store: maps '<provider>__<channel>' or custom profile key to an alternate compilation snapshot so one creative package can target multiple models/channels without overwriting.",
           "additionalProperties": { "type": "object" }
+        }
+      }
+    },
+    "editorial": {
+      "type": "object",
+      "description": "Editor output (v0.40.0): pacing curve, cut motivation plan, BPM spotting sheet, and AI trim buffer strategy.",
+      "properties": {
+        "pacing_curve": { "type": "string" },
+        "bpm_anchor": { "type": "number" },
+        "ai_trim_strategy": { "type": "string" },
+        "cut_plan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from_panel": { "type": "integer" },
+              "to_panel": { "type": "integer" },
+              "cut_type": { "type": "string" },
+              "audio_lead": { "type": "string" },
+              "target_edit_s": { "type": "number" },
+              "generation_s": { "type": "number" },
+              "motivation": { "type": "string" }
+            }
+          }
+        },
+        "spotting_sheet": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "time_s": { "type": "string" },
+              "panel_id": { "type": "integer" },
+              "cue_type": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "_meta": {
+          "type": "object",
+          "properties": {
+            "role": { "type": "string", "default": "editor" },
+            "revision": { "type": "integer", "default": 1 },
+            "director_approved": { "type": "boolean", "default": false }
+          }
+        }
+      }
+    },
+    "continuity_ledger": {
+      "type": "array",
+      "description": "Continuity Supervisor output (v0.40.0): per-shot 180-degree axis, screen direction, state_in/out, reference isolation, and Phase 6 topology pre-flight.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "panel_id": { "type": "integer" },
+          "scene_id": { "type": "integer" },
+          "axis_side": { "type": "string" },
+          "screen_direction": { "type": "string" },
+          "eyeline_direction": { "type": "string" },
+          "landmark_anchors": { "type": "array", "items": { "type": "string" } },
+          "state_in": { "type": "object", "additionalProperties": true },
+          "state_out": { "type": "object", "additionalProperties": true },
+          "ref_isolation_check": { "type": "string" },
+          "topology_preflight": { "type": "string", "enum": ["PASS", "BLOCKED", "N/A"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "review_council": {
+      "type": "array",
+      "description": "Multi-Agent Review Council records (v0.40.0): deterministic lint counts, multi-seat findings (P0/P1/P2), Director conflict resolutions, and human sign-off.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "review_id": { "type": "string" },
+          "phase": { "type": "string" },
+          "round": { "type": "integer" },
+          "mode": { "type": "string", "enum": ["multi_agent_parallel", "single_session_staged", "fast_track"] },
+          "lint_summary": { "type": "object", "additionalProperties": true },
+          "verdict": { "type": "string", "enum": ["APPROVE", "APPROVE_WITH_CONDITIONS", "REVISE", "REJECT"] },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reviewer": { "type": "string" },
+                "severity": { "type": "string", "enum": ["P0", "P1", "P2"] },
+                "target": { "type": "string" },
+                "issue": { "type": "string" },
+                "recommendation": { "type": "string" },
+                "resolved": { "type": "boolean" }
+              }
+            }
+          },
+          "director_resolution": { "type": "string" },
+          "approved_by": { "type": "string", "enum": ["agent_director", "human"] }
         }
       }
     },
