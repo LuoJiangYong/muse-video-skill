@@ -15,15 +15,18 @@ Usage:
 """
 
 import argparse
+import csv
 import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 from collections import OrderedDict
 from pathlib import Path
 from typing import Optional
+from urllib.parse import quote
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 INTENT_LABELS = {
     "first_frame_lock": "首帧保真",
@@ -718,24 +721,391 @@ def build_api_bundle_markdown(
     return "\n".join(lines)
 
 
+# ─── Phase 8 NLE / Compositor Engineering Handoffs (v0.42.0) ─────────────────
+
+def _parse_sec_f(val, default: float = 4.0) -> float:
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        m = re.search(r"(\d+(?:\.\d+)?)", val)
+        if m:
+            return float(m.group(1))
+    return default
+
+
+def _load_take_trim_map(take_log_path: Optional[Path]) -> dict[str, tuple[float, float]]:
+    """Read optional Phase 8 renders/take-log.csv to apply verified usable_in_s..usable_out_s trims."""
+    if not take_log_path or not take_log_path.exists():
+        return {}
+    latest: dict[str, dict] = {}
+    with take_log_path.open("r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            sid = (row.get("shot_id") or "").strip()
+            if not sid:
+                continue
+            tno = int(row.get("take_no") or 1)
+            prev = latest.get(sid)
+            if not prev or tno >= int(prev.get("take_no") or 0):
+                latest[sid] = row
+    trims: dict[str, tuple[float, float]] = {}
+    for sid, row in latest.items():
+        st = (row.get("status") or "").strip().lower()
+        if st in ("approved", "trim"):
+            in_s = _parse_sec_f(row.get("usable_in_s"), 0.0)
+            out_s = _parse_sec_f(row.get("usable_out_s"), 0.0)
+            if out_s > in_s:
+                trims[sid] = (in_s, out_s)
+    return trims
+
+
+def _collect_nle_timeline(
+    state: dict,
+    base_root: Path,
+    input_path: Optional[Path] = None,
+    take_log_path: Optional[Path] = None,
+) -> dict:
+    """Build normalized timeline model shared by FCPXML, Jianying, and HyperFrames exporters."""
+    proj = state.get("project") or {}
+    mc = state.get("model_compilation") or {}
+    shots = mc.get("shots") if isinstance(mc.get("shots"), list) and mc.get("shots") else []
+    sb = state.get("storyboard") if isinstance(state.get("storyboard"), list) else []
+    output_root = infer_output_root(state, input_path, base_root)
+    trims = _load_take_trim_map(take_log_path)
+
+    cut_plan_by_panel = {}
+    for cp in ((state.get("editorial") or {}).get("cut_plan") or []):
+        if isinstance(cp, dict) and cp.get("from_panel") is not None:
+            cut_plan_by_panel[cp["from_panel"]] = cp
+
+    panel_by_id = {p.get("panel_id"): p for p in sb if isinstance(p, dict) and p.get("panel_id") is not None}
+
+    aspect = str(proj.get("aspect_ratio") or "16:9")
+    res_map = {"9:16": (1080, 1920), "1:1": (1080, 1080), "21:9": (2560, 1080), "4:3": (1440, 1080)}
+    width, height = res_map.get(aspect, (1920, 1080))
+
+    clips = []
+    cursor = 0.0
+    source_list = shots if shots else sb
+    for idx, item in enumerate(source_list, 1):
+        if not isinstance(item, dict):
+            continue
+        is_shot = bool(shots)
+        pid = item.get("panel_id") if item.get("panel_id") is not None else idx
+        sid = str(item.get("shot_id") or f"S{idx:02d}")
+        panel = panel_by_id.get(pid) or (item if not is_shot else {})
+        sc_id = item.get("scene_id") or panel.get("scene_id") or 1
+
+        raw_dur = _parse_sec_f(item.get("duration"), 4.0)
+        cp = cut_plan_by_panel.get(pid) or {}
+        if sid in trims:
+            src_in, src_out = trims[sid]
+            dur = round(max(0.5, src_out - src_in), 3)
+        elif cp.get("target_edit_s"):
+            target_d = _parse_sec_f(cp.get("target_edit_s"), raw_dur)
+            head_pad = max(0.0, (raw_dur - target_d) / 2.0)
+            src_in = round(head_pad, 3)
+            dur = round(max(0.5, min(raw_dur, target_d)), 3)
+        else:
+            src_in = 0.0
+            dur = round(max(0.5, raw_dur), 3)
+
+        fn = shot_output_filename(item, idx) if is_shot else f"shot_p{pid}.mp4"
+        exec_obj = item.get("execution") if isinstance(item.get("execution"), dict) else {}
+        out_dir = resolve_output_dir(exec_obj.get("output_dir"), base_root, input_path) if exec_obj.get("output_dir") else (output_root / f"s{sc_id}").resolve()
+        media_abs = str((out_dir / fn).resolve())
+
+        clips.append({
+            "index": idx,
+            "shot_id": sid,
+            "panel_id": pid,
+            "scene_id": sc_id,
+            "name": f"{sid}_P{pid}",
+            "media_path": media_abs,
+            "timeline_start_s": round(cursor, 3),
+            "duration_s": dur,
+            "source_in_s": src_in,
+            "source_total_s": round(max(raw_dur, src_in + dur), 3),
+            "description": str(panel.get("description") or item.get("shot_intent") or ""),
+            "camera_notes": str(panel.get("camera_notes") or ""),
+            "cut_note": str(cp.get("cut_type") or "") + (f" · {cp.get('audio_lead')}" if cp.get("audio_lead") else ""),
+        })
+        cursor += dur
+
+    clip_by_panel = {c["panel_id"]: c for c in clips}
+    subtitles = []
+    raw_subs = mc.get("subtitles") or state.get("subtitles") or []
+    for s_idx, sub in enumerate(raw_subs, 1):
+        if not isinstance(sub, dict):
+            continue
+        pid = sub.get("panel_id")
+        host = clip_by_panel.get(pid)
+        st = _parse_sec_f(sub.get("start_s"), host["timeline_start_s"] if host else 0.0)
+        en = _parse_sec_f(sub.get("end_s"), (host["timeline_start_s"] + host["duration_s"]) if host else st + 2.5)
+        if en <= st:
+            en = st + 2.0
+        subtitles.append({
+            "subtitle_id": str(sub.get("subtitle_id") or f"SUB{s_idx:02d}"),
+            "panel_id": pid,
+            "start_s": round(st, 3),
+            "end_s": round(en, 3),
+            "duration_s": round(en - st, 3),
+            "text_zh": str(sub.get("text_zh") or ""),
+            "text_en": str(sub.get("text_en") or ""),
+            "font_family": str(sub.get("font_family") or "sans"),
+            "position": str(sub.get("position") or "bottom"),
+        })
+
+    return {
+        "title": str(proj.get("title") or "Muse Video Project"),
+        "aspect_ratio": aspect,
+        "width": width,
+        "height": height,
+        "total_duration_s": round(cursor, 3),
+        "clips": clips,
+        "subtitles": subtitles,
+        "sound": state.get("sound") or {},
+    }
+
+
+def _fcp_time(seconds: float, fps: int = 24) -> str:
+    frames = max(0, int(round(seconds * fps)))
+    return f"{frames}/{fps}s"
+
+
+def _file_uri(abs_path: str) -> str:
+    norm = abs_path.replace("\\", "/")
+    if not norm.startswith("/"):
+        norm = "/" + norm
+    return "file://" + quote(norm, safe="/:")
+
+
+def build_fcpxml(
+    state: dict,
+    base_root: Path,
+    input_path: Optional[Path] = None,
+    fps: int = 24,
+    take_log_path: Optional[Path] = None,
+) -> str:
+    """Generate valid FCPXML v1.10 timeline skeleton (Final Cut Pro / DaVinci Resolve / Premiere)."""
+    tl = _collect_nle_timeline(state, base_root, input_path=input_path, take_log_path=take_log_path)
+    root = ET.Element("fcpxml", version="1.10")
+    res = ET.SubElement(root, "resources")
+    ET.SubElement(
+        res, "format",
+        id="r1",
+        name=f"FFVideoFormat{tl['height']}p{fps}",
+        frameDuration=f"1/{fps}s",
+        width=str(tl["width"]),
+        height=str(tl["height"]),
+    )
+    for c in tl["clips"]:
+        aid = f"r_clip_{c['index']}"
+        asset = ET.SubElement(
+            res, "asset",
+            id=aid,
+            name=c["name"],
+            start="0/1s",
+            duration=_fcp_time(c["source_total_s"], fps),
+            hasVideo="1",
+            hasAudio="1",
+            format="r1",
+        )
+        ET.SubElement(asset, "media-rep", kind="original-media", src=_file_uri(c["media_path"]))
+
+    lib = ET.SubElement(root, "library")
+    ev = ET.SubElement(lib, "event", name="Muse Video Timeline")
+    proj = ET.SubElement(ev, "project", name=tl["title"])
+    seq = ET.SubElement(
+        proj, "sequence",
+        format="r1",
+        duration=_fcp_time(tl["total_duration_s"], fps),
+        tcStart="0/1s",
+        tcFormat="NDF",
+    )
+    spine = ET.SubElement(seq, "spine")
+
+    for c in tl["clips"]:
+        clip_el = ET.SubElement(
+            spine, "asset-clip",
+            name=c["name"],
+            ref=f"r_clip_{c['index']}",
+            offset=_fcp_time(c["timeline_start_s"], fps),
+            start=_fcp_time(c["source_in_s"], fps),
+            duration=_fcp_time(c["duration_s"], fps),
+        )
+        note_parts = [x for x in (c["description"], c["camera_notes"], c["cut_note"]) if x]
+        if note_parts:
+            ET.SubElement(
+                clip_el, "marker",
+                start=_fcp_time(c["source_in_s"], fps),
+                duration=f"1/{fps}s",
+                value=" | ".join(note_parts)[:220],
+            )
+
+    for sub in tl["subtitles"]:
+        lbl = " / ".join(x for x in (sub["text_zh"], sub["text_en"]) if x)
+        if not lbl:
+            continue
+        ET.SubElement(
+            spine, "gap",
+            name=f"SUB_{sub['subtitle_id']}",
+            offset=_fcp_time(sub["start_s"], fps),
+            duration=_fcp_time(sub["duration_s"], fps),
+        )
+        ET.SubElement(
+            spine, "marker",
+            start=_fcp_time(sub["start_s"], fps),
+            duration=_fcp_time(sub["duration_s"], fps),
+            value=f"[{sub['subtitle_id']} · {sub['position']}] {lbl}",
+        )
+
+    ET.indent(root, space="  ")
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE fcpxml>\n' + ET.tostring(root, encoding="unicode") + "\n"
+
+
+def build_jianying_skeleton(
+    state: dict,
+    base_root: Path,
+    input_path: Optional[Path] = None,
+    fps: int = 24,
+    take_log_path: Optional[Path] = None,
+) -> dict:
+    """Generate Jianying / CapCut microsecond timeline interchange skeleton JSON."""
+    tl = _collect_nle_timeline(state, base_root, input_path=input_path, take_log_path=take_log_path)
+    us = lambda s: int(round(s * 1_000_000))
+    return {
+        "schema": "muse-jianying-timeline/1.0",
+        "project_name": tl["title"],
+        "canvas_config": {"width": tl["width"], "height": tl["height"], "ratio": tl["aspect_ratio"], "fps": fps},
+        "duration_us": us(tl["total_duration_s"]),
+        "materials": {
+            "videos": [
+                {
+                    "id": f"vid_{c['shot_id']}",
+                    "material_name": c["name"],
+                    "path": c["media_path"],
+                    "duration_us": us(c["source_total_s"]),
+                }
+                for c in tl["clips"]
+            ],
+            "texts": [
+                {
+                    "id": sub["subtitle_id"],
+                    "text_zh": sub["text_zh"],
+                    "text_en": sub["text_en"],
+                    "font_family": sub["font_family"],
+                    "position": sub["position"],
+                }
+                for sub in tl["subtitles"]
+            ],
+        },
+        "tracks": [
+            {
+                "type": "video",
+                "segments": [
+                    {
+                        "id": f"seg_{c['shot_id']}",
+                        "material_id": f"vid_{c['shot_id']}",
+                        "target_timerange": {"start": us(c["timeline_start_s"]), "duration": us(c["duration_s"])},
+                        "source_timerange": {"start": us(c["source_in_s"]), "duration": us(c["duration_s"])},
+                        "note": c["cut_note"] or c["description"],
+                    }
+                    for c in tl["clips"]
+                ],
+            },
+            {
+                "type": "text",
+                "segments": [
+                    {
+                        "id": f"seg_{sub['subtitle_id']}",
+                        "material_id": sub["subtitle_id"],
+                        "target_timerange": {"start": us(sub["start_s"]), "duration": us(sub["duration_s"])},
+                    }
+                    for sub in tl["subtitles"]
+                ],
+            },
+        ],
+        "sound_guide": {
+            "music_style": tl["sound"].get("music_style", ""),
+            "silence_usage": tl["sound"].get("silence_usage", ""),
+            "sfx_notes": tl["sound"].get("sfx_notes") or [],
+        },
+        "how_to_import": "可直接按 materials.videos 路径批量拖入剪映/CapCut 轨道，或使用配套 timeline.fcpxml 导入 DaVinci Resolve / Final Cut Pro 后二次精剪。",
+    }
+
+
+def build_hyperframes_manifest(
+    state: dict,
+    base_root: Path,
+    input_path: Optional[Path] = None,
+    fps: int = 24,
+    take_log_path: Optional[Path] = None,
+) -> dict:
+    """Generate HyperFrames deterministic composition manifest for HTML-to-MP4 assembly & decoupled overlays."""
+    tl = _collect_nle_timeline(state, base_root, input_path=input_path, take_log_path=take_log_path)
+    return {
+        "schema": "muse-hyperframes-manifest/1.0",
+        "title": tl["title"],
+        "composition": {
+            "width": tl["width"],
+            "height": tl["height"],
+            "fps": fps,
+            "duration_s": tl["total_duration_s"],
+        },
+        "video_track": [
+            {
+                "id": c["shot_id"],
+                "panel_id": c["panel_id"],
+                "src": c["media_path"],
+                "data_start": c["timeline_start_s"],
+                "data_duration": c["duration_s"],
+                "trim_start_s": c["source_in_s"],
+                "description": c["description"],
+                "cut_note": c["cut_note"],
+            }
+            for c in tl["clips"]
+        ],
+        "subtitle_overlay_track": [
+            {
+                "id": sub["subtitle_id"],
+                "data_start": sub["start_s"],
+                "data_duration": sub["duration_s"],
+                "text_zh": sub["text_zh"],
+                "text_en": sub["text_en"],
+                "font_family": sub["font_family"],
+                "position": sub["position"],
+            }
+            for sub in tl["subtitles"]
+        ],
+        "audio_notes": {
+            "music_style": tl["sound"].get("music_style", ""),
+            "narration_tone": tl["sound"].get("narration_tone", ""),
+            "silence_usage": tl["sound"].get("silence_usage", ""),
+            "sfx_notes": tl["sound"].get("sfx_notes") or [],
+        },
+    }
+
+
 # ─── CLI ──────────────────────────────────────────────────────────────────────
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Muse Video Skill — Export copy-paste handoff packs, Web Studio runbooks, or API bundles"
+        description="Muse Video Skill — Export copy-paste handoff packs, Web Studio runbooks, API bundles, or NLE timelines (FCPXML/Jianying/HyperFrames)"
     )
     parser.add_argument("--input", "-i", required=True, help="Path to Project State JSON")
-    parser.add_argument("--out-dir", "-o", required=True, help="Output directory for generated Markdown handoff files")
+    parser.add_argument("--out-dir", "-o", required=True, help="Output directory for generated handoff files")
     parser.add_argument(
         "--format", "-f",
-        choices=["auto", "agent", "studio", "api", "all"],
+        choices=["auto", "agent", "studio", "api", "fcpxml", "jianying", "hyperframes", "nle", "all"],
         default="auto",
-        help="Delivery format to export (default: auto from model_compilation.delivery_channel)",
+        help="Delivery format to export (default: auto; use nle/fcpxml/jianying/hyperframes for Phase 8 editing handoff)",
     )
     parser.add_argument("--agent-name", type=str, default="WorkBuddy", help="Target general agent name for agent_handoff")
     parser.add_argument("--group-by", choices=["scene", "all"], default="scene", help="Batch grouping for agent_handoff")
     parser.add_argument("--project-root", type=str, default=None, help="Override local root path for resolving asset paths")
     parser.add_argument("--provider", type=str, default="official", help="Execution provider route id (default: official)")
+    parser.add_argument("--fps", type=int, default=24, help="Timeline framerate for NLE exports (default: 24)")
+    parser.add_argument("--take-log", type=str, default=None, help="Optional Phase 8 renders/take-log.csv to apply TRIM_ONLY ranges")
     args = parser.parse_args()
 
     input_path = Path(args.input)
@@ -745,17 +1115,19 @@ def main():
 
     state = json.loads(input_path.read_text(encoding="utf-8"))
     mc = state.get("model_compilation") or {}
-    if not mc.get("shots"):
+    fmt = args.format
+    is_nle_only = fmt in ("fcpxml", "jianying", "hyperframes", "nle")
+    if not mc.get("shots") and not (is_nle_only and state.get("storyboard")):
         print("FATAL: model_compilation.shots is empty — run Phase 7.5 first.", file=sys.stderr)
         sys.exit(1)
 
     skill_root = Path(__file__).resolve().parent.parent
     project_root = Path(args.project_root) if args.project_root else None
     base_root = infer_base_root(state, input_path, skill_root, project_root)
+    take_log_p = Path(args.take_log) if args.take_log else None
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    fmt = args.format
     if fmt == "auto":
         ch = mc.get("delivery_channel") or "api_bundle"
         fmt = {"agent_handoff": "agent", "studio_runbook": "studio", "api_bundle": "api"}.get(ch, "api")
@@ -794,6 +1166,24 @@ def main():
         )
         out_file = out_dir / f"api-bundle-{prov_slug}.md"
         out_file.write_text(md, encoding="utf-8")
+        written.append(out_file)
+
+    if fmt in ("fcpxml", "nle", "all"):
+        xml_str = build_fcpxml(state, base_root, input_path=input_path, fps=args.fps, take_log_path=take_log_p)
+        out_file = out_dir / "timeline.fcpxml"
+        out_file.write_text(xml_str, encoding="utf-8")
+        written.append(out_file)
+
+    if fmt in ("jianying", "nle", "all"):
+        jy_obj = build_jianying_skeleton(state, base_root, input_path=input_path, fps=args.fps, take_log_path=take_log_p)
+        out_file = out_dir / "draft_muse_timeline.json"
+        out_file.write_text(json.dumps(jy_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+        written.append(out_file)
+
+    if fmt in ("hyperframes", "nle", "all"):
+        hf_obj = build_hyperframes_manifest(state, base_root, input_path=input_path, fps=args.fps, take_log_path=take_log_p)
+        out_file = out_dir / "hyperframes-manifest.json"
+        out_file.write_text(json.dumps(hf_obj, ensure_ascii=False, indent=2), encoding="utf-8")
         written.append(out_file)
 
     for w in written:

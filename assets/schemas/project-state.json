@@ -21,7 +21,8 @@
         "duration_est": { "type": "string", "description": "Estimated duration (e.g., '30s', '60s', '3min')." },
         "genre": { "type": "string", "description": "Creative genre (e.g., 'cyberpunk', 'minimalist', 'cinematic')." },
         "platform": { "type": "string", "description": "Target platform (e.g., 'douyin', 'youtube', 'website-hero', 'tv')." },
-        "language": { "type": "string", "default": "zh-CN", "description": "Primary content language." }
+        "language": { "type": "string", "default": "zh-CN", "description": "Primary content language." },
+        "brand_kit_ref": { "type": "string", "description": "Optional Brand Kit slug under references/brand-kits/ (v0.42.0) for cross-campaign palette, voice profile, default DNA, and forbidden-term/visual guardrails." }
       }
     },
     "director_notes": {
@@ -997,6 +998,30 @@
         }
       },
       "description": "Director's final tuning and optimization notes."
+    },
+    "post_production": {
+      "type": "object",
+      "description": "Phase 8 post-generation take review & NLE handoff metadata (v0.42.0): take-log CSV path, repair triage summary, and exported NLE timeline paths.",
+      "properties": {
+        "take_log_path": { "type": "string" },
+        "repair_summary": {
+          "type": "object",
+          "properties": {
+            "keep": { "type": "integer" },
+            "trim_only": { "type": "integer" },
+            "video_edit": { "type": "integer" },
+            "regen": { "type": "integer" }
+          }
+        },
+        "nle_exports": {
+          "type": "object",
+          "properties": {
+            "fcpxml": { "type": "string" },
+            "jianying": { "type": "string" },
+            "hyperframes": { "type": "string" }
+          }
+        }
+      }
     }
   },
   "$defs": {

@@ -480,7 +480,7 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
 | Continuity Supervisor（按需） | — | — | — | — | 🟡 轴线 | — | 🟢 台账/拓扑 | — | — | — |
 | Review Council（4席并行/串行） | — | — | — | 🟡 定样 | 🟡 交叉审 | — | 🟡 总审 | 🟡 终审 | — | — |
 | Model Compiler | — | — | — | — | — | — | — | — | 🟢 执行 | — |
-| Tool Guide | — | — | — | — | — | — | — | — | — | 🔵 预留 |
+| Tool Guide / Post-Review | — | — | — | — | — | — | — | — | — | 🟢 复盘/NLE交接 |
 
 🟢 = 执行/产出 &nbsp;&nbsp; 🟡 = 审核 &nbsp;&nbsp; — = 不激活
 
@@ -507,4 +507,6 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
 - Phase 7.5 读取 Phase 3/4/5/6 的全部产出，不修改任何上游字段
 - Phase 7.5 的 first_frame_ref 依赖 Phase 6 步骤 5b 的登记（file_registry `first_frame_p<panel_id>`）；未登记的 shot → 干跑警告
 - Phase 7 确认门禁支持返回 Phase 6 步骤 5（定向重生成，选项 C）或回退 Phase 3/4（完整回退，选项 D）。回退时执行「保留式」——未受影响部分不丢弃
-- Phase 8 预留读取 `model_compilation` JSON → 引导用户选择下游工具（不执行）
+- Phase 8 拍片复盘、局部修复闭环与剪辑工程交接（不自动执行付费生成）：
+  - 下游出片后运行 `scripts/take_review.py --init` 生成 `renders/take-log.csv`，回填实拍结果后运行 `--diagnose` 按 `references/media/repair-decision-matrix.md` 确定性归类为 `KEEP` / `TRIM_ONLY`（0 算力裁切）/ `VIDEO_EDIT` / `REGEN_VIDEO` / `REGEN_FRAME`；
+  - 验收定稿后运行 `scripts/export_handoff.py --format nle` 一键导出 **FCPXML v1.10**（Final Cut Pro / DaVinci Resolve / Premiere）、**剪映时间轴骨架 JSON** 与 **HyperFrames 合成清单**，并将新踩坑经验反哺沉淀至 `references/capsules/`、`references/cases/anti-cases/` 或 `references/directors/`。

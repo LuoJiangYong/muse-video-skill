@@ -38,7 +38,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 # ─── Role alias normalization & H2 heading mapping ───────────────────────────
 
@@ -272,6 +272,7 @@ class MuseKnowledgeBase:
         self.craft_items: dict[str, dict] = {}
         self.directors: dict[str, dict] = {}
         self.anti_cases: dict[str, dict] = {}
+        self.brand_kits: dict[str, dict] = {}
         self._init_schema()
         self._load_all()
 
@@ -339,6 +340,14 @@ class MuseKnowledgeBase:
                 body_tok,
                 tokenize='unicode61'
             );
+
+            CREATE VIRTUAL TABLE brand_kits_fts USING fts5(
+                bk_id UNINDEXED,
+                title_tok,
+                meta_tok,
+                body_tok,
+                tokenize='unicode61'
+            );
             """
         )
 
@@ -349,6 +358,7 @@ class MuseKnowledgeBase:
         self._load_craft()
         self._load_directors()
         self._load_anti_cases()
+        self._load_brand_kits()
 
     def _load_cases(self):
         cases_dir = self.skill_root / "references" / "cases"
@@ -709,6 +719,39 @@ class MuseKnowledgeBase:
                 (aid, rec["category"], tokenize_text(f"{aid} {rec['title']}"), tokenize_text(meta_s), tokenize_text(body)),
             )
 
+    def _load_brand_kits(self):
+        bk_root = self.skill_root / "references" / "brand-kits"
+        if not bk_root.exists():
+            return
+        cur = self.conn.cursor()
+        for fp in sorted(bk_root.glob("*.md")):
+            if fp.name.startswith("_") or fp.name == "INDEX.md":
+                continue
+            fm, body = parse_frontmatter_and_body(fp)
+            if not fm or not fm.get("id"):
+                continue
+            bid = str(fm["id"]).strip()
+            rec = {
+                "id": bid,
+                "brand_name": str(fm.get("brand_name", bid)),
+                "industry": str(fm.get("industry", "")),
+                "default_scene": str(fm.get("default_scene", "")),
+                "default_style_dna": fm.get("default_style_dna") or [],
+                "palette": fm.get("palette") or {},
+                "voice_profile": fm.get("voice_profile") or {},
+                "forbidden_visuals": fm.get("forbidden_visuals") or [],
+                "logo_guard": str(fm.get("logo_guard", "")),
+                "historical_campaigns": [str(x) for x in (fm.get("historical_campaigns") or [])],
+                "path": str(fp.relative_to(self.skill_root)).replace("\\", "/"),
+                "body": body,
+            }
+            self.brand_kits[bid] = rec
+            meta_s = f"{rec['industry']} {rec['default_scene']} {' '.join(rec['historical_campaigns'])}"
+            cur.execute(
+                "INSERT INTO brand_kits_fts(bk_id, title_tok, meta_tok, body_tok) VALUES (?,?,?,?)",
+                (bid, tokenize_text(f"{bid} {rec['brand_name']}"), tokenize_text(meta_s), tokenize_text(body)),
+            )
+
     # ─── Search Operations ───────────────────────────────────────────────────
 
     def search_cases(
@@ -823,6 +866,48 @@ class MuseKnowledgeBase:
                 }
             )
 
+        results.sort(key=lambda x: (-x["score"], x["id"]))
+        return results[:top]
+
+    def search_brand_kits(self, query: str = "", scene: Optional[str] = None, top: int = 5) -> list[dict]:
+        """Search reusable Brand Kits under references/brand-kits/."""
+        fts_q = build_fts_query(query)
+        scores: dict[str, float] = {}
+        if fts_q:
+            rows = self.conn.execute(
+                """
+                SELECT bk_id, -bm25(brand_kits_fts, 4.0, 3.0, 1.0) AS score
+                FROM brand_kits_fts
+                WHERE brand_kits_fts MATCH ?
+                ORDER BY score DESC
+                """,
+                (fts_q,),
+            ).fetchall()
+            for r in rows:
+                scores[r["bk_id"]] = float(r["score"])
+        else:
+            for bid in self.brand_kits:
+                scores[bid] = 1.0
+
+        results = []
+        for bid, sc in scores.items():
+            bk = self.brand_kits.get(bid)
+            if not bk:
+                continue
+            if scene and bk["default_scene"].lower() != scene.lower():
+                continue
+            results.append({
+                "id": bid,
+                "brand_name": bk["brand_name"],
+                "industry": bk["industry"],
+                "default_scene": bk["default_scene"],
+                "default_style_dna": bk["default_style_dna"],
+                "palette": bk["palette"],
+                "logo_guard": bk["logo_guard"],
+                "historical_campaigns": bk["historical_campaigns"],
+                "path": bk["path"],
+                "score": round(sc, 3),
+            })
         results.sort(key=lambda x: (-x["score"], x["id"]))
         return results[:top]
 
@@ -949,6 +1034,48 @@ class MuseKnowledgeBase:
                 }
             )
 
+        results.sort(key=lambda x: (-x["score"], x["id"]))
+        return results[:top]
+
+    def search_brand_kits(self, query: str = "", scene: Optional[str] = None, top: int = 5) -> list[dict]:
+        """Search reusable Brand Kits under references/brand-kits/."""
+        fts_q = build_fts_query(query)
+        scores: dict[str, float] = {}
+        if fts_q:
+            rows = self.conn.execute(
+                """
+                SELECT bk_id, -bm25(brand_kits_fts, 4.0, 3.0, 1.0) AS score
+                FROM brand_kits_fts
+                WHERE brand_kits_fts MATCH ?
+                ORDER BY score DESC
+                """,
+                (fts_q,),
+            ).fetchall()
+            for r in rows:
+                scores[r["bk_id"]] = float(r["score"])
+        else:
+            for bid in self.brand_kits:
+                scores[bid] = 1.0
+
+        results = []
+        for bid, sc in scores.items():
+            bk = self.brand_kits.get(bid)
+            if not bk:
+                continue
+            if scene and bk["default_scene"].lower() != scene.lower():
+                continue
+            results.append({
+                "id": bid,
+                "brand_name": bk["brand_name"],
+                "industry": bk["industry"],
+                "default_scene": bk["default_scene"],
+                "default_style_dna": bk["default_style_dna"],
+                "palette": bk["palette"],
+                "logo_guard": bk["logo_guard"],
+                "historical_campaigns": bk["historical_campaigns"],
+                "path": bk["path"],
+                "score": round(sc, 3),
+            })
         results.sort(key=lambda x: (-x["score"], x["id"]))
         return results[:top]
 
@@ -1211,6 +1338,48 @@ class MuseKnowledgeBase:
         results.sort(key=lambda x: (-x["score"], x["id"]))
         return results[:top]
 
+    def search_brand_kits(self, query: str = "", scene: Optional[str] = None, top: int = 5) -> list[dict]:
+        """Search reusable Brand Kits under references/brand-kits/."""
+        fts_q = build_fts_query(query)
+        scores: dict[str, float] = {}
+        if fts_q:
+            rows = self.conn.execute(
+                """
+                SELECT bk_id, -bm25(brand_kits_fts, 4.0, 3.0, 1.0) AS score
+                FROM brand_kits_fts
+                WHERE brand_kits_fts MATCH ?
+                ORDER BY score DESC
+                """,
+                (fts_q,),
+            ).fetchall()
+            for r in rows:
+                scores[r["bk_id"]] = float(r["score"])
+        else:
+            for bid in self.brand_kits:
+                scores[bid] = 1.0
+
+        results = []
+        for bid, sc in scores.items():
+            bk = self.brand_kits.get(bid)
+            if not bk:
+                continue
+            if scene and bk["default_scene"].lower() != scene.lower():
+                continue
+            results.append({
+                "id": bid,
+                "brand_name": bk["brand_name"],
+                "industry": bk["industry"],
+                "default_scene": bk["default_scene"],
+                "default_style_dna": bk["default_style_dna"],
+                "palette": bk["palette"],
+                "logo_guard": bk["logo_guard"],
+                "historical_campaigns": bk["historical_campaigns"],
+                "path": bk["path"],
+                "score": round(sc, 3),
+            })
+        results.sort(key=lambda x: (-x["score"], x["id"]))
+        return results[:top]
+
 
 # ─── CLI Output Formatters ───────────────────────────────────────────────────
 
@@ -1316,6 +1485,17 @@ def print_anti_case_results(results: list[dict]):
         print(f"   法医全文：`{r['path']}`\n")
 
 
+def print_brand_kit_results(results: list[dict]):
+    if not results:
+        print("未命中品牌长期资产档案。")
+        return
+    print(f"🏷️ 命中 {len(results)} 份品牌档案（来源：`references/brand-kits/`）：\n")
+    for r in results:
+        pal = " / ".join(str(v) for v in (r.get("palette") or {}).values())
+        print(f"- **`{r['id']}` · {r['brand_name']}** (`{r['industry']}` ｜ 默认场景:`{r['default_scene']}` ｜ 色板:{pal})")
+        print(f"  档案路径：`{r['path']}`\n")
+
+
 # ─── Entrypoint ──────────────────────────────────────────────────────────────
 
 def main():
@@ -1325,7 +1505,7 @@ def main():
     parser.add_argument("query", nargs="?", default="", help="Natural language or keyword query (Chinese/English)")
     parser.add_argument(
         "--domain",
-        choices=["cases", "capsules", "taxonomy", "craft", "directors", "anti-cases", "all"],
+        choices=["cases", "capsules", "taxonomy", "craft", "directors", "anti-cases", "brand-kits", "all"],
         default="cases",
         help="Knowledge domain to search (default: cases)",
     )
@@ -1435,11 +1615,18 @@ def main():
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:
             print_anti_case_results(res)
+    elif args.domain == "brand-kits":
+        res = kb.search_brand_kits(query=args.query, scene=args.scene, top=args.top)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print_brand_kit_results(res)
     else:  # all
         payload = {
             "cases": kb.search_cases(query=args.query, scene=args.scene, role=args.role, top=args.top),
             "directors": kb.search_directors(query=args.query, scene=args.scene, ai_min=args.ai_min, top=args.top),
             "craft": kb.search_craft(query=args.query, sub=args.sub, scene=args.scene, ai_min=args.ai_min, top=args.top),
+            "brand_kits": kb.search_brand_kits(query=args.query, scene=args.scene, top=args.top),
             "anti_cases": kb.search_anti_cases(query=args.query, phase=args.phase, model=args.model, top=args.top),
             "capsules": kb.search_capsules(query=args.query, phase=args.phase, model=args.model, scene=args.scene, top=args.top),
             "taxonomy": kb.search_taxonomy(query=args.query, role=args.role, top=args.top),

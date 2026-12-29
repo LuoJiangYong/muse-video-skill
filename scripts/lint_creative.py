@@ -27,7 +27,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 DIRECTOR_NAME_DROP_PATTERNS = [
     (r"\bwes\s+anderson(?:\s+style)?\b|韦斯[·\s]?安德森风格", "wes-anderson"),
@@ -77,6 +77,36 @@ def _load_director_forbidden_moves(dna_id: str) -> list[str]:
             elif stripped and not stripped.startswith("#"):
                 in_block = False
     return moves
+
+
+def _load_brand_kit_rules(brand_id: str) -> dict:
+    """Read forbidden_terms & forbidden_visuals from references/brand-kits/<brand_id>.md using stdlib only."""
+    fp = SKILL_ROOT / "references" / "brand-kits" / f"{brand_id}.md"
+    if not fp.exists():
+        return {}
+    text = fp.read_text(encoding="utf-8")
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return {}
+    forbidden_terms: list[str] = []
+    forbidden_visuals: list[str] = []
+    block = None
+    for line in parts[1].splitlines():
+        s = line.strip()
+        if s.startswith("forbidden_terms:"):
+            block = "terms"
+            continue
+        if s.startswith("forbidden_visuals:"):
+            block = "visuals"
+            continue
+        if block in ("terms", "visuals"):
+            if s.startswith("- "):
+                val = s[2:].strip().strip("'\"")
+                if val:
+                    (forbidden_terms if block == "terms" else forbidden_visuals).append(val)
+            elif s and not s.startswith("#") and ":" in s:
+                block = None
+    return {"forbidden_terms": forbidden_terms, "forbidden_visuals": forbidden_visuals}
 
 # ─── Rule Dictionaries ───────────────────────────────────────────────────────
 
@@ -390,6 +420,46 @@ def lint_project_state(state: dict) -> dict:
                         f"按 `references/directors/{did}.md` §三 替换为该 DNA 允许的运镜或 AI 降级拍法",
                     )
                     break
+
+    # ── Suite 6: BRAND-001 / BRAND-002 — Brand Kit Guardrails ────────────────
+    brand_id = str((state.get("project") or {}).get("brand_kit_ref") or "").strip()
+    if brand_id:
+        bk = _load_brand_kit_rules(brand_id)
+        f_terms = bk.get("forbidden_terms") or []
+        f_vis = bk.get("forbidden_visuals") or []
+        if f_terms:
+            copy_targets: list[tuple[str, str]] = [
+                ("script.logline", str((state.get("script") or {}).get("logline", ""))),
+            ]
+            for idx, sc in enumerate(scenes):
+                if isinstance(sc, dict):
+                    dlg = sc.get("dialogue")
+                    dlg_str = " ".join(str(x) for x in dlg) if isinstance(dlg, list) else str(dlg or "")
+                    copy_targets.append((f"script.scenes[{idx}].dialogue", dlg_str))
+            for idx, sub in enumerate(state.get("subtitles") or []):
+                if isinstance(sub, dict):
+                    copy_targets.append((f"subtitles[{idx}].text_zh", str(sub.get("text_zh", ""))))
+            for tgt, txt in copy_targets:
+                hits = [t for t in f_terms if t and t.lower() in txt.lower()]
+                if hits:
+                    add(
+                        "BRAND-001", "P0", tgt,
+                        f"触发品牌档案 `{brand_id}` 文案禁用红线词：{', '.join(hits[:4])}",
+                        f"立即删除违禁词，按 `references/brand-kits/{brand_id}.md` §三 品牌语气重写",
+                    )
+        if f_vis:
+            for idx, panel in enumerate(storyboard):
+                if not isinstance(panel, dict):
+                    continue
+                pid = panel.get("panel_id", idx + 1)
+                p_txt = f"{panel.get('description', '')} {panel.get('prompt') or panel.get('image_prompt') or ''}".lower()
+                vhits = [v for v in f_vis if v and v.lower() in p_txt]
+                if vhits:
+                    add(
+                        "BRAND-002", "P0", f"storyboard[{idx}] (P{pid})",
+                        f"触发品牌档案 `{brand_id}` 禁用视觉元素：{', '.join(vhits[:4])}",
+                        f"按 `references/brand-kits/{brand_id}.md` §二 品牌视觉系统修正分镜与 Prompt",
+                    )
 
     counts = {"P0": 0, "P1": 0, "P2": 0}
     for f in findings:

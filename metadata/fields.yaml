@@ -70,6 +70,15 @@ fields:
     version_added: "0.1.0"
     breaking_change: false
 
+  - path: project.brand_kit_ref
+    type: string
+    default: ""
+    description: "品牌长期资产档案 ID（v0.42.0；引用 references/brand-kits/<id>.md，自动继承色板/默认 DNA/语气红线并接入 lint_creative.py BRAND-001/002 检查）"
+    affected_roles: [director, writer, dp, art-director, sound-designer]
+    affected_phases: [1, 2, 3, 4, 5, 6]
+    version_added: "0.42.0"
+    breaking_change: false
+
   # --- director_notes ---
   - path: director_notes.vision
     type: string
@@ -893,6 +902,15 @@ fields:
     affected_roles: [director, continuity-supervisor, dp, art-director]
     affected_phases: [3.5, 4, 6, 7]
     version_added: "0.40.0"
+    breaking_change: false
+
+  - path: post_production
+    type: object
+    default: {}
+    description: "Phase 8 拍片复盘、修片决策汇总与剪辑软件工程交接记录（v0.42.0；含 take_log_path / repair_summary / nle_exports）"
+    affected_roles: [director, editor, continuity-supervisor]
+    affected_phases: [8]
+    version_added: "0.42.0"
     breaking_change: false
 
   # --- tuning_notes ---

@@ -6,6 +6,30 @@
 
 ---
 
+## [0.42.0] — 2026-12-29
+
+### 动态分镜预演 Animatic、Phase 8 拍片复盘与局部修复闭环、剪辑软件工程交接与品牌长期档案（Milestone 4）
+
+**背景**：在打通全套前期策划、剧组评审、导演 DNA 与案例库 2.0 之后，补齐商业广告全生命周期的最后四块闭环拼图：① 在花 1 分钱视频算力前 0 元验收全片节奏（Animatic 预演）；② 下游出片后科学分流「裁切 vs 局部编辑 vs 重生成」，杜绝盲目烧算力（Phase 8 复盘修复闭环）；③ 成片一键直通专业剪辑软件与 HyperFrames 合成（FCPXML / 剪映 / HyperFrames）；④ 同品牌多期战役跨项目复用色板、DNA 与红线禁区（`brand-kits/`）。
+
+**改动**：
+- **零元离线 Animatic 动态分镜预演播放器（`export_html.py` v0.8.0 + `script-storyboard.html`）**：
+  - 在导出的分镜 HTML 顶部新增 **「▶ 动态预演 Animatic」** 影院弹窗，按每镜时长（优先取 `editorial.cut_plan.target_edit_s` → `model_compilation.shots[].duration` → `script.scenes[].duration`）自动轮播分镜图，叠加同步中/英/双语字幕、声景/运镜 HUD、可点击分段进度条、倍速（0.75x–1.5x）、循环播放与可选浏览器本地 SpeechSynthesis 朗读试听，零外部 CDN 依赖、0 元提前验收节奏。
+- **Phase 8 拍片复盘与局部修复闭环**：
+  - 新增 [`references/media/repair-decision-matrix.md`](../references/media/repair-decision-matrix.md)：沉淀 14 类标准缺陷代码与 5 级确定性修片路由（`KEEP` / `TRIM_ONLY` 0 算力裁切 / `VIDEO_EDIT` / `REGEN_VIDEO` / `REGEN_FRAME`）。
+  - 新增纯标准库工具 [`scripts/take_review.py`](../scripts/take_review.py)（v0.1.0）：`--init` 一键从 `project-state.json` 生成 `renders/take-log.csv`，`--diagnose` 输出带胶囊/法医引用的精确修片行动单（支持 `--json`），严守 Skill 本体永不自动扣费宪法红线。
+  - 更新 `references/pipelines/default.md` 将 Phase 8 由预留正式升级为拍片复盘与 NLE 交接闭环。
+- **剪辑软件与合成工程交接（`export_handoff.py` v0.3.0）**：
+  - 新增 `--format fcpxml`（**FCPXML v1.10**，兼容 Final Cut Pro / DaVinci Resolve / Premiere Pro，含帧级精确时间轴、本地素材 URI、运镜/音效标记与字幕标记）、`--format jianying`（**剪映/CapCut 微秒级时间轴骨架 JSON** `draft_muse_timeline.json`）、`--format hyperframes`（**HyperFrames 合成清单** `hyperframes-manifest.json` 含 `data_start`/`data_duration` 与解耦字幕轨）以及 `--format nle` 一键三发，并支持挂载 `--take-log` 自动应用 Phase 8 `TRIM_ONLY` 裁切区间。
+- **品牌长期视觉与语气档案（`references/brand-kits/`）**：
+  - 新增 `_TEMPLATE.md`、自动索引 `INDEX.md` 及 2 套可直接复用的商业品牌样板（`peach-oolong-tea.md` 新中式茶饮、`minimalist-tech-saas.md` 极简精密科技/SaaS）。
+  - 扩展 `assets/schemas/project-state.json` & `metadata/fields.yaml`（向后兼容新增 `project.brand_kit_ref` 与 `post_production`）；升级 `build_index.py`（v0.7.0，自动维护全仓 9 份 INDEX 并校验品牌档案引用 DNA 合法性）、`kb_search.py`（v0.4.0，新增 `--domain brand-kits`）、`lint_creative.py`（v0.3.0，新增 Suite 6 `BRAND-001` 禁词与 `BRAND-002` 禁用视觉元素 P0 拦截）与 `inventory.py`（v0.6.0）。
+  - 新增 [`scripts/tests/test_v042_suite.py`](../scripts/tests/test_v042_suite.py) 覆盖全部 Milestone 4 能力并纳入 CI 质量门。
+
+**迁移**：100% 向后兼容所有存量 `project-state.json` 与既有工作流；存量项目重新运行 `export_html.py --format storyboard` 即可获得 Animatic 预演能力，运行 `export_handoff.py --format nle` 即可导出三套剪辑工程文件。
+
+---
+
 ## [0.41.0] — 2026-12-29
 
 ### 案例库 2.0、导演风格 DNA 活体档案库、失败案例法医库与静态交互选片台（Milestone 3）

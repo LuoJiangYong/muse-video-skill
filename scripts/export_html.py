@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 if str(_SCRIPT_DIR) not in sys.path:
@@ -591,14 +591,48 @@ def export_storyboard(
 
     state = dict(project_state)
     panels = project_state.get("storyboard")
+    # Prepare lookup tables for Animatic player (v0.42.0)
+    scenes_by_id = {}
+    for sc in safe_list((project_state.get("script") or {}).get("scenes")):
+        if isinstance(sc, dict) and sc.get("scene_id") is not None:
+            scenes_by_id[sc["scene_id"]] = sc
+    subs_by_panel = {}
+    for sub in safe_list(project_state.get("subtitles")):
+        if isinstance(sub, dict) and sub.get("panel_id") is not None:
+            subs_by_panel.setdefault(sub["panel_id"], []).append(sub)
+    cut_plan_by_panel = {}
+    for cp in safe_list((project_state.get("editorial") or {}).get("cut_plan")):
+        if isinstance(cp, dict) and cp.get("from_panel") is not None:
+            cut_plan_by_panel[cp["from_panel"]] = cp
+    sound_obj = project_state.get("sound") or {}
+    sound_default = " · ".join(
+        x for x in [
+            safe_str(sound_obj.get("music_style"), ""),
+            safe_str(sound_obj.get("silence_usage"), ""),
+        ] if x and x != "—"
+    ) or "—"
+
+    def _sec_float(val, default=4.0) -> float:
+        if isinstance(val, (int, float)):
+            return float(val)
+        if isinstance(val, str):
+            m = re.search(r"(\d+(?:\.\d+)?)", val)
+            if m:
+                return float(m.group(1))
+        return default
+
+    animatic_items = []
     if isinstance(panels, list):
         new_panels = []
-        for p in panels:
+        for idx_p, p in enumerate(panels, 1):
             if isinstance(p, dict):
                 p2 = dict(p)
                 pid = p2.get("panel_id")
+                raw_desc = str(p.get("description") or "")
+                raw_cam = str(p.get("camera_notes") or "")
+                resolved_img = _resolve_panel_thumb(p2, output_path, script_dir, base_root)
                 p2["_subtitles"] = html_lib.escape(build_subtitle_line(project_state, pid))
-                p2["generated_url"] = _resolve_panel_thumb(p2, output_path, script_dir, base_root)
+                p2["generated_url"] = resolved_img
                 if p2.get("description") is not None:
                     p2["description"] = html_lib.escape(str(p2["description"]))
                 if p2.get("prompt") is not None:
@@ -609,13 +643,17 @@ def export_storyboard(
                     p2["vfx_notes"] = html_lib.escape(str(p2["vfx_notes"]))
 
                 linked = shot_by_panel.get(pid)
+                sid_raw = ""
+                shot_dur = None
                 if linked:
                     s_idx, shot = linked
                     sid = str(shot.get("shot_id") or f"S{s_idx:02d}")
+                    sid_raw = sid
                     assets = derive_shot_assets(shot, registry, base_root, in_dir, script_dir)
                     badge = _format_asset_count_badge(assets, target_model)
                     fn, _od_abs, _od_rel, _of_abs, of_rel = _shot_output_paths(shot, s_idx, output_root, base_root, in_p)
                     dur = shot.get("duration") or "?"
+                    shot_dur = _sec_float(shot.get("duration"), 4.0)
                     p2["_linked_shot_id"] = html_lib.escape(sid)
                     p2["_compile_summary"] = (
                         f'<span>🎯 <b>{html_lib.escape(sid)}</b> · {html_lib.escape(str(dur))}s · '
@@ -627,14 +665,47 @@ def export_storyboard(
                     p2["_linked_shot_id"] = ""
                     p2["_compile_summary"] = ""
                     p2["_console_jump_href"] = ""
+
+                # Assemble Animatic shot frame entry
+                sc_obj = scenes_by_id.get(p.get("scene_id")) or {}
+                cp_obj = cut_plan_by_panel.get(pid) or {}
+                dur_final = (
+                    _sec_float(cp_obj.get("target_edit_s"), 0.0)
+                    or (shot_dur or 0.0)
+                    or _sec_float(p.get("duration"), 0.0)
+                    or _sec_float(sc_obj.get("duration"), 4.0)
+                )
+                sub_list = subs_by_panel.get(pid) or []
+                sub_zh = " ｜ ".join(str(x.get("text_zh")) for x in sub_list if x.get("text_zh"))
+                sub_en = " ｜ ".join(str(x.get("text_en")) for x in sub_list if x.get("text_en"))
+                sub_pos = str(sub_list[0].get("position") or "bottom") if sub_list else "bottom"
+                dlg_raw = sc_obj.get("dialogue")
+                dlg_txt = " ".join(str(x) for x in dlg_raw) if isinstance(dlg_raw, list) else str(dlg_raw or "")
+                animatic_items.append({
+                    "panel_id": pid if pid is not None else idx_p,
+                    "shot_id": sid_raw or f"P{pid if pid is not None else idx_p}",
+                    "scene_id": p.get("scene_id", ""),
+                    "layout": str(p.get("layout") or ""),
+                    "duration_s": round(max(1.0, dur_final), 2),
+                    "image_url": resolved_img,
+                    "description": raw_desc,
+                    "camera_notes": raw_cam,
+                    "subtitle_zh": sub_zh,
+                    "subtitle_en": sub_en,
+                    "subtitle_pos": sub_pos,
+                    "dialogue": dlg_txt,
+                    "sound_cue": str(cp_obj.get("audio_lead") or sound_default),
+                })
                 new_panels.append(p2)
             else:
                 new_panels.append(p)
         state["storyboard"] = new_panels
 
+    animatic_json = json.dumps(animatic_items, ensure_ascii=False).replace("</", "<\\/")
     simple_extra = {
         "_nav_links_html": "".join(nav_parts),
         "_total_refs_chip": html_lib.escape(total_refs_chip) if total_refs_chip else "",
+        "_animatic_json": animatic_json,
     }
     html = fill_html_template(template, state, simple_extra=simple_extra)
     with open(output_path, "w", encoding="utf-8") as f:

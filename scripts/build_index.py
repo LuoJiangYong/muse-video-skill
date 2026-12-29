@@ -29,7 +29,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -1419,6 +1419,88 @@ def assemble_anti_cases_index(items: list[dict]) -> str:
     ])
 
 
+# ─── Brand Kits Registry (references/brand-kits/) ────────────────────────────
+
+BRAND_KIT_REQUIRED_FIELDS = ["id", "brand_name", "industry", "default_scene", "palette", "logo_guard"]
+
+
+def load_all_brand_kits(bk_dir: Path, valid_dir_ids: Optional[set[str]] = None) -> tuple[list[dict], list[str]]:
+    """Load and validate Brand Kit files under references/brand-kits/."""
+    kits: list[dict] = []
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+
+    if not bk_dir.exists():
+        return kits, errors
+
+    for fpath in sorted(bk_dir.glob("*.md")):
+        if fpath.name.startswith("_") or fpath.name == "INDEX.md":
+            continue
+        fm = parse_frontmatter(fpath)
+        if fm is None:
+            errors.append(f"  ✗ brand-kits/{fpath.name}: missing or invalid YAML frontmatter")
+            continue
+        for req in BRAND_KIT_REQUIRED_FIELDS:
+            if req not in fm or fm[req] in (None, "", []):
+                errors.append(f"  ✗ brand-kits/{fpath.name}: missing required field '{req}'")
+        bid = str(fm.get("id", "")).strip()
+        if bid:
+            if bid != fpath.stem:
+                errors.append(f"  ✗ brand-kits/{fpath.name}: id '{bid}' must match filename '{fpath.stem}'")
+            if bid in seen_ids:
+                errors.append(f"  ✗ Duplicate brand kit id: '{bid}'")
+            seen_ids.add(bid)
+        if valid_dir_ids is not None:
+            for dna in (fm.get("default_style_dna") or []):
+                did = str((dna or {}).get("id", "")).strip() if isinstance(dna, dict) else str(dna).strip()
+                if did and did not in valid_dir_ids:
+                    errors.append(f"  ✗ brand-kits/{fpath.name}: default_style_dna references unknown director '{did}'")
+        fm["_file"] = fpath.name
+        kits.append(fm)
+
+    return kits, errors
+
+
+def assemble_brand_kits_index(kits: list[dict]) -> str:
+    """Generate references/brand-kits/INDEX.md."""
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    rows = []
+    for k in sorted(kits, key=lambda x: str(x.get("id", ""))):
+        pal = k.get("palette") or {}
+        pal_s = " / ".join(str(pal[x]) for x in ("primary", "secondary", "accent") if pal.get(x))
+        dna_s = " + ".join(
+            f"`{d['id']}`({int(float(d.get('weight', 1))*100)}%)" if isinstance(d, dict) else f"`{d}`"
+            for d in (k.get("default_style_dna") or [])
+        ) or "—"
+        rows.append([
+            f"`{k['id']}`",
+            str(k["brand_name"]),
+            str(k["industry"]),
+            str(k["default_scene"]),
+            pal_s or "—",
+            dna_s,
+            f"`references/brand-kits/{k['_file']}`",
+        ])
+
+    return "\n".join([
+        "# 品牌长期视觉与语气档案索引 — Brand Kits Index",
+        "",
+        "> 本文件由 `scripts/build_index.py --write` 从 `references/brand-kits/*.md` 自动生成，切勿手工编辑。",
+        "> **跨期复用与 Linter 守门（v0.42.0）**：在 `project.brand_kit_ref` 填入品牌 ID，八角色剧组将自动继承色板、默认导演 DNA 混血与声音语气规范，`scripts/lint_creative.py` 将自动执行 `BRAND-001`（禁词）与 `BRAND-002`（禁用视觉元素）P0 拦截。新增品牌档案请复制 `_TEMPLATE.md` 后运行 `build_index.py --write`。",
+        "",
+        "---",
+        "",
+        "## 已注册品牌资产档案清单",
+        "",
+        md_table(["ID", "品牌名称", "品类", "默认场景", "锁定色板", "默认 DNA 混血", "档案文件"], rows),
+        "",
+        "---",
+        "",
+        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 品牌档案总数：{len(kits)}*",
+        "",
+    ])
+
+
 # ─── CLI ─────────────────────────────────────────────────────────────────────
 
 def check_deps(skill_root: Path) -> list[str]:
@@ -1643,6 +1725,19 @@ def main():
     if anti_cases and not args.quiet:
         print(f"✓ Loaded {len(anti_cases)} forensic anti-case(s) from {anti_dir}", file=sys.stderr)
 
+    # Validate Brand Kits (if references/brand-kits/ exists)
+    bk_dir = skill_root / "references" / "brand-kits"
+    bk_index_path = bk_dir / "INDEX.md"
+    valid_dir_ids_for_bk = {str(d["id"]) for d in directors} if directors else None
+    brand_kits, bk_errors = load_all_brand_kits(bk_dir, valid_dir_ids=valid_dir_ids_for_bk)
+    if bk_errors:
+        print(f"\n❌ {len(bk_errors)} brand kit validation error(s):", file=sys.stderr)
+        for e in bk_errors:
+            print(e, file=sys.stderr)
+        sys.exit(1)
+    if brand_kits and not args.quiet:
+        print(f"✓ Loaded {len(brand_kits)} brand kit(s) from {bk_dir}", file=sys.stderr)
+
     # Generate
     new_index = assemble_index(cases)
     new_compilers_index = assemble_compilers_index(compilers) if compilers else ""
@@ -1652,6 +1747,7 @@ def main():
     new_craft_index = assemble_craft_index(craft_summary) if craft_total else ""
     new_directors_index = assemble_directors_index(directors) if directors else ""
     new_anti_index = assemble_anti_cases_index(anti_cases) if anti_cases else ""
+    new_bk_index = assemble_brand_kits_index(brand_kits) if brand_kits else ""
 
     def _run_deps_check():
         if args.deps:
@@ -1687,6 +1783,9 @@ def main():
             sys.exit(1)
         if anti_cases and not anti_index_path.exists():
             print(f"❌ Missing generated index: {anti_index_path} (run --write)", file=sys.stderr)
+            sys.exit(1)
+        if brand_kits and not bk_index_path.exists():
+            print(f"❌ Missing generated index: {bk_index_path} (run --write)", file=sys.stderr)
             sys.exit(1)
         print("✓ All checks passed. INDEX.md would be generated successfully.", file=sys.stderr)
         return
@@ -1755,6 +1854,12 @@ def main():
             if not args.quiet:
                 print(f"✅ cases/anti-cases/INDEX.md generated → {anti_index_path}", file=sys.stderr)
                 print(f"   {len(anti_cases)} forensic anti-case(s)", file=sys.stderr)
+
+        if brand_kits and not args.compilers_only and not args.providers_only:
+            bk_index_path.write_text(new_bk_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ brand-kits/INDEX.md generated → {bk_index_path}", file=sys.stderr)
+                print(f"   {len(brand_kits)} brand kit(s)", file=sys.stderr)
 
         _run_deps_check()
         return

@@ -47,12 +47,12 @@ The agent matches case techniques → injects role prompts → runs the pipeline
 | Component | Content |
 |-----------|---------|
 | Script | Scenes / dialogue / action / camera language (literary-script HTML export, industry Courier format) |
-| Storyboard | 6/9-grid panels: description / camera / lighting / art direction / VFX / image prompts / asset counts & output paths — bidirectionally linked with the delivery console for live render-progress sync |
+| Storyboard | 6/9-grid panels with an embedded **▶ Zero-Cost Offline Animatic Player** (per-shot duration playback + synced subtitles + sound/camera HUD + optional local TTS preview), bidirectionally synced with the delivery console |
 | Art direction | Color palette (hex + causal notes) + style refs + scene composition + character/product anchor assets |
 | Prompts | Per-panel image prompts (Seedream 5.5 / Nano Banana ready) and full-film video prompt material |
 | Subtitles | Text (zh / en / bilingual) × font family × position — decoupled from visual prompts, compiled to burn-in specs |
 | Audio route | Route selection + generation briefs for music / voice / SFX (decoupled — no generation performed) |
-| Delivery console & handoffs | Phase 7.5 three-layer compilation: zero-dependency interactive HTML console (Per-Shot & API / WorkBuddy Handoff / Google Flow Studio Runbook) with live local-root rewriting, three-tier one-click copying, and deterministic `validate_compilation.py` dry-run checks |
+| Delivery console & NLE handoffs | Phase 7.5 interactive HTML console (API / WorkBuddy / Google Flow) + Phase 8 take review (`take_review.py`) + NLE engineering exports (**FCPXML v1.10**, **Jianying/CapCut timeline JSON**, **HyperFrames manifest**) |
 
 Full examples in [`assets/examples/`](assets/examples/) — a sci-fi short and a studio ad, both complete with HTML / Excel exports. For real-project walkthroughs and live interactive previews, see "Rendered Shots" and "Project Showcase" below.
 
@@ -386,6 +386,7 @@ muse-video-skill/
 ├── docs/                       ← Showcase gallery + Pages previews + Interactive Inspiration Gallery (`docs/gallery/`) + ADAPTER_SPEC
 ├── references/                 ← Domain knowledge (loaded on demand)
 │   ├── directors/              ← 16 living Director Style DNA profiles + auto-index (role-sliceable & blendable)
+│   ├── brand-kits/             ← Cross-campaign Brand Kits + auto-index (locked palette, default DNA, forbidden guardrails)
 │   ├── cases/                  ← 44 graded benchmark cases (T1/T2/T3 + AI replicability + DNA refs) + anti-cases/ forensics
 │   ├── craft/                  ← Cinema craft atomic library (60 shot + 25 lighting + 30 look + 12 hooks + 4 beats + 3 guides)
 │   ├── capsules/               ← 8 verified production pitfall capsules + auto-index (topology, ref-isolation, Flow/Seedream)
@@ -395,9 +396,9 @@ muse-video-skill/
 │   ├── roles/                  ← 8 role documents (incl. Continuity Supervisor & Editor)
 │   ├── scenes/                 ← 7 scene templates (incl. city-culture / narrative-short / saas-launch) + template
 │   ├── pipelines/              ← 3 pipeline protocols (default / fast-track / 4-seat review-council)
-│   └── media/ · meta/ · *.md   ← Image-gen routing / anti-slop rubric / checklists / compiler hub
+│   └── media/ · meta/ · *.md   ← Image-gen routing / Phase 8 repair matrix / anti-slop rubric / checklists / compiler hub
 ├── skills/                     ← Hybrid Mode 5 standalone sub-skills (deconstruct / storyboard-dp / continuity / council / compiler)
-├── scripts/                    ← 14 deterministic scripts (FTS5 search / zero-LLM linter / static gallery compiler / index / console)
+├── scripts/                    ← 15 deterministic scripts (FTS5 / linter / Animatic / FCPXML·Jianying·HF / take_review / gallery)
 ├── adapters/                   ← Optional external CLI runner (--dry-run default, idempotent resume + contract tests; never auto-called by Skill)
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema (the only interface between roles)
@@ -433,18 +434,19 @@ hermes skills install muse-video-skill
 ## Development Checks
 
 ```bash
-python scripts/build_index.py --check --deps   # all 8 INDEX files (44 cases / 16 DNAs / 6 anti-cases / 131 craft / 5 sub-skills) & dead-link check
+python scripts/build_index.py --check --deps   # all 9 INDEX files (44 cases / 16 DNAs / brand-kits / 6 anti-cases / 131 craft / 5 sub-skills) & dead-link check
 python scripts/build_gallery.py --check        # offline interactive Inspiration Gallery (docs/gallery/index.html) check
 python scripts/kb_search.py --domain directors "symmetry pastel"               # search Director Style DNA profiles
 python scripts/kb_search.py --director wes-anderson --role dp                  # role-scoped Director DNA slice (saves 70%+ context)
+python scripts/kb_search.py --domain brand-kits "tea"                          # search cross-campaign Brand Kits
 python scripts/kb_search.py --domain craft --sub shot "backlight" --ai-min 4   # search AI-feasible cinema shot recipes
-python scripts/kb_search.py --domain anti-cases "track"                        # search forensic AI failure postmortems
-python scripts/kb_search.py --case PUDONG-CAT --role art-director              # role-scoped case slice (saves 80–95% context)
-python scripts/lint_creative.py --input <project-state.json>                   # zero-LLM anti-slop, physics & Style DNA linter
+python scripts/lint_creative.py --input <project-state.json>                   # zero-LLM anti-slop, physics, DNA & Brand Kit linter
+python scripts/take_review.py --init --input <project-state.json>              # Phase 8 initialize renders/take-log.csv
+python scripts/export_handoff.py --input <project-state.json> --out-dir exports/ --format nle  # export FCPXML / Jianying / HyperFrames
 python scripts/inventory.py --json             # file-level inventory (grouped by role)
 python scripts/validate_state.py --input <project-state.json> --phase 7        # phase-gate validation
 python scripts/validate_compilation.py --input <project-state.json>            # Phase 7.5 dry-run validation
-python -m unittest discover -s scripts/tests -v                                # full KB, DNA, craft, linter & gallery unit tests
+python -m unittest discover -s scripts/tests -v                                # full unit tests (v0.39–v0.42)
 python -m unittest discover -s adapters/tests -v                               # adapter contract & security tests (mocked)
 python -m compileall -q scripts adapters                                       # all scripts & adapters compile
 ```
@@ -465,4 +467,4 @@ Cases cite their works and creators; technique breakdowns are for study and rese
 
 ## Version
 
-[v0.41.0](metadata/CHANGELOG.md) — Case Library 2.0, Living Director Style DNA Profiles, Forensic Anti-Cases & Interactive Inspiration Gallery (44 T1/T2/T3 graded cases + 16 role-sliceable/blendable Director DNAs + 6 forensic failure postmortems + DNA compliance linter + offline `docs/gallery/index.html` selector); 8-role crew × 4-seat Review Council × 131 craft recipes × 5 hybrid sub-skills × orthogonal multi-model delivery console.
+[v0.42.0](metadata/CHANGELOG.md) — Zero-Cost Animatic Preview, Phase 8 Take-Review & Repair Loop, NLE Engineering Handoffs (FCPXML v1.10 / Jianying / HyperFrames) & Long-Term Brand Kits (`export_html.py` v0.8.0 Animatic player + `take_review.py` & `repair-decision-matrix.md` + `export_handoff.py` v0.3.0 `--format nle` + `references/brand-kits/` & `BRAND-001/002` P0 guardrails); 44 graded cases × 16 Director DNAs × 131 craft recipes × 8-role Review Council × 5 hybrid sub-skills.

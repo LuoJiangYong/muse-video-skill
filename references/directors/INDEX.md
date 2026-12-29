@@ -38,4 +38,4 @@ python scripts/kb_search.py --director oriental-neo-craft --role art-director
 
 ---
 
-*自动生成于 2026-12-29 | build_index.py v0.6.0 | 导演风格 DNA 总数：16*
+*自动生成于 2026-12-29 | build_index.py v0.7.0 | 导演风格 DNA 总数：16*

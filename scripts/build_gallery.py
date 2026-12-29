@@ -34,7 +34,7 @@ sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 
 import build_index  # noqa: E402
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def _collect_gallery_data(skill_root: Path) -> dict:
@@ -213,7 +213,7 @@ def _collect_gallery_data(skill_root: Path) -> dict:
 
     return {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "version": "0.41.0",
+        "version": "0.42.0",
         "counts": {
             "directors": len(directors),
             "cases": len(cases),
@@ -234,7 +234,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muse Video — 灵感选片台 Inspiration Gallery (v0.41.0)</title>
+<title>Muse Video — 灵感选片台 Inspiration Gallery (v0.42.0)</title>
 <style>
   :root {
     --bg: #0b0d11;
@@ -405,7 +405,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="brand">
         <div class="brand-logo">M</div>
         <div>
-          <h1>Muse Video · 灵感选片台 <span style="font-size:12px;color:var(--accent)">v0.41.0</span></h1>
+          <h1>Muse Video · 灵感选片台 <span style="font-size:12px;color:var(--accent)">v0.42.0</span></h1>
           <small id="hero-summary">加载中…</small>
         </div>
       </div>

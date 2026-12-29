@@ -47,12 +47,12 @@ Agent 会自动匹配案例技法 → 注入角色 prompt → 走管线 → 导�
 | 组成 | 内容 |
 |------|------|
 | 剧本 | 场景 / 对白 / 动作 / 镜头语言（文学剧本 HTML 导出，Courier 标准格式） |
-| 分镜 | 6/9 宫格分镜卡片：描述 / 机位 / 灯光 / 美术 / VFX / 生图 prompt / 引用素材数与输出路径；与交付控制台双向跳转并实时同步「已出片」进度 |
+| 分镜 | 6/9 宫格分镜卡片：描述 / 机位 / 灯光 / 美术 / VFX / 生图 prompt / 引用素材数与输出路径；内置 **▶ Animatic 零元动态分镜预演播放器**（按镜时长轮播画面+字幕+声景+可选本地语音试听），并与交付控制台双向联动 |
 | 美术方向 | 色调板（hex + 成因字段）+ 风格参考 + 场景构成 + 角色与产品锚点资产 |
 | 提示词 | 每格分镜的 image_prompt（适配 Seedream 5.5 / Nano Banana 等）、全片 video prompt 素材 |
 | 字幕层 | 文案（中 / 英 / 双语）× 字体族 × 位置——与画面 prompt 解耦，编译为烧录 spec |
 | 音频路线 | 配乐 / 配音 / 音效的路线选择 + 生成 brief（解耦，不代生成） |
-| 交付控制台 & 交接包 | Phase 7.5 三层编译：三视图单页 HTML 控制台（逐镜详单 & API / WorkBuddy 任务书 / Google Flow 操作卡），自带本机根路径实时重写、全片/单镜/单路径三级一键复制与 `validate_compilation.py` 确定性干跑校验 |
+| 交付控制台 & 工程交接 | Phase 7.5 三层编译控制台（逐镜 API / WorkBuddy 任务书 / Google Flow 操作卡）+ Phase 8 拍片复盘 `take_review.py` + 剪辑软件工程交接（**FCPXML v1.10** / **剪映时间轴骨架** / **HyperFrames 合成清单**） |
 
 完整成品示例见 [`assets/examples/`](assets/examples/)（科幻短片与棚拍广告，含 HTML / Excel 导出）。真实项目的完整实测与在线交互预览见下方「实测成片」与「项目实测」。
 
@@ -386,6 +386,7 @@ muse-video-skill/
 ├── docs/                       ← 实测画廊 + Pages 在线预览 + 交互选片台（docs/gallery/）+ ADAPTER_SPEC + QA Benchmark
 ├── references/                 ← 领域知识（按需加载）
 │   ├── directors/              ← 16 份导演风格 DNA 活体档案 + 自动索引（支持按角色切片与主/副混血扩容）
+│   ├── brand-kits/             ← 品牌长期视觉与语气档案 + 自动索引（跨期复用色板/DNA/红线禁区）
 │   ├── cases/                  ← 44 标杆案例（T1/T2/T3 分级 + AI 可拍度 + 导演 DNA 关联）+ anti-cases/ 失败法医库
 │   ├── craft/                  ← 电影技法原子库（60 分镜 + 25 布光 + 30 调色 + 12 钩子 + 4 节奏骨架 + 轴线/运镜/表演指南）
 │   ├── capsules/               ← 8 条实战避坑经验胶囊 + 自动索引（拓扑预审/参考图隔离/Flow·Seedream 实测法则）
@@ -395,9 +396,9 @@ muse-video-skill/
 │   ├── roles/                  ← 8 角色文档（含场记连贯性总监 & 剪辑节奏指导）
 │   ├── scenes/                 ← 7 场景模板（含城市文旅 / 叙事短片 / SaaS 发布会）+ 新场景模板
 │   ├── pipelines/              ← 3 管线协议（default / fast-track / 四席多智能体评审会 review-council）
-│   └── media/ · meta/ · *.md   ← 生图路由 / 反 AI 味红线（anti-slop-rubric）/ 验证清单 / 编译中枢
+│   └── media/ · meta/ · *.md   ← 生图路由 / Phase 8 修片决策矩阵 / 反 AI 味红线 / 验证清单 / 编译中枢
 ├── skills/                     ← 混合模式 5 个独立子技能（拉片 / 分镜灯光 / 连贯性 / 评审会 / 编译器）+ 自动索引
-├── scripts/                    ← 14 个确定性脚本（FTS5 检索引擎 / 零 LLM Linter / 静态选片台编译器 / 索引 / 校验 / 控制台）
+├── scripts/                    ← 15 个确定性脚本（FTS5 检索 / 零 LLM Linter / Animatic 分镜 / FCPXML·剪映·HF 交接 / Phase 8 复盘 / 选片台）
 ├── adapters/                   ← 可选外置执行器（默认 --dry-run，幂等断点续传 + 标准合约单测，Skill 不自动调用）
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema（角色间唯一接口）
@@ -433,18 +434,20 @@ hermes skills install muse-video-skill
 ## 开发自检
 
 ```bash
-python scripts/build_index.py --check --deps   # 全仓 8 份 INDEX（44 案例 / 16 DNA / 6 法医 / 131 工艺 / 5 子技能等）与死链检查
+python scripts/build_index.py --check --deps   # 全仓 9 份 INDEX（44 案例 / 16 DNA / 品牌库 / 6 法医 / 131 工艺 / 5 子技能等）与死链检查
 python scripts/build_gallery.py --check        # 静态离线交互选片台（docs/gallery/index.html）编译校验
 python scripts/kb_search.py --domain directors "对称 粉彩"                # 检索导演风格 DNA 档案
 python scripts/kb_search.py --director wes-anderson --role dp             # 按角色切片读取导演 DNA（省 70%+ 上下文）
+python scripts/kb_search.py --domain brand-kits "茶饮"                    # 检索跨期复用品牌视觉与语气档案
 python scripts/kb_search.py --domain craft --sub shot "逆光 饮料" --ai-min 4  # 检索高 AI 可拍性电影分镜配方
 python scripts/kb_search.py --domain anti-cases "轨道 死胡同"              # 检索真实 AI 翻车法医档案
-python scripts/kb_search.py --case PUDONG-CAT --role art-director         # 按角色切片读取案例（省 80–95% 上下文）
-python scripts/lint_creative.py --input <project-state.json>              # 零 LLM 反 AI 味、物理风险与导演 DNA 合规检查
+python scripts/lint_creative.py --input <project-state.json>              # 零 LLM 反 AI 味、物理风险、导演 DNA 与品牌红线检查
+python scripts/take_review.py --init --input <project-state.json>         # Phase 8 初始化 renders/take-log.csv 拍片复盘表
+python scripts/export_handoff.py --input <project-state.json> --out-dir exports/ --format nle  # 导出 FCPXML / 剪映骨架 / HyperFrames 清单
 python scripts/inventory.py --json             # 文件级盘点（按角色分类）
 python scripts/validate_state.py --input <project-state.json> --phase 7   # 阶段门禁校验
 python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 编译干跑校验
-python -m unittest discover -s scripts/tests -v                           # 知识库、DNA、技法库、Linter 与选片台全量单测
+python -m unittest discover -s scripts/tests -v                           # 全量单测（v0.39–v0.42 全部能力）
 python -m unittest discover -s adapters/tests -v                          # 适配器合约与静态安全检查（零外网）
 python -m compileall -q scripts adapters                                  # 全脚本与适配器可编译
 ```
@@ -465,4 +468,4 @@ python -m compileall -q scripts adapters                                  # 全�
 
 ## 版本
 
-[v0.41.0](metadata/CHANGELOG.md) — 案例库 2.0、导演风格 DNA 活体档案库、失败案例法医库与静态交互选片台（44 个 T1/T2/T3 分级案例 + 16 份可切片/可混血/可持续演进导演 DNA 档案 + 6 条真实翻车法医解剖 + `lint_creative.py` DNA 合规守门 + `docs/gallery/index.html` 离线交互选片台）；8 角色虚拟剧组 × 四席评审会 × 131 条工艺配方 × 5 个混合模式独立子技能 × 三层正交交付控制台。
+[v0.42.0](metadata/CHANGELOG.md) — 动态分镜预演（Animatic）、Phase 8 拍片复盘与局部修复闭环、剪辑软件工程交接与品牌长期记忆档案（零元离线 Animatic 预演播放器 + `take_review.py` 修片决策诊断 + FCPXML v1.10 / 剪映时间轴骨架 / HyperFrames 清单导出 + `references/brand-kits/` 跨期品牌库与 `BRAND-001/002` Linter 守门）；44 分级案例 × 16 导演 DNA × 131 工艺配方 × 8 角色四席评审会 × 5 混合子技能 × 三层正交交付控制台。
