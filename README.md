@@ -266,7 +266,54 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 
 > **中立与实测声明**：Muse Video 始终保持**非独家、技术中立**，官方直连（火山方舟 / 阿里百炼 / 可灵 / Sand.ai / Google Flow 等）永久作为默认一等通道。本项目生态赞助位严格限制在 **2–3 席以内**，所有第三方聚合 API / 算力平台在正式上架推荐位及交付控制台可选通道前，**必须通过 [Muse QA Benchmark](docs/PROVIDER_QA_BENCHMARK.md) 5 项实测验收（≥ 80 分且 0 条红线）**；如后续出现稳定性或退费透明度下降，项目方保留随时下架权。
 
-- **当前赞助位状态**：首批生态合作通道正在按 [QA 实测基准](docs/PROVIDER_QA_BENCHMARK.md) 逐项验收中（含画质 `ffprobe` 验真、多图参考透传与失败退费核账）；验收通过后将在此公开实测状态与社区免费测试福利。
+### 已实测生态合作通道（QA Verified · Sponsored）
+
+<table>
+<tr><th>平台</th><th>定位与覆盖模型</th><th>实测验收</th><th>社区权益与接入</th></tr>
+<tr>
+<td align="center"><a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_zh"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/sponsors/hiapi-logo-dark.svg">
+    <img src="docs/images/sponsors/hiapi-logo-light.svg" width="110" alt="HiAPI 标志">
+  </picture></a><br><sub>Sponsored</sub></td>
+<td>多模态聚合 API：一个 Key 调用 Seedance 2.6/2.5、Kling 4.5、Veo 3.1、Wan 3.0、MiniMax H3、HappyWan、PixVerse V7、Seedream 5.5</td>
+<td>✅ <b>89 / 100</b>（<code>2026-12-25</code>）<br><sub>0 红线 · 真 1080p 零水印 · 5/5 失败自动退费</sub></td>
+<td>注册送 200 积分，专属链接首充多送 5%（最高 &#36;5） · <a href="references/providers/hiapi.md"><code>--provider hiapi</code></a></td>
+</tr>
+</table>
+
+<a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_zh"><img src="docs/images/sponsors/hiapi-banner-zh.png" width="100%" alt="HiAPI"></a>
+
+<details>
+<summary>展开查看 HiAPI 完整介绍、各档模型参考单价与 Muse Video 专属福利</summary>
+
+<table>
+<tr>
+<td align="center" valign="middle" width="22%">
+  <a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_zh"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/sponsors/hiapi-logo-dark.svg">
+    <img src="docs/images/sponsors/hiapi-logo-light.svg" width="150" alt="HiAPI 标志">
+  </picture></a><br>
+  <a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_zh"><b>HiAPI</b></a>
+</td>
+<td>
+  <p><b>HiAPI｜分镜定稿后，一个 Key 出分镜图、跑视频、配声音</b></p>
+  <p>六角色剧组把分镜写完，剩下的出图、出片、配声音，不用逐家开号充值。HiAPI 一个 Key 覆盖 150+ 模型，同一个镜头可以换几个模型各跑一版，挑最好的留下：</p>
+  <ul>
+    <li><b>📝 写剧本、拆分镜</b>：Claude、GPT、Gemini、DeepSeek 等文本模型</li>
+    <li><b>🎨 出分镜图、角色图</b>：Seedream 5.5（&#36;0.0156/张起）、Nano Banana 3（&#36;0.0286/张起）、GPT Image 2.6（&#36;0.017/张起）</li>
+    <li><b>⚡ 低价试镜头</b>：Wan 3.0（&#36;0.025/秒起）、HappyWan（&#36;0.031/秒起）、PixVerse V7（&#36;0.0355/秒起）、MiniMax H3 Lite（&#36;0.0358/秒起）</li>
+    <li><b>🎬 正式出片</b>：Seedance 2.6 Flash（&#36;0.0577/秒起）、Kling 4.5 Preview（&#36;0.0631/秒起）、Veo 3.1 Lite（&#36;0.06/秒起）、Seedance 2.6（&#36;0.361/秒起，最高 4K）</li>
+    <li><b>🎵 配乐、音效、配音</b>：MiniMax Music 3（&#36;0.0026/秒）、ElevenLabs 音效（&#36;0.0029/秒）与多款配音模型</li>
+  </ul>
+  <p><b>按量付费，没有月费；任务失败，预扣的费用自动退回。</b>Muse Video 适配器支持 <a href="references/providers/hiapi.md"><code>--provider hiapi</code></a>，可直接跑 Seedream 5.5 分镜图和 45 个视频模型 ID；默认只预检、不扣费，确认后再加 <code>--execute</code>。</p>
+  <p>🎁 <b>Muse Video 专属福利</b>：通过专属链接注册，除新用户都有的 <b>200 积分</b>外，首充<b>再多送 5%</b>（最高送 &#36;5），可与官网当期充值活动叠加。</p>
+  <p><a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_zh"><b>体验 HiAPI →</b></a></p>
+</td>
+</tr>
+</table>
+
+</details>
+
 - **开箱体验自定义通道**：交付控制台已原生支持「官方直连 / 已实测通道 / 自定义兼容 Endpoint + Remote MCP」一键切换，并附可选外置执行器 [`adapters/runner.py`](adapters/README.md)（默认 `--dry-run` 零费用预检，支持 `--resume` 防重复扣费）。
 - **面向平台合作方**：欢迎查阅 [`docs/ADAPTER_SPEC.md`](docs/ADAPTER_SPEC.md) 与 [`CONTRIBUTING.md`](CONTRIBUTING.md)，按标准合约提交低侵入的执行适配器 PR。
 

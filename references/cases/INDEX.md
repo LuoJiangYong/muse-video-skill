@@ -1022,4 +1022,4 @@ python scripts/build_index.py --check
 
 ---
 
-*自动生成于 2026-12-26 | build_index.py v0.3.0 | 案例总数：38（—）*
+*自动生成于 2026-12-29 | build_index.py v0.3.0 | 案例总数：38（—）*

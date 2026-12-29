@@ -2,10 +2,10 @@
 id: "hiapi"
 name: "HiAPI"
 category: "aggregator"
-sponsored: false
+sponsored: true
 verification_status: "verified"
 qa_date: "2026-12-25"
-console_visible: false
+console_visible: true
 protocols:
   - "rest_async"
 auth:
@@ -70,8 +70,8 @@ allowed_hosts:
   - "cdn.hiapi.ai"
 docs_url: "https://hiapi.ai/en/docs"
 pricing_url: "https://hiapi.ai/en/pricing"
-community_perk: ""
-summary: "通过 HiAPI 异步任务生成视频或 Seedream 参考图"
+community_perk: "通过 Muse Video 专属链接注册送 200 积分，首充额外多送 5%（最高 $5，可与官网当期充值活动叠加）"
+summary: "一个 Key 调用 150+ 图像/视频/音频/文本模型，按量付费，失败自动退费"
 ---
 
 # HiAPI 执行通道

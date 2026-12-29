@@ -266,7 +266,54 @@ Muse Video stays **non-exclusive and vendor-neutral** — the delivery console d
 
 > **Neutrality & Verification Policy**: Muse Video is permanently **non-exclusive and vendor-neutral** — Official Direct routes (Volcengine Ark / Alibaba DashScope / Kling / Sand.ai / Google Flow, etc.) remain first-class defaults. Sponsorship slots are strictly capped at **2–3 partners**. Every third-party aggregator or compute relay **must pass the 5-case [Muse QA Benchmark](docs/PROVIDER_QA_BENCHMARK.md) (score ≥ 80/100 and 0 hard-veto violations)** before being listed in README or enabled in the delivery console, and may be delisted anytime on SLA or billing regression.
 
-- **Current Slot Status**: Initial ecosystem partner routes are undergoing standardized [QA Benchmark](docs/PROVIDER_QA_BENCHMARK.md) verification (`ffprobe` fidelity audit, multi-image ref passthrough, and failure-refund accounting). Verified status and community test-credit perks will be published here upon passing.
+### QA-Verified Partner Routes (Sponsored)
+
+<table>
+<tr><th>Provider</th><th>Positioning &amp; Model Coverage</th><th>QA Benchmark</th><th>Community Perk &amp; Setup</th></tr>
+<tr>
+<td align="center"><a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_en"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/sponsors/hiapi-logo-dark.svg">
+    <img src="docs/images/sponsors/hiapi-logo-light.svg" width="110" alt="HiAPI logo">
+  </picture></a><br><sub>Sponsored</sub></td>
+<td>Multimodal API: one key for Seedance 2.6/2.5, Kling 4.5, Veo 3.1, Wan 3.0, MiniMax H3, HappyWan, PixVerse V7 and Seedream 5.5</td>
+<td>✅ <b>89 / 100</b> (<code>2026-12-25</code>)<br><sub>0 redlines · True 1080p watermark-free · 5/5 auto-refund</sub></td>
+<td>200 free credits, plus 5% extra on first top-up (up to &#36;5) · <a href="references/providers/hiapi.md"><code>--provider hiapi</code></a></td>
+</tr>
+</table>
+
+<a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_en"><img src="docs/images/sponsors/hiapi-banner-en.png" width="100%" alt="HiAPI"></a>
+
+<details>
+<summary>Expand full HiAPI overview, reference pricing &amp; Muse Video exclusive perk</summary>
+
+<table>
+<tr>
+<td align="center" valign="middle" width="22%">
+  <a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_en"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/sponsors/hiapi-logo-dark.svg">
+    <img src="docs/images/sponsors/hiapi-logo-light.svg" width="150" alt="HiAPI logo">
+  </picture></a><br>
+  <a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_en"><b>HiAPI</b></a>
+</td>
+<td>
+  <p><b>HiAPI | Storyboard locked? One key for frames, video and sound</b></p>
+  <p>Your virtual crew has finished the storyboard. Now generate it without signing up and topping up with every vendor. HiAPI puts 150+ models behind one key, so you can run the same shot on several models and keep the best take:</p>
+  <ul>
+    <li><b>📝 Script &amp; storyboard</b>: Claude, GPT, Gemini, DeepSeek and other text models</li>
+    <li><b>🎨 Frames &amp; characters</b>: Seedream 5.5 (from &#36;0.0156/image), Nano Banana 3 (from &#36;0.0286/image), GPT Image 2.6 (from &#36;0.017/image)</li>
+    <li><b>⚡ Low-cost test shots</b>: Wan 3.0 (from &#36;0.025/s), HappyWan (from &#36;0.031/s), PixVerse V7 (from &#36;0.0355/s), MiniMax H3 Lite (from &#36;0.0358/s)</li>
+    <li><b>🎬 Final shots</b>: Seedance 2.6 Flash (from &#36;0.0577/s), Kling 4.5 Preview (from &#36;0.0631/s), Veo 3.1 Lite (from &#36;0.06/s), Seedance 2.6 (from &#36;0.361/s, up to 4K)</li>
+    <li><b>🎵 Music, SFX &amp; voice</b>: MiniMax Music 3 (&#36;0.0026/s), ElevenLabs sound effects (&#36;0.0029/s) and a range of voice models</li>
+  </ul>
+  <p><b>Pay as you go with no monthly fee. If a task fails, the reserved charge is refunded automatically.</b> The Muse Video adapter supports <a href="references/providers/hiapi.md"><code>--provider hiapi</code></a> for Seedream 5.5 frames and 45 video model IDs. It runs a free dry run by default; add <code>--execute</code> when you are ready.</p>
+  <p>🎁 <b>Muse Video perk</b>: sign up through this link and get an <b>extra 5% on your first top-up</b> (up to &#36;5), on top of the <b>200 free credits</b> every new user receives and any current top-up offer.</p>
+  <p><a href="https://hiapi.ai/invite/muse-video?utm_source=github&utm_medium=sponsor&utm_campaign=muse-video&utm_content=readme_en"><b>Try HiAPI →</b></a></p>
+</td>
+</tr>
+</table>
+
+</details>
+
 - **Built-in Multi-Route Console & Runner**: The delivery console already supports live switching across *Official Direct*, *QA-verified routes*, and *Custom Compatible Endpoints + Remote MCP*, backed by the optional CLI runner [`adapters/runner.py`](adapters/README.md) (`--dry-run` by default, idempotent `--resume` manifest).
 - **For Platform Partners**: See [`docs/ADAPTER_SPEC.md`](docs/ADAPTER_SPEC.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) to submit a low-intrusion provider adapter PR.
 
