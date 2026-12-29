@@ -8,35 +8,43 @@ director: Spike Jonze (Crispin Porter + Bogusky 代理)
 primary_scene: studio-ad
 secondary_scene: product-demo
 tags:
-  - 物的人类化
-  - 情感反转
-  - 黑色幽默
-  - 反消费主义
-  - 打破第四面墙
+- 物的人类化
+- 情感反转
+- 黑色幽默
+- 反消费主义
+- 打破第四面墙
 techniques:
   narrative:
-    - 非人类与动物视角
-    - 反转与预期违背
-    - 打破第四面墙
+  - 非人类与动物视角
+  - 反转与预期违背
+  - 打破第四面墙
   cinematography:
-    - 第一人称主观穿梭
-    - 手持临场与双摄影体系
-    - 视线高度与跟拍调度
+  - 第一人称主观穿梭
+  - 手持临场与双摄影体系
+  - 视线高度与跟拍调度
   color:
-    - 冷暖双色世界对照
-    - 色彩情绪分区与心理锚定
-    - 纯白极简与零空间留白
+  - 冷暖双色世界对照
+  - 色彩情绪分区与心理锚定
+  - 纯白极简与零空间留白
   vfx:
-    - 零CGI纯实拍物理奇观
+  - 零CGI纯实拍物理奇观
   sound:
-    - 配乐情绪反差与对位
-    - 静默留白与爆发反差
+  - 配乐情绪反差与对位
+  - 静默留白与爆发反差
   creative:
-    - 反广告自嘲与荒诞病毒
-styles: [absurd, humorous, melancholic, surreal]
+  - 反广告自嘲与荒诞病毒
+styles:
+- absurd
+- humorous
+- melancholic
+- surreal
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - narrative-short
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 5
+director_dna_ref: spike-jonze
 ---
 
 

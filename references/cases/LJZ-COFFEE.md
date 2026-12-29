@@ -8,39 +8,47 @@ director: —（陆家嘴咖啡文化节组委会委托制作）
 primary_scene: studio-ad
 secondary_scene: custom
 tags:
-  - 微缩模型
-  - 移轴摄影
-  - 咖啡城市
-  - 地标艺术
-  - 庆典叙事
+- 微缩模型
+- 移轴摄影
+- 咖啡城市
+- 地标艺术
+- 庆典叙事
 techniques:
   narrative:
-    - 微观世界与微缩奇观
-    - 品牌宣言与敌我冲突
-    - 情绪蓄力与延迟释放
+  - 微观世界与微缩奇观
+  - 品牌宣言与敌我冲突
+  - 情绪蓄力与延迟释放
   cinematography:
-    - 俯视桌面与航拍鸟瞰
-    - 克制推拉与静态凝视
-    - 视线高度与跟拍调度
-    - 微距凝视与内部透视
+  - 俯视桌面与航拍鸟瞰
+  - 克制推拉与静态凝视
+  - 视线高度与跟拍调度
+  - 微距凝视与内部透视
   color:
-    - 暖金自然光生活色谱
-    - 服化材质与环境纹理叙事
-    - 地标保留与文化色谱
+  - 暖金自然光生活色谱
+  - 服化材质与环境纹理叙事
+  - 地标保留与文化色谱
   vfx:
-    - 粒子大气与流体模拟
+  - 粒子大气与流体模拟
   sound:
-    - 拟音节奏化与材质音效
-    - 环境音前置与空间声景
-    - 无旁白音乐视听驱动
+  - 拟音节奏化与材质音效
+  - 环境音前置与空间声景
+  - 无旁白音乐视听驱动
   creative:
-    - 城市地标与视觉签名绑定
-    - 情感蓄力与共情破圈
-styles: [colorful, dreamy, heartwarming, playful, surreal]
+  - 城市地标与视觉签名绑定
+  - 情感蓄力与共情破圈
+styles:
+- colorful
+- dreamy
+- heartwarming
+- playful
+- surreal
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - city-culture
   extra_reference: []
 evidence_tier: T1_frame_verified
+ai_replicability: 5
+director_dna_ref: hou-hsiao-hsien
 ---
 
 

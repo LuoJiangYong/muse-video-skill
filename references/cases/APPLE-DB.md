@@ -8,35 +8,41 @@ director: —（Apple 内部创意团队）
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 高速剪辑
-  - 产品密度
-  - 节奏递增
-  - 极简旁白
-  - 功能叙事
+- 高速剪辑
+- 产品密度
+- 节奏递增
+- 极简旁白
+- 功能叙事
 techniques:
   narrative:
-    - 极简旁白与留白
-    - 蒙太奇与密度递增
+  - 极简旁白与留白
+  - 蒙太奇与密度递增
   cinematography:
-    - 分屏并置与高密度快切
-    - 微距凝视与内部透视
+  - 分屏并置与高密度快切
+  - 微距凝视与内部透视
   color:
-    - 纯白极简与零空间留白
-    - 暗场高光与金属质感
-    - 品牌视觉锚点色
+  - 纯白极简与零空间留白
+  - 暗场高光与金属质感
+  - 品牌视觉锚点色
   vfx:
-    - 屏幕界面与动态图形叠加
-    - 超现实变形与空间转场
+  - 屏幕界面与动态图形叠加
+  - 超现实变形与空间转场
   sound:
-    - 声效转场与节拍卡点
-    - 极简电子与合成器音景
-    - 文学独白与克制旁白
+  - 声效转场与节拍卡点
+  - 极简电子与合成器音景
+  - 文学独白与克制旁白
   creative:
-    - 高密快闪与信息压缩
-styles: [energetic, minimalist]
+  - 高密快闪与信息压缩
+styles:
+- energetic
+- minimalist
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - saas-launch
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: apple-marcom
 ---
 
 

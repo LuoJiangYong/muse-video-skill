@@ -8,37 +8,45 @@ director: 王家卫 (Wong Kar-wai)
 primary_scene: custom
 secondary_scene: studio-ad
 tags:
-  - 港式怀旧
-  - 色彩饱和
-  - 慢快门步印
-  - 框架构图
-  - 旗袍叙事
-  - 艺术电影
+- 港式怀旧
+- 色彩饱和
+- 慢快门步印
+- 框架构图
+- 旗袍叙事
+- 艺术电影
 techniques:
   narrative:
-    - 极简旁白与留白
-    - 双线并行与时空嵌套
+  - 极简旁白与留白
+  - 双线并行与时空嵌套
   cinematography:
-    - 框架反射与纵深构图
-    - 延时摄影与特殊快门
-    - 浅景深与焦平面分离
-    - 低角度仰拍与力量感
+  - 框架反射与纵深构图
+  - 延时摄影与特殊快门
+  - 浅景深与焦平面分离
+  - 低角度仰拍与力量感
   color:
-    - 场景色调对照与递进
-    - 服化材质与环境纹理叙事
+  - 场景色调对照与递进
+  - 服化材质与环境纹理叙事
   vfx:
-    - 后期减法擦除与变速
-    - 全息投影与数码故障
-    - 粒子大气与流体模拟
+  - 后期减法擦除与变速
+  - 全息投影与数码故障
+  - 粒子大气与流体模拟
   sound:
-    - 声效转场与节拍卡点
-    - 环境音前置与空间声景
-    - 静默留白与爆发反差
+  - 声效转场与节拍卡点
+  - 环境音前置与空间声景
+  - 静默留白与爆发反差
   creative: []
-styles: [dreamy, intimate, melancholic, nostalgic]
+styles:
+- dreamy
+- intimate
+- melancholic
+- nostalgic
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - narrative-short
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 3
+director_dna_ref: wong-kar-wai
 ---
 
 

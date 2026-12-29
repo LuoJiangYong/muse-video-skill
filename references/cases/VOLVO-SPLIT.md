@@ -8,38 +8,43 @@ director: Andreas Nilsson
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 人体极限
-  - 产品演示即表演
-  - 极简叙事
-  - 病毒传播
-  - 一镜到底
+- 人体极限
+- 产品演示即表演
+- 极简叙事
+- 病毒传播
+- 一镜到底
 techniques:
   narrative:
-    - 极简旁白与留白
-    - 连锁反应与工程悬念
+  - 极简旁白与留白
+  - 连锁反应与工程悬念
   cinematography:
-    - 一镜到底与伪长镜头
-    - 对称与居中几何构图
-    - 金色时刻与逆光剪影
-    - 克制推拉与静态凝视
+  - 一镜到底与伪长镜头
+  - 对称与居中几何构图
+  - 金色时刻与逆光剪影
+  - 克制推拉与静态凝视
   color:
-    - 暖金自然光生活色谱
-    - 多色产品矩阵轮换
-    - 品牌视觉锚点色
+  - 暖金自然光生活色谱
+  - 多色产品矩阵轮换
+  - 品牌视觉锚点色
   vfx:
-    - 后期减法擦除与变速
-    - 零CGI纯实拍物理奇观
+  - 后期减法擦除与变速
+  - 零CGI纯实拍物理奇观
   sound:
-    - 配乐情绪反差与对位
-    - 文学独白与克制旁白
+  - 配乐情绪反差与对位
+  - 文学独白与克制旁白
   creative:
-    - 极限演示与工程信任背书
-    - 反广告自嘲与荒诞病毒
-    - 高密快闪与信息压缩
-styles: [epic, minimalist]
+  - 极限演示与工程信任背书
+  - 反广告自嘲与荒诞病毒
+  - 高密快闪与信息压缩
+styles:
+- epic
+- minimalist
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: ''
 ---
 
 

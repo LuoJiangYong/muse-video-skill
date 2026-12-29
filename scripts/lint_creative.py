@@ -27,7 +27,56 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
+
+DIRECTOR_NAME_DROP_PATTERNS = [
+    (r"\bwes\s+anderson(?:\s+style)?\b|韦斯[·\s]?安德森风格", "wes-anderson"),
+    (r"\bwong\s+kar[- ]?wai(?:\s+style)?\b|王家卫风格", "wong-kar-wai"),
+    (r"\bmakoto\s+shinkai(?:\s+style)?\b|新海诚风格", "makoto-shinkai"),
+    (r"\bdenis\s+villeneuve(?:\s+style)?\b|维伦纽瓦风格", "denis-villeneuve"),
+    (r"\bdavid\s+fincher(?:\s+style)?\b|大卫[·\s]?芬奇风格", "david-fincher"),
+    (r"\bchristopher\s+nolan(?:\s+style)?\b|诺兰风格", "christopher-nolan"),
+    (r"\bridley\s+scott(?:\s+style)?\b|雷德利[·\s]?斯科特风格", "ridley-scott"),
+    (r"\bzhang\s+yimou(?:\s+style)?\b|张艺谋风格", "zhang-yimou"),
+    (r"\bsatoshi\s+kon(?:\s+style)?\b|今敏风格", "satoshi-kon"),
+]
+
+SKILL_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_director_forbidden_moves(dna_id: str) -> list[str]:
+    """Read forbidden_camera_moves from references/directors/<dna_id>.md using stdlib only."""
+    fp = SKILL_ROOT / "references" / "directors" / f"{dna_id}.md"
+    if not fp.exists():
+        return []
+    text = fp.read_text(encoding="utf-8")
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return []
+    fm_lines = parts[1].splitlines()
+    moves: list[str] = []
+    in_block = False
+    for line in fm_lines:
+        stripped = line.strip()
+        if stripped.startswith("forbidden_camera_moves:"):
+            inline = stripped.split(":", 1)[1].strip()
+            if inline.startswith("[") and inline.endswith("]"):
+                for item in inline[1:-1].split(","):
+                    cleaned = item.strip().strip("'\"")
+                    if cleaned:
+                        moves.append(cleaned.lower())
+                in_block = False
+            else:
+                in_block = True
+            continue
+        if in_block:
+            if line.startswith("  -") or line.startswith("- "):
+                cleaned = stripped.lstrip("-").strip().strip("'\"")
+                if cleaned:
+                    moves.append(cleaned.lower())
+            elif stripped and not stripped.startswith("#"):
+                in_block = False
+    return moves
 
 # ─── Rule Dictionaries ───────────────────────────────────────────────────────
 
@@ -226,6 +275,17 @@ def lint_project_state(state: dict) -> dict:
                     capsule="CAP-006",
                 )
 
+        # Suite 5a: DNA-001 — Avoid raw director name-dropping in image/video prompts
+        for d_pat, d_slug in DIRECTOR_NAME_DROP_PATTERNS:
+            if re.search(d_pat, prompt, re.IGNORECASE):
+                add(
+                    "DNA-001", "P1", f"storyboard[{idx}] (P{pid})",
+                    f"提示词直接出现导演姓名标签（{d_slug}），易引发风格漂移或二次元化",
+                    f"改为物理光学与置景材质转译词（查看 `references/directors/{d_slug}.md` §六 safe_prompt_core）",
+                    capsule="CAP-006",
+                )
+                break
+
     # ── Suite 3: DYNAMICS, PACING & CONTINUITY ───────────────────────────────
     # Check high-risk camera moves across scenes and storyboard
     cam_seq: list[tuple[str, str, str]] = []
@@ -301,6 +361,35 @@ def lint_project_state(state: dict) -> dict:
             "声音设计未规划静默/呼吸点（silence_usage 为空）",
             "至少为全片指定 1 处微静默/中静默拐点，避免音轨全程塞满（references/roles/sound-designer.md）",
         )
+
+    # ── Suite 5b: DNA-002 — Style DNA Forbidden Camera Moves Compliance ──────
+    style_dna = (state.get("director_notes") or {}).get("style_dna") or []
+    active_dna_rules: list[tuple[str, list[str]]] = []
+    for entry in style_dna:
+        if not isinstance(entry, dict) or not entry.get("id"):
+            continue
+        borrow = [str(r).lower() for r in (entry.get("borrow_roles") or [])]
+        if not borrow or "all" in borrow or "dp" in borrow or "cinematography" in borrow:
+            did = str(entry["id"]).strip()
+            fmoves = _load_director_forbidden_moves(did)
+            if fmoves:
+                active_dna_rules.append((did, fmoves))
+
+    if active_dna_rules:
+        for idx, sc in enumerate(scenes):
+            if not isinstance(sc, dict):
+                continue
+            cam = sc.get("camera") if isinstance(sc.get("camera"), dict) else {}
+            mv_blob = f"{cam.get('shot_type', '')} {cam.get('movement', '')} {sc.get('action', '')}".lower()
+            for did, fmoves in active_dna_rules:
+                hit = next((fm for fm in fmoves if fm in mv_blob), None)
+                if hit:
+                    add(
+                        "DNA-002", "P1", f"script.scenes[{idx}] (S{sc.get('scene_id', idx + 1)})",
+                        f"镜头运镜 '{hit}' 违背已绑定的导演风格 DNA `{did}` 禁止运镜红线",
+                        f"按 `references/directors/{did}.md` §三 替换为该 DNA 允许的运镜或 AI 降级拍法",
+                    )
+                    break
 
     counts = {"P0": 0, "P1": 0, "P2": 0}
     for f in findings:

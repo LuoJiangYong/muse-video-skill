@@ -55,6 +55,8 @@ scene_relations:
   extra_strong: []
   extra_reference: []
 evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: ""
 
 ---
 

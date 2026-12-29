@@ -8,43 +8,50 @@ director: —（浦东新区新时代文明实践中心委托，AI 生成）
 primary_scene: custom
 secondary_scene: studio-ad
 tags:
-  - 橘猫POV
-  - 韦斯安德森
-  - AI生成
-  - 去政务化
-  - 文明行为叙事
+- 橘猫POV
+- 韦斯安德森
+- AI生成
+- 去政务化
+- 文明行为叙事
 techniques:
   narrative:
-    - 非人类与动物视角
-    - 无对白视觉叙事
-    - 世界观与环境叙事
-    - 微观世界与微缩奇观
+  - 非人类与动物视角
+  - 无对白视觉叙事
+  - 世界观与环境叙事
+  - 微观世界与微缩奇观
   cinematography:
-    - 对称与居中几何构图
-    - 克制推拉与静态凝视
-    - 分屏并置与高密度快切
-    - 框架反射与纵深构图
-    - 俯视桌面与航拍鸟瞰
+  - 对称与居中几何构图
+  - 克制推拉与静态凝视
+  - 分屏并置与高密度快切
+  - 框架反射与纵深构图
+  - 俯视桌面与航拍鸟瞰
   color:
-    - 马卡龙高明度粉彩色谱
-    - 跨源素材色彩统一分级
-    - 冷暖双色世界对照
+  - 马卡龙高明度粉彩色谱
+  - 跨源素材色彩统一分级
+  - 冷暖双色世界对照
   vfx:
-    - 多AI管线与潜空间生成
-    - CG角色与实景融合
-    - 定格与手绘逐帧融合
-    - 粒子大气与流体模拟
+  - 多AI管线与潜空间生成
+  - CG角色与实景融合
+  - 定格与手绘逐帧融合
+  - 粒子大气与流体模拟
   sound:
-    - 管弦叙事与古典改编
-    - 拟音节奏化与材质音效
-    - 自然口语与高速节奏旁白
+  - 管弦叙事与古典改编
+  - 拟音节奏化与材质音效
+  - 自然口语与高速节奏旁白
   creative:
-    - 萌宠代言与去政务化传播
-styles: [colorful, dreamy, humorous, surreal]
+  - 萌宠代言与去政务化传播
+styles:
+- colorful
+- dreamy
+- humorous
+- surreal
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - city-culture
   extra_reference: []
 evidence_tier: T1_frame_verified
+ai_replicability: 5
+director_dna_ref: wes-anderson
 ---
 
 

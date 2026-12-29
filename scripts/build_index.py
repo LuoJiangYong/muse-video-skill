@@ -29,7 +29,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -137,6 +137,8 @@ class Case:
     styles: list = field(default_factory=list)
     scene_relations: dict = field(default_factory=dict)
     evidence_tier: str = ""
+    ai_replicability: int = 0
+    director_dna_ref: str = ""
 
     @classmethod
     def from_frontmatter(cls, fm: dict, case_id: str) -> "Case":
@@ -173,6 +175,8 @@ class Case:
             styles=fm.get("styles", []),
             scene_relations={"strong": strong, "reference": reference},
             evidence_tier=str(fm.get("evidence_tier", "") or "").strip(),
+            ai_replicability=int(fm.get("ai_replicability") or 0),
+            director_dna_ref=str(fm.get("director_dna_ref", "") or "").strip(),
         )
 
 
@@ -463,7 +467,7 @@ def sort_case_ids(case_ids: list[str], all_cases: list[Case]) -> list[str]:
 
 def build_master_registry(cases: list[Case]) -> str:
     """§一 主注册表"""
-    headers = ["ID", "名称", "类型", "年份", "主场景", "辅场景", "证据", "核心标签"]
+    headers = ["ID", "名称", "类型", "年份", "主场景", "辅场景", "证据", "AI可拍", "导演DNA", "核心标签"]
 
     type_order = {t: i for i, t in enumerate(CASE_TYPES)}
     sorted_cases = sorted(cases, key=lambda c: (type_order.get(c.type, 99), -int(c.year) if c.year.isdigit() else 0, c.id))
@@ -476,11 +480,13 @@ def build_master_registry(cases: list[Case]) -> str:
 
     rows = []
     for c in sorted_cases:
-        key_tags = ", ".join(c.tags[:4]) if c.tags else "—"
+        key_tags = ", ".join(c.tags[:3]) if c.tags else "—"
         tier = tier_badges.get(c.evidence_tier, "—")
+        ai_rep = f"{c.ai_replicability}/5" if c.ai_replicability else "—"
+        dna_ref = f"`{c.director_dna_ref}`" if c.director_dna_ref else "—"
         rows.append([
             c.id, c.name, c.type, c.year,
-            c.primary_scene, c.secondary_scene, tier, key_tags,
+            c.primary_scene, c.secondary_scene, tier, ai_rep, dna_ref, key_tags,
         ])
 
     return f"""## 一、主注册表 Master Registry
@@ -1218,6 +1224,201 @@ def assemble_craft_index(summary: dict) -> str:
     ])
 
 
+# ─── Director Style DNA Registry (references/directors/) ─────────────────────
+
+DIRECTOR_REQUIRED_FIELDS = [
+    "id", "name", "en_name", "tier", "ai_replicability", "best_scenes", "safe_prompt_core",
+]
+DIRECTOR_TIERS = {
+    "auteur": "电影大师",
+    "commercial_director": "商业导演",
+    "studio_style": "商业厂牌流派",
+    "oriental_aesthetic": "东方/国风美学",
+    "surreal_motion": "超现实/动态美学",
+    "custom_brand": "自定义品牌风格",
+}
+DIRECTOR_EVIDENCE_STATUS = {"seed_curated", "deconstruct_verified", "production_calibrated"}
+
+
+def load_all_directors(directors_dir: Path, valid_case_ids: Optional[set[str]] = None) -> tuple[list[dict], list[str]]:
+    """Load and validate all Director Style DNA files under references/directors/."""
+    directors: list[dict] = []
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+
+    if not directors_dir.exists():
+        return directors, errors
+
+    for fpath in sorted(directors_dir.glob("*.md")):
+        if fpath.name.startswith("_") or fpath.name == "INDEX.md":
+            continue
+        fm = parse_frontmatter(fpath)
+        if fm is None:
+            errors.append(f"  ✗ directors/{fpath.name}: missing or invalid YAML frontmatter")
+            continue
+        for req in DIRECTOR_REQUIRED_FIELDS:
+            if req not in fm or fm[req] in (None, "", []):
+                errors.append(f"  ✗ directors/{fpath.name}: missing required field '{req}'")
+        did = str(fm.get("id", "")).strip()
+        if did:
+            if did != fpath.stem:
+                errors.append(f"  ✗ directors/{fpath.name}: id '{did}' must match filename '{fpath.stem}'")
+            if did in seen_ids:
+                errors.append(f"  ✗ Duplicate director DNA id: '{did}'")
+            seen_ids.add(did)
+        tier = str(fm.get("tier", "")).strip()
+        if tier and tier not in DIRECTOR_TIERS:
+            errors.append(f"  ✗ directors/{fpath.name}: invalid tier '{tier}' (valid: {sorted(DIRECTOR_TIERS)})")
+        ai_rep = fm.get("ai_replicability")
+        if not isinstance(ai_rep, int) or not (1 <= ai_rep <= 5):
+            errors.append(f"  ✗ directors/{fpath.name}: ai_replicability must be int 1–5 (got {ai_rep!r})")
+        ev = str(fm.get("evidence_status", "seed_curated")).strip()
+        if ev and ev not in DIRECTOR_EVIDENCE_STATUS:
+            errors.append(f"  ✗ directors/{fpath.name}: invalid evidence_status '{ev}'")
+        if valid_case_ids is not None:
+            for sc in (fm.get("signature_cases") or []):
+                if str(sc).strip() not in valid_case_ids:
+                    errors.append(f"  ✗ directors/{fpath.name}: signature_cases references unknown case '{sc}'")
+        fm["_file"] = fpath.name
+        directors.append(fm)
+
+    return directors, errors
+
+
+def assemble_directors_index(directors: list[dict]) -> str:
+    """Generate references/directors/INDEX.md."""
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    tier_order = {k: i for i, k in enumerate(DIRECTOR_TIERS.keys())}
+    ev_badge = {
+        "production_calibrated": "✅ 实拍校准",
+        "deconstruct_verified": "🎞 拉片校验",
+        "seed_curated": "📘 权威预设",
+    }
+    sorted_dirs = sorted(directors, key=lambda d: (tier_order.get(d.get("tier", ""), 99), str(d.get("id", ""))))
+    rows = []
+    for d in sorted_dirs:
+        ai = int(d.get("ai_replicability") or 0)
+        stars = f"{'★' * ai}({ai}/5)"
+        scenes = ", ".join(str(s) for s in (d.get("best_scenes") or []))
+        cases = ", ".join(str(c) for c in (d.get("signature_cases") or [])) or "—"
+        rows.append([
+            f"`{d['id']}`",
+            f"{d['name']} ({d['en_name']})",
+            DIRECTOR_TIERS.get(d.get("tier", ""), d.get("tier", "")),
+            stars,
+            ev_badge.get(str(d.get("evidence_status", "seed_curated")), "📘 权威预设"),
+            scenes,
+            cases,
+            f"`references/directors/{d['_file']}`",
+        ])
+
+    return "\n".join([
+        "# 导演风格 DNA 档案库索引 — Director Style DNA Index",
+        "",
+        "> 本文件由 `scripts/build_index.py --write` 从 `references/directors/*.md` YAML frontmatter 自动生成，切勿手工编辑。",
+        "> **活体扩容 & 混血法则（v0.41.0）**：支持 `kb_search.py --domain directors` 检索与 `--director <id> --role <role>` 按角色切片；商业项目可在 `director_notes.style_dna` 中按角色权重混搭主/副 DNA，并由 `lint_creative.py` 自动守门（严禁在 Prompt 中直写导演名防 2D/风格漂移）。新增导演/自建品牌风格请复制 `_TEMPLATE.md` 后运行 `build_index.py --write`。",
+        "",
+        "---",
+        "",
+        "## 一、导演与视觉流派 DNA 矩阵",
+        "",
+        md_table(["ID", "导演 / 流派", "分类", "AI 可拍", "校准状态", "最适场景", "关联案例", "档案路径"], rows),
+        "",
+        "---",
+        "",
+        "## 二、常用检索与切片命令",
+        "",
+        "```bash",
+        'python scripts/kb_search.py --domain directors "对称 粉彩"                  # 检索导演 DNA',
+        "python scripts/kb_search.py --director wes-anderson --role dp              # 仅提取 DP 摄影与运镜签名（省 75%+ 上下文）",
+        "python scripts/kb_search.py --director oriental-neo-craft --role art-director",
+        "```",
+        "",
+        "---",
+        "",
+        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 导演风格 DNA 总数：{len(directors)}*",
+        "",
+    ])
+
+
+# ─── Forensic Anti-Cases Registry (references/cases/anti-cases/) ─────────────
+
+ANTI_REQUIRED_FIELDS = ["id", "title", "severity", "category", "trigger_phases", "trigger_models", "evidence_project"]
+ANTI_SEVERITIES = {"critical", "high", "medium"}
+
+
+def load_all_anti_cases(anti_dir: Path) -> tuple[list[dict], list[str]]:
+    """Load and validate forensic anti-cases under references/cases/anti-cases/."""
+    items: list[dict] = []
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+
+    if not anti_dir.exists():
+        return items, errors
+
+    for fpath in sorted(anti_dir.glob("*.md")):
+        if fpath.name.startswith("_") or fpath.name == "INDEX.md":
+            continue
+        fm = parse_frontmatter(fpath)
+        if fm is None:
+            errors.append(f"  ✗ anti-cases/{fpath.name}: missing or invalid YAML frontmatter")
+            continue
+        for req in ANTI_REQUIRED_FIELDS:
+            if req not in fm or fm[req] in (None, "", []):
+                errors.append(f"  ✗ anti-cases/{fpath.name}: missing required field '{req}'")
+        aid = str(fm.get("id", "")).strip()
+        if aid:
+            if aid in seen_ids:
+                errors.append(f"  ✗ Duplicate anti-case id: '{aid}'")
+            seen_ids.add(aid)
+        sev = str(fm.get("severity", "")).strip().lower()
+        if sev and sev not in ANTI_SEVERITIES:
+            errors.append(f"  ✗ anti-cases/{fpath.name}: invalid severity '{sev}'")
+        fm["_file"] = fpath.name
+        items.append(fm)
+
+    return items, errors
+
+
+def assemble_anti_cases_index(items: list[dict]) -> str:
+    """Generate references/cases/anti-cases/INDEX.md."""
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    sev_icon = {"critical": "🔴 critical", "high": "🟠 high", "medium": "🟡 medium"}
+    rows = []
+    for it in sorted(items, key=lambda x: str(x.get("id", ""))):
+        phases = ", ".join(f"P{p}" for p in (it.get("trigger_phases") or []))
+        caps = ", ".join(str(c) for c in (it.get("related_capsules") or [])) or "—"
+        lrule = str(it.get("linter_rule", "—") or "—")
+        rows.append([
+            f"`{it['id']}`",
+            str(it["title"]),
+            sev_icon.get(str(it.get("severity", "")).lower(), str(it.get("severity", ""))),
+            str(it.get("category", "")),
+            phases,
+            caps,
+            f"`{lrule}`" if lrule != "—" else "—",
+            f"`references/cases/anti-cases/{it['_file']}`",
+        ])
+
+    return "\n".join([
+        "# 失败案例法医库索引 — Forensic Anti-Cases Index",
+        "",
+        "> 本文件由 `scripts/build_index.py --write` 从 `references/cases/anti-cases/ANTI-*.md` 自动生成，切勿手工编辑。",
+        "> **定位**：记录真实 AI 视频制作中的典型翻车现场（Before 错词/错帧解剖 → 根因诊断 → After 实测修好对照 → 关联胶囊与 Linter 守门规则），已接入 `scripts/kb_search.py --domain anti-cases`。",
+        "",
+        "---",
+        "",
+        "## 一、已归档失败案例法医清单",
+        "",
+        md_table(["ID", "失败模式", "级别", "分类", "触发阶段", "关联胶囊", "Linter 规则", "法医档案"], rows),
+        "",
+        "---",
+        "",
+        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 失败法医案例总数：{len(items)}*",
+        "",
+    ])
+
+
 # ─── CLI ─────────────────────────────────────────────────────────────────────
 
 def check_deps(skill_root: Path) -> list[str]:
@@ -1409,6 +1610,39 @@ def main():
     if craft_total and not args.quiet:
         print(f"✓ Loaded {craft_total} structured craft recipe(s) from {craft_dir}", file=sys.stderr)
 
+    # Validate Director Style DNA profiles (if references/directors/ exists)
+    directors_dir = skill_root / "references" / "directors"
+    directors_index_path = directors_dir / "INDEX.md"
+    valid_case_ids = {c.id for c in cases}
+    directors, dir_errors = load_all_directors(directors_dir, valid_case_ids=valid_case_ids)
+    # Cross-check case.director_dna_ref -> existing director DNA ID
+    if directors:
+        valid_dir_ids = {str(d["id"]) for d in directors}
+        for c in cases:
+            if c.director_dna_ref and c.director_dna_ref not in valid_dir_ids:
+                dir_errors.append(
+                    f"  ✗ case {c.id}: director_dna_ref '{c.director_dna_ref}' not found in references/directors/"
+                )
+    if dir_errors:
+        print(f"\n❌ {len(dir_errors)} director DNA validation error(s):", file=sys.stderr)
+        for e in dir_errors:
+            print(e, file=sys.stderr)
+        sys.exit(1)
+    if directors and not args.quiet:
+        print(f"✓ Loaded {len(directors)} director style DNA profile(s) from {directors_dir}", file=sys.stderr)
+
+    # Validate Forensic Anti-Cases (if references/cases/anti-cases/ exists)
+    anti_dir = cases_dir / "anti-cases"
+    anti_index_path = anti_dir / "INDEX.md"
+    anti_cases, anti_errors = load_all_anti_cases(anti_dir)
+    if anti_errors:
+        print(f"\n❌ {len(anti_errors)} anti-case validation error(s):", file=sys.stderr)
+        for e in anti_errors:
+            print(e, file=sys.stderr)
+        sys.exit(1)
+    if anti_cases and not args.quiet:
+        print(f"✓ Loaded {len(anti_cases)} forensic anti-case(s) from {anti_dir}", file=sys.stderr)
+
     # Generate
     new_index = assemble_index(cases)
     new_compilers_index = assemble_compilers_index(compilers) if compilers else ""
@@ -1416,6 +1650,8 @@ def main():
     new_capsules_index = assemble_capsules_index(capsules) if capsules else ""
     new_skills_index = assemble_subskills_index(subskills) if subskills else ""
     new_craft_index = assemble_craft_index(craft_summary) if craft_total else ""
+    new_directors_index = assemble_directors_index(directors) if directors else ""
+    new_anti_index = assemble_anti_cases_index(anti_cases) if anti_cases else ""
 
     def _run_deps_check():
         if args.deps:
@@ -1445,6 +1681,12 @@ def main():
             sys.exit(1)
         if craft_total and not craft_index_path.exists():
             print(f"❌ Missing generated index: {craft_index_path} (run --write)", file=sys.stderr)
+            sys.exit(1)
+        if directors and not directors_index_path.exists():
+            print(f"❌ Missing generated index: {directors_index_path} (run --write)", file=sys.stderr)
+            sys.exit(1)
+        if anti_cases and not anti_index_path.exists():
+            print(f"❌ Missing generated index: {anti_index_path} (run --write)", file=sys.stderr)
             sys.exit(1)
         print("✓ All checks passed. INDEX.md would be generated successfully.", file=sys.stderr)
         return
@@ -1501,6 +1743,18 @@ def main():
             if not args.quiet:
                 print(f"✅ craft/INDEX.md generated → {craft_index_path}", file=sys.stderr)
                 print(f"   {craft_total} structured craft recipe(s)", file=sys.stderr)
+
+        if directors and not args.compilers_only and not args.providers_only:
+            directors_index_path.write_text(new_directors_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ directors/INDEX.md generated → {directors_index_path}", file=sys.stderr)
+                print(f"   {len(directors)} director style DNA profile(s)", file=sys.stderr)
+
+        if anti_cases and not args.compilers_only and not args.providers_only:
+            anti_index_path.write_text(new_anti_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ cases/anti-cases/INDEX.md generated → {anti_index_path}", file=sys.stderr)
+                print(f"   {len(anti_cases)} forensic anti-case(s)", file=sys.stderr)
 
         _run_deps_check()
         return

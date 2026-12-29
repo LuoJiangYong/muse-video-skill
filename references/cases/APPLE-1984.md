@@ -8,33 +8,40 @@ director: Ridley Scott (Chiat\Day 代理)
 primary_scene: sci-fi
 secondary_scene: studio-ad
 tags:
-  - 反乌托邦
-  - 品牌宣言
-  - 超级碗
-  - 电影级广告
-  - 敌我冲突
+- 反乌托邦
+- 品牌宣言
+- 超级碗
+- 电影级广告
+- 敌我冲突
 techniques:
   narrative:
-    - 品牌宣言与敌我冲突
+  - 品牌宣言与敌我冲突
   cinematography:
-    - 低角度仰拍与力量感
-    - 对称与居中几何构图
-    - 巨物美学与尺度对比
-    - 超高速升格与慢动作
+  - 低角度仰拍与力量感
+  - 对称与居中几何构图
+  - 巨物美学与尺度对比
+  - 超高速升格与慢动作
   color:
-    - 冷灰反乌托邦工业色
-    - 色彩情绪分区与心理锚定
+  - 冷灰反乌托邦工业色
+  - 色彩情绪分区与心理锚定
   vfx:
-    - 零CGI纯实拍物理奇观
+  - 零CGI纯实拍物理奇观
   sound:
-    - 静默留白与爆发反差
-    - 文学独白与克制旁白
+  - 静默留白与爆发反差
+  - 文学独白与克制旁白
   creative:
-    - 品牌宣言与使命叙事
-styles: [cyberpunk-adjacent, energetic, epic, gritty]
+  - 品牌宣言与使命叙事
+styles:
+- cyberpunk-adjacent
+- energetic
+- epic
+- gritty
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: ridley-scott
 ---
 
 

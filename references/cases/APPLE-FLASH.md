@@ -8,45 +8,54 @@ director: Apple（内部制作团队）
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 快闪美学
-  - 超短片
-  - 音乐驱动
-  - 文字叙事
-  - 无旁白
-  - 舞蹈/手部编舞
+- 快闪美学
+- 超短片
+- 音乐驱动
+- 文字叙事
+- 无旁白
+- 舞蹈/手部编舞
 techniques:
   narrative:
-    - 蒙太奇与密度递增
-    - 音乐与节拍驱动
-    - 无对白视觉叙事
-    - 卖点与价格延迟揭示
+  - 蒙太奇与密度递增
+  - 音乐与节拍驱动
+  - 无对白视觉叙事
+  - 卖点与价格延迟揭示
   cinematography:
-    - 俯视桌面与航拍鸟瞰
-    - 视线高度与跟拍调度
-    - 分屏并置与高密度快切
-    - 微距凝视与内部透视
-    - 极简留白与负空间
+  - 俯视桌面与航拍鸟瞰
+  - 视线高度与跟拍调度
+  - 分屏并置与高密度快切
+  - 微距凝视与内部透视
+  - 极简留白与负空间
   color:
-    - 赛博霓虹与荧光夜景
-    - 多色产品矩阵轮换
-    - 纯白极简与零空间留白
-    - 冷暖双色世界对照
+  - 赛博霓虹与荧光夜景
+  - 多色产品矩阵轮换
+  - 纯白极简与零空间留白
+  - 冷暖双色世界对照
   vfx:
-    - 全息投影与数码故障
-    - 屏幕界面与动态图形叠加
-    - 材质变换与爆炸解剖
+  - 全息投影与数码故障
+  - 屏幕界面与动态图形叠加
+  - 材质变换与爆炸解剖
   sound:
-    - 极简电子与合成器音景
-    - 流行翻唱与民乐跨界
-    - 无旁白音乐视听驱动
-    - 拟音节奏化与材质音效
+  - 极简电子与合成器音景
+  - 流行翻唱与民乐跨界
+  - 无旁白音乐视听驱动
+  - 拟音节奏化与材质音效
   creative:
-    - 高密快闪与信息压缩
-    - 产品融入与亲近触点
-styles: [colorful, elegant, energetic, futuristic, playful]
+  - 高密快闪与信息压缩
+  - 产品融入与亲近触点
+styles:
+- colorful
+- elegant
+- energetic
+- futuristic
+- playful
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - saas-launch
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: apple-marcom
 ---
 
 

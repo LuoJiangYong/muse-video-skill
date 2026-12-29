@@ -8,40 +8,49 @@ director: —（火山引擎委托制作，AI生成+CG合成）
 primary_scene: sci-fi
 secondary_scene: studio-ad
 tags:
-  - POV过山车
-  - 赛博国潮
-  - 武汉地标
-  - AI隐喻
-  - 时空穿梭
+- POV过山车
+- 赛博国潮
+- 武汉地标
+- AI隐喻
+- 时空穿梭
 techniques:
   narrative:
-    - 微观世界与微缩奇观
-    - 双线并行与时空嵌套
-    - 隐喻表达与去产品化
+  - 微观世界与微缩奇观
+  - 双线并行与时空嵌套
+  - 隐喻表达与去产品化
   cinematography:
-    - 第一人称主观穿梭
-    - 框架反射与纵深构图
-    - 环绕旋转与悬浮运镜
+  - 第一人称主观穿梭
+  - 框架反射与纵深构图
+  - 环绕旋转与悬浮运镜
   color:
-    - 地标保留与文化色谱
-    - 场景色调对照与递进
-    - 冷暖双色世界对照
+  - 地标保留与文化色谱
+  - 场景色调对照与递进
+  - 冷暖双色世界对照
   vfx:
-    - 全CG世界与宏观奇观
-    - CG角色与实景融合
-    - 超现实变形与空间转场
-    - 材质变换与爆炸解剖
+  - 全CG世界与宏观奇观
+  - CG角色与实景融合
+  - 超现实变形与空间转场
+  - 材质变换与爆炸解剖
   sound:
-    - 流行翻唱与民乐跨界
-    - 声效转场与节拍卡点
-    - 自然口语与高速节奏旁白
+  - 流行翻唱与民乐跨界
+  - 声效转场与节拍卡点
+  - 自然口语与高速节奏旁白
   creative:
-    - 城市地标与视觉签名绑定
-    - 纯隐喻与去功能化表达
-styles: [colorful, cyberpunk-adjacent, energetic, epic, futuristic, surreal]
+  - 城市地标与视觉签名绑定
+  - 纯隐喻与去功能化表达
+styles:
+- colorful
+- cyberpunk-adjacent
+- energetic
+- epic
+- futuristic
+- surreal
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 5
+director_dna_ref: christopher-nolan
 ---
 
 

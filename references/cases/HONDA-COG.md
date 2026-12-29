@@ -8,34 +8,39 @@ director: Antoine Bardou-Jacquet (Wieden+Kennedy 代理)
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 鲁布·戈德堡机械
-  - 连锁反应
-  - 产品零件即道具
-  - 实拍无CG
-  - 精密工程
+- 鲁布·戈德堡机械
+- 连锁反应
+- 产品零件即道具
+- 实拍无CG
+- 精密工程
 techniques:
   narrative:
-    - 连锁反应与工程悬念
-    - 非人类与动物视角
-    - 无对白视觉叙事
+  - 连锁反应与工程悬念
+  - 非人类与动物视角
+  - 无对白视觉叙事
   cinematography:
-    - 微距凝视与内部透视
-    - 视线高度与跟拍调度
-    - 克制推拉与静态凝视
+  - 微距凝视与内部透视
+  - 视线高度与跟拍调度
+  - 克制推拉与静态凝视
   color:
-    - 纯白极简与零空间留白
+  - 纯白极简与零空间留白
   vfx:
-    - 零CGI纯实拍物理奇观
-    - 精密物理计时与同步阵列
+  - 零CGI纯实拍物理奇观
+  - 精密物理计时与同步阵列
   sound:
-    - 拟音节奏化与材质音效
+  - 拟音节奏化与材质音效
   creative:
-    - 极限演示与工程信任背书
-    - 纯隐喻与去功能化表达
-styles: [epic, minimalist]
+  - 极限演示与工程信任背书
+  - 纯隐喻与去功能化表达
+styles:
+- epic
+- minimalist
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 2
+director_dna_ref: wieden-kennedy
 ---
 
 

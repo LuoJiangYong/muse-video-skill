@@ -6,6 +6,32 @@
 
 ---
 
+## [0.41.0] — 2026-12-29
+
+### 案例库 2.0、导演风格 DNA 活体档案库、失败案例法医库与静态交互选片台（Milestone 3）
+
+**背景**：在完成知识检索引擎（v0.39.0）与八角色剧组/四席评审/工艺原子库（v0.40.0）后，针对商业广告与品牌美学短片创作中「直接提导演名易风格漂移」「老案例缺少证据分级与 AI 可拍性评估」「真实 AI 翻车教训缺少 Before/After 对照」「选参考缺少可视化交互台」四大痛点，全面落地案例库 2.0 与导演 DNA 演进体系。
+
+**改动**：
+- **导演风格 DNA 活体档案库（`references/directors/`）**：
+  - 新增 `_TEMPLATE.md`、自动索引 `INDEX.md` 与首批 **16 份高辨识度导演/商业流派 DNA 档案**（商业厂牌/导演 5 份：`apple-marcom` / `wieden-kennedy` / `luxury-maison` / `spike-jonze` / `jonathan-glazer`；电影大师 6 份：`wes-anderson` / `denis-villeneuve` / `wong-kar-wai` / `david-fincher` / `christopher-nolan` / `ridley-scott`；东方与国风美学 3 份：`zhang-yimou` / `hou-hsiao-hsien` / `oriental-neo-craft`；超现实动态美学 2 份：`makoto-shinkai` / `satoshi-kon`）。
+  - 每份 DNA 按六大角色结构化切分，提供**去导演名物理光学转译词（`safe_prompt_core`）**、禁拍运镜清单、AI 降级替代与混血搭配方案；打通 `muse-deconstruct` 拉片反哺与实拍修补演进闭环，新增任意导演只需复制 `_TEMPLATE.md` 后运行 `build_index.py --write` 即可自动入索引、入 FTS5 检索并上线选片台。
+  - Schema (`assets/schemas/project-state.json`) 与 `metadata/fields.yaml` 向后兼容新增 `director_notes.style_dna[]`（支持主/副 DNA 按 `weight` 与 `borrow_roles` 跨角色混血调制）。
+- **案例库 2.0（38 → 44 案例，全量诚实分级与双向关联）**：
+  - 审计并补齐全部 38 个存量案例的 `evidence_tier`（`T1_frame_verified` / `T2_video_analyzed` / `T3_secondary_research`）、`ai_replicability`（1–5★）与 `director_dna_ref`，并补足 `city-culture` / `narrative-short` / `saas-launch` 跨场景关联。
+  - 新增 6 个高价值商业/美学标杆案例：`PEACH-OOLONG`（T1 自有实测）、`GD-SLIPPER`（T1 自有实测）、`PRADA-CASTELLO`（韦斯·安德森奢侈品短片）、`APPLE-THREE-MINUTES`（陈可辛情感微电影）、`LINEAR-LAUNCH`（精密暗黑 SaaS 发布片范式）与 `WESTLAKE-CELADON`（新中式青瓷与城市文旅美学范式）。
+- **失败案例法医库（`references/cases/anti-cases/`）**：
+  - 新增 `_TEMPLATE.md`、自动索引 `INDEX.md` 与首批 6 份真实 AI 翻车法医档案（`ANTI-001` 轨道拓扑死胡同、`ANTI-002` 脏参考图多主体污染、`ANTI-003` 写实片 2D 漂移、`ANTI-004` 光流锁死与修片决策矩阵、`ANTI-005` 越轴与拧瓶盖穿帮、`ANTI-006` 大模型翻案腔与窒息语速），逐例给出 Before 错词/错帧解剖 → 根因诊断 → After 实测修正 → 胶囊与 Linter 守门规则。
+- **检索引擎、Linter、索引器与静态交互选片台**：
+  - 升级 `scripts/build_index.py`（v0.6.0）：维护全仓 8 份 `INDEX.md`，强制校验案例与导演 DNA 间的双向引用完整性。
+  - 升级 `scripts/kb_search.py`（v0.3.0）：新增 `--domain directors`、`--domain anti-cases` 与 `--director <ID> --role <role>` 按角色切片提取（单次省 70%+ 上下文），并接入 `--domain all`。
+  - 升级 `scripts/lint_creative.py`（v0.2.0）：新增 Suite 5 导演 DNA 合规检查（`DNA-001` 拦截提示词直写导演名防漂移、`DNA-002` 拦截镜头运镜违背绑定 DNA 禁拍红线）。
+  - 新增 `scripts/build_gallery.py` → 编译零外部 CDN、100% 离线的静态交互式 **「Muse 灵感选片台」** [`docs/gallery/index.html`](../docs/gallery/index.html)，支持多维检索、选片篮混血权重调节与一键复制中文开拍指令 / Reference Brief JSON；并接入 CI 质量门与 `scripts/tests/test_v041_suite.py`。
+
+**迁移**：100% 向后兼容所有存量 `project-state.json` 与既有工具链；现有项目可直接通过 `director_notes.style_dna` 启用导演 DNA 混血与 Linter 守门。
+
+---
+
 ## [0.40.0] — 2026-12-29
 
 ### 剧组专业化升级、四席评审多智能体协同、电影技法原子库、零 LLM 反 AI 味检查与混合模式独立子技能（Milestone 2）

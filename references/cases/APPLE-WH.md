@@ -8,36 +8,41 @@ director: Spike Jonze
 primary_scene: studio-ad
 secondary_scene: product-demo
 tags:
-  - 物理空间扭曲
-  - 单镜头错觉
-  - 色彩情绪分区
-  - 舞蹈编排
-  - 感官沉浸
+- 物理空间扭曲
+- 单镜头错觉
+- 色彩情绪分区
+- 舞蹈编排
+- 感官沉浸
 techniques:
   narrative:
-    - 无对白视觉叙事
+  - 无对白视觉叙事
   cinematography:
-    - 一镜到底与伪长镜头
-    - 环绕旋转与悬浮运镜
-    - 微距凝视与内部透视
+  - 一镜到底与伪长镜头
+  - 环绕旋转与悬浮运镜
+  - 微距凝视与内部透视
   color:
-    - 场景色调对照与递进
-    - 色彩情绪分区与心理锚定
-    - 饱和度渐变与去色转场
+  - 场景色调对照与递进
+  - 色彩情绪分区与心理锚定
+  - 饱和度渐变与去色转场
   vfx:
-    - 超现实变形与空间转场
-    - 毛发次表面与玻璃折射
+  - 超现实变形与空间转场
+  - 毛发次表面与玻璃折射
   sound:
-    - 无旁白音乐视听驱动
-    - 环境音前置与空间声景
-    - 品牌声音签名与微观ASMR
+  - 无旁白音乐视听驱动
+  - 环境音前置与空间声景
+  - 品牌声音签名与微观ASMR
   creative:
-    - 产品融入与亲近触点
-    - 纯隐喻与去功能化表达
-styles: [dreamy, surreal]
+  - 产品融入与亲近触点
+  - 纯隐喻与去功能化表达
+styles:
+- dreamy
+- surreal
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 3
+director_dna_ref: spike-jonze
 ---
 
 

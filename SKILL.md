@@ -1,7 +1,7 @@
 ---
 name: muse-video
 description: "When the user asks to 策划/构思/设计/写脚本/画分镜 for a video project — e.g. '帮我策划一个广告创意' '这个产品演示视频怎么拍' '帮我写科幻短片的分镜脚本' '给我这个品牌TVC的美术方向'。Not for actual video rendering/compositing or AI image/video generation."
-version: 0.40.0
+version: 0.41.0
 author: Hermes Agent + 钱多多
 license: MIT
 platforms: [linux, macos, windows]
@@ -25,7 +25,7 @@ metadata:
   ├─ 单模块专精（拉片/分镜灯光/连贯性/评审/编译）→ 可直入 `skills/INDEX.md` 子技能
   └─ "帮我策划/设计/构思视频" → ✅ 激活主控管线
         ├─ 有参考视频？→ Phase 1 拉片拆解（`references/pipelines/default.md`）
-        ├─ 查案例/技法/避坑？→ `scripts/kb_search.py`（案例切片 / `--domain craft` / 胶囊）
+        ├─ 查案例/导演DNA/技法/避坑？→ `scripts/kb_search.py`（案例切片 / `--domain directors|craft|anti-cases|capsules`）
         ├─ 检测场景类型：
         │   studio-ad:       "广告/棚拍/TVC/品牌片"
         │   logo-animation:  "LOGO/片头/品牌演绎/动画"
@@ -41,7 +41,7 @@ metadata:
 ## 管线激活
 
 ### Default Pipeline（8+1 阶段，详见 `references/pipelines/default.md`）
-1. **需求沟通**（Director）→ 比例/用途/场景/约束 + 制片可行性预估
+1. **需求沟通**（Director）→ 比例/用途/场景/约束 + 制片可行性预估 + 导演 DNA 选型/混血（`references/directors/INDEX.md`）
 2. **内容梳理**（Writer + Director）→ 故事、场景、角色设定
 3. **视觉开发**（Art Director）→ 色调（`visual_cause`）、风格、空间合同与道具表
 3.5 **风格定样**（条件性）→ 生图路由（`references/image-gen-routing.md`）→ moodboard/锚点资产确认
@@ -56,6 +56,6 @@ metadata:
 
 ## 导出、校验与索引
 
-- 检索 → `scripts/kb_search.py`（`references/cases/INDEX.md` · `references/capsules/INDEX.md` · `references/craft/INDEX.md`）
-- 导出 → `scripts/export_html.py` · `scripts/export_handoff.py` · `scripts/export_xlsx.py` · `references/downstream-integration.md`（`adapters/` 仅手动调）
+- 检索 → `scripts/kb_search.py`（`references/directors/INDEX.md` · `references/cases/INDEX.md` · `references/cases/anti-cases/INDEX.md` · `references/craft/INDEX.md`）
+- 导出 → `scripts/export_html.py` · `scripts/export_handoff.py` · `scripts/export_xlsx.py` · `scripts/build_gallery.py`
 - 校验 → `scripts/lint_creative.py` ｜ `scripts/build_index.py --check --deps` ｜ `references/meta/verification-checklist.md`

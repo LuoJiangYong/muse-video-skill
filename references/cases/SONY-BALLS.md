@@ -8,35 +8,41 @@ director: Nicolai Fuglsig
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 色彩爆炸
-  - 超大规模实拍
-  - 纯视觉奇观
-  - 音乐驱动
-  - 无CG
+- 色彩爆炸
+- 超大规模实拍
+- 纯视觉奇观
+- 音乐驱动
+- 无CG
 techniques:
   narrative:
-    - 无对白视觉叙事
-    - 隐喻表达与去产品化
+  - 无对白视觉叙事
+  - 隐喻表达与去产品化
   cinematography:
-    - 超高速升格与慢动作
-    - 巨物美学与尺度对比
-    - 对称与居中几何构图
-    - 微距凝视与内部透视
+  - 超高速升格与慢动作
+  - 巨物美学与尺度对比
+  - 对称与居中几何构图
+  - 微距凝视与内部透视
   color:
-    - 高饱和纯色爆发
-    - 品牌视觉锚点色
+  - 高饱和纯色爆发
+  - 品牌视觉锚点色
   vfx:
-    - 零CGI纯实拍物理奇观
-    - 后期减法擦除与变速
+  - 零CGI纯实拍物理奇观
+  - 后期减法擦除与变速
   sound:
-    - 配乐情绪反差与对位
-    - 无旁白音乐视听驱动
+  - 配乐情绪反差与对位
+  - 无旁白音乐视听驱动
   creative:
-    - 纯隐喻与去功能化表达
-styles: [dreamy, epic, minimalist]
+  - 纯隐喻与去功能化表达
+styles:
+- dreamy
+- epic
+- minimalist
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: ''
 ---
 
 

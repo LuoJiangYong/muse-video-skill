@@ -8,39 +8,44 @@ director: —（浦东美术馆委托制作）
 primary_scene: studio-ad
 secondary_scene: custom
 tags:
-  - 猫视角叙事
-  - 双城蒙太奇
-  - 反射转场
-  - 图案美学
-  - CG+实拍融合
+- 猫视角叙事
+- 双城蒙太奇
+- 反射转场
+- 图案美学
+- CG+实拍融合
 techniques:
   narrative:
-    - 非人类与动物视角
-    - 蒙太奇与密度递增
-    - 场景融入与微故事
+  - 非人类与动物视角
+  - 蒙太奇与密度递增
+  - 场景融入与微故事
   cinematography:
-    - 低角度仰拍与力量感
-    - 框架反射与纵深构图
-    - 黑白银盐与混合虚拟光学
+  - 低角度仰拍与力量感
+  - 框架反射与纵深构图
+  - 黑白银盐与混合虚拟光学
   color:
-    - 地标保留与文化色谱
-    - 冷暖双色世界对照
-    - 高饱和纯色爆发
+  - 地标保留与文化色谱
+  - 冷暖双色世界对照
+  - 高饱和纯色爆发
   vfx:
-    - CG角色与实景融合
-    - 超现实变形与空间转场
+  - CG角色与实景融合
+  - 超现实变形与空间转场
   sound:
-    - 管弦叙事与古典改编
-    - 声效转场与节拍卡点
-    - 环境音前置与空间声景
+  - 管弦叙事与古典改编
+  - 声效转场与节拍卡点
+  - 环境音前置与空间声景
   creative:
-    - 萌宠代言与去政务化传播
-    - 情感蓄力与共情破圈
-    - 城市地标与视觉签名绑定
-styles: [elegant]
+  - 萌宠代言与去政务化传播
+  - 情感蓄力与共情破圈
+  - 城市地标与视觉签名绑定
+styles:
+- elegant
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - city-culture
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 5
+director_dna_ref: oriental-neo-craft
 ---
 
 

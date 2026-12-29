@@ -98,6 +98,15 @@ fields:
     version_added: "0.1.0"
     breaking_change: false
 
+  - path: director_notes.style_dna
+    type: array<object>
+    default: []
+    description: "导演风格 DNA 档案绑定与混血权重（v0.41.0；关联 references/directors/<id>.md，支持按 borrow_roles 混搭并供 lint_creative.py 执行 DNA 合规检查）"
+    affected_roles: [director, writer, dp, art-director, editor, sound-designer, continuity-supervisor]
+    affected_phases: [1, 2, 3, 4, 5, 6, 7.5]
+    version_added: "0.41.0"
+    breaking_change: false
+
   - path: director_notes.decisions
     type: array<object>
     default: []

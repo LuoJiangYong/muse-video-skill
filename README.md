@@ -2,9 +2,10 @@
 
 # Muse Video — 视频创作虚拟剧组引擎
 
-产出一个视频开拍前需要的全部策划案：剧本、分镜、美术方向、提示词，并编译成下游视频模型可直接执行的调用指令与交互式一键复制交付控制台。38 个标杆案例技法库 × 131 条电影技法原子配方 × 八角色虚拟剧组 × 四席多智能体评审会，支持「一体化主控 + 5 个独立子技能」混合调用。
+产出一个视频开拍前需要的全部策划案：剧本、分镜、美术方向、提示词，并编译成下游视频模型可直接执行的调用指令与交互式一键复制交付控制台。**44 个分级标杆案例 × 16 份导演风格 DNA（支持混血调制）× 131 条电影技法原子配方 × 6 条失败法医解剖 × 八角色虚拟剧组 × 四席多智能体评审会**，支持「一体化主控 + 5 个独立子技能」混合调用。
 
-> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, continuity & 4-seat review council → multi-model interactive delivery console & copy-paste execution packs. 38-case library × 131 craft recipes × 8-role crew × Hybrid standalone sub-skills.
+> Virtual film-crew engine for video creation — idea → script, storyboard, Director Style DNA blending, continuity & 4-seat review council → multi-model interactive delivery console. 44 graded cases × 16 Director DNAs × 131 craft recipes × 6 forensic anti-cases × 8-role crew.
+> 🎨 **[打开在线交互「Muse 灵感选片台」（筛选 DNA/案例/工艺配方 → 一键导出开拍指令）→](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)** ｜ 🎬 **[实拍放映室 →](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html)**
 > 状态：开发中 ｜ 通用 Agent Skills 格式（适配 Antigravity / Claude Code / Hermes 等任何支持 skills 的 AI Agent）
 
 ---
@@ -352,19 +353,23 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 
 ---
 
-## 案例库
+## 案例库 2.0、导演风格 DNA 与失败法医库
 
-38 个标杆案例，按角色维度建六组技法交叉索引（叙事 / 镜头 / 色彩美术 / 特效 / 声音 / 创意广告）：
+- **44 个分级标杆案例（`T1 逐帧实证` / `T2 实片分析` / `T3 资料综述`）**：覆盖全部 7 大场景模板，含 AI 可拍度评级（1–5★）与六组受控规范技法交叉索引（叙事 / 镜头 / 色彩美术 / 特效 / 声音 / 创意广告）：
 
 | 类型 | 数量 | 代表 |
 |------|------|------|
-| 商业广告 | 25 | Apple 1984 / Guinness Surfer / Honda Cog / Sony Balls |
+| 商业广告 | 31 | 《桃韵奇境》(T1) / 《广东省拖》(T1) / Prada《卡瓦尔坎蒂城堡》/ 陈可辛《三分钟》/ Linear 发布片 / Apple 1984 / Guinness Surfer |
 | 电影 | 4 | 银翼杀手 2049 / 花样年华 / 流浪地球 / 环太平洋 |
 | LOGO 演绎 | 3 | NIO 十周年 / Apple Event 合集 / Pixar Luxo Jr. |
 | 短片 | 2 | ACHROMA / Cosmos Laundromat |
 | 其他 | 4 | Piper（动画）/ Koyaanisqatsi（纪录片）/ Machine Hallucination（实验）/ The One Moment（MV） |
 
-> 完整注册表 + 受控规范技法交叉索引（92 规范技法 × 0 碎片告警）→ [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ 电影技法原子库（131 配方 + 3 指南）→ [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ 实战避坑胶囊 → [`references/capsules/INDEX.md`](references/capsules/INDEX.md) ｜ 零依赖本地检索 → `python scripts/kb_search.py "<关键词>"`
+- **16 份导演风格 DNA 活体档案（[`references/directors/INDEX.md`](references/directors/INDEX.md)）**：预置商业流派（`apple-marcom` / `wieden-kennedy` / `luxury-maison` / `spike-jonze` / `jonathan-glazer`）、大师 DNA（`wes-anderson` / `denis-villeneuve` / `wong-kar-wai` / `david-fincher` / `christopher-nolan` / `ridley-scott`）、东方美学（`zhang-yimou` / `hou-hsiao-hsien` / `oriental-neo-craft`）与动态美学（`makoto-shinkai` / `satoshi-kon`）；支持**按角色切片注入、去导演名物理光学转译、主/副 DNA 按角色混血**，并可通过 `muse-deconstruct` 拉片持续增量扩容。
+- **6 条失败案例法医库（[`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md)）**：记录轨道死胡同、脏参考污染、2D 漂移、光流锁死、越轴/拧盖穿帮与 AI 翻案腔的 Before/After 解剖与 Linter 拦截防线。
+
+> 🎨 **[在线交互选片台（勾选 DNA 混血 + 案例 + 工艺配方一键导出开拍指令）→](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)**
+> 完整案例索引 → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ 导演 DNA → [`references/directors/INDEX.md`](references/directors/INDEX.md) ｜ 电影技法原子库（131 配方）→ [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ 失败法医库 → [`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) ｜ 避坑胶囊 → [`references/capsules/INDEX.md`](references/capsules/INDEX.md)
 
 ---
 
@@ -378,9 +383,10 @@ muse-video-skill/
 ├── README.md / README.en.md    ← 项目页（中文 / English）
 ├── LICENSE                     ← MIT
 ├── .github/                    ← CI 质量门（语法 / 索引 / 契约 / 适配器安全单测）+ PR 模板
-├── docs/                       ← 实测画廊 + Pages 在线预览 + ADAPTER_SPEC + QA Benchmark
+├── docs/                       ← 实测画廊 + Pages 在线预览 + 交互选片台（docs/gallery/）+ ADAPTER_SPEC + QA Benchmark
 ├── references/                 ← 领域知识（按需加载）
-│   ├── cases/                  ← 38 标杆案例 + 受控词表索引 + 案例帧素材
+│   ├── directors/              ← 16 份导演风格 DNA 活体档案 + 自动索引（支持按角色切片与主/副混血扩容）
+│   ├── cases/                  ← 44 标杆案例（T1/T2/T3 分级 + AI 可拍度 + 导演 DNA 关联）+ anti-cases/ 失败法医库
 │   ├── craft/                  ← 电影技法原子库（60 分镜 + 25 布光 + 30 调色 + 12 钩子 + 4 节奏骨架 + 轴线/运镜/表演指南）
 │   ├── capsules/               ← 8 条实战避坑经验胶囊 + 自动索引（拓扑预审/参考图隔离/Flow·Seedream 实测法则）
 │   ├── compilers/              ← 7 套视频模型方言适配器 + 自动索引（Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent）
@@ -391,7 +397,7 @@ muse-video-skill/
 │   ├── pipelines/              ← 3 管线协议（default / fast-track / 四席多智能体评审会 review-council）
 │   └── media/ · meta/ · *.md   ← 生图路由 / 反 AI 味红线（anti-slop-rubric）/ 验证清单 / 编译中枢
 ├── skills/                     ← 混合模式 5 个独立子技能（拉片 / 分镜灯光 / 连贯性 / 评审会 / 编译器）+ 自动索引
-├── scripts/                    ← 13 个确定性脚本（FTS5 检索引擎 / 零 LLM 去 AI 味 lint / 索引 / 校验 / 干跑 / 交接包 / 控制台）
+├── scripts/                    ← 14 个确定性脚本（FTS5 检索引擎 / 零 LLM Linter / 静态选片台编译器 / 索引 / 校验 / 控制台）
 ├── adapters/                   ← 可选外置执行器（默认 --dry-run，幂等断点续传 + 标准合约单测，Skill 不自动调用）
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema（角色间唯一接口）
@@ -427,16 +433,18 @@ hermes skills install muse-video-skill
 ## 开发自检
 
 ```bash
-python scripts/build_index.py --check --deps   # 案例 + 词表 + 技法库 + 子技能 + 编译器 + 通道 + 胶囊与死链检查（0 errors / 0 warnings）
-python scripts/kb_search.py "赛博朋克 单一光源" --role dp                 # 零依赖本地 FTS5/BM25 案例检索
+python scripts/build_index.py --check --deps   # 全仓 8 份 INDEX（44 案例 / 16 DNA / 6 法医 / 131 工艺 / 5 子技能等）与死链检查
+python scripts/build_gallery.py --check        # 静态离线交互选片台（docs/gallery/index.html）编译校验
+python scripts/kb_search.py --domain directors "对称 粉彩"                # 检索导演风格 DNA 档案
+python scripts/kb_search.py --director wes-anderson --role dp             # 按角色切片读取导演 DNA（省 70%+ 上下文）
 python scripts/kb_search.py --domain craft --sub shot "逆光 饮料" --ai-min 4  # 检索高 AI 可拍性电影分镜配方
-python scripts/kb_search.py --case PUDONG-CAT --role art-director        # 按角色切片读取案例（省 80–95% 上下文）
-python scripts/kb_search.py --domain capsules --phase 6                  # 按阶段/模型召回实战避坑胶囊
-python scripts/lint_creative.py --input <project-state.json>             # 零 LLM 商业反 AI 味与物理风险静态检查
+python scripts/kb_search.py --domain anti-cases "轨道 死胡同"              # 检索真实 AI 翻车法医档案
+python scripts/kb_search.py --case PUDONG-CAT --role art-director         # 按角色切片读取案例（省 80–95% 上下文）
+python scripts/lint_creative.py --input <project-state.json>              # 零 LLM 反 AI 味、物理风险与导演 DNA 合规检查
 python scripts/inventory.py --json             # 文件级盘点（按角色分类）
 python scripts/validate_state.py --input <project-state.json> --phase 7   # 阶段门禁校验
 python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 编译干跑校验
-python -m unittest discover -s scripts/tests -v                           # 知识库、技法库、Linter 与子技能全量单测
+python -m unittest discover -s scripts/tests -v                           # 知识库、DNA、技法库、Linter 与选片台全量单测
 python -m unittest discover -s adapters/tests -v                          # 适配器合约与静态安全检查（零外网）
 python -m compileall -q scripts adapters                                  # 全脚本与适配器可编译
 ```
@@ -457,4 +465,4 @@ python -m compileall -q scripts adapters                                  # 全�
 
 ## 版本
 
-[v0.40.0](metadata/CHANGELOG.md) — 剧组专业化升级、四席评审多智能体协同、电影技法原子库、零 LLM 反 AI 味检查与混合模式独立子技能（8 角色虚拟剧组 + `review-council.md` 四席评审仲裁 + `references/craft/` 131 条电影技法配方接入 FTS5 + `scripts/lint_creative.py` 14 条反套路/物理规则 + `skills/` 5 个混合模式独立子技能 + 3 套商业/美学新场景模板）；38 案例技法库 × 8 角色 × 8+1 阶段管线 × 三层正交编译与交付控制台。
+[v0.41.0](metadata/CHANGELOG.md) — 案例库 2.0、导演风格 DNA 活体档案库、失败案例法医库与静态交互选片台（44 个 T1/T2/T3 分级案例 + 16 份可切片/可混血/可持续演进导演 DNA 档案 + 6 条真实翻车法医解剖 + `lint_creative.py` DNA 合规守门 + `docs/gallery/index.html` 离线交互选片台）；8 角色虚拟剧组 × 四席评审会 × 131 条工艺配方 × 5 个混合模式独立子技能 × 三层正交交付控制台。

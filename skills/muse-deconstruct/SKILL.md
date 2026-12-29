@@ -1,7 +1,7 @@
 ---
 name: muse-deconstruct
 description: "商业广告与品牌美学短片专业拉片拆解引擎 — 当用户提供参考视频（本地 mp4/mov 或视频链接）要求逐镜拉片、抽帧分析、提取六角色技法或沉淀入案例库时触发。可独立使用，也可作为 muse-video Phase 1 拉片入口。"
-version: 0.40.0
+version: 0.41.0
 parent_skill: muse-video
 license: MIT
 platforms: [linux, macos, windows]
@@ -27,6 +27,8 @@ platforms: [linux, macos, windows]
    - 视觉逐帧复核关键画面，纠正项在单元格以 `★` 标注（参考 `references/cases/_TEMPLATE.md` §拉片附录）。
 4. **受控规范技法映射**：
    - 运行 `python scripts/kb_search.py --domain taxonomy "<描述>"` 将拆出的技法映射到 `metadata/taxonomy.yaml` 受控规范词（个案精彩细节写入正文，不污染交叉索引）。
-5. **收束交付**：
+5. **收束交付与活体反哺**：
    - 转策划 → 写入 `project-state.json` 的 `reference_analysis.techniques`；
-   - 入案例库 → 按 `_TEMPLATE.md` 写入 `references/cases/<ID>.md`（标 `evidence_tier: T1_frame_verified`），并运行 `python scripts/build_index.py --write --deps` 校验 **0 errors / 0 warnings**。
+   - 入案例库 → 按 `_TEMPLATE.md` 写入 `references/cases/<ID>.md`（标 `evidence_tier: T1_frame_verified`、`ai_replicability` 与 `director_dna_ref`）；
+   - **反哺导演 DNA（可持续更新）** → 若该导演已在 `references/directors/INDEX.md` 中，追加 `signature_cases` 并将 `evidence_status` 升至 `deconstruct_verified`；若是新导演/品牌流派，复制 `references/directors/_TEMPLATE.md` 建档；
+   - 统一校验 → 运行 `python scripts/build_index.py --write --deps` 与 `python scripts/build_gallery.py` 确认 **0 errors / 0 warnings** 并同步选片台。

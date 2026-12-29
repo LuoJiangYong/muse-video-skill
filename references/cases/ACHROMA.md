@@ -8,41 +8,47 @@ director: Grim Yacht Film
 primary_scene: sci-fi
 secondary_scene: custom
 tags:
-  - AI生成短片
-  - 科幻叙事
-  - 色彩隐喻
-  - 扩散模型
-  - 风格迁移
-  - Dune风格配乐
+- AI生成短片
+- 科幻叙事
+- 色彩隐喻
+- 扩散模型
+- 风格迁移
+- Dune风格配乐
 techniques:
   narrative:
-    - 无对白视觉叙事
-    - 情绪蓄力与延迟释放
-    - 非人类与动物视角
-    - 世界观与环境叙事
+  - 无对白视觉叙事
+  - 情绪蓄力与延迟释放
+  - 非人类与动物视角
+  - 世界观与环境叙事
   cinematography:
-    - 黑白银盐与混合虚拟光学
-    - 巨物美学与尺度对比
-    - 俯视桌面与航拍鸟瞰
-    - 浅景深与焦平面分离
-    - 对称与居中几何构图
+  - 黑白银盐与混合虚拟光学
+  - 巨物美学与尺度对比
+  - 俯视桌面与航拍鸟瞰
+  - 浅景深与焦平面分离
+  - 对称与居中几何构图
   color:
-    - 饱和度渐变与去色转场
-    - 色彩情绪分区与心理锚定
-    - 跨源素材色彩统一分级
+  - 饱和度渐变与去色转场
+  - 色彩情绪分区与心理锚定
+  - 跨源素材色彩统一分级
   vfx:
-    - 多AI管线与潜空间生成
-    - 材质变换与爆炸解剖
-    - CG角色与实景融合
+  - 多AI管线与潜空间生成
+  - 材质变换与爆炸解剖
+  - CG角色与实景融合
   sound:
-    - 管弦叙事与古典改编
-    - 无旁白音乐视听驱动
-    - 环境音前置与空间声景
+  - 管弦叙事与古典改编
+  - 无旁白音乐视听驱动
+  - 环境音前置与空间声景
   creative: []
-styles: [AI-generated, dreamy, gritty]
+styles:
+- AI-generated
+- dreamy
+- gritty
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 5
+director_dna_ref: denis-villeneuve
 ---
 
 

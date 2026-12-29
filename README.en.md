@@ -2,9 +2,10 @@
 
 # Muse Video — Virtual Film-Crew Engine for Video Creation
 
-Everything a video needs before it shoots: script, storyboard, art direction, and prompts — compiled into model-ready call instructions and an interactive one-click-copy delivery console for downstream video models. A 38-case technique library × 131 cinema craft recipes × an 8-role virtual crew × a 4-seat multi-agent Review Council, usable either as an end-to-end master skill or via 5 standalone sub-skills.
+Everything a video needs before it shoots: script, storyboard, art direction, and prompts — compiled into model-ready call instructions and an interactive one-click-copy delivery console for downstream video models. **44 graded benchmark cases × 16 Director Style DNA profiles (with multi-DNA blending) × 131 cinema craft recipes × 6 forensic anti-cases × an 8-role crew × a 4-seat Review Council**, usable either as an end-to-end master skill or via 5 standalone sub-skills.
 
-> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, continuity & 4-seat review council → multi-model interactive delivery console & copy-paste execution packs. 38-case library × 131 craft recipes × 8-role crew × Hybrid standalone sub-skills.
+> Virtual film-crew engine for video creation — idea → script, storyboard, Director Style DNA blending, continuity & 4-seat review council → multi-model interactive delivery console. 44 graded cases × 16 Director DNAs × 131 craft recipes × 6 forensic anti-cases × 8-role crew.
+> 🎨 **[Open Interactive Muse Inspiration Gallery (Filter DNA/Cases/Craft → Export Reference Brief) →](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)** ｜ 🎬 **[MP4 Cinema Showcase →](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html)**
 > Status: under development ｜ Universal Agent Skill (works with Antigravity, Claude Code, Hermes, and any skills-capable AI agent)
 
 ---
@@ -352,19 +353,23 @@ Idea from the user (or direct modular entry via skills/*)
 
 ---
 
-## Case Library
+## Case Library 2.0, Director Style DNA & Forensic Anti-Cases
 
-38 benchmark cases with six role-oriented technique indexes (narrative / camera / color & art / VFX / sound / advertising):
+- **44 Graded Benchmark Cases (`T1_frame_verified` / `T2_video_analyzed` / `T3_secondary_research`)** covering all 7 scene templates with AI replicability scores (1–5★) and six controlled role-oriented technique indexes:
 
 | Type | Count | Examples |
 |------|-------|----------|
-| Commercial | 25 | Apple 1984 / Guinness Surfer / Honda Cog / Sony Balls |
+| Commercial | 31 | *Peach Oolong* (T1) / *Guangdong Slippers* (T1) / Prada *Castello Cavalcanti* / *Three Minutes* / Linear Launch / Apple 1984 / Guinness Surfer |
 | Film | 4 | Blade Runner 2049 / In the Mood for Love / The Wandering Earth / Pacific Rim |
 | Logo animation | 3 | NIO 10th Anniversary / Apple Event collection / Pixar Luxo Jr. |
 | Short film | 2 | ACHROMA / Cosmos Laundromat |
 | Others | 4 | Piper (animation) / Koyaanisqatsi (documentary) / Machine Hallucination (experimental) / The One Moment (music video) |
 
-> Full registry + controlled canonical technique cross-reference (92 canonical techniques, 0 warnings) → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Cinema Craft Atomic Library (131 recipes + 3 guides) → [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ Battle-tested pitfall capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md) ｜ Zero-dependency local search → `python scripts/kb_search.py "<query>"`
+- **16 Living Director Style DNA Profiles ([`references/directors/INDEX.md`](references/directors/INDEX.md))**: Commercial houses (`apple-marcom`, `wieden-kennedy`, `luxury-maison`, `spike-jonze`, `jonathan-glazer`), signature auteurs (`wes-anderson`, `denis-villeneuve`, `wong-kar-wai`, `david-fincher`, `christopher-nolan`, `ridley-scott`), oriental aesthetics (`zhang-yimou`, `hou-hsiao-hsien`, `oriental-neo-craft`), and surreal motion (`makoto-shinkai`, `satoshi-kon`) — featuring role-scoped slicing, name-drop-free optical prompt translation, cross-role Style DNA Blending (`director_notes.style_dna`), and continuous evolution via `muse-deconstruct`.
+- **6 Forensic Anti-Cases ([`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md))**: Real AI production failure postmortems (Before/After prompt & frame anatomy, root cause, verified fix, capsule & Linter rules).
+
+> 🎨 **[Open Interactive Inspiration Gallery →](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)**
+> Cases → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Director DNA → [`references/directors/INDEX.md`](references/directors/INDEX.md) ｜ Cinema Craft (131) → [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ Anti-Cases → [`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) ｜ Capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md)
 
 ---
 
@@ -378,9 +383,10 @@ muse-video-skill/
 ├── README.md / README.en.md    ← Project page (Chinese / English)
 ├── LICENSE                     ← MIT
 ├── .github/                    ← CI quality gate (syntax / index / contracts / adapter security tests) + PR template
-├── docs/                       ← Showcase gallery + Pages previews + ADAPTER_SPEC + QA Benchmark
+├── docs/                       ← Showcase gallery + Pages previews + Interactive Inspiration Gallery (`docs/gallery/`) + ADAPTER_SPEC
 ├── references/                 ← Domain knowledge (loaded on demand)
-│   ├── cases/                  ← 38 benchmark cases + canonical index + frame assets
+│   ├── directors/              ← 16 living Director Style DNA profiles + auto-index (role-sliceable & blendable)
+│   ├── cases/                  ← 44 graded benchmark cases (T1/T2/T3 + AI replicability + DNA refs) + anti-cases/ forensics
 │   ├── craft/                  ← Cinema craft atomic library (60 shot + 25 lighting + 30 look + 12 hooks + 4 beats + 3 guides)
 │   ├── capsules/               ← 8 verified production pitfall capsules + auto-index (topology, ref-isolation, Flow/Seedream)
 │   ├── compilers/              ← 7 video model dialect adapters + auto-index (Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent)
@@ -391,7 +397,7 @@ muse-video-skill/
 │   ├── pipelines/              ← 3 pipeline protocols (default / fast-track / 4-seat review-council)
 │   └── media/ · meta/ · *.md   ← Image-gen routing / anti-slop rubric / checklists / compiler hub
 ├── skills/                     ← Hybrid Mode 5 standalone sub-skills (deconstruct / storyboard-dp / continuity / council / compiler)
-├── scripts/                    ← 13 deterministic scripts (FTS5 search / zero-LLM anti-slop lint / index / validate / dry-run / console)
+├── scripts/                    ← 14 deterministic scripts (FTS5 search / zero-LLM linter / static gallery compiler / index / console)
 ├── adapters/                   ← Optional external CLI runner (--dry-run default, idempotent resume + contract tests; never auto-called by Skill)
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema (the only interface between roles)
@@ -427,16 +433,18 @@ hermes skills install muse-video-skill
 ## Development Checks
 
 ```bash
-python scripts/build_index.py --check --deps   # cases + taxonomy + craft + skills + compilers + providers + capsules & dead-link check
-python scripts/kb_search.py "cyberpunk single light" --role dp                 # zero-dependency local FTS5/BM25 case search
+python scripts/build_index.py --check --deps   # all 8 INDEX files (44 cases / 16 DNAs / 6 anti-cases / 131 craft / 5 sub-skills) & dead-link check
+python scripts/build_gallery.py --check        # offline interactive Inspiration Gallery (docs/gallery/index.html) check
+python scripts/kb_search.py --domain directors "symmetry pastel"               # search Director Style DNA profiles
+python scripts/kb_search.py --director wes-anderson --role dp                  # role-scoped Director DNA slice (saves 70%+ context)
 python scripts/kb_search.py --domain craft --sub shot "backlight" --ai-min 4   # search AI-feasible cinema shot recipes
+python scripts/kb_search.py --domain anti-cases "track"                        # search forensic AI failure postmortems
 python scripts/kb_search.py --case PUDONG-CAT --role art-director              # role-scoped case slice (saves 80–95% context)
-python scripts/kb_search.py --domain capsules --phase 6                        # recall verified production pitfall capsules
-python scripts/lint_creative.py --input <project-state.json>                   # zero-LLM commercial anti-slop & physics linter
+python scripts/lint_creative.py --input <project-state.json>                   # zero-LLM anti-slop, physics & Style DNA linter
 python scripts/inventory.py --json             # file-level inventory (grouped by role)
 python scripts/validate_state.py --input <project-state.json> --phase 7        # phase-gate validation
 python scripts/validate_compilation.py --input <project-state.json>            # Phase 7.5 dry-run validation
-python -m unittest discover -s scripts/tests -v                                # KB, craft, linter & sub-skill tests
+python -m unittest discover -s scripts/tests -v                                # full KB, DNA, craft, linter & gallery unit tests
 python -m unittest discover -s adapters/tests -v                               # adapter contract & security tests (mocked)
 python -m compileall -q scripts adapters                                       # all scripts & adapters compile
 ```
@@ -457,4 +465,4 @@ Cases cite their works and creators; technique breakdowns are for study and rese
 
 ## Version
 
-[v0.40.0](metadata/CHANGELOG.md) — Crew Specialization, 4-Seat Multi-Agent Review Council, Cinema Craft Atomic Library, Zero-LLM Anti-Slop Linter & Hybrid Standalone Sub-Skills (8-role virtual crew + `review-council.md` P0/P1/P2 arbitration + 131-item `references/craft/` FTS5 library + `scripts/lint_creative.py` 14 rules + 5 thin `skills/` standalone sub-skills + 3 new commercial/aesthetic scene templates); 38-case library × 8-role crew × 8+1 phase pipeline × orthogonal multi-model delivery console.
+[v0.41.0](metadata/CHANGELOG.md) — Case Library 2.0, Living Director Style DNA Profiles, Forensic Anti-Cases & Interactive Inspiration Gallery (44 T1/T2/T3 graded cases + 16 role-sliceable/blendable Director DNAs + 6 forensic failure postmortems + DNA compliance linter + offline `docs/gallery/index.html` selector); 8-role crew × 4-seat Review Council × 131 craft recipes × 5 hybrid sub-skills × orthogonal multi-model delivery console.

@@ -63,6 +63,24 @@
             "notes": { "type": "string" }
           }
         },
+        "style_dna": {
+          "type": "array",
+          "description": "Optional Director Style DNA references & blending weights (v0.41.0; references/directors/<id>.md). Enables single-DNA adherence or multi-DNA cross-role blending (e.g., 70% wes-anderson [dp, art-director] + 30% apple-marcom [writer, editor]).",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string", "description": "Director DNA slug under references/directors/ (e.g. 'wes-anderson', 'oriental-neo-craft')." },
+              "weight": { "type": "number", "minimum": 0, "maximum": 1, "description": "Relative blending weight (0.0–1.0)." },
+              "borrow_roles": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Roles inheriting this DNA (e.g. ['dp', 'art-director'] or ['all'])."
+              },
+              "notes": { "type": "string", "description": "Specific adaptation or anti-misuse note." }
+            }
+          }
+        },
         "_meta": {
           "type": "object",
           "properties": {

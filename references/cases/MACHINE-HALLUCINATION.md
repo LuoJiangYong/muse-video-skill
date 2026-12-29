@@ -8,36 +8,42 @@ director: Refik Anadol / Refik Anadol Studio
 primary_scene: custom
 secondary_scene: sci-fi
 tags:
-  - AI数据雕塑
-  - GAN潜空间
-  - 粒子数据场
-  - 非叙事纯视觉
-  - 沉浸式投影
-  - 机器幻觉
+- AI数据雕塑
+- GAN潜空间
+- 粒子数据场
+- 非叙事纯视觉
+- 沉浸式投影
+- 机器幻觉
 techniques:
   narrative:
-    - 世界观与环境叙事
-    - 无对白视觉叙事
-    - 情绪蓄力与延迟释放
-    - 非人类与动物视角
+  - 世界观与环境叙事
+  - 无对白视觉叙事
+  - 情绪蓄力与延迟释放
+  - 非人类与动物视角
   cinematography:
-    - 第一人称主观穿梭
-    - 框架反射与纵深构图
+  - 第一人称主观穿梭
+  - 框架反射与纵深构图
   color:
-    - 场景色调对照与递进
-    - 赛博霓虹与荧光夜景
+  - 场景色调对照与递进
+  - 赛博霓虹与荧光夜景
   vfx:
-    - 多AI管线与潜空间生成
-    - 粒子大气与流体模拟
-    - 屏幕界面与动态图形叠加
+  - 多AI管线与潜空间生成
+  - 粒子大气与流体模拟
+  - 屏幕界面与动态图形叠加
   sound:
-    - 极简电子与合成器音景
-    - 无旁白音乐视听驱动
+  - 极简电子与合成器音景
+  - 无旁白音乐视听驱动
   creative: []
-styles: [abstract, immersive, meditative]
+styles:
+- abstract
+- immersive
+- meditative
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 5
+director_dna_ref: ''
 ---
 
 

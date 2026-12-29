@@ -17,7 +17,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 SCAN_DIRS = ["references", "skills", "scripts", "adapters", "assets", "metadata"]
 SKIP_PATTERNS = ["__pycache__", "*.pyc", ".git", "INDEX.md.bak", "*.bak"]
@@ -59,8 +59,12 @@ def classify_role(rel_path: Path) -> str:
         return name
     if p.startswith("references/scenes/"):
         return "scene"
+    if p.startswith("references/cases/anti-cases/"):
+        return "anti-case"
     if p.startswith("references/cases/"):
         return "case"
+    if p.startswith("references/directors/"):
+        return "director-dna"
     if p.startswith("references/capsules/"):
         return "capsule"
     if p.startswith("references/craft/"):

@@ -8,44 +8,52 @@ director: Baz Luhrmann（《红磨坊》《罗密欧与朱丽叶》）
 primary_scene: studio-ad
 secondary_scene: product-demo
 tags:
-  - 奢侈品广告
-  - 明星叙事
-  - 逃离现实=产品隐喻
-  - 电影级TVC
-  - Clair de Lune
-  - 音乐剧式节奏
-  - Karl Lagerfeld服装
+- 奢侈品广告
+- 明星叙事
+- 逃离现实=产品隐喻
+- 电影级TVC
+- Clair de Lune
+- 音乐剧式节奏
+- Karl Lagerfeld服装
 techniques:
   narrative:
-    - 隐喻表达与去产品化
-    - 情绪蓄力与延迟释放
-    - 反转与预期违背
+  - 隐喻表达与去产品化
+  - 情绪蓄力与延迟释放
+  - 反转与预期违背
   cinematography:
-    - 手持临场与双摄影体系
-    - 金色时刻与逆光剪影
-    - 巨物美学与尺度对比
-    - 超高速升格与慢动作
+  - 手持临场与双摄影体系
+  - 金色时刻与逆光剪影
+  - 巨物美学与尺度对比
+  - 超高速升格与慢动作
   color:
-    - 冷暖双色世界对照
-    - 高对比黑白银盐影调
+  - 冷暖双色世界对照
+  - 高对比黑白银盐影调
   vfx:
-    - CG角色与实景融合
-    - 后期减法擦除与变速
-    - 粒子大气与流体模拟
-    - 材质变换与爆炸解剖
+  - CG角色与实景融合
+  - 后期减法擦除与变速
+  - 粒子大气与流体模拟
+  - 材质变换与爆炸解剖
   sound:
-    - 管弦叙事与古典改编
-    - 声效转场与节拍卡点
-    - 静默留白与爆发反差
-    - 文学独白与克制旁白
+  - 管弦叙事与古典改编
+  - 声效转场与节拍卡点
+  - 静默留白与爆发反差
+  - 文学独白与克制旁白
   creative:
-    - 情感蓄力与共情破圈
-    - 产品融入与亲近触点
-    - 极限演示与工程信任背书
-styles: [dreamy, elegant, epic, luxurious, poetic]
+  - 情感蓄力与共情破圈
+  - 产品融入与亲近触点
+  - 极限演示与工程信任背书
+styles:
+- dreamy
+- elegant
+- epic
+- luxurious
+- poetic
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: luxury-maison
 ---
 
 

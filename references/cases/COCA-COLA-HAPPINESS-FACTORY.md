@@ -8,41 +8,48 @@ director: Wieden+Kennedy Amsterdam（创意代理）+ Psyop（CGI动画）+ The 
 primary_scene: studio-ad
 secondary_scene: custom
 tags:
-  - 全CGI世界
-  - 自动贩卖机内部幻想
-  - 微观史诗
-  - 产品=魔法源泉
-  - 无对白纯视觉
-  - Steampunk+有机幻想
-  - 角色设计
-  - 流体模拟
+- 全CGI世界
+- 自动贩卖机内部幻想
+- 微观史诗
+- 产品=魔法源泉
+- 无对白纯视觉
+- Steampunk+有机幻想
+- 角色设计
+- 流体模拟
 techniques:
   narrative:
-    - 微观世界与微缩奇观
-    - 无对白视觉叙事
-    - 隐喻表达与去产品化
+  - 微观世界与微缩奇观
+  - 无对白视觉叙事
+  - 隐喻表达与去产品化
   cinematography:
-    - 一镜到底与伪长镜头
-    - 第一人称主观穿梭
-    - 巨物美学与尺度对比
+  - 一镜到底与伪长镜头
+  - 第一人称主观穿梭
+  - 巨物美学与尺度对比
   color:
-    - 场景色调对照与递进
-    - 色彩情绪分区与心理锚定
-    - 品牌视觉锚点色
+  - 场景色调对照与递进
+  - 色彩情绪分区与心理锚定
+  - 品牌视觉锚点色
   vfx:
-    - 全CG世界与宏观奇观
-    - 粒子大气与流体模拟
-    - 毛发次表面与玻璃折射
+  - 全CG世界与宏观奇观
+  - 粒子大气与流体模拟
+  - 毛发次表面与玻璃折射
   sound:
-    - 管弦叙事与古典改编
-    - 环境音前置与空间声景
-    - 无旁白音乐视听驱动
+  - 管弦叙事与古典改编
+  - 环境音前置与空间声景
+  - 无旁白音乐视听驱动
   creative:
-    - 纯隐喻与去功能化表达
-styles: [dreamy, playful, surreal, whimsical]
+  - 纯隐喻与去功能化表达
+styles:
+- dreamy
+- playful
+- surreal
+- whimsical
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 3
+director_dna_ref: wieden-kennedy
 ---
 
 

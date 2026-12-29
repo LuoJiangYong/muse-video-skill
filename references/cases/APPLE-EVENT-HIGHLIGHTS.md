@@ -8,40 +8,44 @@ director: Apple（内部制作团队）
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 发布会集锦
-  - 产品速览
-  - 女声旁白
-  - 密度叙事
-  - 7产品2分半
-  - 信息压缩
+- 发布会集锦
+- 产品速览
+- 女声旁白
+- 密度叙事
+- 7产品2分半
+- 信息压缩
 techniques:
   narrative:
-    - 蒙太奇与密度递增
-    - 极简旁白与留白
+  - 蒙太奇与密度递增
+  - 极简旁白与留白
   cinematography:
-    - 环绕旋转与悬浮运镜
-    - 微距凝视与内部透视
-    - 分屏并置与高密度快切
-    - 对称与居中几何构图
+  - 环绕旋转与悬浮运镜
+  - 微距凝视与内部透视
+  - 分屏并置与高密度快切
+  - 对称与居中几何构图
   color:
-    - 品牌视觉锚点色
-    - 暗场高光与金属质感
+  - 品牌视觉锚点色
+  - 暗场高光与金属质感
   vfx:
-    - 材质变换与爆炸解剖
-    - 屏幕界面与动态图形叠加
-    - 超现实变形与空间转场
+  - 材质变换与爆炸解剖
+  - 屏幕界面与动态图形叠加
+  - 超现实变形与空间转场
   sound:
-    - 自然口语与高速节奏旁白
-    - 极简电子与合成器音景
-    - 拟音节奏化与材质音效
-    - 声效转场与节拍卡点
+  - 自然口语与高速节奏旁白
+  - 极简电子与合成器音景
+  - 拟音节奏化与材质音效
+  - 声效转场与节拍卡点
   creative:
-    - 高密快闪与信息压缩
-    - 产品融入与亲近触点
-styles: [energetic]
+  - 高密快闪与信息压缩
+  - 产品融入与亲近触点
+styles:
+- energetic
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: apple-marcom
 ---
 
 

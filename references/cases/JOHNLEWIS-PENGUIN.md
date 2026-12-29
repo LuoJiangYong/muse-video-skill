@@ -8,38 +8,45 @@ director: Dougal Wilson
 primary_scene: studio-ad
 secondary_scene: product-demo
 tags:
-  - 圣诞叙事
-  - 情感延迟释放
-  - 儿童视角
-  - CGI 角色
-  - 节日音乐
+- 圣诞叙事
+- 情感延迟释放
+- 儿童视角
+- CGI 角色
+- 节日音乐
 techniques:
   narrative:
-    - 情绪蓄力与延迟释放
-    - 非人类与动物视角
-    - 反转与预期违背
-    - 隐喻表达与去产品化
+  - 情绪蓄力与延迟释放
+  - 非人类与动物视角
+  - 反转与预期违背
+  - 隐喻表达与去产品化
   cinematography:
-    - 视线高度与跟拍调度
-    - 黑白银盐与混合虚拟光学
-    - 单一光源与自发光照明
+  - 视线高度与跟拍调度
+  - 黑白银盐与混合虚拟光学
+  - 单一光源与自发光照明
   color:
-    - 暖金自然光生活色谱
-    - 冷暖双色世界对照
+  - 暖金自然光生活色谱
+  - 冷暖双色世界对照
   vfx:
-    - CG角色与实景融合
-    - 毛发次表面与玻璃折射
+  - CG角色与实景融合
+  - 毛发次表面与玻璃折射
   sound:
-    - 流行翻唱与民乐跨界
-    - 无旁白音乐视听驱动
-    - 静默留白与爆发反差
+  - 流行翻唱与民乐跨界
+  - 无旁白音乐视听驱动
+  - 静默留白与爆发反差
   creative:
-    - 情感蓄力与共情破圈
-    - 萌宠代言与去政务化传播
-styles: [dreamy, heartwarming, nostalgic]
+  - 情感蓄力与共情破圈
+  - 萌宠代言与去政务化传播
+styles:
+- dreamy
+- heartwarming
+- nostalgic
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - narrative-short
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 3
+director_dna_ref: ''
 ---
 
 

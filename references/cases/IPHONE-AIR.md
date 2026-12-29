@@ -8,34 +8,41 @@ director: Apple（内部制作团队）
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 极致轻薄
-  - 悬浮美学
-  - A19 Pro
-  - 工业解剖
-  - 失重隐喻
+- 极致轻薄
+- 悬浮美学
+- A19 Pro
+- 工业解剖
+- 失重隐喻
 techniques:
   narrative:
-    - 制造解剖与演进叙事
+  - 制造解剖与演进叙事
   cinematography:
-    - 极简留白与负空间
-    - 微距凝视与内部透视
-    - 环绕旋转与悬浮运镜
+  - 极简留白与负空间
+  - 微距凝视与内部透视
+  - 环绕旋转与悬浮运镜
   color:
-    - 暗场高光与金属质感
-    - 纯白极简与零空间留白
-    - 多色产品矩阵轮换
+  - 暗场高光与金属质感
+  - 纯白极简与零空间留白
+  - 多色产品矩阵轮换
   vfx:
-    - 材质变换与爆炸解剖
+  - 材质变换与爆炸解剖
   sound:
-    - 极简电子与合成器音景
-    - 拟音节奏化与材质音效
-    - 文学独白与克制旁白
+  - 极简电子与合成器音景
+  - 拟音节奏化与材质音效
+  - 文学独白与克制旁白
   creative:
-    - 极限演示与工程信任背书
-styles: [dreamy, elegant, futuristic, minimalist]
+  - 极限演示与工程信任背书
+styles:
+- dreamy
+- elegant
+- futuristic
+- minimalist
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 5
+director_dna_ref: apple-marcom
 ---
 
 

@@ -26,8 +26,11 @@ jobs:
       - name: Syntax check — all scripts & adapters compile
         run: python -m compileall -q scripts adapters
 
-      - name: Index and dead-link check (cases + taxonomy + compilers + providers + capsules)
+      - name: Index and dead-link check (all 8 INDEX files + taxonomy + bidirectional refs)
         run: python scripts/build_index.py --check --deps
+
+      - name: Interactive Inspiration Gallery check (offline docs/gallery/index.html)
+        run: python scripts/build_gallery.py --check
 
       - name: Knowledge base, taxonomy & constitution unit tests (zero network)
         run: python -m unittest discover -s scripts/tests -v

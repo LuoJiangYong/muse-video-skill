@@ -8,36 +8,44 @@ director: Jonathan Glazer (AMV BBDO 代理)
 primary_scene: studio-ad
 secondary_scene: product-demo
 tags:
-  - 等待的史诗
-  - 黑白冲浪
-  - 品牌隐喻
-  - 无产品广告
-  - 文学化旁白
+- 等待的史诗
+- 黑白冲浪
+- 品牌隐喻
+- 无产品广告
+- 文学化旁白
 techniques:
   narrative:
-    - 隐喻表达与去产品化
-    - 极简旁白与留白
+  - 隐喻表达与去产品化
+  - 极简旁白与留白
   cinematography:
-    - 黑白银盐与混合虚拟光学
-    - 巨物美学与尺度对比
-    - 超高速升格与慢动作
+  - 黑白银盐与混合虚拟光学
+  - 巨物美学与尺度对比
+  - 超高速升格与慢动作
   color:
-    - 高对比黑白银盐影调
-    - 品牌视觉锚点色
+  - 高对比黑白银盐影调
+  - 品牌视觉锚点色
   vfx:
-    - CG角色与实景融合
-    - 零CGI纯实拍物理奇观
-    - 后期减法擦除与变速
+  - CG角色与实景融合
+  - 零CGI纯实拍物理奇观
+  - 后期减法擦除与变速
   sound:
-    - 极简电子与合成器音景
-    - 文学独白与克制旁白
-    - 声效转场与节拍卡点
+  - 极简电子与合成器音景
+  - 文学独白与克制旁白
+  - 声效转场与节拍卡点
   creative:
-    - 纯隐喻与去功能化表达
-styles: [dreamy, epic, gritty, melancholic, poetic]
+  - 纯隐喻与去功能化表达
+styles:
+- dreamy
+- epic
+- gritty
+- melancholic
+- poetic
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: jonathan-glazer
 ---
 
 

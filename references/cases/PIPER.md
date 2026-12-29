@@ -8,40 +8,46 @@ director: Alan Barillaro / Pixar Animation Studios
 primary_scene: custom
 secondary_scene: sci-fi
 tags:
-  - 无对白叙事
-  - 照片级渲染
-  - 非人类主角
-  - 成长弧线
-  - 海浪摄影
+- 无对白叙事
+- 照片级渲染
+- 非人类主角
+- 成长弧线
+- 海浪摄影
 techniques:
   narrative:
-    - 无对白视觉叙事
-    - 情绪蓄力与延迟释放
-    - 世界观与环境叙事
-    - 非人类与动物视角
-    - 微观世界与微缩奇观
+  - 无对白视觉叙事
+  - 情绪蓄力与延迟释放
+  - 世界观与环境叙事
+  - 非人类与动物视角
+  - 微观世界与微缩奇观
   cinematography:
-    - 低角度仰拍与力量感
-    - 浅景深与焦平面分离
-    - 第一人称主观穿梭
-    - 微距凝视与内部透视
-    - 手持临场与双摄影体系
+  - 低角度仰拍与力量感
+  - 浅景深与焦平面分离
+  - 第一人称主观穿梭
+  - 微距凝视与内部透视
+  - 手持临场与双摄影体系
   color:
-    - 暖金自然光生活色谱
-    - 冷暖双色世界对照
+  - 暖金自然光生活色谱
+  - 冷暖双色世界对照
   vfx:
-    - 毛发次表面与玻璃折射
-    - 粒子大气与流体模拟
+  - 毛发次表面与玻璃折射
+  - 粒子大气与流体模拟
   sound:
-    - 拟音节奏化与材质音效
-    - 品牌声音签名与微观ASMR
-    - 配乐情绪反差与对位
-    - 无旁白音乐视听驱动
+  - 拟音节奏化与材质音效
+  - 品牌声音签名与微观ASMR
+  - 配乐情绪反差与对位
+  - 无旁白音乐视听驱动
   creative: []
-styles: [heartwarming, photorealistic]
+styles:
+- heartwarming
+- photorealistic
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - narrative-short
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: ''
 ---
 
 

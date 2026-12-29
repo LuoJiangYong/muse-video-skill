@@ -8,43 +8,51 @@ director: Apple（内部制作团队）
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 解构重组
-  - 手部交互
-  - A18 Pro
-  - 四色入门本
-  - 零件装配叙事
+- 解构重组
+- 手部交互
+- A18 Pro
+- 四色入门本
+- 零件装配叙事
 techniques:
   narrative:
-    - 制造解剖与演进叙事
-    - 卖点与价格延迟揭示
+  - 制造解剖与演进叙事
+  - 卖点与价格延迟揭示
   cinematography:
-    - 视线高度与跟拍调度
-    - 延时摄影与特殊快门
-    - 环绕旋转与悬浮运镜
-    - 黑白银盐与混合虚拟光学
-    - 微距凝视与内部透视
+  - 视线高度与跟拍调度
+  - 延时摄影与特殊快门
+  - 环绕旋转与悬浮运镜
+  - 黑白银盐与混合虚拟光学
+  - 微距凝视与内部透视
   color:
-    - 马卡龙高明度粉彩色谱
-    - 多色产品矩阵轮换
-    - 纯白极简与零空间留白
-    - 暖金自然光生活色谱
+  - 马卡龙高明度粉彩色谱
+  - 多色产品矩阵轮换
+  - 纯白极简与零空间留白
+  - 暖金自然光生活色谱
   vfx:
-    - 材质变换与爆炸解剖
-    - 屏幕界面与动态图形叠加
-    - CG角色与实景融合
-    - 超现实变形与空间转场
-    - 定格与手绘逐帧融合
+  - 材质变换与爆炸解剖
+  - 屏幕界面与动态图形叠加
+  - CG角色与实景融合
+  - 超现实变形与空间转场
+  - 定格与手绘逐帧融合
   sound:
-    - 拟音节奏化与材质音效
-    - 声效转场与节拍卡点
-    - 文学独白与克制旁白
+  - 拟音节奏化与材质音效
+  - 声效转场与节拍卡点
+  - 文学独白与克制旁白
   creative:
-    - 高密快闪与信息压缩
-    - 产品融入与亲近触点
-styles: [colorful, dreamy, elegant, playful]
+  - 高密快闪与信息压缩
+  - 产品融入与亲近触点
+styles:
+- colorful
+- dreamy
+- elegant
+- playful
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - saas-launch
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: apple-marcom
 ---
 
 

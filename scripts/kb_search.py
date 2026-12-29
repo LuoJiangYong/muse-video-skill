@@ -38,7 +38,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 # ─── Role alias normalization & H2 heading mapping ───────────────────────────
 
@@ -70,7 +70,25 @@ ROLE_ALIASES = {
     "director": "director",
     "summary": "director",
     "导演": "director",
+    "editor": "editor",
+    "剪辑": "editor",
+    "continuity": "compiler",
+    "continuity-supervisor": "compiler",
+    "场记": "compiler",
+    "compiler": "compiler",
+    "编译": "compiler",
     "all": "all",
+}
+
+DIRECTOR_ROLE_SECTION_PATTERNS = {
+    "director": [r"核心哲学与反误用", r"AI 复刻安全"],
+    "narrative": [r"叙事与表演调度"],
+    "cinematography": [r"摄影与运镜签名"],
+    "color": [r"美术、色彩与材质基因"],
+    "editor": [r"剪辑节奏与声音签名"],
+    "sound": [r"剪辑节奏与声音签名"],
+    "vfx": [r"美术、色彩与材质基因", r"AI 复刻安全"],
+    "compiler": [r"AI 复刻安全"],
 }
 
 ROLE_SECTION_PATTERNS = {
@@ -252,6 +270,8 @@ class MuseKnowledgeBase:
         self.capsules: dict[str, dict] = {}
         self.taxonomy_items: list[dict] = []
         self.craft_items: dict[str, dict] = {}
+        self.directors: dict[str, dict] = {}
+        self.anti_cases: dict[str, dict] = {}
         self._init_schema()
         self._load_all()
 
@@ -301,6 +321,24 @@ class MuseKnowledgeBase:
                 body_tok,
                 tokenize='unicode61'
             );
+
+            CREATE VIRTUAL TABLE directors_fts USING fts5(
+                dir_id UNINDEXED,
+                tier UNINDEXED,
+                title_tok,
+                alias_tok,
+                body_tok,
+                tokenize='unicode61'
+            );
+
+            CREATE VIRTUAL TABLE anti_cases_fts USING fts5(
+                anti_id UNINDEXED,
+                category UNINDEXED,
+                title_tok,
+                meta_tok,
+                body_tok,
+                tokenize='unicode61'
+            );
             """
         )
 
@@ -309,6 +347,8 @@ class MuseKnowledgeBase:
         self._load_capsules()
         self._load_taxonomy()
         self._load_craft()
+        self._load_directors()
+        self._load_anti_cases()
 
     def _load_cases(self):
         cases_dir = self.skill_root / "references" / "cases"
@@ -344,6 +384,8 @@ class MuseKnowledgeBase:
                 "primary_scene": str(fm.get("primary_scene", "")),
                 "secondary_scene": str(fm.get("secondary_scene", "")),
                 "evidence_tier": str(fm.get("evidence_tier", "") or ""),
+                "ai_replicability": int(fm.get("ai_replicability") or 0),
+                "director_dna_ref": str(fm.get("director_dna_ref", "") or ""),
                 "tags": [str(x) for x in (fm.get("tags") or [])],
                 "styles": [str(x) for x in (fm.get("styles") or [])],
                 "techniques": tech_dict,
@@ -588,6 +630,85 @@ class MuseKnowledgeBase:
                     (cid, "hooks", tokenize_text(f"{cid} {rec['name']}"), tokenize_text(str(b.get("target_shots", ""))), tokenize_text(beats_txt)),
                 )
 
+    def _load_directors(self):
+        dir_root = self.skill_root / "references" / "directors"
+        if not dir_root.exists():
+            return
+        cur = self.conn.cursor()
+        for fp in sorted(dir_root.glob("*.md")):
+            if fp.name.startswith("_") or fp.name == "INDEX.md":
+                continue
+            fm, body = parse_frontmatter_and_body(fp)
+            if not fm or not fm.get("id"):
+                continue
+            did = str(fm["id"]).strip()
+            sections = split_h2_sections(body)
+            rec = {
+                "id": did,
+                "name": str(fm.get("name", did)),
+                "en_name": str(fm.get("en_name", "")),
+                "tier": str(fm.get("tier", "auteur")),
+                "aliases": [str(a) for a in (fm.get("aliases") or [])],
+                "signature_cases": [str(c) for c in (fm.get("signature_cases") or [])],
+                "ai_replicability": int(fm.get("ai_replicability") or 4),
+                "best_scenes": [str(s).lower() for s in (fm.get("best_scenes") or [])],
+                "avoid_scenes": [str(s).lower() for s in (fm.get("avoid_scenes") or [])],
+                "craft_refs": [str(x) for x in (fm.get("craft_refs") or [])],
+                "forbidden_camera_moves": [str(m) for m in (fm.get("forbidden_camera_moves") or [])],
+                "safe_prompt_core": str(fm.get("safe_prompt_core", "")),
+                "evidence_status": str(fm.get("evidence_status", "seed_curated")),
+                "path": str(fp.relative_to(self.skill_root)).replace("\\", "/"),
+                "size": fp.stat().st_size,
+                "sections": sections,
+                "body": body,
+            }
+            self.directors[did] = rec
+            title_s = f"{did} {rec['name']} {rec['en_name']} {rec['tier']}"
+            alias_s = " ".join(rec["aliases"] + rec["signature_cases"] + rec["best_scenes"])
+            cur.execute(
+                "INSERT INTO directors_fts(dir_id, tier, title_tok, alias_tok, body_tok) VALUES (?,?,?,?,?)",
+                (did, rec["tier"], tokenize_text(title_s), tokenize_text(alias_s), tokenize_text(body)),
+            )
+
+    def _load_anti_cases(self):
+        anti_root = self.skill_root / "references" / "cases" / "anti-cases"
+        if not anti_root.exists():
+            return
+        cur = self.conn.cursor()
+        for fp in sorted(anti_root.glob("*.md")):
+            if fp.name.startswith("_") or fp.name == "INDEX.md":
+                continue
+            fm, body = parse_frontmatter_and_body(fp)
+            if not fm or not fm.get("id"):
+                continue
+            aid = str(fm["id"]).strip()
+            sections = split_h2_sections(body)
+            fix_block = ""
+            for h, txt in sections:
+                if "修正后对照" in h or "After" in h:
+                    fix_block = txt
+                    break
+            rec = {
+                "id": aid,
+                "title": str(fm.get("title", aid)),
+                "severity": str(fm.get("severity", "high")),
+                "category": str(fm.get("category", "")),
+                "trigger_phases": [str(p) for p in (fm.get("trigger_phases") or [])],
+                "trigger_models": [str(m).lower() for m in (fm.get("trigger_models") or [])],
+                "related_capsules": [str(c) for c in (fm.get("related_capsules") or [])],
+                "linter_rule": str(fm.get("linter_rule", "—") or "—"),
+                "evidence_project": str(fm.get("evidence_project", "—")),
+                "path": str(fp.relative_to(self.skill_root)).replace("\\", "/"),
+                "fix_block": fix_block,
+                "body": body,
+            }
+            self.anti_cases[aid] = rec
+            meta_s = " ".join(rec["trigger_models"] + rec["related_capsules"] + [rec["linter_rule"], rec["category"], rec["evidence_project"]])
+            cur.execute(
+                "INSERT INTO anti_cases_fts(anti_id, category, title_tok, meta_tok, body_tok) VALUES (?,?,?,?,?)",
+                (aid, rec["category"], tokenize_text(f"{aid} {rec['title']}"), tokenize_text(meta_s), tokenize_text(body)),
+            )
+
     # ─── Search Operations ───────────────────────────────────────────────────
 
     def search_cases(
@@ -689,6 +810,8 @@ class MuseKnowledgeBase:
                     "primary_scene": c["primary_scene"],
                     "secondary_scene": c["secondary_scene"],
                     "evidence_tier": c["evidence_tier"] or "—",
+                    "ai_replicability": c["ai_replicability"],
+                    "director_dna_ref": c["director_dna_ref"],
                     "has_shotlist": c["has_shotlist"],
                     "frame_count": c["frame_count"],
                     "styles": c["styles"],
@@ -925,6 +1048,169 @@ class MuseKnowledgeBase:
         results.sort(key=lambda x: (-x["score"], -(x["ai_feasibility"] or 0), x["id"]))
         return results[:top]
 
+    def search_directors(
+        self,
+        query: str = "",
+        tier: Optional[str] = None,
+        scene: Optional[str] = None,
+        ai_min: Optional[int] = None,
+        top: int = 5,
+    ) -> list[dict]:
+        """Search Director Style DNA profiles by keywords, tier, scene fit, or AI replicability."""
+        fts_q = build_fts_query(query)
+        scores: dict[str, float] = {}
+        if fts_q:
+            rows = self.conn.execute(
+                """
+                SELECT dir_id, -bm25(directors_fts, 4.5, 3.5, 1.2) AS score
+                FROM directors_fts
+                WHERE directors_fts MATCH ?
+                ORDER BY score DESC
+                """,
+                (fts_q,),
+            ).fetchall()
+            for r in rows:
+                scores[r["dir_id"]] = float(r["score"])
+        else:
+            for did in self.directors:
+                scores[did] = 1.0
+
+        results = []
+        for did, base_score in scores.items():
+            d = self.directors.get(did)
+            if not d:
+                continue
+            if tier and d["tier"].lower() != tier.lower():
+                continue
+            if scene and d["best_scenes"] and scene.lower() not in d["best_scenes"]:
+                continue
+            if ai_min is not None and d["ai_replicability"] < ai_min:
+                continue
+            results.append(
+                {
+                    "id": did,
+                    "name": d["name"],
+                    "en_name": d["en_name"],
+                    "tier": d["tier"],
+                    "ai_replicability": d["ai_replicability"],
+                    "evidence_status": d["evidence_status"],
+                    "best_scenes": d["best_scenes"],
+                    "signature_cases": d["signature_cases"],
+                    "forbidden_camera_moves": d["forbidden_camera_moves"],
+                    "safe_prompt_core": d["safe_prompt_core"],
+                    "path": d["path"],
+                    "score": round(base_score, 3),
+                    "slice_cmd": f"python scripts/kb_search.py --director {did} --role dp",
+                }
+            )
+        results.sort(key=lambda x: (-x["score"], -x["ai_replicability"], x["id"]))
+        return results[:top]
+
+    def extract_director_slice(self, director_id: str, role: str = "director") -> Optional[dict]:
+        """Extract ONLY the requested role's DNA section from a Director Style DNA file."""
+        d = self.directors.get(director_id)
+        if not d:
+            for k, v in self.directors.items():
+                if k.lower() == director_id.lower():
+                    d = v
+                    break
+        if not d:
+            return None
+
+        norm_role = ROLE_ALIASES.get(role.lower(), role.lower())
+        parts: list[str] = [
+            "\n".join([
+                f"# 导演风格 DNA：{d['name']} ({d['en_name']}) [`{d['id']}`]",
+                f"- **分类**：`{d['tier']}` ｜ **AI 可拍度**：{d['ai_replicability']}/5 ｜ **校准状态**：`{d['evidence_status']}`",
+                f"- **最适场景**：{', '.join(d['best_scenes']) or '—'} ｜ **关联案例**：{', '.join(d['signature_cases']) or '—'}",
+                f"- **去导演名安全转译词**：`{d['safe_prompt_core']}`",
+                f"- **来源文件**：`{d['path']}`（原文 {d['size']:,} bytes）",
+            ])
+        ]
+
+        if norm_role == "all":
+            parts.append(d["body"])
+        else:
+            pats = DIRECTOR_ROLE_SECTION_PATTERNS.get(norm_role, DIRECTOR_ROLE_SECTION_PATTERNS["director"])
+            for h, txt in d["sections"]:
+                if _match_any(h, pats):
+                    parts.append(txt)
+
+        slice_text = "\n\n---\n\n".join(parts)
+        saved_pct = round(max(0.0, (1.0 - len(slice_text.encode("utf-8")) / max(1, d["size"])) * 100.0), 1)
+        return {
+            "id": d["id"],
+            "name": d["name"],
+            "role": norm_role,
+            "full_bytes": d["size"],
+            "slice_bytes": len(slice_text.encode("utf-8")),
+            "saved_percent": saved_pct,
+            "safe_prompt_core": d["safe_prompt_core"],
+            "forbidden_camera_moves": d["forbidden_camera_moves"],
+            "content": slice_text,
+        }
+
+    def search_anti_cases(
+        self,
+        query: str = "",
+        phase: Optional[str] = None,
+        model: Optional[str] = None,
+        severity: Optional[str] = None,
+        top: int = 5,
+    ) -> list[dict]:
+        """Search forensic anti-cases (real AI production failure postmortems)."""
+        fts_q = build_fts_query(query)
+        scores: dict[str, float] = {}
+        if fts_q:
+            rows = self.conn.execute(
+                """
+                SELECT anti_id, -bm25(anti_cases_fts, 4.0, 3.0, 1.0) AS score
+                FROM anti_cases_fts
+                WHERE anti_cases_fts MATCH ?
+                ORDER BY score DESC
+                """,
+                (fts_q,),
+            ).fetchall()
+            for r in rows:
+                scores[r["anti_id"]] = float(r["score"])
+        else:
+            for aid in self.anti_cases:
+                scores[aid] = 1.0
+
+        results = []
+        for aid, base_score in scores.items():
+            ac = self.anti_cases.get(aid)
+            if not ac:
+                continue
+            if phase and str(phase).lstrip("pP") not in ac["trigger_phases"]:
+                continue
+            if model:
+                m_low = model.lower()
+                if "all" not in ac["trigger_models"] and not any(
+                    m_low in tm or tm in m_low for tm in ac["trigger_models"]
+                ):
+                    continue
+            if severity and ac["severity"].lower() != severity.lower():
+                continue
+            results.append(
+                {
+                    "id": aid,
+                    "title": ac["title"],
+                    "severity": ac["severity"],
+                    "category": ac["category"],
+                    "trigger_phases": ac["trigger_phases"],
+                    "trigger_models": ac["trigger_models"],
+                    "related_capsules": ac["related_capsules"],
+                    "linter_rule": ac["linter_rule"],
+                    "evidence_project": ac["evidence_project"],
+                    "path": ac["path"],
+                    "fix_block": ac["fix_block"],
+                    "score": round(base_score, 3),
+                }
+            )
+        results.sort(key=lambda x: (-x["score"], x["id"]))
+        return results[:top]
+
 
 # ─── CLI Output Formatters ───────────────────────────────────────────────────
 
@@ -1002,6 +1288,34 @@ def print_craft_results(results: list[dict]):
         print()
 
 
+def print_director_results(results: list[dict]):
+    if not results:
+        print("未命中导演风格 DNA 档案。尝试放宽 --tier / --scene / --ai-min 条件。")
+        return
+    print(f"🧬 命中 {len(results)} 份导演风格 DNA 档案（来源：`references/directors/`）：\n")
+    for r in results:
+        stars = "★" * r["ai_replicability"]
+        cases_s = ", ".join(r["signature_cases"]) if r["signature_cases"] else "—"
+        print(f"- **`{r['id']}` · {r['name']} ({r['en_name']})** (`{r['tier']}` ｜ AI可拍:{stars}({r['ai_replicability']}/5) ｜ {r['evidence_status']}) [score={r['score']}]")
+        print(f"  最适场景：{', '.join(r['best_scenes'])} ｜ 关联案例：{cases_s}")
+        print(f"  安全转译词：`{r['safe_prompt_core'][:140]}{'…' if len(r['safe_prompt_core']) > 140 else ''}`")
+        print(f"  按角色切片读取：`{r['slice_cmd']}`\n")
+
+
+def print_anti_case_results(results: list[dict]):
+    if not results:
+        print("未命中失败案例法医档案。")
+        return
+    sev_icon = {"critical": "🔴", "high": "🟠", "medium": "🟡"}
+    print(f"🔬 命中 {len(results)} 条失败案例法医档案（来源：`references/cases/anti-cases/`）：\n")
+    for r in results:
+        icon = sev_icon.get(r["severity"], "•")
+        phases = ", ".join(f"P{p}" for p in r["trigger_phases"])
+        caps = ", ".join(r["related_capsules"]) if r["related_capsules"] else "—"
+        print(f"{icon} **{r['id']}** — {r['title']} (`{phases}` ｜ Linter:`{r['linter_rule']}` ｜ 胶囊:`{caps}`)")
+        print(f"   法医全文：`{r['path']}`\n")
+
+
 # ─── Entrypoint ──────────────────────────────────────────────────────────────
 
 def main():
@@ -1011,14 +1325,15 @@ def main():
     parser.add_argument("query", nargs="?", default="", help="Natural language or keyword query (Chinese/English)")
     parser.add_argument(
         "--domain",
-        choices=["cases", "capsules", "taxonomy", "craft", "all"],
+        choices=["cases", "capsules", "taxonomy", "craft", "directors", "anti-cases", "all"],
         default="cases",
         help="Knowledge domain to search (default: cases)",
     )
     parser.add_argument("--sub", choices=["shot", "lighting", "look", "hooks"], default=None, help="Sub-domain filter when --domain craft")
-    parser.add_argument("--ai-min", dest="ai_min", type=int, default=None, help="Minimum AI feasibility rating (1-5) for craft shot recipes")
+    parser.add_argument("--ai-min", dest="ai_min", type=int, default=None, help="Minimum AI feasibility/replicability rating (1-5)")
     parser.add_argument("--case", dest="case_id", type=str, default=None, help="Extract a role-scoped slice from a specific case ID")
-    parser.add_argument("--role", type=str, default=None, help="Target role (writer/dp/art-director/vfx/sound/creative/director/all)")
+    parser.add_argument("--director", dest="director_id", type=str, default=None, help="Extract a role-scoped slice from a specific Director Style DNA ID")
+    parser.add_argument("--role", type=str, default=None, help="Target role (writer/dp/art-director/vfx/sound/editor/compiler/creative/director/all)")
     parser.add_argument("--with-frames", action="store_true", help="Include shotlist key-frame table when extracting a case slice")
     parser.add_argument("--scene", type=str, default=None, help="Filter by scene type (studio-ad/product-demo/logo-animation/sci-fi/custom)")
     parser.add_argument("--type", dest="case_type", type=str, default=None, help="Filter cases by type (commercial/film/short-film/...)")
@@ -1046,6 +1361,23 @@ def main():
         else:
             print(
                 f"✂️ 角色切片 [{sliced['id']} · {sliced['role_display']}] "
+                f"({sliced['slice_bytes']:,} / {sliced['full_bytes']:,} bytes，节省 {sliced['saved_percent']}% 上下文)\n"
+            )
+            print(sliced["content"])
+        return
+
+    # Mode: Role-scoped Director DNA Slice Extraction
+    if args.director_id:
+        role = args.role or "director"
+        sliced = kb.extract_director_slice(args.director_id, role=role)
+        if not sliced:
+            print(f"❌ 未找到导演风格 DNA ID：{args.director_id}", file=sys.stderr)
+            sys.exit(1)
+        if args.as_json:
+            print(json.dumps(sliced, ensure_ascii=False, indent=2))
+        else:
+            print(
+                f"🧬 导演 DNA 切片 [{sliced['id']} · {sliced['role']}] "
                 f"({sliced['slice_bytes']:,} / {sliced['full_bytes']:,} bytes，节省 {sliced['saved_percent']}% 上下文)\n"
             )
             print(sliced["content"])
@@ -1091,10 +1423,24 @@ def main():
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:
             print_craft_results(res)
+    elif args.domain == "directors":
+        res = kb.search_directors(query=args.query, tier=args.tier, scene=args.scene, ai_min=args.ai_min, top=args.top)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print_director_results(res)
+    elif args.domain == "anti-cases":
+        res = kb.search_anti_cases(query=args.query, phase=args.phase, model=args.model, severity=args.severity, top=args.top)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print_anti_case_results(res)
     else:  # all
         payload = {
             "cases": kb.search_cases(query=args.query, scene=args.scene, role=args.role, top=args.top),
+            "directors": kb.search_directors(query=args.query, scene=args.scene, ai_min=args.ai_min, top=args.top),
             "craft": kb.search_craft(query=args.query, sub=args.sub, scene=args.scene, ai_min=args.ai_min, top=args.top),
+            "anti_cases": kb.search_anti_cases(query=args.query, phase=args.phase, model=args.model, top=args.top),
             "capsules": kb.search_capsules(query=args.query, phase=args.phase, model=args.model, scene=args.scene, top=args.top),
             "taxonomy": kb.search_taxonomy(query=args.query, role=args.role, top=args.top),
         }
@@ -1103,7 +1449,11 @@ def main():
         else:
             print_case_results(payload["cases"])
             print("-" * 60)
+            print_director_results(payload["directors"])
+            print("-" * 60)
             print_craft_results(payload["craft"])
+            print("-" * 60)
+            print_anti_case_results(payload["anti_cases"])
             print("-" * 60)
             print_capsule_results(payload["capsules"])
             print("-" * 60)

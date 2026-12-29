@@ -8,39 +8,48 @@ director: —（北京国际电影节组委会委托制作）
 primary_scene: custom
 secondary_scene: studio-ad
 tags:
-  - 雨燕POV
-  - 电影嵌套
-  - 北京地标
-  - 影史致敬
-  - 胶片物理化
+- 雨燕POV
+- 电影嵌套
+- 北京地标
+- 影史致敬
+- 胶片物理化
 techniques:
   narrative:
-    - 非人类与动物视角
-    - 双线并行与时空嵌套
-    - 场景融入与微故事
+  - 非人类与动物视角
+  - 双线并行与时空嵌套
+  - 场景融入与微故事
   cinematography:
-    - 第一人称主观穿梭
-    - 环绕旋转与悬浮运镜
+  - 第一人称主观穿梭
+  - 环绕旋转与悬浮运镜
   color:
-    - 场景色调对照与递进
-    - 地标保留与文化色谱
-    - 暗场高光与金属质感
+  - 场景色调对照与递进
+  - 地标保留与文化色谱
+  - 暗场高光与金属质感
   vfx:
-    - CG角色与实景融合
-    - 超现实变形与空间转场
-    - 材质变换与爆炸解剖
+  - CG角色与实景融合
+  - 超现实变形与空间转场
+  - 材质变换与爆炸解剖
   sound:
-    - 环境音前置与空间声景
-    - 流行翻唱与民乐跨界
-    - 静默留白与爆发反差
+  - 环境音前置与空间声景
+  - 流行翻唱与民乐跨界
+  - 静默留白与爆发反差
   creative:
-    - 城市地标与视觉签名绑定
-    - 萌宠代言与去政务化传播
-    - 品牌宣言与使命叙事
-styles: [dreamy, elegant, epic, nostalgic, poetic]
+  - 城市地标与视觉签名绑定
+  - 萌宠代言与去政务化传播
+  - 品牌宣言与使命叙事
+styles:
+- dreamy
+- elegant
+- epic
+- nostalgic
+- poetic
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - city-culture
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: zhang-yimou
 ---
 
 

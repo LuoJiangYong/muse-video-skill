@@ -8,41 +8,48 @@ director: Godfrey Reggio
 primary_scene: custom
 secondary_scene: sci-fi
 tags:
-  - 延时摄影
-  - 慢动作人群
-  - 无对白叙事
-  - Philip Glass 极简音乐
-  - 工业vs自然
+- 延时摄影
+- 慢动作人群
+- 无对白叙事
+- Philip Glass 极简音乐
+- 工业vs自然
 techniques:
   narrative:
-    - 蒙太奇与密度递增
-    - 集体叙事与群体共鸣
-    - 双线并行与时空嵌套
-    - 品牌宣言与敌我冲突
+  - 蒙太奇与密度递增
+  - 集体叙事与群体共鸣
+  - 双线并行与时空嵌套
+  - 品牌宣言与敌我冲突
   cinematography:
-    - 延时摄影与特殊快门
-    - 超高速升格与慢动作
-    - 俯视桌面与航拍鸟瞰
-    - 克制推拉与静态凝视
-    - 框架反射与纵深构图
+  - 延时摄影与特殊快门
+  - 超高速升格与慢动作
+  - 俯视桌面与航拍鸟瞰
+  - 克制推拉与静态凝视
+  - 框架反射与纵深构图
   color:
-    - 冷暖双色世界对照
-    - 暖金自然光生活色谱
-    - 赛博霓虹与荧光夜景
-    - 服化材质与环境纹理叙事
+  - 冷暖双色世界对照
+  - 暖金自然光生活色谱
+  - 赛博霓虹与荧光夜景
+  - 服化材质与环境纹理叙事
   vfx:
-    - 零CGI纯实拍物理奇观
-    - 后期减法擦除与变速
-    - 超现实变形与空间转场
+  - 零CGI纯实拍物理奇观
+  - 后期减法擦除与变速
+  - 超现实变形与空间转场
   sound:
-    - 极简电子与合成器音景
-    - 自然口语与高速节奏旁白
-    - 无旁白音乐视听驱动
+  - 极简电子与合成器音景
+  - 自然口语与高速节奏旁白
+  - 无旁白音乐视听驱动
   creative: []
-styles: [contemplative, epic, meditative, poetic]
+styles:
+- contemplative
+- epic
+- meditative
+- poetic
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 5
+director_dna_ref: ''
 ---
 
 

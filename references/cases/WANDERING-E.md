@@ -8,36 +8,42 @@ director: 郭帆 (Frant Gwo)
 primary_scene: sci-fi
 secondary_scene: product-demo
 tags:
-  - 巨物工程
-  - 冰冻末日
-  - 集体主义科幻
-  - 行星发动机
-  - 地下城
+- 巨物工程
+- 冰冻末日
+- 集体主义科幻
+- 行星发动机
+- 地下城
 techniques:
   narrative:
-    - 集体叙事与群体共鸣
-    - 双线并行与时空嵌套
-    - 情绪蓄力与延迟释放
+  - 集体叙事与群体共鸣
+  - 双线并行与时空嵌套
+  - 情绪蓄力与延迟释放
   cinematography:
-    - 巨物美学与尺度对比
-    - 第一人称主观穿梭
-    - 环绕旋转与悬浮运镜
+  - 巨物美学与尺度对比
+  - 第一人称主观穿梭
+  - 环绕旋转与悬浮运镜
   color:
-    - 冷暖双色世界对照
-    - 冷灰反乌托邦工业色
-    - 色彩情绪分区与心理锚定
-    - 场景色调对照与递进
+  - 冷暖双色世界对照
+  - 冷灰反乌托邦工业色
+  - 色彩情绪分区与心理锚定
+  - 场景色调对照与递进
   vfx:
-    - 全CG世界与宏观奇观
+  - 全CG世界与宏观奇观
   sound:
-    - 环境音前置与空间声景
-    - 流行翻唱与民乐跨界
-    - 自然口语与高速节奏旁白
+  - 环境音前置与空间声景
+  - 流行翻唱与民乐跨界
+  - 自然口语与高速节奏旁白
   creative: []
-styles: [cyberpunk-adjacent, epic, gritty]
+styles:
+- cyberpunk-adjacent
+- epic
+- gritty
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: christopher-nolan
 ---
 
 

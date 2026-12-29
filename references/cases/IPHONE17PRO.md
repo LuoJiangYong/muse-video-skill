@@ -8,41 +8,47 @@ director: Apple（Molly Anderson, VP Industrial Design 出镜解说）
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 铝合金Unibody
-  - 制造过程叙事
-  - A19 Pro
-  - Genlock
-  - 钛金属配色
+- 铝合金Unibody
+- 制造过程叙事
+- A19 Pro
+- Genlock
+- 钛金属配色
 techniques:
   narrative:
-    - 制造解剖与演进叙事
-    - 打破第四面墙
-    - 连锁反应与工程悬念
+  - 制造解剖与演进叙事
+  - 打破第四面墙
+  - 连锁反应与工程悬念
   cinematography:
-    - 微距凝视与内部透视
-    - 环绕旋转与悬浮运镜
-    - 超高速升格与慢动作
-    - 黑白银盐与混合虚拟光学
-    - 框架反射与纵深构图
+  - 微距凝视与内部透视
+  - 环绕旋转与悬浮运镜
+  - 超高速升格与慢动作
+  - 黑白银盐与混合虚拟光学
+  - 框架反射与纵深构图
   color:
-    - 暗场高光与金属质感
-    - 冷暖双色世界对照
+  - 暗场高光与金属质感
+  - 冷暖双色世界对照
   vfx:
-    - 材质变换与爆炸解剖
-    - 精密物理计时与同步阵列
-    - 粒子大气与流体模拟
+  - 材质变换与爆炸解剖
+  - 精密物理计时与同步阵列
+  - 粒子大气与流体模拟
   sound:
-    - 拟音节奏化与材质音效
-    - 品牌声音签名与微观ASMR
-    - 环境音前置与空间声景
-    - 文学独白与克制旁白
+  - 拟音节奏化与材质音效
+  - 品牌声音签名与微观ASMR
+  - 环境音前置与空间声景
+  - 文学独白与克制旁白
   creative:
-    - 极限演示与工程信任背书
-    - 产品融入与亲近触点
-styles: [epic, futuristic, minimalist]
+  - 极限演示与工程信任背书
+  - 产品融入与亲近触点
+styles:
+- epic
+- futuristic
+- minimalist
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: apple-marcom
 ---
 
 

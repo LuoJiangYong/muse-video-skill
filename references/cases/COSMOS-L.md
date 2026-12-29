@@ -8,35 +8,41 @@ director: Blender Foundation（Mathieu Auvray 导演）
 primary_scene: sci-fi
 secondary_scene: product-demo
 tags:
-  - 材质渲染
-  - 自然光
-  - 角色动画
-  - 环境叙事
-  - 非人类主角
+- 材质渲染
+- 自然光
+- 角色动画
+- 环境叙事
+- 非人类主角
 techniques:
   narrative:
-    - 世界观与环境叙事
-    - 非人类与动物视角
-    - 无对白视觉叙事
+  - 世界观与环境叙事
+  - 非人类与动物视角
+  - 无对白视觉叙事
   cinematography:
-    - 单一光源与自发光照明
-    - 巨物美学与尺度对比
-    - 微距凝视与内部透视
+  - 单一光源与自发光照明
+  - 巨物美学与尺度对比
+  - 微距凝视与内部透视
   color:
-    - 场景色调对照与递进
-    - 暖金自然光生活色谱
+  - 场景色调对照与递进
+  - 暖金自然光生活色谱
   vfx:
-    - 材质变换与爆炸解剖
-    - 毛发次表面与玻璃折射
-    - 粒子大气与流体模拟
+  - 材质变换与爆炸解剖
+  - 毛发次表面与玻璃折射
+  - 粒子大气与流体模拟
   sound:
-    - 环境音前置与空间声景
-    - 无旁白音乐视听驱动
+  - 环境音前置与空间声景
+  - 无旁白音乐视听驱动
   creative: []
-styles: [dreamy, surreal]
+styles:
+- dreamy
+- surreal
 scene_relations:
-  extra_strong: []
+  extra_strong:
+  - narrative-short
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 3
+director_dna_ref: ''
 ---
 
 

@@ -8,44 +8,48 @@ director: Apple（内部制作团队）
 primary_scene: custom
 secondary_scene: product-demo
 tags:
-  - 教育品牌片
-  - 教室叙事
-  - CGI隐喻
-  - 品牌使命
-  - 师生共创
-  - 产品即工具
+- 教育品牌片
+- 教室叙事
+- CGI隐喻
+- 品牌使命
+- 师生共创
+- 产品即工具
 techniques:
   narrative:
-    - 场景融入与微故事
-    - 隐喻表达与去产品化
-    - 品牌宣言与敌我冲突
+  - 场景融入与微故事
+  - 隐喻表达与去产品化
+  - 品牌宣言与敌我冲突
   cinematography:
-    - 单一光源与自发光照明
-    - 视线高度与跟拍调度
-    - 浅景深与焦平面分离
-    - 俯视桌面与航拍鸟瞰
-    - 黑白银盐与混合虚拟光学
+  - 单一光源与自发光照明
+  - 视线高度与跟拍调度
+  - 浅景深与焦平面分离
+  - 俯视桌面与航拍鸟瞰
+  - 黑白银盐与混合虚拟光学
   color:
-    - 暖金自然光生活色谱
-    - 高饱和纯色爆发
-    - 品牌视觉锚点色
+  - 暖金自然光生活色谱
+  - 高饱和纯色爆发
+  - 品牌视觉锚点色
   vfx:
-    - CG角色与实景融合
-    - 屏幕界面与动态图形叠加
-    - 粒子大气与流体模拟
+  - CG角色与实景融合
+  - 屏幕界面与动态图形叠加
+  - 粒子大气与流体模拟
   sound:
-    - 流行翻唱与民乐跨界
-    - 环境音前置与空间声景
-    - 自然口语与高速节奏旁白
-    - 品牌声音签名与微观ASMR
+  - 流行翻唱与民乐跨界
+  - 环境音前置与空间声景
+  - 自然口语与高速节奏旁白
+  - 品牌声音签名与微观ASMR
   creative:
-    - 品牌宣言与使命叙事
-    - 情感蓄力与共情破圈
-    - 产品融入与亲近触点
-styles: [heartwarming]
+  - 品牌宣言与使命叙事
+  - 情感蓄力与共情破圈
+  - 产品融入与亲近触点
+styles:
+- heartwarming
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: apple-marcom
 ---
 
 

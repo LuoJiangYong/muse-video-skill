@@ -58,8 +58,9 @@
 - **场景 3**：[地点 + 氛围关键词，如：___]
 - **场景约束**：[必须出现的地点 / 禁止出现的地点 / 无限制]
 
-### 风格参考
-- **案例引用**：[___ / 无具体参考，只描述感觉]
+### 风格参考与导演 DNA 选型（支持主/副混血）
+- **案例引用**：[___ / 无具体参考，只描述感觉（可用 `docs/gallery/index.html` 灵感选片台勾选导出 Brief JSON）]
+- **导演风格 DNA（`director_notes.style_dna`）**：[单 DNA 或主/副按角色混血，如 `70% wes-anderson [dp, art-director] + 30% apple-marcom [writer, editor]`；清单见 `references/directors/INDEX.md`，按角色切片读取用 `scripts/kb_search.py --director <id> --role <role>`，严禁在生图/视频 Prompt 中直写导演姓名]
 - **视觉风格关键词**（≤5个）：[___]
 - **必须避免的风格**（≤3个）：[___]
 

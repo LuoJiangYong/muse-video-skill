@@ -8,33 +8,38 @@ director: Oscar Hudson
 primary_scene: product-demo
 secondary_scene: logo-animation
 tags:
-  - 分屏匹配
-  - 档案素材
-  - 隐喻剪辑
-  - 动态节奏
-  - 品牌精神
+- 分屏匹配
+- 档案素材
+- 隐喻剪辑
+- 动态节奏
+- 品牌精神
 techniques:
   narrative:
-    - 蒙太奇与密度递增
-    - 极简旁白与留白
-    - 集体叙事与群体共鸣
+  - 蒙太奇与密度递增
+  - 极简旁白与留白
+  - 集体叙事与群体共鸣
   cinematography:
-    - 分屏并置与高密度快切
+  - 分屏并置与高密度快切
   color:
-    - 跨源素材色彩统一分级
-    - 服化材质与环境纹理叙事
+  - 跨源素材色彩统一分级
+  - 服化材质与环境纹理叙事
   vfx:
-    - 帧匹配缝合与分屏合成
+  - 帧匹配缝合与分屏合成
   sound:
-    - 声效转场与节拍卡点
-    - 配乐情绪反差与对位
-    - 静默留白与爆发反差
+  - 声效转场与节拍卡点
+  - 配乐情绪反差与对位
+  - 静默留白与爆发反差
   creative:
-    - 品牌宣言与使命叙事
-styles: [energetic, epic]
+  - 品牌宣言与使命叙事
+styles:
+- energetic
+- epic
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 3
+director_dna_ref: wieden-kennedy
 ---
 
 

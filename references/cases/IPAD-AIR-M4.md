@@ -8,42 +8,50 @@ director: Apple（内部制作团队）
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 场景融入
-  - 生活即创作
-  - M4芯片
-  - 紫色视觉锚点
-  - Magic Keyboard
+- 场景融入
+- 生活即创作
+- M4芯片
+- 紫色视觉锚点
+- Magic Keyboard
 techniques:
   narrative:
-    - 场景融入与微故事
-    - 蒙太奇与密度递增
-    - 极简旁白与留白
+  - 场景融入与微故事
+  - 蒙太奇与密度递增
+  - 极简旁白与留白
   cinematography:
-    - 低角度仰拍与力量感
-    - 浅景深与焦平面分离
-    - 单一光源与自发光照明
-    - 环绕旋转与悬浮运镜
-    - 框架反射与纵深构图
+  - 低角度仰拍与力量感
+  - 浅景深与焦平面分离
+  - 单一光源与自发光照明
+  - 环绕旋转与悬浮运镜
+  - 框架反射与纵深构图
   color:
-    - 品牌视觉锚点色
-    - 暖金自然光生活色谱
-    - 暗场高光与金属质感
+  - 品牌视觉锚点色
+  - 暖金自然光生活色谱
+  - 暗场高光与金属质感
   vfx:
-    - 屏幕界面与动态图形叠加
-    - CG角色与实景融合
-    - 帧匹配缝合与分屏合成
+  - 屏幕界面与动态图形叠加
+  - CG角色与实景融合
+  - 帧匹配缝合与分屏合成
   sound:
-    - 流行翻唱与民乐跨界
-    - 环境音前置与空间声景
-    - 拟音节奏化与材质音效
+  - 流行翻唱与民乐跨界
+  - 环境音前置与空间声景
+  - 拟音节奏化与材质音效
   creative:
-    - 产品融入与亲近触点
-    - 城市地标与视觉签名绑定
-    - 极限演示与工程信任背书
-styles: [colorful, dreamy, elegant, intimate, playful]
+  - 产品融入与亲近触点
+  - 城市地标与视觉签名绑定
+  - 极限演示与工程信任背书
+styles:
+- colorful
+- dreamy
+- elegant
+- intimate
+- playful
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 4
+director_dna_ref: apple-marcom
 ---
 
 

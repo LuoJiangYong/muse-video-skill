@@ -8,43 +8,49 @@ director: Pixar Animation Studios——John Lasseter（Luxo Jr. 短片导演）�
 primary_scene: logo-animation
 secondary_scene: studio-ad
 tags:
-  - LOGO角色化
-  - 物理喜剧
-  - 无对白微叙事
-  - 品牌IP化
-  - Luxo Jr.
-  - 跳跳灯
-  - 30+年不变
-  - 粉丝文化符号
+- LOGO角色化
+- 物理喜剧
+- 无对白微叙事
+- 品牌IP化
+- Luxo Jr.
+- 跳跳灯
+- 30+年不变
+- 粉丝文化符号
 techniques:
   narrative:
-    - LOGO载体与片头仪式
-    - 无对白视觉叙事
-    - 荒诞喜剧与肢体滑稽
+  - LOGO载体与片头仪式
+  - 无对白视觉叙事
+  - 荒诞喜剧与肢体滑稽
   cinematography:
-    - 视线高度与跟拍调度
-    - 单一光源与自发光照明
-    - 极简留白与负空间
+  - 视线高度与跟拍调度
+  - 单一光源与自发光照明
+  - 极简留白与负空间
   color:
-    - 品牌视觉锚点色
-    - 纯白极简与零空间留白
-    - 暗场高光与金属质感
+  - 品牌视觉锚点色
+  - 纯白极简与零空间留白
+  - 暗场高光与金属质感
   vfx:
-    - 全CG世界与宏观奇观
-    - 毛发次表面与玻璃折射
-    - 定格与手绘逐帧融合
+  - 全CG世界与宏观奇观
+  - 毛发次表面与玻璃折射
+  - 定格与手绘逐帧融合
   sound:
-    - 品牌声音签名与微观ASMR
-    - 管弦叙事与古典改编
-    - 无旁白音乐视听驱动
+  - 品牌声音签名与微观ASMR
+  - 管弦叙事与古典改编
+  - 无旁白音乐视听驱动
   creative:
-    - 城市地标与视觉签名绑定
-    - 萌宠代言与去政务化传播
-    - 反广告自嘲与荒诞病毒
-styles: [charming, heartwarming, playful]
+  - 城市地标与视觉签名绑定
+  - 萌宠代言与去政务化传播
+  - 反广告自嘲与荒诞病毒
+styles:
+- charming
+- heartwarming
+- playful
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: ''
 ---
 
 

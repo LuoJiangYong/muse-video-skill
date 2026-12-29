@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse Video — 灵感选片台 Inspiration Gallery (v0.41.0)</title>
+<style>
+  :root {
+    --bg: #0b0d11;
+    --panel: #131720;
+    --card: #181d29;
+    --card-hover: #1f2636;
+    --border: #262f42;
+    --accent: #e5a93c;
+    --accent-soft: rgba(229, 169, 60, 0.14);
+    --cyan: #4cc9f0;
+    --green: #3ddc97;
+    --red: #ff5d73;
+    --text: #edf1f7;
+    --muted: #93a1b8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at top right, #182032 0%, var(--bg) 52%);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 100px;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 13, 17, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #e5a93c, #c85a32);
+    display: grid; place-items: center; font-weight: 800; color: #0b0d11; font-size: 18px;
+  }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+  .brand small { display: block; color: var(--muted); font-size: 12px; }
+  .nav-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .nav-pill {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); font-size: 13px; cursor: pointer;
+  }
+  .nav-pill.primary { background: var(--accent); color: #0b0d11; border-color: var(--accent); font-weight: 700; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 0 12px; }
+  .tab {
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: transparent; color: var(--muted); font-size: 13px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab:hover { color: var(--text); border-color: #3c4a66; }
+  .tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 16px 0 12px;
+  }
+  .search-input {
+    flex: 1 1 280px; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    font-size: 14px; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  select.filter-select {
+    padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); font-size: 13px;
+  }
+  .stats-line { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px 16px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: #3e4e6e; background: var(--card-hover); }
+  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+  .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 6px;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--muted);
+  }
+  .badge.gold { border-color: rgba(229,169,60,0.45); color: var(--accent); background: var(--accent-soft); }
+  .badge.green { border-color: rgba(61,220,151,0.45); color: var(--green); background: rgba(61,220,151,0.1); }
+  .badge.cyan { border-color: rgba(76,201,240,0.45); color: var(--cyan); background: rgba(76,201,240,0.1); }
+  .badge.red { border-color: rgba(255,93,115,0.45); color: var(--red); background: rgba(255,93,115,0.1); }
+  .mono-box {
+    font-family: var(--mono); font-size: 11.5px; color: #c7d4ea;
+    background: #0d1017; border: 1px solid #202838; border-radius: 8px;
+    padding: 8px 10px; word-break: break-word;
+  }
+  .swatches { display: flex; gap: 8px; align-items: center; }
+  .swatch {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px;
+    font-family: var(--mono); color: var(--muted);
+  }
+  .swatch-dot {
+    width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25);
+    display: inline-block;
+  }
+  .card-actions {
+    margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .btn {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); font-size: 12px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.added { background: var(--accent); color: #0b0d11; border-color: var(--accent); font-weight: 700; }
+  /* Drawer */
+  .drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 45; display: none;
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: -520px; width: min(500px, 95vw); height: 100vh;
+    background: #10141d; border-left: 1px solid var(--border); z-index: 50;
+    transition: right 0.2s ease; display: flex; flex-direction: column;
+  }
+  .drawer.open { right: 0; }
+  .drawer-head {
+    padding: 16px 18px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .drawer-body { padding: 16px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .drawer-section h3 { margin: 0 0 8px; font-size: 13px; color: var(--accent); }
+  .basket-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px;
+  }
+  .basket-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .role-checks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .role-checks label { font-size: 11px; color: var(--muted); display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+  textarea.brief-out {
+    width: 100%; min-height: 150px; background: #090b10; color: #d8e2f3;
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    font-family: var(--mono); font-size: 11.5px; resize: vertical;
+  }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #0b0d11; font-weight: 700;
+    padding: 9px 18px; border-radius: 999px; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 80;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <div>
+          <h1>Muse Video · 灵感选片台 <span style="font-size:12px;color:var(--accent)">v0.41.0</span></h1>
+          <small id="hero-summary">加载中…</small>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a class="nav-pill" href="../preview/showcase.html">🎬 实拍放映室</a>
+        <button class="nav-pill primary" id="open-basket-btn">🧺 选片篮 (<span id="basket-count">0</span>)</button>
+      </div>
+    </div>
+    <div class="tabs" id="main-tabs">
+      <button class="tab active" data-tab="directors">🧬 导演风格 DNA (<span id="cnt-directors">0</span>)</button>
+      <button class="tab" data-tab="cases">🎬 标杆案例库 (<span id="cnt-cases">0</span>)</button>
+      <button class="tab" data-tab="craft">📐 电影技法原子库 (<span id="cnt-craft">0</span>)</button>
+      <button class="tab" data-tab="forensics">🔬 失败法医与避坑胶囊 (<span id="cnt-forensics">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <input class="search-input" id="q-input" type="search" placeholder="输入关键词搜索：韦斯安德森、逆光、青瓷、对称、轨道、SaaS…">
+    <select class="filter-select" id="scene-filter">
+      <option value="">全部场景类型</option>
+      <option value="studio-ad">studio-ad · 棚拍/品牌广告</option>
+      <option value="product-demo">product-demo · 产品演示</option>
+      <option value="city-culture">city-culture · 城市文旅/非遗</option>
+      <option value="narrative-short">narrative-short · 叙事短片</option>
+      <option value="saas-launch">saas-launch · SaaS/AI发布</option>
+      <option value="sci-fi">sci-fi · 科幻世界观</option>
+      <option value="logo-animation">logo-animation · LOGO演绎</option>
+    </select>
+    <select class="filter-select" id="sub-filter"></select>
+    <select class="filter-select" id="ai-filter">
+      <option value="0">AI 可拍度：全部</option>
+      <option value="5">★★★★★ (5/5 极稳)</option>
+      <option value="4">★★★★+ (≥4/5)</option>
+      <option value="3">★★★+ (≥3/5)</option>
+    </select>
+  </div>
+  <div class="stats-line" id="stats-line"></div>
+  <div class="grid" id="cards-grid"></div>
+</main>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="basket-drawer">
+  <div class="drawer-head">
+    <strong>🧺 Muse 选片篮 · Style DNA Blending</strong>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" id="clear-basket-btn">清空</button>
+      <button class="btn" id="close-basket-btn">✕ 关闭</button>
+    </div>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-section">
+      <h3>1. 导演风格 DNA（支持主/副混血权重）</h3>
+      <div id="basket-directors"></div>
+    </div>
+    <div class="drawer-section">
+      <h3>2. 标杆案例参考（建议 1–3 个）</h3>
+      <div id="basket-cases"></div>
+    </div>
+    <div class="drawer-section">
+      <h3>3. 原子影视工艺配方</h3>
+      <div id="basket-craft"></div>
+    </div>
+    <div class="drawer-section">
+      <h3>4. 一键复制给 Agent 开拍（Phase 1 输入）</h3>
+      <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <button class="nav-pill primary" id="copy-prompt-btn">📋 复制中文开拍指令</button>
+        <button class="nav-pill" id="copy-json-btn">📋 复制 Reference Brief JSON</button>
+      </div>
+      <textarea class="brief-out" id="brief-preview" readonly></textarea>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script id="muse-gallery-data" type="application/json">{"generated_at": "2026-12-29", "version": "0.41.0", "counts": {"directors": 16, "cases": 44, "craft": 131, "anti_cases": 6, "capsules": 8}, "directors": [{"id": "apple-marcom", "name": "Apple Marcom 极简商业流派", "en_name": "Apple Marcom Studio", "tier": "studio_style", "tier_label": "商业厂牌流派", "aliases": ["Apple风格", "苹果发布会", "极简科技广告", "Don't Blink", "产品微距美学"], "signature_cases": ["APPLE-DB", "APPLE-FLASH", "APPLE-EVENT-LOGO", "IPHONE17PRO", "MACBOOK-NEO"], "ai_replicability": 5, "best_scenes": ["product-demo", "studio-ad", "saas-launch", "logo-animation"], "avoid_scenes": [], "craft_refs": ["SHOT-03", "SHOT-05", "SHOT-31", "LIT-02", "LIT-09", "LOOK-04"], "forbidden_camera_moves": ["shaky cam", "erratic handheld", "messy zoom"], "safe_prompt_core": "ultra-clean precision studio product cinematography, razor-sharp specular rim highlight gliding across anodized titanium and matte glass, seamless infinity cyclorama backdrop, disciplined negative space, controlled motion-control micro-dolly glide, crisp commercial lighting", "evidence_status": "seed_curated", "path": "references/directors/apple-marcom.md"}, {"id": "christopher-nolan", "name": "克里斯托弗·诺兰", "en_name": "Christopher Nolan", "tier": "auteur", "tier_label": "电影大师", "aliases": ["诺兰", "星际穿越", "盗梦空间", "奥本海默", "IMAX实拍质感", "交叉剪辑"], "signature_cases": ["WANDERING-E", "VOLCENGINE-FL"], "ai_replicability": 4, "best_scenes": ["sci-fi", "studio-ad", "narrative-short", "saas-launch"], "avoid_scenes": [], "craft_refs": ["SHOT-12", "SHOT-20", "SHOT-38", "LIT-13", "LOOK-10"], "forbidden_camera_moves": ["cartoonish zoom", "playful bounce pan"], "safe_prompt_core": "IMAX 70mm practical live-action cinematography, monumental grounded realism with crisp natural daylight and deep navy-slate shadows, kinetic parallel cross-cutting momentum, tactile mechanical engineering details, heroic low-angle medium wide shot, zero glossy CGI sheen", "evidence_status": "seed_curated", "path": "references/directors/christopher-nolan.md"}, {"id": "david-fincher", "name": "大卫·芬奇", "en_name": "David Fincher", "tier": "auteur", "tier_label": "电影大师", "aliases": ["大卫芬奇", "社交网络", "七宗罪", "消失的爱人", "精密冷峻", "手术刀剪辑"], "signature_cases": ["LINEAR-LAUNCH"], "ai_replicability": 5, "best_scenes": ["saas-launch", "product-demo", "narrative-short", "studio-ad"], "avoid_scenes": [], "craft_refs": ["SHOT-10", "SHOT-21", "SHOT-36", "LIT-05", "LOOK-07"], "forbidden_camera_moves": ["shaky handheld", "chaotic whip pan", "floaty dream drift"], "safe_prompt_core": "clinical precision cinematography locked seamlessly to subject movement, moody desaturated olive-teal and sodium-amber practical office lighting, clean dark shadows with disciplined geometric framing, 35mm Zeiss Master Prime sharpness, cold calculated modern tension", "evidence_status": "seed_curated", "path": "references/directors/david-fincher.md"}, {"id": "denis-villeneuve", "name": "丹尼斯·维伦纽瓦", "en_name": "Denis Villeneuve", "tier": "auteur", "tier_label": "电影大师", "aliases": ["维伦纽瓦", "银翼杀手2049", "沙丘", "巨物美学", "降临", "Brutalist Sci-Fi"], "signature_cases": ["BR2049"], "ai_replicability": 5, "best_scenes": ["sci-fi", "studio-ad", "city-culture", "saas-launch"], "avoid_scenes": [], "craft_refs": ["SHOT-02", "SHOT-08", "SHOT-22", "LIT-01", "LIT-12", "LOOK-01"], "forbidden_camera_moves": ["whip pan", "fast zoom", "frantic handheld", "crash zoom"], "safe_prompt_core": "monumental brutalist architectural scale with tiny human silhouette for scale reference, single-source volumetric light beam cutting through thick atmospheric haze, restrained monochromatic ochre and slate palette, slow deliberate dolly push-in, Roger Deakins cinematography, ARRI Alexa 65 anamorphic wide lens", "evidence_status": "seed_curated", "path": "references/directors/denis-villeneuve.md"}, {"id": "hou-hsiao-hsien", "name": "侯孝贤 / 是枝裕和（诗意自然流）", "en_name": "Hou Hsiao-hsien / Hirokazu Kore-eda (Poetic Naturalism)", "tier": "oriental_aesthetic", "tier_label": "东方/国风美学", "aliases": ["侯孝贤", "是枝裕和", "诗意长镜头", "生活流美学", "留白自然光", "日系电影感"], "signature_cases": ["LJZ-COFFEE", "APPLE-THREE-MINUTES"], "ai_replicability": 5, "best_scenes": ["narrative-short", "city-culture", "studio-ad"], "avoid_scenes": ["logo-animation", "saas-launch"], "craft_refs": ["SHOT-07", "SHOT-19", "SHOT-45", "LIT-04", "LOOK-11"], "forbidden_camera_moves": ["whip pan", "aggressive crash zoom", "hyperactive drone dive", "flashy spin"], "safe_prompt_core": "quiet poetic East Asian slice-of-life cinema, unhurried static or whisper-slow observational camera framed from across a sunlit wooden room, natural window daylight and dappled tree shadows on tatami or old plaster wall, soft low-contrast Kodak film warmth, authentic everyday human stillness", "evidence_status": "seed_curated", "path": "references/directors/hou-hsiao-hsien.md"}, {"id": "jonathan-glazer", "name": "乔纳森·格雷泽", "en_name": "Jonathan Glazer", "tier": "commercial_director", "tier_label": "商业导演", "aliases": ["乔纳森格雷泽", "Guinness Surfer", "Sony Bravia弹力球", "视觉隐喻大片", "物理奇观广告"], "signature_cases": ["GUINNESS-SURFER"], "ai_replicability": 4, "best_scenes": ["studio-ad", "city-culture", "sci-fi", "narrative-short"], "avoid_scenes": ["saas-launch"], "craft_refs": ["SHOT-04", "SHOT-16", "SHOT-28", "LIT-10", "LOOK-05"], "forbidden_camera_moves": ["vlog selfie", "frantic zoom", "casual shaky cam"], "safe_prompt_core": "hypnotic poetic visual metaphor captured in ultra-crisp 120fps slow motion, monumental natural physics phenomenon in overcast coastal light or sunlit sloped city street, austere atmospheric tension, minimal human dialogue, 35mm anamorphic masterwork cinematography", "evidence_status": "seed_curated", "path": "references/directors/jonathan-glazer.md"}, {"id": "luxury-maison", "name": "高奢香氛与时装屋美学流派", "en_name": "Haute Luxury Maison Aesthetic", "tier": "studio_style", "tier_label": "商业厂牌流派", "aliases": ["高奢广告", "香奈儿风格", "迪奥风格", "香水大片", "珠宝微距", "奢华棚拍"], "signature_cases": ["CHANEL-NO5-FILM", "GD-SLIPPER", "PEACH-OOLONG", "PRADA-CASTELLO"], "ai_replicability": 5, "best_scenes": ["studio-ad", "product-demo", "narrative-short", "logo-animation"], "avoid_scenes": ["saas-launch"], "craft_refs": ["SHOT-09", "SHOT-13", "SHOT-33", "SHOT-42", "LIT-03", "LIT-11", "LOOK-02"], "forbidden_camera_moves": ["shaky cam", "whip pan", "fast crash zoom", "vlog handheld"], "safe_prompt_core": "haute couture luxury commercial cinematography, sculptural chiaroscuro rim lighting caressing crystal glass and liquid amber reflections, silky 60fps slow-motion silk drape, rich deep obsidian and champagne gold palette, 85mm prime macro lens, razor-thin shallow depth of field, opulent editorial polish", "evidence_status": "production_calibrated", "path": "references/directors/luxury-maison.md"}, {"id": "makoto-shinkai", "name": "新海诚（极致光学与云海通透美学）", "en_name": "Makoto Shinkai (Luminous Sky & Micro-Light Aesthetic)", "tier": "surreal_motion", "tier_label": "超现实/动态美学", "aliases": ["新海诚", "你的名字", "天气之子", "极清光影", "积雨云黄昏", "光学眩光美学"], "signature_cases": ["PEACH-OOLONG"], "ai_replicability": 4, "best_scenes": ["studio-ad", "narrative-short", "city-culture"], "avoid_scenes": ["saas-launch"], "craft_refs": ["SHOT-09", "SHOT-26", "SHOT-44", "LIT-08", "LOOK-14"], "forbidden_camera_moves": ["muddy dark shaky cam", "cramped claustrophobic static"], "safe_prompt_core": "hyper-luminous golden twilight cinematography with towering sunlit cumulus clouds reflecting across wet urban asphalt and sparkling water droplets, delicate translucent backlighting on leaves and glass condensation, crisp prismatic lens flare, sweeping airy sense of longing, live-action anamorphic clarity", "evidence_status": "seed_curated", "path": "references/directors/makoto-shinkai.md"}, {"id": "oriental-neo-craft", "name": "新中式器物与非遗美学流派", "en_name": "Oriental Neo-Craft Aesthetic", "tier": "oriental_aesthetic", "tier_label": "东方/国风美学", "aliases": ["新中式美学", "宋式极简", "非遗纪录美学", "国风茶酒器物", "东方留白", "节气美学"], "signature_cases": ["WESTLAKE-CELADON", "PEACH-OOLONG", "LJZ-COFFEE"], "ai_replicability": 5, "best_scenes": ["city-culture", "studio-ad", "product-demo", "narrative-short"], "avoid_scenes": ["saas-launch"], "craft_refs": ["SHOT-09", "SHOT-13", "SHOT-34", "SHOT-42", "LIT-04", "LIT-16", "LOOK-13"], "forbidden_camera_moves": ["frantic whip pan", "flashy club strobe", "shaky handheld"], "safe_prompt_core": "refined contemporary Chinese Song-dynasty inspired craft cinematography, serene architectural negative space with translucent rice-paper window light, tactile macro focus on celadon ceramic glaze and swirling tea steam, understated mineral palette of celadon jade, warm ink charcoal and pale parchment, smooth meditative slow-motion glide, ARRI Alexa 35", "evidence_status": "production_calibrated", "path": "references/directors/oriental-neo-craft.md"}, {"id": "ridley-scott", "name": "雷德利·斯科特", "en_name": "Ridley Scott", "tier": "auteur", "tier_label": "电影大师", "aliases": ["雷德利斯科特", "Apple 1984", "银翼杀手", "体积光烟雾", "逆光剪影", "商业广告宗师"], "signature_cases": ["APPLE-1984", "BR2049"], "ai_replicability": 5, "best_scenes": ["studio-ad", "sci-fi", "product-demo", "narrative-short"], "avoid_scenes": [], "craft_refs": ["SHOT-08", "SHOT-15", "SHOT-24", "LIT-01", "LIT-14", "LOOK-01"], "forbidden_camera_moves": ["flat frontal webcam", "sterile high-key flat light"], "safe_prompt_core": "atmospheric backlit silhouette cutting through dense theatrical haze and drifting dust motes, sweeping volumetric god rays from towering industrial windows, wet reflective surfaces catching cold cyan and warm amber rim lights, 35mm anamorphic lens flare, textured neo-noir grandeur", "evidence_status": "seed_curated", "path": "references/directors/ridley-scott.md"}, {"id": "satoshi-kon", "name": "今敏（无缝匹配转场与时空折叠）", "en_name": "Satoshi Kon (Seamless Match-Cut & Spatial Folding)", "tier": "surreal_motion", "tier_label": "超现实/动态美学", "aliases": ["今敏", "千年女优", "盗梦侦探", "红辣椒", "匹配转场大师", "空间无缝折叠"], "signature_cases": ["OKGO-TOM", "NIKE-YCS", "APPLE-WH"], "ai_replicability": 4, "best_scenes": ["studio-ad", "product-demo", "logo-animation", "narrative-short", "saas-launch"], "avoid_scenes": [], "craft_refs": ["SHOT-06", "SHOT-27", "SHOT-39", "LIT-07", "LOOK-08"], "forbidden_camera_moves": ["aimless static linger", "disconnected jump without anchor"], "safe_prompt_core": "kinetic match-cut visual transition where a continuous subject gesture seamlessly carries across contrasting worlds, disciplined matching screen position and velocity across cuts, crisp architectural framing that transforms in rhythm, vivid tactile realism, dynamic commercial momentum", "evidence_status": "seed_curated", "path": "references/directors/satoshi-kon.md"}, {"id": "spike-jonze", "name": "斯派克·琼斯", "en_name": "Spike Jonze", "tier": "commercial_director", "tier_label": "商业导演", "aliases": ["斯派克琼斯", "HomePod广告", "Kenzo香水", "超现实物理奇观", "肢体解放"], "signature_cases": ["APPLE-WH", "IKEA-LAMP"], "ai_replicability": 3, "best_scenes": ["studio-ad", "narrative-short", "product-demo"], "avoid_scenes": ["saas-launch"], "craft_refs": ["SHOT-07", "SHOT-25", "SHOT-40", "LIT-07", "LOOK-08"], "forbidden_camera_moves": ["static talking head", "sterile tabletop spin"], "safe_prompt_core": "surreal practical-effect spatial transformation inside an ordinary urban room, warm amber glow bursting from dreary blue-grey reality, expressive uninhibited physical movement, wide kinetic steadi-cam tracking, tactile real-set cinematography, 35mm live-action", "evidence_status": "seed_curated", "path": "references/directors/spike-jonze.md"}, {"id": "wes-anderson", "name": "韦斯·安德森", "en_name": "Wes Anderson", "tier": "auteur", "tier_label": "电影大师", "aliases": ["韦斯安德森", "布达佩斯大饭店", "童话对称", "粉彩强迫症", "Deadpan Whimsy"], "signature_cases": ["PUDONG-CAT", "PRADA-CASTELLO"], "ai_replicability": 4, "best_scenes": ["studio-ad", "city-culture", "narrative-short", "product-demo"], "avoid_scenes": ["sci-fi"], "craft_refs": ["SHOT-01", "SHOT-14", "SHOT-29", "LIT-04", "LOOK-06"], "forbidden_camera_moves": ["handheld", "shaky cam", "whip pan", "360 orbit", "dutch angle"], "safe_prompt_core": "planimetric one-point symmetrical composition, flat frontal staging, matte pastel production design with tactile vintage velvet and aged paper, soft even diffused daylight, 40mm anamorphic lens, crisp vertical and horizontal lines, photorealistic live-action film grain", "evidence_status": "deconstruct_verified", "path": "references/directors/wes-anderson.md"}, {"id": "wieden-kennedy", "name": "W+K 人文宣言商业流派", "en_name": "Wieden+Kennedy Manifesto Style", "tier": "studio_style", "tier_label": "商业厂牌流派", "aliases": ["Nike风格", "品牌宣言片", "运动热血混剪", "真实人文广告", "Just Do It"], "signature_cases": ["NIKE-YCS", "HONDA-COG", "OLDSPICE-MAN", "COCA-COLA-HAPPINESS-FACTORY"], "ai_replicability": 4, "best_scenes": ["studio-ad", "narrative-short", "city-culture"], "avoid_scenes": ["logo-animation"], "craft_refs": ["SHOT-06", "SHOT-18", "SHOT-35", "LIT-08", "LOOK-09"], "forbidden_camera_moves": ["sterile tabletop spin", "robotic flat-lay"], "safe_prompt_core": "raw authentic documentary-grade commercial cinematography, real sweat and grit on skin in natural dusk sidelight, kinetic rhythmic montage cutting across diverse everyday human moments, intimate 35mm handheld energy with grounded lens texture, Kodak 16mm/35mm organic film grain", "evidence_status": "seed_curated", "path": "references/directors/wieden-kennedy.md"}, {"id": "wong-kar-wai", "name": "王家卫 / 杜可风", "en_name": "Wong Kar-wai / Christopher Doyle", "tier": "auteur", "tier_label": "电影大师", "aliases": ["王家卫", "杜可风", "花样年华", "重庆森林", "港风霓虹", "抽帧拖影", "暧昧光影"], "signature_cases": ["WKW-ML"], "ai_replicability": 3, "best_scenes": ["narrative-short", "studio-ad", "city-culture"], "avoid_scenes": ["saas-launch", "product-demo"], "craft_refs": ["SHOT-11", "SHOT-19", "SHOT-37", "LIT-06", "LIT-15", "LOOK-03"], "forbidden_camera_moves": ["sterile drone orbit", "clinical robotic track", "flat overhead flat-lay"], "safe_prompt_core": "intimate voyeuristic framing through narrow doorway and lace curtains, warm tungsten practical lamps clashing with emerald fluorescent shadows, shallow depth of field with luminous bokeh, humid rainy night atmosphere, rich crimson amber and deep teal shadows, 35mm Kodak Vision3 500T film grain", "evidence_status": "seed_curated", "path": "references/directors/wong-kar-wai.md"}, {"id": "zhang-yimou", "name": "张艺谋（东方色彩仪式感）", "en_name": "Zhang Yimou (Oriental Color Ritual)", "tier": "oriental_aesthetic", "tier_label": "东方/国风美学", "aliases": ["张艺谋", "英雄", "影", "东方红", "水墨黑白", "东方色彩仪式感", "群像几何"], "signature_cases": ["WESTLAKE-CELADON", "BJIFF-SWIFT"], "ai_replicability": 4, "best_scenes": ["city-culture", "studio-ad", "narrative-short", "logo-animation"], "avoid_scenes": ["saas-launch"], "craft_refs": ["SHOT-01", "SHOT-17", "SHOT-32", "LIT-09", "LOOK-12"], "forbidden_camera_moves": ["casual vlog handheld", "messy shaky zoom"], "safe_prompt_core": "monumental oriental visual ritual, bold disciplined single-color dominance (deep cinnabar crimson or ink-wash slate monochrome), wind-swept silk curtains and drifting autumn leaves in 120fps slow motion, majestic symmetrical architectural staging, crisp directional sidelight, 35mm cinema film", "evidence_status": "seed_curated", "path": "references/directors/zhang-yimou.md"}], "cases": [{"id": "ACHROMA", "name": "ACHROMA / 失色", "type": "short-film", "year": "2024", "director": "Grim Yacht Film", "primary_scene": "sci-fi", "secondary_scene": "custom", "scenes": ["custom", "sci-fi"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 5, "director_dna_ref": "denis-villeneuve", "tags": ["AI生成短片", "科幻叙事", "色彩隐喻", "扩散模型", "风格迁移", "Dune风格配乐"], "styles": ["AI-generated", "dreamy", "gritty"], "techniques": ["无对白视觉叙事", "情绪蓄力与延迟释放", "非人类与动物视角", "世界观与环境叙事", "黑白银盐与混合虚拟光学", "巨物美学与尺度对比", "俯视桌面与航拍鸟瞰", "浅景深与焦平面分离"], "path": "references/cases/ACHROMA.md"}, {"id": "APPLE-1984", "name": "1984 / 一九八四", "type": "commercial", "year": "1984", "director": "Ridley Scott (Chiat\\Day 代理)", "primary_scene": "sci-fi", "secondary_scene": "studio-ad", "scenes": ["sci-fi", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "ridley-scott", "tags": ["反乌托邦", "品牌宣言", "超级碗", "电影级广告", "敌我冲突"], "styles": ["cyberpunk-adjacent", "energetic", "epic", "gritty"], "techniques": ["品牌宣言与敌我冲突", "低角度仰拍与力量感", "对称与居中几何构图", "巨物美学与尺度对比", "超高速升格与慢动作", "冷灰反乌托邦工业色", "色彩情绪分区与心理锚定", "零CGI纯实拍物理奇观"], "path": "references/cases/APPLE-1984.md"}, {"id": "APPLE-DB", "name": "Don't Blink / 别眨眼", "type": "commercial", "year": "2019", "director": "—（Apple 内部创意团队）", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "saas-launch", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "apple-marcom", "tags": ["高速剪辑", "产品密度", "节奏递增", "极简旁白", "功能叙事"], "styles": ["energetic", "minimalist"], "techniques": ["极简旁白与留白", "蒙太奇与密度递增", "分屏并置与高密度快切", "微距凝视与内部透视", "纯白极简与零空间留白", "暗场高光与金属质感", "品牌视觉锚点色", "屏幕界面与动态图形叠加"], "path": "references/cases/APPLE-DB.md"}, {"id": "APPLE-EDUCATION", "name": "Apple Education: Ready for every learning opportunity / Apple 教育品牌片", "type": "commercial", "year": "2025", "director": "Apple（内部制作团队）", "primary_scene": "custom", "secondary_scene": "product-demo", "scenes": ["custom", "product-demo"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 4, "director_dna_ref": "apple-marcom", "tags": ["教育品牌片", "教室叙事", "CGI隐喻", "品牌使命", "师生共创", "产品即工具"], "styles": ["heartwarming"], "techniques": ["场景融入与微故事", "隐喻表达与去产品化", "品牌宣言与敌我冲突", "单一光源与自发光照明", "视线高度与跟拍调度", "浅景深与焦平面分离", "俯视桌面与航拍鸟瞰", "黑白银盐与混合虚拟光学"], "path": "references/cases/APPLE-EDUCATION.md"}, {"id": "APPLE-EVENT-HIGHLIGHTS", "name": "Catch up quick", "type": "commercial", "year": "2025", "director": "Apple（内部制作团队）", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 4, "director_dna_ref": "apple-marcom", "tags": ["发布会集锦", "产品速览", "女声旁白", "密度叙事", "7产品2分半", "信息压缩"], "styles": ["energetic"], "techniques": ["蒙太奇与密度递增", "极简旁白与留白", "环绕旋转与悬浮运镜", "微距凝视与内部透视", "分屏并置与高密度快切", "对称与居中几何构图", "品牌视觉锚点色", "暗场高光与金属质感"], "path": "references/cases/APPLE-EVENT-HIGHLIGHTS.md"}, {"id": "APPLE-EVENT-LOGO", "name": "Apple Event 开场LOGO动画合集（2019-2024） / Apple Event Logo Animations Compilation", "type": "logo-animation", "year": "2019-2024（持续进行中）", "director": "Apple 内部设计团队（Apple Design Team / Marcom）", "primary_scene": "logo-animation", "secondary_scene": "studio-ad", "scenes": ["logo-animation", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 5, "director_dna_ref": "apple-marcom", "tags": ["LOGO动画", "事件品牌化", "单场次定制", "粒子系统", "液态金属", "手绘线条"], "styles": ["elegant", "futuristic", "sleek"], "techniques": ["LOGO载体与片头仪式", "无对白视觉叙事", "情绪蓄力与延迟释放", "对称与居中几何构图", "微距凝视与内部透视", "第一人称主观穿梭", "环绕旋转与悬浮运镜", "品牌视觉锚点色"], "path": "references/cases/APPLE-EVENT-LOGO.md"}, {"id": "APPLE-FLASH", "name": "Apple快闪产品美学 — Introducing AirPods Pro 3 + The all-new MacBook Neo", "type": "commercial", "year": "2025", "director": "Apple（内部制作团队）", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "saas-launch", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 4, "director_dna_ref": "apple-marcom", "tags": ["快闪美学", "超短片", "音乐驱动", "文字叙事", "无旁白", "舞蹈/手部编舞"], "styles": ["colorful", "elegant", "energetic", "futuristic", "playful"], "techniques": ["蒙太奇与密度递增", "音乐与节拍驱动", "无对白视觉叙事", "卖点与价格延迟揭示", "俯视桌面与航拍鸟瞰", "视线高度与跟拍调度", "分屏并置与高密度快切", "微距凝视与内部透视"], "path": "references/cases/APPLE-FLASH.md"}, {"id": "APPLE-THREE-MINUTES", "name": "Apple 新春短片《三分钟》/ Shot on iPhone — Three Minutes", "type": "commercial", "year": "2018", "director": "陈可辛 (Peter Chan)", "primary_scene": "narrative-short", "secondary_scene": "studio-ad", "scenes": ["city-culture", "narrative-short", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "hou-hsiao-hsien", "tags": ["情感品牌微电影", "春运题材", "倒计时张力", "纪实自然光", "克制催泪", "Shot on iPhone"], "styles": ["documentary", "emotional", "warm", "gritty"], "techniques": ["情绪蓄力与延迟释放", "场景融入与微故事", "集体叙事与群体共鸣", "手持临场与双摄影体系", "视线高度与跟拍调度", "浅景深与焦平面分离", "金色时刻与逆光剪影", "冷暖双色世界对照"], "path": "references/cases/APPLE-THREE-MINUTES.md"}, {"id": "APPLE-WH", "name": "Welcome Home / 欢迎回家", "type": "commercial", "year": "2018", "director": "Spike Jonze", "primary_scene": "studio-ad", "secondary_scene": "product-demo", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 3, "director_dna_ref": "spike-jonze", "tags": ["物理空间扭曲", "单镜头错觉", "色彩情绪分区", "舞蹈编排", "感官沉浸"], "styles": ["dreamy", "surreal"], "techniques": ["无对白视觉叙事", "一镜到底与伪长镜头", "环绕旋转与悬浮运镜", "微距凝视与内部透视", "场景色调对照与递进", "色彩情绪分区与心理锚定", "饱和度渐变与去色转场", "超现实变形与空间转场"], "path": "references/cases/APPLE-WH.md"}, {"id": "BJIFF-SWIFT", "name": "第十六届北京国际电影节宣传片 / 16th Beijing International Film Festival Promo", "type": "commercial", "year": "2024", "director": "—（北京国际电影节组委会委托制作）", "primary_scene": "custom", "secondary_scene": "studio-ad", "scenes": ["city-culture", "custom", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 4, "director_dna_ref": "zhang-yimou", "tags": ["雨燕POV", "电影嵌套", "北京地标", "影史致敬", "胶片物理化"], "styles": ["dreamy", "elegant", "epic", "nostalgic", "poetic"], "techniques": ["非人类与动物视角", "双线并行与时空嵌套", "场景融入与微故事", "第一人称主观穿梭", "环绕旋转与悬浮运镜", "场景色调对照与递进", "地标保留与文化色谱", "暗场高光与金属质感"], "path": "references/cases/BJIFF-SWIFT.md"}, {"id": "BR2049", "name": "银翼杀手2049 / Blade Runner 2049", "type": "film", "year": "2017", "director": "Denis Villeneuve", "primary_scene": "sci-fi", "secondary_scene": "studio-ad", "scenes": ["sci-fi", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 5, "director_dna_ref": "denis-villeneuve", "tags": ["赛博朋克", "巨物美学", "色彩叙事", "存在主义", "反乌托邦"], "styles": ["cyberpunk", "epic", "gritty", "intimate", "minimalist"], "techniques": ["极简旁白与留白", "反转与预期违背", "巨物美学与尺度对比", "单一光源与自发光照明", "框架反射与纵深构图", "克制推拉与静态凝视", "场景色调对照与递进", "色彩情绪分区与心理锚定"], "path": "references/cases/BR2049.md"}, {"id": "CHANEL-NO5-FILM", "name": "Chanel No.5 \"The Film\" / 香奈儿五号香水「电影」篇", "type": "commercial", "year": "2004", "director": "Baz Luhrmann（《红磨坊》《罗密欧与朱丽叶》）", "primary_scene": "studio-ad", "secondary_scene": "product-demo", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 4, "director_dna_ref": "luxury-maison", "tags": ["奢侈品广告", "明星叙事", "逃离现实=产品隐喻", "电影级TVC", "Clair de Lune", "音乐剧式节奏"], "styles": ["dreamy", "elegant", "epic", "luxurious", "poetic"], "techniques": ["隐喻表达与去产品化", "情绪蓄力与延迟释放", "反转与预期违背", "手持临场与双摄影体系", "金色时刻与逆光剪影", "巨物美学与尺度对比", "超高速升格与慢动作", "冷暖双色世界对照"], "path": "references/cases/CHANEL-NO5-FILM.md"}, {"id": "COCA-COLA-HAPPINESS-FACTORY", "name": "Coca-Cola \"Happiness Factory\" / 可口可乐「快乐工厂」", "type": "commercial", "year": "2006", "director": "Wieden+Kennedy Amsterdam（创意代理）+ Psyop（CGI动画）+ The Mill（后期）", "primary_scene": "studio-ad", "secondary_scene": "custom", "scenes": ["custom", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 3, "director_dna_ref": "wieden-kennedy", "tags": ["全CGI世界", "自动贩卖机内部幻想", "微观史诗", "产品=魔法源泉", "无对白纯视觉", "Steampunk+有机幻想"], "styles": ["dreamy", "playful", "surreal", "whimsical"], "techniques": ["微观世界与微缩奇观", "无对白视觉叙事", "隐喻表达与去产品化", "一镜到底与伪长镜头", "第一人称主观穿梭", "巨物美学与尺度对比", "场景色调对照与递进", "色彩情绪分区与心理锚定"], "path": "references/cases/COCA-COLA-HAPPINESS-FACTORY.md"}, {"id": "COSMOS-L", "name": "Cosmos Laundromat / 宇宙洗衣店", "type": "short-film", "year": "2015", "director": "Blender Foundation（Mathieu Auvray 导演）", "primary_scene": "sci-fi", "secondary_scene": "product-demo", "scenes": ["narrative-short", "product-demo", "sci-fi"], "evidence_tier": "T3_secondary_research", "ai_replicability": 3, "director_dna_ref": "", "tags": ["材质渲染", "自然光", "角色动画", "环境叙事", "非人类主角"], "styles": ["dreamy", "surreal"], "techniques": ["世界观与环境叙事", "非人类与动物视角", "无对白视觉叙事", "单一光源与自发光照明", "巨物美学与尺度对比", "微距凝视与内部透视", "场景色调对照与递进", "暖金自然光生活色谱"], "path": "references/cases/COSMOS-L.md"}, {"id": "GD-SLIPPER", "name": "把广东省拖拍成奢侈品大片 / Guangdong Slippers Luxury Film", "type": "commercial", "year": "2026", "director": "Muse Video 实拍工作流（AI 原生全链路）", "primary_scene": "studio-ad", "secondary_scene": "product-demo", "scenes": ["city-culture", "product-demo", "studio-ad"], "evidence_tier": "T1_frame_verified", "ai_replicability": 5, "director_dna_ref": "luxury-maison", "tags": ["AI原生商业片", "高奢反差幽默", "棚拍微距雕光", "Seedance2.0实拍", "80帧拉片反哺", "琉璃质感"], "styles": ["AI-generated", "luxury", "cinematic", "ironic"], "techniques": ["反转与预期违背", "极简旁白与留白", "制造解剖与演进叙事", "微距凝视与内部透视", "单一光源与自发光照明", "金色时刻与逆光剪影", "克制推拉与静态凝视", "暗场高光与金属质感"], "path": "references/cases/GD-SLIPPER.md"}, {"id": "GUINNESS-SURFER", "name": "Surfer / 冲浪者", "type": "commercial", "year": "1999", "director": "Jonathan Glazer (AMV BBDO 代理)", "primary_scene": "studio-ad", "secondary_scene": "product-demo", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "jonathan-glazer", "tags": ["等待的史诗", "黑白冲浪", "品牌隐喻", "无产品广告", "文学化旁白"], "styles": ["dreamy", "epic", "gritty", "melancholic", "poetic"], "techniques": ["隐喻表达与去产品化", "极简旁白与留白", "黑白银盐与混合虚拟光学", "巨物美学与尺度对比", "超高速升格与慢动作", "高对比黑白银盐影调", "品牌视觉锚点色", "CG角色与实景融合"], "path": "references/cases/GUINNESS-SURFER.md"}, {"id": "HONDA-COG", "name": "The Cog / 齿轮", "type": "commercial", "year": "2003", "director": "Antoine Bardou-Jacquet (Wieden+Kennedy 代理)", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 2, "director_dna_ref": "wieden-kennedy", "tags": ["鲁布·戈德堡机械", "连锁反应", "产品零件即道具", "实拍无CG", "精密工程"], "styles": ["epic", "minimalist"], "techniques": ["连锁反应与工程悬念", "非人类与动物视角", "无对白视觉叙事", "微距凝视与内部透视", "视线高度与跟拍调度", "克制推拉与静态凝视", "纯白极简与零空间留白", "零CGI纯实拍物理奇观"], "path": "references/cases/HONDA-COG.md"}, {"id": "IKEA-LAMP", "name": "Lamp / 台灯", "type": "commercial", "year": "2003", "director": "Spike Jonze (Crispin Porter + Bogusky 代理)", "primary_scene": "studio-ad", "secondary_scene": "product-demo", "scenes": ["narrative-short", "product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 5, "director_dna_ref": "spike-jonze", "tags": ["物的人类化", "情感反转", "黑色幽默", "反消费主义", "打破第四面墙"], "styles": ["absurd", "humorous", "melancholic", "surreal"], "techniques": ["非人类与动物视角", "反转与预期违背", "打破第四面墙", "第一人称主观穿梭", "手持临场与双摄影体系", "视线高度与跟拍调度", "冷暖双色世界对照", "色彩情绪分区与心理锚定"], "path": "references/cases/IKEA-LAMP.md"}, {"id": "IPAD-AIR-M4", "name": "Introducing iPad Air with M4 / iPad Air M4 产品介绍影片", "type": "commercial", "year": "2026", "director": "Apple（内部制作团队）", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 4, "director_dna_ref": "apple-marcom", "tags": ["场景融入", "生活即创作", "M4芯片", "紫色视觉锚点", "Magic Keyboard"], "styles": ["colorful", "dreamy", "elegant", "intimate", "playful"], "techniques": ["场景融入与微故事", "蒙太奇与密度递增", "极简旁白与留白", "低角度仰拍与力量感", "浅景深与焦平面分离", "单一光源与自发光照明", "环绕旋转与悬浮运镜", "框架反射与纵深构图"], "path": "references/cases/IPAD-AIR-M4.md"}, {"id": "IPHONE-AIR", "name": "iPhone Air 产品介绍影片 / Introducing iPhone Air", "type": "commercial", "year": "2025", "director": "Apple（内部制作团队）", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 5, "director_dna_ref": "apple-marcom", "tags": ["极致轻薄", "悬浮美学", "A19 Pro", "工业解剖", "失重隐喻"], "styles": ["dreamy", "elegant", "futuristic", "minimalist"], "techniques": ["制造解剖与演进叙事", "极简留白与负空间", "微距凝视与内部透视", "环绕旋转与悬浮运镜", "暗场高光与金属质感", "纯白极简与零空间留白", "多色产品矩阵轮换", "材质变换与爆炸解剖"], "path": "references/cases/IPHONE-AIR.md"}, {"id": "IPHONE17PRO", "name": "iPhone 17 Pro 产品介绍影片 / Introducing iPhone 17 Pro", "type": "commercial", "year": "2025", "director": "Apple（Molly Anderson, VP Industrial Design 出镜解说）", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 4, "director_dna_ref": "apple-marcom", "tags": ["铝合金Unibody", "制造过程叙事", "A19 Pro", "Genlock", "钛金属配色"], "styles": ["epic", "futuristic", "minimalist"], "techniques": ["制造解剖与演进叙事", "打破第四面墙", "连锁反应与工程悬念", "微距凝视与内部透视", "环绕旋转与悬浮运镜", "超高速升格与慢动作", "黑白银盐与混合虚拟光学", "框架反射与纵深构图"], "path": "references/cases/IPHONE17PRO.md"}, {"id": "JOHNLEWIS-PENGUIN", "name": "Monty the Penguin / 企鹅蒙蒂", "type": "commercial", "year": "2014", "director": "Dougal Wilson", "primary_scene": "studio-ad", "secondary_scene": "product-demo", "scenes": ["narrative-short", "product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 3, "director_dna_ref": "", "tags": ["圣诞叙事", "情感延迟释放", "儿童视角", "CGI 角色", "节日音乐"], "styles": ["dreamy", "heartwarming", "nostalgic"], "techniques": ["情绪蓄力与延迟释放", "非人类与动物视角", "反转与预期违背", "隐喻表达与去产品化", "视线高度与跟拍调度", "黑白银盐与混合虚拟光学", "单一光源与自发光照明", "暖金自然光生活色谱"], "path": "references/cases/JOHNLEWIS-PENGUIN.md"}, {"id": "KOYAANISQATSI", "name": "Koyaanisqatsi / 失衡生活", "type": "documentary", "year": "1982", "director": "Godfrey Reggio", "primary_scene": "custom", "secondary_scene": "sci-fi", "scenes": ["custom", "sci-fi"], "evidence_tier": "T3_secondary_research", "ai_replicability": 5, "director_dna_ref": "", "tags": ["延时摄影", "慢动作人群", "无对白叙事", "Philip Glass 极简音乐", "工业vs自然"], "styles": ["contemplative", "epic", "meditative", "poetic"], "techniques": ["蒙太奇与密度递增", "集体叙事与群体共鸣", "双线并行与时空嵌套", "品牌宣言与敌我冲突", "延时摄影与特殊快门", "超高速升格与慢动作", "俯视桌面与航拍鸟瞰", "克制推拉与静态凝视"], "path": "references/cases/KOYAANISQATSI.md"}, {"id": "LINEAR-LAUNCH", "name": "Linear 精密暗黑产品发布片范式 / Linear — Precision Software Launch Film", "type": "commercial", "year": "2024", "director": "Linear Design & Brand Studio（SaaS 动态设计流派代表）", "primary_scene": "saas-launch", "secondary_scene": "product-demo", "scenes": ["logo-animation", "product-demo", "saas-launch"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "david-fincher", "tags": ["SaaS发布会", "AI工具发布", "暗黑UI动效", "精密微交互", "极简排版", "节奏卡点"], "styles": ["minimalist", "futuristic", "dark", "precision"], "techniques": ["制造解剖与演进叙事", "蒙太奇与密度递增", "卖点与价格延迟揭示", "极简留白与负空间", "克制推拉与静态凝视", "微距凝视与内部透视", "单一光源与自发光照明", "暗场高光与金属质感"], "path": "references/cases/LINEAR-LAUNCH.md"}, {"id": "LJZ-COFFEE", "name": "陆家嘴咖啡文化节十周年宣传片 / Lujiazui Coffee Festival 10th Anniversary", "type": "commercial", "year": "2025", "director": "—（陆家嘴咖啡文化节组委会委托制作）", "primary_scene": "studio-ad", "secondary_scene": "custom", "scenes": ["city-culture", "custom", "studio-ad"], "evidence_tier": "T1_frame_verified", "ai_replicability": 5, "director_dna_ref": "hou-hsiao-hsien", "tags": ["微缩模型", "移轴摄影", "咖啡城市", "地标艺术", "庆典叙事"], "styles": ["colorful", "dreamy", "heartwarming", "playful", "surreal"], "techniques": ["微观世界与微缩奇观", "品牌宣言与敌我冲突", "情绪蓄力与延迟释放", "俯视桌面与航拍鸟瞰", "克制推拉与静态凝视", "视线高度与跟拍调度", "微距凝视与内部透视", "暖金自然光生活色谱"], "path": "references/cases/LJZ-COFFEE.md"}, {"id": "LOUVRE-MAP", "name": "图案的奇迹：卢浮宫×浦东美术馆 展览宣传片 / Patterns of Wonder", "type": "commercial", "year": "2024", "director": "—（浦东美术馆委托制作）", "primary_scene": "studio-ad", "secondary_scene": "custom", "scenes": ["city-culture", "custom", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 5, "director_dna_ref": "oriental-neo-craft", "tags": ["猫视角叙事", "双城蒙太奇", "反射转场", "图案美学", "CG+实拍融合"], "styles": ["elegant"], "techniques": ["非人类与动物视角", "蒙太奇与密度递增", "场景融入与微故事", "低角度仰拍与力量感", "框架反射与纵深构图", "黑白银盐与混合虚拟光学", "地标保留与文化色谱", "冷暖双色世界对照"], "path": "references/cases/LOUVRE-MAP.md"}, {"id": "MACBOOK-NEO", "name": "Hello, MacBook Neo / MacBook Neo 产品介绍影片", "type": "commercial", "year": "2025", "director": "Apple（内部制作团队）", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "saas-launch", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 4, "director_dna_ref": "apple-marcom", "tags": ["解构重组", "手部交互", "A18 Pro", "四色入门本", "零件装配叙事"], "styles": ["colorful", "dreamy", "elegant", "playful"], "techniques": ["制造解剖与演进叙事", "卖点与价格延迟揭示", "视线高度与跟拍调度", "延时摄影与特殊快门", "环绕旋转与悬浮运镜", "黑白银盐与混合虚拟光学", "微距凝视与内部透视", "马卡龙高明度粉彩色谱"], "path": "references/cases/MACBOOK-NEO.md"}, {"id": "MACHINE-HALLUCINATION", "name": "Machine Hallucination / 机器幻觉", "type": "experimental", "year": "2019（ARTECHOUSE New York 首展）", "director": "Refik Anadol / Refik Anadol Studio", "primary_scene": "custom", "secondary_scene": "sci-fi", "scenes": ["custom", "sci-fi"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 5, "director_dna_ref": "", "tags": ["AI数据雕塑", "GAN潜空间", "粒子数据场", "非叙事纯视觉", "沉浸式投影", "机器幻觉"], "styles": ["abstract", "immersive", "meditative"], "techniques": ["世界观与环境叙事", "无对白视觉叙事", "情绪蓄力与延迟释放", "非人类与动物视角", "第一人称主观穿梭", "框架反射与纵深构图", "场景色调对照与递进", "赛博霓虹与荧光夜景"], "path": "references/cases/MACHINE-HALLUCINATION.md"}, {"id": "NIKE-YCS", "name": "You Can't Stop Us / 你无法阻止我们", "type": "commercial", "year": "2020", "director": "Oscar Hudson", "primary_scene": "product-demo", "secondary_scene": "logo-animation", "scenes": ["logo-animation", "product-demo"], "evidence_tier": "T3_secondary_research", "ai_replicability": 3, "director_dna_ref": "wieden-kennedy", "tags": ["分屏匹配", "档案素材", "隐喻剪辑", "动态节奏", "品牌精神"], "styles": ["energetic", "epic"], "techniques": ["蒙太奇与密度递增", "极简旁白与留白", "集体叙事与群体共鸣", "分屏并置与高密度快切", "跨源素材色彩统一分级", "服化材质与环境纹理叙事", "帧匹配缝合与分屏合成", "声效转场与节拍卡点"], "path": "references/cases/NIKE-YCS.md"}, {"id": "NIO-10TH-LOGO", "name": "以10为灵感，蔚来十周年标识焕新 / NIO 10th Anniversary Logo Refresh", "type": "logo-animation", "year": "2024", "director": "蔚来（NIO 内部设计团队）", "primary_scene": "logo-animation", "secondary_scene": "studio-ad", "scenes": ["logo-animation", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 5, "director_dna_ref": "", "tags": ["LOGO动画", "3D动态图形", "品牌里程碑", "十周年", "材质变换", "设计驱动"], "styles": ["elegant", "futuristic"], "techniques": ["LOGO载体与片头仪式", "蒙太奇与密度递增", "品牌宣言与敌我冲突", "制造解剖与演进叙事", "对称与居中几何构图", "第一人称主观穿梭", "环绕旋转与悬浮运镜", "微距凝视与内部透视"], "path": "references/cases/NIO-10TH-LOGO.md"}, {"id": "OKGO-TOM", "name": "The One Moment / 这一刻", "type": "music-video", "year": "2016", "director": "Damian Kulash（OK Go 主唱，独立执导）", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 2, "director_dna_ref": "satoshi-kon", "tags": ["超高速摄影", "精密计时", "单镜头实拍", "色彩爆炸", "破坏即创作"], "styles": ["colorful", "energetic"], "techniques": ["连锁反应与工程悬念", "反转与预期违背", "音乐与节拍驱动", "超高速升格与慢动作", "克制推拉与静态凝视", "高饱和纯色爆发", "纯白极简与零空间留白", "场景色调对照与递进"], "path": "references/cases/OKGO-TOM.md"}, {"id": "OLDSPICE-MAN", "name": "The Man Your Man Could Smell Like / 你的男人应该闻起来像他", "type": "commercial", "year": "2010", "director": "Tom Kuntz（Wieden+Kennedy 代理）", "primary_scene": "studio-ad", "secondary_scene": "product-demo", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 2, "director_dna_ref": "wieden-kennedy", "tags": ["单镜头喜剧", "连续转场", "荒诞推销", "打破第四面墙", "病毒传播"], "styles": ["absurd", "energetic", "humorous"], "techniques": ["打破第四面墙", "荒诞喜剧与肢体滑稽", "一镜到底与伪长镜头", "分屏并置与高密度快切", "视线高度与跟拍调度", "高饱和纯色爆发", "纯白极简与零空间留白", "暖金自然光生活色谱"], "path": "references/cases/OLDSPICE-MAN.md"}, {"id": "PACIFIC-RIM", "name": "环太平洋 / Pacific Rim", "type": "film", "year": "2013", "director": "Guillermo del Toro", "primary_scene": "sci-fi", "secondary_scene": "logo-animation", "scenes": ["logo-animation", "sci-fi"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "denis-villeneuve", "tags": ["巨型机甲", "怪兽设计", "雨夜战斗", "机械重量感", "驾驶舱同步"], "styles": ["cyberpunk-adjacent", "energetic", "epic", "gritty"], "techniques": ["双线并行与时空嵌套", "世界观与环境叙事", "情绪蓄力与延迟释放", "低角度仰拍与力量感", "视线高度与跟拍调度", "浅景深与焦平面分离", "赛博霓虹与荧光夜景", "暖金自然光生活色谱"], "path": "references/cases/PACIFIC-RIM.md"}, {"id": "PEACH-OOLONG", "name": "一口坠入桃韵奇境 / Peach Oolong Wonderland", "type": "commercial", "year": "2026", "director": "Muse Video 实拍工作流（AI 原生全链路）", "primary_scene": "studio-ad", "secondary_scene": "product-demo", "scenes": ["city-culture", "narrative-short", "product-demo", "studio-ad"], "evidence_tier": "T1_frame_verified", "ai_replicability": 5, "director_dna_ref": "oriental-neo-craft", "tags": ["AI原生商业片", "新中式茶饮", "橘猫引导", "桃林茶海奇境", "混编生图闭环", "Google Flow实测"], "styles": ["AI-generated", "dreamy", "warm", "cinematic"], "techniques": ["无对白视觉叙事", "场景融入与微故事", "微观世界与微缩奇观", "非人类与动物视角", "视线高度与跟拍调度", "金色时刻与逆光剪影", "第一人称主观穿梭", "微距凝视与内部透视"], "path": "references/cases/PEACH-OOLONG.md"}, {"id": "PIPER", "name": "Piper / 鹬", "type": "animation", "year": "2016", "director": "Alan Barillaro / Pixar Animation Studios", "primary_scene": "custom", "secondary_scene": "sci-fi", "scenes": ["custom", "narrative-short", "sci-fi"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "", "tags": ["无对白叙事", "照片级渲染", "非人类主角", "成长弧线", "海浪摄影"], "styles": ["heartwarming", "photorealistic"], "techniques": ["无对白视觉叙事", "情绪蓄力与延迟释放", "世界观与环境叙事", "非人类与动物视角", "微观世界与微缩奇观", "低角度仰拍与力量感", "浅景深与焦平面分离", "第一人称主观穿梭"], "path": "references/cases/PIPER.md"}, {"id": "PIXAR-LOGO", "name": "Pixar 开场LOGO（Luxo Jr.）/ Pixar Opening Logo — Luxo Jr.", "type": "logo-animation", "year": "1986（Luxo Jr. 短片诞生）→ 1995（首次作为电影 LOGO 在《玩具总动员》出现）→ 至今（持续使用中）", "director": "Pixar Animation Studios——John Lasseter（Luxo Jr. 短片导演），Pixar 内部团队（LOGO 动画）", "primary_scene": "logo-animation", "secondary_scene": "studio-ad", "scenes": ["logo-animation", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "", "tags": ["LOGO角色化", "物理喜剧", "无对白微叙事", "品牌IP化", "Luxo Jr.", "跳跳灯"], "styles": ["charming", "heartwarming", "playful"], "techniques": ["LOGO载体与片头仪式", "无对白视觉叙事", "荒诞喜剧与肢体滑稽", "视线高度与跟拍调度", "单一光源与自发光照明", "极简留白与负空间", "品牌视觉锚点色", "纯白极简与零空间留白"], "path": "references/cases/PIXAR-LOGO.md"}, {"id": "PRADA-CASTELLO", "name": "Prada《卡瓦尔坎蒂城堡》/ Prada — Castello Cavalcanti", "type": "commercial", "year": "2013", "director": "Wes Anderson", "primary_scene": "narrative-short", "secondary_scene": "studio-ad", "scenes": ["city-culture", "narrative-short", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "wes-anderson", "tags": ["韦斯安德森", "Prada品牌短片", "意式复古粉彩", "平面几何对称", "冷面幽默", "奢侈品微电影"], "styles": ["nostalgic", "pastel", "symmetrical", "whimsical"], "techniques": ["荒诞喜剧与肢体滑稽", "反转与预期违背", "场景融入与微故事", "对称与居中几何构图", "框架反射与纵深构图", "视线高度与跟拍调度", "俯视桌面与航拍鸟瞰", "马卡龙高明度粉彩色谱"], "path": "references/cases/PRADA-CASTELLO.md"}, {"id": "PUDONG-CAT", "name": "文明浦东·橘猫篇 / Pudong Civility — The Cat's Journey", "type": "commercial", "year": "2024", "director": "—（浦东新区新时代文明实践中心委托，AI 生成）", "primary_scene": "custom", "secondary_scene": "studio-ad", "scenes": ["city-culture", "custom", "studio-ad"], "evidence_tier": "T1_frame_verified", "ai_replicability": 5, "director_dna_ref": "wes-anderson", "tags": ["橘猫POV", "韦斯安德森", "AI生成", "去政务化", "文明行为叙事"], "styles": ["colorful", "dreamy", "humorous", "surreal"], "techniques": ["非人类与动物视角", "无对白视觉叙事", "世界观与环境叙事", "微观世界与微缩奇观", "对称与居中几何构图", "克制推拉与静态凝视", "分屏并置与高密度快切", "框架反射与纵深构图"], "path": "references/cases/PUDONG-CAT.md"}, {"id": "SONY-BALLS", "name": "Balls / 彩球", "type": "commercial", "year": "2005", "director": "Nicolai Fuglsig", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "", "tags": ["色彩爆炸", "超大规模实拍", "纯视觉奇观", "音乐驱动", "无CG"], "styles": ["dreamy", "epic", "minimalist"], "techniques": ["无对白视觉叙事", "隐喻表达与去产品化", "超高速升格与慢动作", "巨物美学与尺度对比", "对称与居中几何构图", "微距凝视与内部透视", "高饱和纯色爆发", "品牌视觉锚点色"], "path": "references/cases/SONY-BALLS.md"}, {"id": "VOLCENGINE-FL", "name": "火山引擎 Force Link AI 创新巡展·武汉站 宣传片 / Volcengine Force Link 2024 Wuhan", "type": "commercial", "year": "2024", "director": "—（火山引擎委托制作，AI生成+CG合成）", "primary_scene": "sci-fi", "secondary_scene": "studio-ad", "scenes": ["sci-fi", "studio-ad"], "evidence_tier": "T2_video_analyzed", "ai_replicability": 5, "director_dna_ref": "christopher-nolan", "tags": ["POV过山车", "赛博国潮", "武汉地标", "AI隐喻", "时空穿梭"], "styles": ["colorful", "cyberpunk-adjacent", "energetic", "epic", "futuristic", "surreal"], "techniques": ["微观世界与微缩奇观", "双线并行与时空嵌套", "隐喻表达与去产品化", "第一人称主观穿梭", "框架反射与纵深构图", "环绕旋转与悬浮运镜", "地标保留与文化色谱", "场景色调对照与递进"], "path": "references/cases/VOLCENGINE-FL.md"}, {"id": "VOLVO-SPLIT", "name": "The Epic Split / 史诗级劈叉", "type": "commercial", "year": "2013", "director": "Andreas Nilsson", "primary_scene": "product-demo", "secondary_scene": "studio-ad", "scenes": ["product-demo", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "", "tags": ["人体极限", "产品演示即表演", "极简叙事", "病毒传播", "一镜到底"], "styles": ["epic", "minimalist"], "techniques": ["极简旁白与留白", "连锁反应与工程悬念", "一镜到底与伪长镜头", "对称与居中几何构图", "金色时刻与逆光剪影", "克制推拉与静态凝视", "暖金自然光生活色谱", "多色产品矩阵轮换"], "path": "references/cases/VOLVO-SPLIT.md"}, {"id": "WANDERING-E", "name": "流浪地球 / The Wandering Earth", "type": "film", "year": "2019", "director": "郭帆 (Frant Gwo)", "primary_scene": "sci-fi", "secondary_scene": "product-demo", "scenes": ["product-demo", "sci-fi"], "evidence_tier": "T3_secondary_research", "ai_replicability": 4, "director_dna_ref": "christopher-nolan", "tags": ["巨物工程", "冰冻末日", "集体主义科幻", "行星发动机", "地下城"], "styles": ["cyberpunk-adjacent", "epic", "gritty"], "techniques": ["集体叙事与群体共鸣", "双线并行与时空嵌套", "情绪蓄力与延迟释放", "巨物美学与尺度对比", "第一人称主观穿梭", "环绕旋转与悬浮运镜", "冷暖双色世界对照", "冷灰反乌托邦工业色"], "path": "references/cases/WANDERING-E.md"}, {"id": "WESTLAKE-CELADON", "name": "江南青瓷与城市晨光美学范式 / Jiangnan Celadon & City Aesthetics", "type": "commercial", "year": "2025", "director": "新中式非遗与城市文旅美学流派标杆", "primary_scene": "city-culture", "secondary_scene": "studio-ad", "scenes": ["city-culture", "narrative-short", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 5, "director_dna_ref": "oriental-neo-craft", "tags": ["城市文旅形象片", "非遗青瓷工艺", "宋式极简美学", "东方留白", "器物微距", "开片ASMR"], "styles": ["minimalist", "poetic", "oriental", "serene"], "techniques": ["极简旁白与留白", "制造解剖与演进叙事", "双线并行与时空嵌套", "极简留白与负空间", "微距凝视与内部透视", "对称与居中几何构图", "克制推拉与静态凝视", "地标保留与文化色谱"], "path": "references/cases/WESTLAKE-CELADON.md"}, {"id": "WKW-ML", "name": "花样年华 / In the Mood for Love", "type": "film", "year": "2000", "director": "王家卫 (Wong Kar-wai)", "primary_scene": "custom", "secondary_scene": "studio-ad", "scenes": ["custom", "narrative-short", "studio-ad"], "evidence_tier": "T3_secondary_research", "ai_replicability": 3, "director_dna_ref": "wong-kar-wai", "tags": ["港式怀旧", "色彩饱和", "慢快门步印", "框架构图", "旗袍叙事", "艺术电影"], "styles": ["dreamy", "intimate", "melancholic", "nostalgic"], "techniques": ["极简旁白与留白", "双线并行与时空嵌套", "框架反射与纵深构图", "延时摄影与特殊快门", "浅景深与焦平面分离", "低角度仰拍与力量感", "场景色调对照与递进", "服化材质与环境纹理叙事"], "path": "references/cases/WKW-ML.md"}], "craft": [{"id": "SHOT-01", "sub": "shot", "name": "极慢推轨凝视", "category": "emotion", "mood": "沉思|沉浸|奢华", "scenes": ["studio-ad", "narrative-short", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "slow steady dolly-in, 50mm cinema lens, shallow depth of field, restrained camera movement", "detail": "MS->MCU · 50mm · Slow Dolly-In — 起:人物凝视静止->中:匀速缓推压近情绪->终:定格眼神微动", "swatches": []}, {"id": "SHOT-02", "sub": "shot", "name": "拉远揭示宏大环境", "category": "reveal", "mood": "史诗|震撼|反转", "scenes": ["studio-ad", "city-culture", "sci-fi", "product-demo"], "ai_feasibility": 5, "prompt_tokens": "smooth slow pull-back revealing vast environment, expanding scale, steady gimbal retreat", "detail": "MCU->EWS · 35mm · Slow Dolly-Out — 起:紧凑聚焦主体悬念->中:匀速后拉揭开空间尺度->终:全貌定格", "swatches": []}, {"id": "SHOT-03", "sub": "shot", "name": "绝对对称玩具屋平拍", "category": "signature", "mood": "精致|秩序|幽默", "scenes": ["city-culture", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "strictly symmetrical centered composition, flat planar camera, Wes Anderson framing, locked tripod", "detail": "WS · 35mm · Static Locked-Off — 起:绝对居中静待->中:主体沿中轴迈步或门扉对称开启->终:定格秩序感", "swatches": []}, {"id": "SHOT-04", "sub": "shot", "name": "45度英雄产品标准镜", "category": "product", "mood": "高端|洁净|权威", "scenes": ["studio-ad", "product-demo"], "ai_feasibility": 5, "prompt_tokens": "45-degree hero product shot, 85mm studio macro, clean silhouette, subtle highlight sweep", "detail": "CU · 85mm · Slow Dolly-In — 起:产品静置柔光台面->中:微幅缓推扫过表面高光->终:材质倒角锐利定格", "swatches": []}, {"id": "SHOT-05", "sub": "shot", "name": "微距材质凝露窥视", "category": "product", "mood": "感官|通透|奢华", "scenes": ["studio-ad", "product-demo", "logo-animation"], "ai_feasibility": 5, "prompt_tokens": "extreme close-up 100mm macro, condensation droplets, optical caustics, razor-thin shallow DOF", "detail": "ECU · 100mm Macro · Slow Lateral Slide — 起:聚焦微米级水珠或金属纹理->中:横移带出焦散折射->终:露珠滑落瞬间", "swatches": []}, {"id": "SHOT-06", "sub": "shot", "name": "零度侧剖面极薄雕塑", "category": "product", "mood": "极简|科技|锋利", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "razor-thin side profile product shot, zero-degree orthographic angle, glowing rim edge on dark void", "detail": "CU · 85mm · Static or Micro Tilt — 起:暗场边缘一线高光->中:光线沿超薄侧边滑过->终:悬浮失重定格", "swatches": []}, {"id": "SHOT-07", "sub": "shot", "name": "温润俯拍桌面仪式", "category": "staging", "mood": "手作|秩序|亲切", "scenes": ["city-culture", "studio-ad", "product-demo"], "ai_feasibility": 5, "prompt_tokens": "90-degree top-down flat lay overhead shot, symmetrical tabletop arrangement, even soft diffused light", "detail": "Top-Down · 35mm · Static Locked-Off — 起:精致物件整齐落位->中:人手/猫爪入画摊开地图或轻触器物->终:俯视留白定格", "swatches": []}, {"id": "SHOT-08", "sub": "shot", "name": "低角度巨物仰拍", "category": "scale", "mood": "史诗|压迫|敬畏", "scenes": ["sci-fi", "city-culture", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "extreme low-angle wide shot, 20mm lens, monumental scale contrast, tiny human silhouette vs towering structure", "detail": "EWS · 20mm · Slow Tilt Up — 起:底层微人剪影->中:缓慢上摇展示摩天巨构/巨浪压顶->终:巨物顶点冲入云霄", "swatches": []}, {"id": "SHOT-09", "sub": "shot", "name": "金色时刻逆光剪影", "category": "emotion", "mood": "浪漫|希望|释然", "scenes": ["studio-ad", "narrative-short", "product-demo"], "ai_feasibility": 5, "prompt_tokens": "golden hour backlit silhouette, warm amber rim light on hair and shoulders, organic lens flare, 85mm", "detail": "MS · 85mm · Slow Lateral Drift — 起:逆光微眯眼沐浴余晖->中:横向缓移带出自然镜头眩光->终:发丝与液面泛金定格", "swatches": []}, {"id": "SHOT-10", "sub": "shot", "name": "过肩对话正反打OTS", "category": "dialogue", "mood": "亲密|冲突|潜台词", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "over-the-shoulder medium close-up, blurred foreground shoulder framing face, 50mm shallow DOF, natural eye-line", "detail": "MCU · 50mm · Static or Subtle Handheld — 起:说话者微停顿->中:眼神落向对方观察反应->终:情绪微变切反打", "swatches": []}, {"id": "SHOT-11", "sub": "shot", "name": "门窗框架窥视构图", "category": "emotion", "mood": "疏离|诗意|宿命", "scenes": ["narrative-short", "city-culture", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "frame-within-a-frame composition through doorway or window mullion, voyeuristic depth, layered foreground", "detail": "MS · 50mm · Slow Lateral Track — 起:前景框架遮挡半屏->中:缓移露出框内孤寂或温情人物->终:框架再收束", "swatches": []}, {"id": "SHOT-12", "sub": "shot", "name": "负空间孤独极简镜", "category": "emotion", "mood": "孤独|高端|呼吸", "scenes": ["studio-ad", "narrative-short", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "minimalist negative space framing, subject placed in lower third, 75 percent clean breathing backdrop", "detail": "WS · 35mm · Static Locked-Off — 起:主体微动于大片纯净负空间->中:云雾或粒子缓飘->终:静谧余韵", "swatches": []}, {"id": "SHOT-13", "sub": "shot", "name": "移轴微缩城市俯瞰", "category": "world", "mood": "治愈|奇趣|匠心", "scenes": ["city-culture", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "tilt-shift miniature diorama perspective, 45-degree high angle, selective focal plane blur, handcrafted model scale", "detail": "WS · 50mm Tilt-Shift · Static or Gentle Pan — 起:微缩地标全貌->中:微小列车/船只/咖啡蒸汽活跃运动->终:城市如玩具盒定格", "swatches": []}, {"id": "SHOT-14", "sub": "shot", "name": "液体流体高速升格", "category": "product", "mood": "爽快|感官|奢华", "scenes": ["studio-ad", "product-demo"], "ai_feasibility": 4, "prompt_tokens": "high-speed phantom slow-motion fluid splash, crystal-clear amber liquid refraction, volumetric backlit droplets", "detail": "CU · 100mm Macro · High-Speed Slow Motion — 起:清澈液柱破空入画->中:慢动作激起琥珀色水花与焦散折射->终:果片/瓶身顺势浮现", "swatches": []}, {"id": "SHOT-15", "sub": "shot", "name": "低机位动物视线跟拍", "category": "character", "mood": "萌趣|亲切|沉浸", "scenes": ["city-culture", "studio-ad", "narrative-short"], "ai_feasibility": 4, "prompt_tokens": "ultra-low eye-level tracking shot at 25cm ground height, following animal smoothly, shallow background bokeh", "detail": "MS · 35mm · Low Lateral Tracking — 起:动物迈步入画->中:等速低机位平行横移跟拍->终:动物抬头停步望向地标", "swatches": []}, {"id": "SHOT-16", "sub": "shot", "name": "低机位滚物追拍", "category": "action", "mood": "活泼|紧迫|戏剧", "scenes": ["studio-ad", "product-demo"], "ai_feasibility": 4, "prompt_tokens": "low-angle dynamic tracking chase shot close to ground, rolling foreground object, energetic pursuit, single continuous shot", "detail": "MS · 28mm · Low Forward Chase — 起:白桃/球体冲向镜头左侧->中:贴地快跟捕捉撞翻箱体张力->终:主体飞跃画外衔接下镜", "swatches": []}, {"id": "SHOT-17", "sub": "shot", "name": "粉云/前景软遮挡转场镜", "category": "transition", "mood": "梦幻|丝滑|惊艳", "scenes": ["studio-ad", "city-culture", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "organic foreground cloud wipe transition, soft luminous pink mist sweeping across lens to fill frame cleanly", "detail": "MS->Full · 35mm · Push Into Foreground Wipe — 起:主体居中清晰呈现->中:柔光粉云/花雨从侧翼涌入覆盖全屏->终:满屏软色块无缝切下镜", "swatches": []}, {"id": "SHOT-18", "sub": "shot", "name": "水面/镜面反射双世界", "category": "transition", "mood": "诗意|优雅|双城", "scenes": ["city-culture", "narrative-short", "studio-ad"], "ai_feasibility": 4, "prompt_tokens": "mirror-like water surface reflection composition, gentle ripple distorting reflection into new scene, poetic framing", "detail": "MS · 50mm · Slow Tilt Down-to-Up — 起:倒影清晰如画->中:一滴水波纹荡开触发场景置换->终:抬头揭示全新城市空间", "swatches": []}, {"id": "SHOT-19", "sub": "shot", "name": "45度温和产品弧线环绕", "category": "product", "mood": "精致|雕塑|现代", "scenes": ["studio-ad", "product-demo", "logo-animation"], "ai_feasibility": 4, "prompt_tokens": "smooth 45-degree orbital turntable camera move around hero product, studio specular reflection, zero distortion", "detail": "CU · 85mm · Gentle 45-60deg Orbit — 起:正面标准角->中:平顺弧移45°扫过曲面反光与贴标->终:立体侧45°定格", "swatches": []}, {"id": "SHOT-20", "sub": "shot", "name": "360度全景材质环拍", "category": "product", "mood": "科技|厚重|仪式", "scenes": ["logo-animation", "product-demo"], "ai_feasibility": 3, "prompt_tokens": "continuous 360-degree smooth orbital rotation around centered sculptural logo, anisotropic brushed metal sheen", "detail": "CU · 85mm · Full 360 Orbit — 起:暗场侧逆光轮廓->中:匀速360°绕拍展现金属与玻璃流变->终:正面完全确立定格", "swatches": []}, {"id": "SHOT-21", "sub": "shot", "name": "手部交互顶拍编舞", "category": "product", "mood": "明快|亲近|节奏", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": 4, "prompt_tokens": "overhead top-down hand choreography shot on crisp minimal surface, rhythmic tactile interaction, clean soft light", "detail": "Top-Down · 50mm · Static Locked-Off — 起:产品居中静待->中:双手精准卡拍轻点/翻开/切换四色机身->终:指尖收手留净画面", "swatches": []}, {"id": "SHOT-22", "sub": "shot", "name": "指尖微距情感触碰", "category": "product", "mood": "轻盈|细腻|温度", "scenes": ["product-demo", "studio-ad", "narrative-short"], "ai_feasibility": 5, "prompt_tokens": "extreme close-up fingertip gently touching sleek edge, delicate tactile intimacy, soft rim highlight, 100mm macro", "detail": "ECU · 100mm Macro · Slow Dolly-In — 起:指尖距边缘2cm悬停->中:轻触瞬间引发光线/涟漪扩散->终:极致轻薄触感定格", "swatches": []}, {"id": "SHOT-23", "sub": "shot", "name": "荷兰角动态张力镜", "category": "action", "mood": "活力|不安|前卫", "scenes": ["product-demo", "studio-ad", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "dynamic 10-degree Dutch angle tilt, diagonal visual energy, crisp 28mm wide-angle perspective", "detail": "MS · 28mm · Subtle Push-In — 起:斜角建立打破常规感->中:主体沿对角线发力或界面跃出->终:动能定格切正构图", "swatches": []}, {"id": "SHOT-24", "sub": "shot", "name": "高空上帝视角地景巡航", "category": "world", "mood": "宏大|超然|自由", "scenes": ["city-culture", "sci-fi", "narrative-short"], "ai_feasibility": 5, "prompt_tokens": "smooth high-altitude aerial drone glide, geometric landscape patterns below, cinematic atmospheric depth", "detail": "EWS · 24mm · Slow Aerial Forward — 起:高空平滑前推->中:光影云层扫过地标/山河几何纹理->终:视野收束指向目标建筑", "swatches": []}, {"id": "SHOT-25", "sub": "shot", "name": "儿童/学生平等视线镜", "category": "emotion", "mood": "真诚|共情|温暖", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "child eye-level 35mm cinematography, warm natural classroom or home light, authentic unforced intimacy", "detail": "MS · 35mm · Gentle Handheld Follow — 起:平视捕捉孩童专注神情->中:自然微跟捕捉互动喜悦->终:浅景深定格纯粹笑容", "swatches": []}, {"id": "SHOT-26", "sub": "shot", "name": "呼吸感近景情绪特写", "category": "emotion", "mood": "真实|脆弱|走心", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "intimate 85mm close-up portrait, subtle organic handheld breathing, catchlight in eyes, authentic skin texture", "detail": "CU · 85mm · Subtle Organic Handheld — 起:微闭眼或低垂视线->中:极轻微呼吸起伏与眼神抬起聚焦->终:嘴角/眉间微妙变化", "swatches": []}, {"id": "SHOT-27", "sub": "shot", "name": "第一人称主观穿越POV", "category": "action", "mood": "沉浸|畅快|奇幻", "scenes": ["city-culture", "sci-fi", "studio-ad"], "ai_feasibility": 3, "prompt_tokens": "first-person POV forward glide along single continuous clear path, exhilarating depth rush, 18mm ultra-wide, no cuts", "detail": "WS · 18mm · Forward POV Glide — 起:加速冲入云海/拱门/光轨->中:两侧景物高速掠过边缘形成速度线->终:豁然开朗减速", "swatches": []}, {"id": "SHOT-28", "sub": "shot", "name": "单轨开放下行俯冲跟拍", "category": "action", "mood": "畅爽|刺激|奇境", "scenes": ["studio-ad", "sci-fi"], "ai_feasibility": 3, "prompt_tokens": "front three-quarter tracking shot on single continuous unbroken downhill track, open clear path ahead, vibrant splashes, no cuts", "detail": "MS · 24mm · Front-3/4 Tracking — 起:单车贴轨高速入弯->中:浪花/云雾迎面飞溅、人物欢呼->终:贴轨冲出右下画框（先过CAP-001）", "swatches": []}, {"id": "SHOT-29", "sub": "shot", "name": "滑道高位直插水面镜", "category": "action", "mood": "轻盈|畅快|清凉", "scenes": ["studio-ad", "city-culture"], "ai_feasibility": 3, "prompt_tokens": "steep diagonal slide from upper-left directly touching amber water at lower-right, subject launching from upper third, continuous perspective", "detail": "WS · 28mm · Diagonal Pan-Follow — 起:主体从上1/3高位起滑->中:加速沿滑道斜向俯冲->终:叶尖/滑道末端直入水面激起水花（先过CAP-002）", "swatches": []}, {"id": "SHOT-30", "sub": "shot", "name": "双分屏图形类比并置", "category": "montage", "mood": "巧思|包容|节奏", "scenes": ["city-culture", "studio-ad", "product-demo"], "ai_feasibility": 4, "prompt_tokens": "clean 50/50 split-screen diptych with thin crisp border, visual graphic analogy between both frames, synced rhythm", "detail": "Split 1:1 · 50mm · Synced Static/Micro — 起:左/上屏动作起势->中:右/下屏同步对称呼应（猫耳vs穹顶）->终:双屏同拍定格", "swatches": []}, {"id": "SHOT-31", "sub": "shot", "name": "四分屏生活方式网格", "category": "montage", "mood": "多元|丰盛|明快", "scenes": ["city-culture", "saas-launch", "product-demo"], "ai_feasibility": 4, "prompt_tokens": "symmetrical 2x2 quad split-screen montage, harmonious color coordination across all four cells, clean crisp grid lines", "detail": "Quad Grid · 50mm · Synced Static — 起:四格依次卡点亮起->中:四格同步微动展现多元生活/四色产品->终:整齐收束至主画面", "swatches": []}, {"id": "SHOT-32", "sub": "shot", "name": "打破第四面墙直视独白", "category": "dialogue", "mood": "幽默|坦诚|挑衅", "scenes": ["studio-ad", "narrative-short"], "ai_feasibility": 5, "prompt_tokens": "direct-to-camera fourth-wall eye contact, 50mm centered medium close-up, confident deadpan delivery", "detail": "MCU · 50mm · Static or Slow Push — 起:冷静直视观众抛金句->中:微幅前推强化对话压迫/荒诞感->终:挑眉停顿留白", "swatches": []}, {"id": "SHOT-33", "sub": "shot", "name": "暗场屏幕自发光人像", "category": "emotion", "mood": "专注|现代|科技", "scenes": ["saas-launch", "product-demo", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "low-key dark room illuminated solely by soft glowing screen light on face, subtle eye reflections, 50mm", "detail": "MCU · 50mm · Slow Dolly-In — 起:暗场微光勾勒轮廓->中:屏幕内容随操作变色映照脸庞->终:嘴角浮现顿悟微笑", "swatches": []}, {"id": "SHOT-34", "sub": "shot", "name": "产品爆炸分解透视镜", "category": "product", "mood": "硬核|精密|科技", "scenes": ["product-demo", "logo-animation"], "ai_feasibility": 4, "prompt_tokens": "exploded-view precision engineering shot, internal components floating cleanly along central axis, dramatic spotlight on core chip", "detail": "CU · 85mm · Slow 30deg Orbit — 起:完整机身静置->中:外壳精密分层悬浮露出内部芯片聚光->终:顺滑闭合归位", "swatches": []}, {"id": "SHOT-35", "sub": "shot", "name": "零件飞入定格装配镜", "category": "product", "mood": "灵动|年轻|匠心", "scenes": ["product-demo", "saas-launch"], "ai_feasibility": 4, "prompt_tokens": "crisp stop-motion style assembly shot on bright clean studio surface, components snapping neatly into place", "detail": "MS · 50mm · Static Locked-Off — 起:洁净台面空镜->中:零件/包装按拍子飞入卡扣装配成形->终:成品轻微弹性定格", "swatches": []}, {"id": "SHOT-36", "sub": "shot", "name": "穿梭门户/O形孔洞推镜", "category": "transition", "mood": "魔幻|流畅|品牌", "scenes": ["logo-animation", "city-culture", "sci-fi"], "ai_feasibility": 4, "prompt_tokens": "centered forward dolly push through circular portal or opening doors revealing contrasting vibrant world beyond", "detail": "MS->Through · 24mm · Forward Push-Through — 起:门洞正中框住下个世界->中:匀速笔直穿门而入->终:进入全新色谱空间", "swatches": []}, {"id": "SHOT-37", "sub": "shot", "name": "车窗/列车流动风景镜", "category": "emotion", "mood": "旅途|诗意|期待", "scenes": ["city-culture", "narrative-short", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "interior vintage train seat framing subject from behind, warm cabin light contrasting sunlit cityscape gliding past window", "detail": "MS · 35mm · Static Inside Moving Vehicle — 起:车厢暖光静谧->中:窗外真实地标快速平滑掠过->终:主体转头望向目的地", "swatches": []}, {"id": "SHOT-38", "sub": "shot", "name": "复古电影慢快门步印镜", "category": "emotion", "mood": "迷离|怀旧|克制", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": 4, "prompt_tokens": "Wong Kar-wai inspired step-printing dreamy motion blur, moody narrow corridor, rich saturated shadows, 50mm", "detail": "MS · 50mm · Slow Lateral Track — 起:雨夜/长廊微光->中:低快门略带诗意拖影的擦肩而过->终:背影融入霓虹暗部", "swatches": []}, {"id": "SHOT-39", "sub": "shot", "name": "极简黑白史诗慢动作", "category": "action", "mood": "肃穆|力量|经典", "scenes": ["studio-ad", "narrative-short"], "ai_feasibility": 5, "prompt_tokens": "high-contrast black-and-white silver halide cinematography, dramatic slow motion, monumental natural force", "detail": "WS->MS · 50mm · High-Speed Slow Motion — 起:蓄势凝望远方->中:极慢升格捕捉浪花与衣角飞扬->终:史诗感静止定格", "swatches": []}, {"id": "SHOT-40", "sub": "shot", "name": "单灯舞台聚光灯落版", "category": "logo", "mood": "经典|仪式|极简", "scenes": ["logo-animation", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "single theatrical overhead spotlight beam on pitch-dark stage, crisp rim falloff, iconic centered finale", "detail": "MS · 50mm · Static Locked-Off — 起:黑暗中单束光打亮中心->中:主体完成最后微动确立->终:高光扫过定格2s", "swatches": []}, {"id": "SHOT-41", "sub": "shot", "name": "手部特写开盖起势镜", "category": "product", "mood": "真实|解渴|诱人", "scenes": ["studio-ad", "product-demo"], "ai_feasibility": 4, "prompt_tokens": "close-up hands already positioned on cap twisting bottle open cleanly, crisp mist puff, condensation droplets, 85mm", "detail": "CU · 85mm · Static or Micro Push — 起:手捏半松瓶盖凝露微滴->中:利落旋开伴随清脆气雾轻溢->终:瓶口微启光影通透（先过CAP-007）", "swatches": []}, {"id": "SHOT-42", "sub": "shot", "name": "逆光畅饮微表情高光镜", "category": "emotion", "mood": "治愈|高级|回甘", "scenes": ["studio-ad"], "ai_feasibility": 5, "prompt_tokens": "backlit golden hour medium close-up, subject sipping naturally from already-open glass bottle, radiant rim light, genuine subtle smile", "detail": "MCU · 85mm · Slow Dolly-In — 起:闭眼轻啜一口（瓶已敞口防穿帮）->中:喉间舒缓、发丝泛金光->终:睁眼舒展自然微笑", "swatches": []}, {"id": "SHOT-43", "sub": "shot", "name": "多瓶/全家福对称陈列落版", "category": "product", "mood": "丰盛|信任|清晰", "scenes": ["studio-ad", "product-demo"], "ai_feasibility": 5, "prompt_tokens": "symmetrical hero product lineup in crisp foreground, readable clean packaging, softly blurred background character with gentle natural movement", "detail": "MS · 50mm · Static or Micro Pull — 起:云幕散开露出清晰中文贴标产品列阵->中:背景人物与宠物保持活态微互动->终:留白供Logo叠加", "swatches": []}, {"id": "SHOT-44", "sub": "shot", "name": "微距零件连锁触发跟拍", "category": "product", "mood": "精密|奇趣|匠心", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": 4, "prompt_tokens": "macro tracking shot following precision mechanical component rolling into next trigger, clean white studio floor", "detail": "ECU->CU · 100mm Macro · Continuous Lateral Follow — 起:零件A轻推滚动->中:撞击零件B触发下一机械动作->终:平滑接力出画切下镜", "swatches": []}, {"id": "SHOT-45", "sub": "shot", "name": "热成像/科技透视特效镜", "category": "product", "mood": "前沿|专业|硬核", "scenes": ["product-demo", "sci-fi", "saas-launch"], "ai_feasibility": 4, "prompt_tokens": "precision thermal imaging / internal fluid circulation cutaway visualization over sleek hardware chassis, scientific clarity", "detail": "CU · 85mm · Slow Pan — 起:真实金属机身->中:平滑溶解为精确热力/气液循环透视->终:还原实体光泽", "swatches": []}, {"id": "SHOT-46", "sub": "shot", "name": "人群队列vs红衣个体反差", "category": "story", "mood": "反叛|宣言|史诗", "scenes": ["studio-ad", "sci-fi", "narrative-short"], "ai_feasibility": 4, "prompt_tokens": "desaturated marching crowd contrasted by single vivid hero running across diagonal axis, dramatic backlit haze", "detail": "WS · 28mm · Tracking Diagonal — 起:麻木灰蓝队列行进->中:鲜红/亮白个体冲破单调秩序->终:挥臂定格宣言", "swatches": []}, {"id": "SHOT-47", "sub": "shot", "name": "全息投影缺陷近景镜", "category": "sci-fi", "mood": "冷峻|神秘|真实", "scenes": ["sci-fi", "saas-launch"], "ai_feasibility": 5, "prompt_tokens": "imperfect sci-fi holographic projection casting cool cyan glow on face, subtle scanlines and chromatic aberration", "detail": "MCU · 50mm · Static or Slow Drift — 起:全息光投射在人物脸庞->中:伴随细微扫描线与边缘色散闪烁->终:人物伸手虚触光影", "swatches": []}, {"id": "SHOT-48", "sub": "shot", "name": "雨夜霓虹湿面反射镜", "category": "atmosphere", "mood": "赛博|孤寂|电影", "scenes": ["sci-fi", "narrative-short", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "low-angle rain-slicked asphalt reflecting neon glow, volumetric mist, moody cinematic wet night streets, 35mm", "detail": "WS · 35mm · Slow Push-In — 起:雨丝掠过霓虹光柱->中:路面水洼倒映主体与标志色->终:人物撑伞缓行入景深", "swatches": []}, {"id": "SHOT-49", "sub": "shot", "name": "自然光窗边静物呼吸镜", "category": "atmosphere", "mood": "平静|高级|时间", "scenes": ["narrative-short", "studio-ad", "city-culture"], "ai_feasibility": 5, "prompt_tokens": "poetic still life by sunlit window, slanted afternoon sunbeam revealing floating dust motes, gentle curtain sway", "detail": "CU · 85mm · Static Locked-Off — 起:安静桌面静物与拉长光影->中:微风轻动纱帘+光束中尘埃缓缓飘浮->终:留白呼吸", "swatches": []}, {"id": "SHOT-50", "sub": "shot", "name": "高空云海浮岛全景建立", "category": "world", "mood": "梦幻|宏大|奇境", "scenes": ["studio-ad", "sci-fi", "city-culture"], "ai_feasibility": 5, "prompt_tokens": "epic three-layer fantasy landscape establishing shot, drifting foreground clouds, sunlit terraced island midground, soaring horizon", "detail": "EWS · 24mm · Slow Crane Rise — 起:穿过前景粉白云层->中:缓缓升起展开立体三层奇境全景->终:视觉重心汇聚中央地标", "swatches": []}, {"id": "SHOT-51", "sub": "shot", "name": "粒子汇聚Logo成形镜", "category": "logo", "mood": "科技|能量|现代", "scenes": ["logo-animation", "saas-launch"], "ai_feasibility": 4, "prompt_tokens": "luminous micro-particles swirling inward to coalesce into crisp 3D metallic brand mark on obsidian backdrop, clean final glint", "detail": "CU · 50mm · Slow Dolly-Out — 起:细密发光粒子携动态轨迹从四周涌入->中:旋涡收束凝结为清晰立体Logo->终:金属高光一闪定格2s", "swatches": []}, {"id": "SHOT-52", "sub": "shot", "name": "玻璃折射扫光Logo确立", "category": "logo", "mood": "奢华|通透|纯净", "scenes": ["logo-animation", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "sculptural frosted crystal logo, single directional light sweeping across creating subtle prismatic refraction, dark minimalist void", "detail": "CU · 85mm · Slow 25deg Arc — 起:暗场微弱轮廓->中:一束纯净光线横扫折射出微妙虹彩边缘->终:通透静止落版", "swatches": []}, {"id": "SHOT-53", "sub": "shot", "name": "自然人声访谈双机位切镜", "category": "doc", "mood": "真实|权威|松弛", "scenes": ["narrative-short", "saas-launch"], "ai_feasibility": 5, "prompt_tokens": "authentic documentary interview framing, 50mm eye-level rule of thirds, soft natural window key light with negative fill", "detail": "MS+MCU · 50mm+85mm · Static Dual-Cam — 起:受访者自然微倾听->中:说到关键处切侧35°特写捕捉手势与眼神->终:切B-roll画面印证", "swatches": []}, {"id": "SHOT-54", "sub": "shot", "name": "真实UI 3D透视聚光推镜", "category": "saas", "mood": "精准|爽快|前沿", "scenes": ["saas-launch", "product-demo"], "ai_feasibility": 5, "prompt_tokens": "HyperFrames HTML/CSS 3D perspective UI showcase, 10-degree tilt, smooth cursor zoom to key output card, crisp dark mode", "detail": "UI-3D · Virtual 50mm · Smooth Cursor Zoom — 起:完整工作台微倾入画->中:光标丝滑移至按钮点击瞬间推近结果区->终:高效成果高亮定格", "swatches": []}, {"id": "SHOT-55", "sub": "shot", "name": "烟花/庆典夜空情绪收官", "category": "emotion", "mood": "感动|华彩|铭记", "scenes": ["city-culture", "studio-ad", "narrative-short"], "ai_feasibility": 5, "prompt_tokens": "deep midnight blue skyline with crisp golden fireworks blooming behind silhouetted character looking out, emotional finale", "detail": "WS · 35mm · Static or Slow Tilt Up — 起:安静背影凝望城市夜景->中:金色与银色烟花错峰绽放映亮轮廓->终:人物微动离场留夜空余韵", "swatches": []}, {"id": "SHOT-56", "sub": "shot", "name": "前景实拍遮挡无缝过场", "category": "transition", "mood": "顺滑|高级|自然", "scenes": ["product-demo", "studio-ad", "narrative-short"], "ai_feasibility": 4, "prompt_tokens": "seamless natural whip/wipe behind passing foreground pillar transitioning cleanly into new sunlit location", "detail": "MS · 50mm · Lateral Pan Behind Object — 起:镜头随主体横移->中:前景暗色柱体/边缘瞬间充满画框完成无痕切镜->终:移出揭示新时空", "swatches": []}, {"id": "SHOT-57", "sub": "shot", "name": "多色机身节奏翻转陈列", "category": "product", "mood": "年轻|活力|潮流", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "precision match-cut studio product rotation cycling cleanly across four vibrant colorways on crisp bright backdrop", "detail": "CU · 85mm · Rhythmic Match-Cut — 起:色彩A锐利定格->中:精准卡点120BPM翻转切换色彩B/C/D->终:四色同框扇形展开", "swatches": []}, {"id": "SHOT-58", "sub": "shot", "name": "水下/气泡微距奇观镜", "category": "world", "mood": "清澈|失重|梦幻", "scenes": ["studio-ad", "product-demo", "narrative-short"], "ai_feasibility": 4, "prompt_tokens": "underwater sunlit caustics dancing across translucent liquid, rising micro bubbles, serene weightless floating drift", "detail": "CU · 50mm · Slow Floating Drift — 起:气泡沿镜头前缓升->中:主体/茶果在透明水体中失重舒展->终:浮出水面破光而出", "swatches": []}, {"id": "SHOT-59", "sub": "shot", "name": "极端微距瞳孔倒影收束", "category": "emotion", "mood": "震撼|私密|诗意", "scenes": ["narrative-short", "city-culture", "studio-ad"], "ai_feasibility": 4, "prompt_tokens": "extreme macro close-up of clear iris reflecting golden fireworks and city lights, sharp eyelash detail, poetic close", "detail": "ECU · 100mm Macro · Slow Micro Push-In — 起:极近特写澄澈双眸->中:烟花或光芒在瞳孔表面清晰倒映闪耀->终:眨眼瞬间切黑落版", "swatches": []}, {"id": "SHOT-60", "sub": "shot", "name": "静默黑场白字金句卡", "category": "title", "mood": "克制|锋利|高端", "scenes": ["studio-ad", "saas-launch", "narrative-short"], "ai_feasibility": 5, "prompt_tokens": "HyperFrames minimalist typography title card, crisp centered sans-serif headline, generous margins, zero clutter", "detail": "Title Card · Flat · Static Cut — 起:声画骤停进入0.8s微静默->中:极简排版文字干净闪现->终:利落切回强视觉画面", "swatches": []}, {"id": "LIT-01", "sub": "lighting", "name": "减法单一主光源", "category": "cinema", "mood": "冷峻|沉浸|高级", "scenes": ["sci-fi", "narrative-short", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "single motivated key light, subtractive lighting, deep natural shadows, subtle atmospheric haze", "detail": "单侧45°大面积柔光或硬光主源 | 反差 1:8 | 4500K-5600K — 单一方向主光源穿过轻微悬浮微尘照亮主体半侧，暗部自然沉入深影保留轮廓层次", "swatches": []}, {"id": "LIT-02", "sub": "lighting", "name": "蝴蝶布顶柔商业棚拍", "category": "studio", "mood": "洁净|奢华|通透", "scenes": ["studio-ad", "product-demo"], "ai_feasibility": null, "prompt_tokens": "commercial studio overhead butterfly softbox, clean specular gradient, crisp rim separation, 5600K", "detail": "正上方略前大型蝴蝶布柔光（4x6ft） | 反差 1:2.5 | 5600K — 均匀洁净的大型顶柔光箱在产品曲面拉出丝滑渐变高光，后侧轮廓光精准分离背景", "swatches": []}, {"id": "LIT-03", "sub": "lighting", "name": "伦勃朗古典塑形光", "category": "portrait", "mood": "深沉|雕塑|权威", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "classic Rembrandt portrait lighting, subtle cheek triangle highlight, negative fill shadows, sculpted depth", "detail": "侧前45°高位30°中型柔光箱 | 反差 1:6 | 3800K-4800K — 高侧45°暖白主光在人物背光面颊留下经典伦勃朗三角光斑，黑旗负填充强化立体骨相", "swatches": []}, {"id": "LIT-04", "sub": "lighting", "name": "金色时刻低角逆光", "category": "natural", "mood": "温暖|治愈|浪漫", "scenes": ["studio-ad", "narrative-short", "city-culture"], "ai_feasibility": null, "prompt_tokens": "golden hour low backlight, radiant amber hair rim light, warm sun flare, 3400K glowing haze", "detail": "低角度10-15°太阳正侧逆光 | 反差 1:4 | 3200K-3800K — 低角度琥珀色夕阳从人物肩背逆射穿过发丝与茶汤形成灿烂金边轮廓光，空气泛暖金雾气", "swatches": []}, {"id": "LIT-05", "sub": "lighting", "name": "窗光冷暖双色温分离", "category": "cinema", "mood": "故事感|私密|张力", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "cool 6200K overcast window light balanced against warm 2900K tungsten practical lamp, cinematic color contrast", "detail": "窗外冷蓝天光（6200K）作主/轮廓光 | 反差 1:5 | 6200K vs 2900K — 左侧雨窗渗入6200K清冷阴天光勾勒人物冷峻侧面，右侧2900K暖黄台灯在桌面晕开微弱暖池", "swatches": []}, {"id": "LIT-06", "sub": "lighting", "name": "水面波纹反射底光", "category": "cinema", "mood": "神秘|权势|奇境", "scenes": ["sci-fi", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "rippling golden water caustics reflected from below, eerie upward motivated lighting, pitch-black surroundings", "detail": "底部向上折射的流动金色水波光 | 反差 1:10 | 3600K — 流动的暖金水波反光从画框底部向上投射，在墙面与人物脸庞形成不断游弋的波纹焦散", "swatches": []}, {"id": "LIT-07", "sub": "lighting", "name": "暗场玻璃折射透射光", "category": "product", "mood": "通透|诱人|冰爽", "scenes": ["studio-ad", "product-demo"], "ai_feasibility": null, "prompt_tokens": "backlit translucent glass bottle glowing amber from within, crisp front strip light on clean label", "detail": "产品正后方精准背光条（配柔光描图纸） | 反差 1:4 | 5200K — 精准背光穿透透明琥珀玻璃瓶身点亮内部流体色泽，前侧窄条光保证正面贴标锐利可读", "swatches": []}, {"id": "LIT-08", "sub": "lighting", "name": "暗黑金属高光雕刻光", "category": "product", "mood": "硬核|精密|科技", "scenes": ["product-demo", "logo-animation"], "ai_feasibility": null, "prompt_tokens": "obsidian dark studio, precision strip-box highlight tracing anodized titanium bevel, high-contrast metallic sheen", "detail": "窄条形柔光箱沿金属弧面定向拉出高光线 | 反差 1:8 | 5800K — 暗黑无反射基底上，一条锐利冷白条形柔光沿钛金属倒角滑过，雕刻出冰冷工业精度", "swatches": []}, {"id": "LIT-09", "sub": "lighting", "name": "马卡龙高调漫射光", "category": "stylized", "mood": "明快|童话|无害", "scenes": ["city-culture", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "high-key even diffused pastel studio light, minimal soft shadows, crisp Wes Anderson color fidelity", "detail": "超大面积无方向均匀漫射顶/前柔光 | 反差 1:1.5 | 5500K — 均匀柔和的5500K大漫射光消除刺眼硬影，令薄荷绿、复古橙与奶油黄呈现精致玩偶屋质感", "swatches": []}, {"id": "LIT-10", "sub": "lighting", "name": "屏幕自发光赛博主光", "category": "tech", "mood": "专注|未来|私密", "scenes": ["saas-launch", "sci-fi", "product-demo"], "ai_feasibility": null, "prompt_tokens": "dark room lit primarily by glowing display screen on subject face, soft cyan/brand specular eye reflections", "detail": "眼前显示器/全息界面直接充当主光 | 反差 1:7 | 6500K/青蓝或品牌色 — 暗室中屏幕自发光在人物眼眸与颧骨投下柔和青白/品牌色微光，四周自然隐入静谧深灰", "swatches": []}, {"id": "LIT-11", "sub": "lighting", "name": "霓虹雨夜双色漫反射", "category": "cinema", "mood": "潮湿|迷离|高能", "scenes": ["sci-fi", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "wet night neon dual-color side lighting, magenta and cyan specular reflections across rain-slicked pavement", "detail": "左右异色霓虹灯牌（品红/电光蓝/暖橙）侧照 | 反差 1:6 | 混合RGB — 潮湿雨夜里品红与冷青霓虹分别从两侧勾勒轮廓，湿润沥青地面将双色光斑拉长成油画纵深", "swatches": []}, {"id": "LIT-12", "sub": "lighting", "name": "尘雾穿透丁达尔光束", "category": "atmosphere", "mood": "史诗|神圣|空间", "scenes": ["sci-fi", "studio-ad", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "volumetric god-rays slicing through subtle airborne dust haze, high-contrast directional beam", "detail": "高角度硬聚光穿过窗格/缝隙配合薄烟雾（Haze） | 反差 1:10 | 4200K-5600K — 定向硬光斜切穿过轻薄悬浮尘雾形成清晰可见的丁达尔体积光束，赋予空旷空间呼吸厚度", "swatches": []}, {"id": "LIT-13", "sub": "lighting", "name": "瑞士纯白无影极简光", "category": "product", "mood": "极简|年轻|爽朗", "scenes": ["product-demo", "saas-launch"], "ai_feasibility": null, "prompt_tokens": "bright seamless white cyclorama studio, even soft 5600K wrap lighting, subtle grounded contact shadow", "detail": "纯白无影墙全包围高调柔光 | 反差 1:1.8 | 5600K — 高明度纯白无影棚以均匀5600K柔光凸显四色产品本色，机身下方保留柔和接地微影", "swatches": []}, {"id": "LIT-14", "sub": "lighting", "name": "舞台单一顶聚光灯", "category": "theatrical", "mood": "聚焦|仪式|戏剧", "scenes": ["logo-animation", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "single narrow overhead theatrical spotlight forming crisp light pool on dark floor, dramatic falloff", "detail": "正上方窄束硬聚光灯（加蜂巢控溢光） | 反差 1:12 | 5000K — 漆黑舞台中央一束精准顶聚光灯落下清晰圆形光池，将唯一主角与品牌标志推向视觉绝对中心", "swatches": []}, {"id": "LIT-15", "sub": "lighting", "name": "清晨冷蓝薄雾微光", "category": "natural", "mood": "清新|静谧|苏醒", "scenes": ["narrative-short", "city-culture", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "pre-dawn blue hour diffused ambient light with soft warm apricot horizon glow, misty serene air", "detail": "黎明破晓前清冷漫射蓝调天光 | 反差 1:3 | 7000K->4500K — 黎明蓝调时刻清冷漫射天光轻笼茶山与薄雾，地平线边缘泛起一抹温暖杏金晨曦", "swatches": []}, {"id": "LIT-16", "sub": "lighting", "name": "英式温暖壁炉/家庭灯", "category": "natural", "mood": "温情|怀旧|安全", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "cozy 2800K domestic practical tungsten glow, soft warm shadows contrasted by cool blue evening window", "detail": "室内多点低色温实景灯具（台灯/圣诞彩灯/壁炉） | 反差 1:3.5 | 2700K-3000K — 2800K温暖居家灯火柔柔洒在木质家具与织物上，与窗外深蓝冬夜形成令人安心的温暖庇护感", "swatches": []}, {"id": "LIT-17", "sub": "lighting", "name": "交叉偏振去反光精拍", "category": "product", "mood": "锐利|工艺|工业", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "cross-polarized commercial product lighting, glare-free crisp surface texture, controlled single specular line", "detail": "加偏振片定向柔光消除塑料/漆面杂乱高光 | 反差 1:3 | 5600K — 受控偏振棚拍光消除杂乱眩光，让精密材质纹理、丝印logo与屏幕像素呈现零干扰极清细节", "swatches": []}, {"id": "LIT-18", "sub": "lighting", "name": "自然教室/日光通透光", "category": "natural", "mood": "真诚|活力|生活", "scenes": ["narrative-short", "city-culture", "product-demo"], "ai_feasibility": null, "prompt_tokens": "bright authentic natural daylight streaming through large side windows, soft wall bounce, organic warmth", "detail": "大面积落地窗侧前自然日光为主光 | 反差 1:2.5 | 5400K — 宽敞侧窗洒入明朗干净的5400K自然日光，保留真实肤色与微暖环境反射，拒绝棚拍人工感", "swatches": []}, {"id": "LIT-19", "sub": "lighting", "name": "暗调东方烛火/古建筑暖光", "category": "cultural", "mood": "古韵|含蓄|华贵", "scenes": ["city-culture", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "warm 2600K golden lantern illumination caressing traditional timber and stone, deep cool nocturnal shadows", "detail": "低角度摇曳暖金实景灯笼/烛光 | 反差 1:7 | 2400K-2800K — 2600K低色温暖金宫灯光晕轻拂飞檐木雕，在深邃青灰暗影中衬托东方典雅仪式感", "swatches": []}, {"id": "LIT-20", "sub": "lighting", "name": "黑白高反差银盐侧硬光", "category": "art", "mood": "冷冽|史诗|雕塑", "scenes": ["studio-ad", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "high-contrast 90-degree hard side light in silver halide black and white, dramatic sculptural shadow split", "detail": "90°正侧面硬光劈开明暗交界线 | 反差 1:12 | Monochrome — 90°侧硬光在黑白银盐影调中劈出极锐利明暗分界，浪花高光如雪、暗部厚重如墨", "swatches": []}, {"id": "LIT-21", "sub": "lighting", "name": "超现实彩光洗墙渐变", "category": "stylized", "mood": "梦幻|前卫|活力", "scenes": ["studio-ad", "logo-animation", "saas-launch"], "ai_feasibility": null, "prompt_tokens": "clean 5600K key on subject, silky two-tone LED wash gradient backdrop, refined editorial color staging", "detail": "柔和正面白色主光锁肤色/产品色 | 反差 1:3 | 5600K主+RGB背景 — 洁净5600K柔光锁定主体真实质感，后景以低噪丝滑双色渐变洗墙光营造超现实情绪氛围", "swatches": []}, {"id": "LIT-22", "sub": "lighting", "name": "微缩模型大太阳单源光", "category": "miniature", "mood": "精致|阳光|奇趣", "scenes": ["city-culture", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "consistent high directional sunlight across miniature cityscape, crisp unified shadows, soft sky-blue ambient fill", "detail": "高位单一大面积模拟日光灯（保持一致阴影方向） | 反差 1:3.5 | 5200K — 统一方向的高位暖白日光在微缩街道投下整齐干净的短影，配合微弱天蓝漫射还原真实户外感", "swatches": []}, {"id": "LIT-23", "sub": "lighting", "name": "奇境通透暖粉云霞光", "category": "fantasy", "mood": "治愈|奇幻|甜美", "scenes": ["studio-ad", "city-culture"], "ai_feasibility": null, "prompt_tokens": "luminous peach-pink sky bounce and clear directional sunlight, translucent backlit petals and glowing amber liquid caustics", "detail": "高空柔散暖粉霞光与明亮天光混合包裹主体 | 反差 1:2.5 | 4800K暖粉白 — 通透柔散的桃粉暖金天光洒满云海茶坡，逆光穿透花瓣与透明琥珀茶汤泛出晶莹焦散光晕", "swatches": []}, {"id": "LIT-24", "sub": "lighting", "name": "医疗/实验室冷白顶荧光", "category": "cinema", "mood": "冰冷|压抑|异化", "scenes": ["sci-fi", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "sterile overhead cool greenish-white fluorescent light bank, desaturated institutional chill, subtle floor bounce", "detail": "正上方冷绿/冷白长条荧光灯阵硬照 | 反差 1:5 | 6800K偏绿冷白 — 冰冷略带青绿倾向的顶部荧光灯均照空旷空间，剥离人间烟火感制造制度化疏离与压迫", "swatches": []}, {"id": "LIT-25", "sub": "lighting", "name": "夜空烟花瞬态闪光照明", "category": "event", "mood": "华彩|感动|收官", "scenes": ["city-culture", "studio-ad", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "PUDONG-CAT|CHANEL-NO5-FILM", "detail": "深蓝夜空微弱城市环境光作底 | 反差 1:8 | 7000K夜底+3000K烟花瞬光 — deep midnight ambient dusk punctuated by warm golden transient glow of blooming fireworks across character silhouette", "swatches": []}, {"id": "LOOK-01", "sub": "look", "name": "尘橙末日赛博", "category": "cyberpunk", "mood": "压抑|史诗|荒芜", "scenes": ["sci-fi", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "dusty burnt-orange atmospheric haze against deep charcoal-navy shadows, Blade Runner 2049 palette, 35mm grain", "detail": "Low-Key | 60%深蓝黑/30%尘橙雾/10%暗金点光 — 忌滥用荧光紫蓝霓虹覆盖全屏", "swatches": ["#B85C38", "#1A1A2E", "#D4A84B"]}, {"id": "LOOK-02", "sub": "look", "name": "马卡龙玩具屋粉彩", "category": "pastel", "mood": "友好|秩序|童话", "scenes": ["city-culture", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "Wes Anderson pastel mint green, warm cream and vintage tangerine accents, lifted clean blacks, high-key harmony", "detail": "High-Key | 60%薄荷浅青/30%奶油暖白/10%复古橘红 — 忌过度提高饱和度变成廉价儿童塑料色", "swatches": ["#5F9EA0", "#F5DEB3", "#E67E22"]}, {"id": "LOOK-03", "sub": "look", "name": "东方桃韵蜜糖奇境", "category": "fantasy-commercial", "mood": "治愈|清甜|通透", "scenes": ["studio-ad", "city-culture"], "ai_feasibility": null, "prompt_tokens": "luminous soft peach-pink clouds, lush emerald tea hills, translucent glowing amber tea refraction, photorealistic VFX", "detail": "High-Key | 60%柔粉云天/30%翠绿茶坡/10%透亮琥珀茶汤 — 严禁加concept art/anime词防漂移2D", "swatches": ["#F4B6C2", "#D9822B", "#4F7942"]}, {"id": "LOOK-04", "sub": "look", "name": "瑞士纯白苹果极简", "category": "minimalist", "mood": "洁净|精准|现代", "scenes": ["product-demo", "saas-launch", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "Swiss Apple minimalist off-white cyclorama, deep graphite hardware contrast, single disciplined brand accent", "detail": "High-Key | 60%高级暖灰白/30%深石墨细节/10%单点品牌色 — 严禁超过1个高饱和点缀色", "swatches": ["#F7F7F5", "#1D1D1F", "#0071E3"]}, {"id": "LOOK-05", "sub": "look", "name": "暗夜钛金旗舰硬件", "category": "dark-luxury", "mood": "硬核|尊贵|锋利", "scenes": ["product-demo", "logo-animation", "saas-launch"], "ai_feasibility": null, "prompt_tokens": "obsidian matte dark studio, brushed titanium silver metallic sheen, sharp warm-gold specular highlight", "detail": "Low-Key | 60%曜石黑/30%冷钛银/10%香槟金或阳极橙高光 — 暗部切忌彻底死黑无层次、保留边缘轮廓", "swatches": ["#0B0D12", "#8E95A2", "#C9A96E"]}, {"id": "LOOK-06", "sub": "look", "name": "王家卫暖暗琥珀绿", "category": "poetic-cinema", "mood": "暧昧|怀旧|克制", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "Wong Kar-wai moody crimson and deep emerald shadows, warm tungsten highlights, rich Kodak 2383 film emulation", "detail": "Low-Key | 60%深翠暗影/30%暖琥珀红/10%旗袍亮金 — 忌高亮度均光毁掉暧昧私密层次", "swatches": ["#8B3A2B", "#2E4A3E", "#D4A047"]}, {"id": "LOOK-07", "sub": "look", "name": "香奈儿冷都市vs暖屋顶", "category": "luxury-romance", "mood": "奢华|浪漫|逃离", "scenes": ["studio-ad", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "cool sapphire Parisian night contrasting warm champagne-gold rooftop glow, luxurious soft halation, anamorphic", "detail": "Mid-to-Low | 60%冷蓝都市夜/30%屋顶暖金逆光/10%珍珠白 — 高光处加微妙光晕防数码锐利过头", "swatches": ["#1C2B42", "#D4AF37", "#F2E6D8"]}, {"id": "LOOK-08", "sub": "look", "name": "咖啡烘焙大地暖棕", "category": "warm-editorial", "mood": "温暖|手作|醇厚", "scenes": ["studio-ad", "city-culture"], "ai_feasibility": null, "prompt_tokens": "rich roasted espresso brown, creamy latte beige, warm caramel highlights, tactile artisanal warmth", "detail": "Mid-Key | 60%拿铁米杏/30%深焙咖啡棕/10%焦糖琥珀 — 保留高光奶油白防整片发闷发脏", "swatches": ["#6F4E37", "#E8D5B7", "#C87D32"]}, {"id": "LOOK-09", "sub": "look", "name": "高对比银盐史诗黑白", "category": "monochrome", "mood": "肃穆|永恒|力量", "scenes": ["studio-ad", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "high-contrast silver halide black and white, deep velvety blacks, luminous foamy whites, classic Tri-X film grain", "detail": "High-Contrast | 60%深邃银盐黑/30%锐利高光白/10%中灰过渡 — 忌简单去色发灰、必须拉开黑白两极反差", "swatches": ["#111111", "#EAEAE6", "#6E7278"]}, {"id": "LOOK-10", "sub": "look", "name": "巴黎古典金vs上海现代蓝", "category": "cultural-dual", "mood": "典雅|跨文化|艺术", "scenes": ["city-culture", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "classical Parisian antique gold paired with modern cobalt sapphire blue, museum porcelain refinement", "detail": "Mid-Key | 60%钴蓝天际/30%古典釉金/10%瓷器象牙白 — 双城切镜时用中间金色图案过渡防色跳", "swatches": ["#1F4E79", "#C9A227", "#F4EFE6"]}, {"id": "LOOK-11", "sub": "look", "name": "故宫金与胶片棕影史色", "category": "heritage-cinema", "mood": "厚重|诗意|传承", "scenes": ["city-culture", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "Forbidden City imperial gold, aged cinema sepia-brown shadows, restrained vermilion accents, nostalgic film grain", "detail": "Low-to-Mid | 60%复古胶片深棕/30%故宫琉璃金/10%朱砂红 — 忌现代廉价高饱和大红大黄", "swatches": ["#9E2A2B", "#C89D54", "#2B2118"]}, {"id": "LOOK-12", "sub": "look", "name": "赛博国潮金青夜色", "category": "neo-guochao", "mood": "炫酷|未来|文化", "scenes": ["city-culture", "sci-fi", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "neo-Guochao cyber night palette, deep indigo sky, luminous molten gold trails and crisp cyan highlights", "detail": "Low-Key | 60%夜空玄蓝/30%流光鎏金/10%电光青蓝 — 控制霓虹面积≤20%防视觉过载廉价感", "swatches": ["#0D1B2A", "#00D4FF", "#FFB703"]}, {"id": "LOOK-13", "sub": "look", "name": "北欧日光自然生活感", "category": "natural-lifestyle", "mood": "真诚|松弛|可信", "scenes": ["narrative-short", "product-demo", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "Nordic sunlit naturalism, warm linen neutrals, muted sage green, authentic daylight skin tones", "detail": "High-Key | 60%亚麻米白/30%自然木与苔绿/10%暖阳琥珀 — 严禁加厚重电影滤镜破坏生活真诚感", "swatches": ["#E9E4DC", "#8C9A7E", "#D48C46"]}, {"id": "LOOK-14", "sub": "look", "name": "暗黑赛博香港雨夜", "category": "neon-noir", "mood": "潮湿|危险|高能", "scenes": ["sci-fi", "narrative-short"], "ai_feasibility": null, "prompt_tokens": "rain-soaked Hong Kong neon noir, deep wet slate shadows, motivated cyan and magenta signage reflections", "detail": "Low-Key | 60%湿润墨黑蓝/30%冷青雨雾/10%霓虹品红与暖金 — 品红与青色必须来自画面内真实灯牌动机", "swatches": ["#0A1622", "#00E5FF", "#FF2A85"]}, {"id": "LOOK-15", "sub": "look", "name": "冷灰反乌托邦工业", "category": "dystopian", "mood": "冰冷|压迫|觉醒", "scenes": ["sci-fi", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "cold desaturated industrial slate gray and steel blue, heavy atmospheric smoke, single defiant crimson accent", "detail": "Low-Key | 60%工业冷灰蓝/30%深炭烟雾/10%觉醒烈红或纯白 — 唯一亮色留给主角或产品制造极强视觉刺穿", "swatches": ["#5C6B73", "#1E242B", "#D62828"]}, {"id": "LOOK-16", "sub": "look", "name": "英伦冬日暖居反差", "category": "heartwarming", "mood": "温情|治愈|节日", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "warm British winter hearth amber contrasted against cool slate-blue snowy dusk outside, cozy film grain", "detail": "Mid-Key | 60%暖琥珀室内/30%冷蓝雪夜窗外/10%圣诞深红 — 保留户外冷蓝作对比才能衬出室内温暖", "swatches": ["#B87333", "#2F4858", "#F6E7D8"]}, {"id": "LOOK-17", "sub": "look", "name": "原色波普高能爆发", "category": "pop-color", "mood": "狂欢|年轻|冲击", "scenes": ["studio-ad", "product-demo"], "ai_feasibility": null, "prompt_tokens": "hyper-saturated Pantone primary colors bursting against restrained neutral concrete or pure white backdrop", "detail": "High-Key | 60%中性灰白街景或白棚/30%纯正原色块/10%对比亮蓝 — 必须在低饱和中性背景中引爆纯色才高级", "swatches": ["#EAEAEA", "#FF3B30", "#FFD60A"]}, {"id": "LOOK-18", "sub": "look", "name": "晨曦暖金与金属冷银", "category": "epic-minimal", "mood": "冷静|史诗|信任", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "restrained dawn golden-hour sky, cool brushed silver steel, crisp dark silhouette, three-color epic minimalism", "detail": "Mid-Key | 60%晨曦柔金天际/30%冷银金属车身/10%深炭剪影 — 全片严控三色以内、禁止多余杂色", "swatches": ["#D8A462", "#6C7A89", "#1C252C"]}, {"id": "LOOK-19", "sub": "look", "name": "海滨沙金与冰蓝气泡", "category": "organic-bright", "mood": "清新|成长|通透", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "sunlit warm sandy gold and crystal aquamarine coastal waters, crisp white foam, photorealistic global illumination", "detail": "High-Key | 60%暖金沙滩日光/30%清澈海水蓝/10%浪花纯白 — 高光白浪保留纹理不过曝死白", "swatches": ["#E6CCB2", "#4EA8DE", "#FFF8F0"]}, {"id": "LOOK-20", "sub": "look", "name": "深邃靛蓝SaaS开发者暗黑", "category": "saas-dark", "mood": "锋利|前沿|专业", "scenes": ["saas-launch", "product-demo"], "ai_feasibility": null, "prompt_tokens": "ultra-crisp developer dark mode obsidian, subtle slate UI surfaces, single restrained electric-blue focus glow", "detail": "Low-Key | 60%极夜深黑/30%石墨面板灰/10%清澈电光蓝或翠绿 — 严禁俗套大面积紫红渐变背景", "swatches": ["#090C10", "#161B22", "#58A6FF"]}, {"id": "LOOK-21", "sub": "look", "name": "现代极简暖白编辑风", "category": "editorial-light", "mood": "克制|高端|文艺", "scenes": ["saas-launch", "studio-ad", "product-demo"], "ai_feasibility": null, "prompt_tokens": "editorial warm ivory paper tone, deep charcoal ink contrast, restrained vermilion accent, refined magazine feel", "detail": "High-Key | 60%温润宣纸米白/30%墨黑排版与主体/10%朱砂或琥珀点睛 — 避免廉价纯#FFFFFF刺眼、用微暖米白显高级", "swatches": ["#F6F4EF", "#1F1F1D", "#C84B31"]}, {"id": "LOOK-22", "sub": "look", "name": "冷冽冰川末日工程", "category": "epic-scifi", "mood": "宏大|悲壮|硬核", "scenes": ["sci-fi"], "ai_feasibility": null, "prompt_tokens": "frozen glacial blue-white wasteland, weathered heavy steel industrial shadows, fierce plasma-blue and hazard-orange accents", "detail": "Mid-to-Low | 60%冰冻冷蓝白/30%重工暗钢/10%发动机等离子蓝与警示橙 — 用微弱暖橙灯火/火花打破冰蓝单调", "swatches": ["#A8C5DA", "#1B2838", "#FF6B35"]}, {"id": "LOOK-23", "sub": "look", "name": "幻梦薰衣草超现实", "category": "surreal-dream", "mood": "梦幻|先锋|美妆", "scenes": ["studio-ad", "logo-animation"], "ai_feasibility": null, "prompt_tokens": "ethereal pastel lavender and pearlescent mist, soft silk diffusion, anchored by deep plum contrast shadows", "detail": "High-Key | 60%雾感淡紫渐变/30%柔粉珍珠白/10%深邃墨紫锚点 — 保持10%深暗锚点防整片发飘没重心", "swatches": ["#C8A2C8", "#E8D7F1", "#2B1E38"]}, {"id": "LOOK-24", "sub": "look", "name": "粗粝纪实褪色胶片", "category": "gritty-doc", "mood": "真实|粗粝|力量", "scenes": ["narrative-short", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "gritty 16mm documentary film look, faded olive and earth tones, unpolished organic grain, natural available light", "detail": "Mid-Key | 60%褪色苔绿与泥灰/30%自然暗棕/10%锈红点缀 — 接受自然瑕疵、拒绝过度美颜与虚假HDR", "swatches": ["#7C8570", "#8A7968", "#A63D2F"]}, {"id": "LOOK-25", "sub": "look", "name": "四色青春轻盈碰撞", "category": "vibrant-product", "mood": "轻快|年轻|治愈", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": null, "prompt_tokens": "youthful vibrant product colorway showcase on bright neutral backdrop, clean anodized pastel-vivid finish", "detail": "High-Key | 60%洁净亮白基底/30%同色系轻盈主机身/10%活力撞色点缀 — 每镜只聚焦1个主色或整齐四色阵、不混杂脏色", "swatches": ["#F8F9FA", "#56CFE1", "#FF9F1C"]}, {"id": "LOOK-26", "sub": "look", "name": "数据粒子深空流动", "category": "experimental", "mood": "前卫|浩瀚|智能", "scenes": ["logo-animation", "sci-fi", "saas-launch"], "ai_feasibility": null, "prompt_tokens": "deep cosmic navy void filled with dense flowing bioluminescent data particles, organic density clusters", "detail": "Low-Key | 60%无垠深空黑蓝/30%深海数据青/10%发光有机金白粒子 — 粒子须有疏密团块感、杜绝均匀杂点", "swatches": ["#050814", "#1B4965", "#62B6CB"]}, {"id": "LOOK-27", "sub": "look", "name": "复古70年代柯达暖黄", "category": "retro-cinema", "mood": "怀旧|松弛|文艺", "scenes": ["narrative-short", "studio-ad", "city-culture"], "ai_feasibility": null, "prompt_tokens": "vintage 1970s Kodak warm golden film palette, walnut brown shadows, nostalgic muted burgundy accents, soft halation", "detail": "Mid-Key | 60%暖沙与琥珀金/30%深胡桃木棕/10%复古酒红 — 高光偏奶油黄、暗部偏暖棕不发青", "swatches": ["#D4A359", "#5B4636", "#8C2F39"]}, {"id": "LOOK-28", "sub": "look", "name": "极简暗绿老钱奢华", "category": "quiet-luxury", "mood": "克制|尊贵|经典", "scenes": ["studio-ad", "city-culture"], "ai_feasibility": null, "prompt_tokens": "quiet luxury deep British racing green, brushed antique brass gold, warm ivory accents, velvety soft contrast", "detail": "Low-Key | 60%英伦墨绿/30%拉丝古铜金/10%象牙暖白 — 忌亮绿发荧光、严控墨绿明度与低饱和", "swatches": ["#1A3C2B", "#C5A869", "#F3EFE6"]}, {"id": "LOOK-29", "sub": "look", "name": "高能电子暗黑霓虹脉冲", "category": "energetic-tech", "mood": "极速|潮流|高能", "scenes": ["product-demo", "logo-animation", "saas-launch"], "ai_feasibility": null, "prompt_tokens": "sleek pitch-black stage energized by crisp electric teal and coral kinetic light streaks, sharp metallic edges", "detail": "Low-Key | 60%极黑舞台/30%锐利金属反光/10%单色高能激光脉冲 — 严格控制发光元素仅做节奏线条与边光", "swatches": ["#0D0D11", "#00F5D4", "#FF4D6D"]}, {"id": "LOOK-30", "sub": "look", "name": "去饱和过渡彩色觉醒", "category": "emotional-arc", "mood": "蜕变|希望|释放", "scenes": ["narrative-short", "studio-ad", "sci-fi"], "ai_feasibility": null, "prompt_tokens": "gradual narrative color awakening from desaturated cold slate gray into radiant warm sunlit amber and life", "detail": "Mid-Key | 前段80%低饱和冷灰 -> 后段渐染为暖金与生机橙 — 色彩转变必须与剧情情绪拐点严格同步", "swatches": ["#6E747B", "#D96B27", "#F7E3AF"]}, {"id": "HOOK-01", "sub": "hooks", "name": "视觉奇观直出", "category": "3s Hook", "mood": "Instant Visual Spectacle", "scenes": ["studio-ad", "city-culture", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：开屏第 1 帧即呈现超常规尺度、流体折射或高饱和色彩奇观，零前戏直接抓眼球。 ｜ 反 AI 味：奇观必须直接锚定品牌情绪或产品核心意象，忌无意义爆炸/粒子堆砌。", "swatches": []}, {"id": "HOOK-02", "sub": "hooks", "name": "微距材质悬念", "category": "3s Hook", "mood": "Macro Texture Mystery", "scenes": ["studio-ad", "product-demo", "logo-animation"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：极近微距凝视凝露、拉丝金属、液态波纹或织物肌理，让观众猜“这是什么”，第 3 秒拉远揭示。 ｜ 反 AI 味：必须给明确物理光源高光与 ASMR 材质拟音，画面清晰锐利。", "swatches": []}, {"id": "HOOK-03", "sub": "hooks", "name": "非人类/动物主观切入", "category": "3s Hook", "mood": "Animal / Non-Human POV Entry", "scenes": ["city-culture", "studio-ad", "narrative-short"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：以橘猫爪摊开地图、雨燕俯冲或拟人台灯视角开场，0.5 秒瓦解观众对广告的戒心。 ｜ 反 AI 味：保持动物真实物理比例，靠精准行为与拟人拟音而非廉价卡通配音取胜。", "swatches": []}, {"id": "HOOK-04", "sub": "hooks", "name": "打破第四面墙挑衅", "category": "3s Hook", "mood": "Fourth-Wall Provocation", "scenes": ["studio-ad", "saas-launch"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：主角直视镜头抛出一句反常识发问或自嘲，强行拉观众入局对话。 ｜ 反 AI 味：口语极简（≤10 字），严禁油腻推销口吻或主播喊麦腔。", "swatches": []}, {"id": "HOOK-05", "sub": "hooks", "name": "动作中段切入（In Medias Res）", "category": "3s Hook", "mood": "Mid-Action Entry", "scenes": ["narrative-short", "studio-ad", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：跳过平淡开场，直接从逃离现场、滚落瞬间或关键冲突正在发生的第 2 秒切入。 ｜ 反 AI 味：首帧必须清晰表达空间关系，让观众 1 秒看懂“谁在干嘛”。", "swatches": []}, {"id": "HOOK-06", "sub": "hooks", "name": "声音先入与寂静反差", "category": "3s Hook", "mood": "Sonic Pre-Lap & Silence Hook", "scenes": ["narrative-short", "studio-ad", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：黑场或极简静帧先响起一声清脆开盖/心跳/低频嗡鸣，再骤然放开画面与空间声景。 ｜ 反 AI 味：声音必须与产品/场景强物理关联，忌滥用廉价影院低音炮（Braam）。", "swatches": []}, {"id": "HOOK-07", "sub": "hooks", "name": "痛点共鸣极简大字报", "category": "3s Hook", "mood": "Sharp Pain-Point Kinetic Title", "scenes": ["saas-launch", "product-demo"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：纯净基底上 1 秒弹出直击行业痛点的极简短句（≤8 字），随即切入丝滑解法。 ｜ 反 AI 味：禁用空洞口号（“赋能未来”），只写具体日常糟心事。", "swatches": []}, {"id": "HOOK-08", "sub": "hooks", "name": "极简对称仪式构图", "category": "3s Hook", "mood": "Symmetrical Ritual Opening", "scenes": ["city-culture", "studio-ad", "logo-animation"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：绝对对称的门扉开启、桌面俯拍或人物居中站位，瞬间建立强视觉秩序与高级审美品味。 ｜ 反 AI 味：须有 1 个打破绝对静态的小动态元素（花瓣飘落/门缓开/眨眼）。", "swatches": []}, {"id": "HOOK-09", "sub": "hooks", "name": "反常物理/重力颠覆", "category": "3s Hook", "mood": "Surreal Physics Subversion", "scenes": ["studio-ad", "product-demo", "sci-fi"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：失重悬浮、空间拉伸、倒流水幕或微缩城市苏醒，用违背重力常识的画面瞬间锁屏。 ｜ 反 AI 味：光影和材质反射必须保持 100% 真实物理，越写实越震撼。", "swatches": []}, {"id": "HOOK-10", "sub": "hooks", "name": "情绪反差陷阱", "category": "3s Hook", "mood": "Emotional Contrast Trap", "scenes": ["studio-ad", "narrative-short"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：故意用极度催泪/严肃/宏大包装一件日常小事，为中后段反转埋下喜剧或温情伏笔。 ｜ 反 AI 味：前期铺垫必须演得 100% 真诚，绝不能提前露馅耍滑头。", "swatches": []}, {"id": "HOOK-11", "sub": "hooks", "name": "连锁触发第一击", "category": "3s Hook", "mood": "First Domino Trigger", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：一个微小零件轻滚撞击下一元件，瞬间启动精密多米诺悬念。 ｜ 反 AI 味：节奏由慢渐快，第一击必须干净利落配清晰拟音。", "swatches": []}, {"id": "HOOK-12", "sub": "hooks", "name": "极限信任挑衅演示", "category": "3s Hook", "mood": "Extreme Proof Opening", "scenes": ["product-demo", "studio-ad"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "机制：静态中近景稳住悬念人物，缓缓拉远揭示惊人极限处境（如两车之间一字马），以事实碾压说教。 ｜ 反 AI 味：全程保持极度冷静与安静配乐，越克制越显得真实可信。", "swatches": []}, {"id": "BEAT-15S-FLASH", "sub": "hooks", "name": "15s 社交快闪美学蓝图", "category": "Beat Blueprint (15s)", "mood": "5–7 镜", "scenes": ["studio-ad", "product-demo", "city-culture", "narrative-short", "saas-launch"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "0–3s 钩子定调 → 3–10s 高密美学/核心卖点连击 → 10–13s 峰终视觉记忆点 → 13–15s 干净产品与 Logo 落版", "swatches": []}, {"id": "BEAT-30S-TVC", "sub": "hooks", "name": "30s 标准商业 TVC 蓝图", "category": "Beat Blueprint (30s)", "mood": "7–10 镜", "scenes": ["studio-ad", "product-demo", "city-culture", "narrative-short", "saas-launch"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "0–3s 强钩子入戏 → 3–12s 痛点/世界观展开与主角登场 → 12–21s 产品/核心魔法介入与感官爆发 → 21–26s 高潮定格与情感释放 → 26–30s 余韵收束 + 品牌落版/CTA", "swatches": []}, {"id": "BEAT-45S-AESTHETIC", "sub": "hooks", "name": "45–60s 品牌奇境/美学大片蓝图（9–12 镜黄金 AI 预算）", "category": "Beat Blueprint (45s)", "mood": "9–12 镜（AI 原生 4–6s/镜高密度名场面）", "scenes": ["studio-ad", "product-demo", "city-culture", "narrative-short", "saas-launch"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "0–8s 第一幕：真实日常 + 异常契机（2 镜） → 8–16s 第二幕：入口转场与奇境揭示（2 镜，含遮挡/云幕转场） → 16–32s 第三幕：高能感官巡礼/流体奇观（3–4 镜） → 32–40s 第四幕：逆光品尝/情感升华特写（1–2 镜） → 40–45s 第五幕：回环落版与记忆锚定（1 镜）", "swatches": []}, {"id": "BEAT-90S-STORY", "sub": "hooks", "name": "90s 品牌微电影五拍蓝图", "category": "Beat Blueprint (90s)", "mood": "16–22 镜", "scenes": ["studio-ad", "product-demo", "city-culture", "narrative-short", "saas-launch"], "ai_feasibility": 5, "prompt_tokens": "", "detail": "0–14s 处境钩子与人物困境 → 14–40s 障碍升级与潜台词冲突 → 40–54s 静默拐点与内心松动（必含 2s 静默） → 54–78s 情感释放与行动兑现 → 78–90s 余韵留白与品牌克制落版", "swatches": []}], "anti_cases": [{"id": "ANTI-001", "title": "首帧轨道/滑道拓扑死胡同与空间穿模", "severity": "critical", "category": "physics_topology", "trigger_phases": ["6", "7.5"], "trigger_models": ["google-flow-veo", "seedance", "kling", "alibaba-wan", "minimax-hailuo"], "related_capsules": ["CAP-001", "CAP-002"], "linter_rule": "DYN-002", "evidence_project": "peach-oolong-wonderland", "path": "references/cases/anti-cases/ANTI-001-track-deadend.md"}, {"id": "ANTI-002", "title": "脏参考图池引发跨镜多主体污染与服装串戏", "severity": "critical", "category": "ref_contamination", "trigger_phases": ["3.5", "6", "7.5"], "trigger_models": ["seedream-5.5", "google-flow-veo", "seedance", "kling"], "related_capsules": ["CAP-003", "CAP-005"], "linter_rule": "—", "evidence_project": "peach-oolong-wonderland", "path": "references/cases/anti-cases/ANTI-002-ref-contamination.md"}, {"id": "ANTI-003", "title": "写实商业片误植 2D/宫崎骏词引发实拍与二次元闪烁漂移", "severity": "critical", "category": "style_drift", "trigger_phases": ["3", "6", "7.5"], "trigger_models": ["seedream-5.5", "google-flow-veo", "seedance", "kling", "alibaba-wan"], "related_capsules": ["CAP-006"], "linter_rule": "VIS-002", "evidence_project": "peach-oolong-wonderland", "path": "references/cases/anti-cases/ANTI-003-2d-anime-drift.md"}, {"id": "ANTI-004", "title": "视频二次编辑误触发光流锁死（编辑 vs 重生成 vs 裁切误判）", "severity": "high", "category": "video_workflow", "trigger_phases": ["7.5", "8"], "trigger_models": ["google-flow-veo", "seedance", "kling"], "related_capsules": ["CAP-004"], "linter_rule": "—", "evidence_project": "peach-oolong-wonderland", "path": "references/cases/anti-cases/ANTI-004-optical-flow-lock.md"}, {"id": "ANTI-005", "title": "跨镜越轴跳戏与双手拧瓶盖精细穿帮", "severity": "high", "category": "continuity_blocking", "trigger_phases": ["4", "6"], "trigger_models": ["all"], "related_capsules": ["CAP-007"], "linter_rule": "DYN-003", "evidence_project": "peach-oolong-wonderland", "path": "references/cases/anti-cases/ANTI-005-axis-jump-and-hand-morph.md"}, {"id": "ANTI-006", "title": "大模型翻案腔旁白、窒息语速与零静默音轨堆砌", "severity": "high", "category": "copy_slop", "trigger_phases": ["2", "4", "5", "6"], "trigger_models": ["all"], "related_capsules": ["CAP-008"], "linter_rule": "COPY-001", "evidence_project": "general-commercial-audit", "path": "references/cases/anti-cases/ANTI-006-ai-slop-voiceover.md"}], "capsules": [{"id": "CAP-001", "title": "静态图好看 ≠ 视频可驱动：轨道/路径类首帧必须单轨连续无死胡同", "severity": "critical", "trigger_phases": ["6", "7.5"], "trigger_models": ["all"], "evidence_project": "peach-oolong-wonderland", "path": "references/capsules/CAP-001-static-topology-escher-track.md"}, {"id": "CAP-002", "title": "滑行/坠落/入水类首帧：主体须在高位起滑段且末端与落点透视直连", "severity": "critical", "trigger_phases": ["6"], "trigger_models": ["all"], "evidence_project": "peach-oolong-wonderland", "path": "references/capsules/CAP-002-slide-launch-runway-continuity.md"}, {"id": "CAP-003", "title": "参考图污染隔离：单轨/局部连续镜头严禁混入含冲突元素的全局概览图", "severity": "critical", "trigger_phases": ["3.5", "6", "7.5"], "trigger_models": ["all"], "evidence_project": "peach-oolong-wonderland", "path": "references/capsules/CAP-003-reference-contamination-isolation.md"}, {"id": "CAP-004", "title": "Google Flow (Omni 1.2 Flash) 光流锁死定律：编辑 vs 重生成 vs 裁切决策", "severity": "high", "trigger_phases": ["7.5"], "trigger_models": ["google-flow-veo"], "evidence_project": "peach-oolong-wonderland", "path": "references/capsules/CAP-004-flow-omni-edit-vs-regen-boundary.md"}, {"id": "CAP-005", "title": "Google Flow 首帧图生视频与参考图/角色卡互斥及 720p→1080p 重塑流", "severity": "high", "trigger_phases": ["1", "6", "7.5"], "trigger_models": ["google-flow-veo"], "evidence_project": "peach-oolong-wonderland", "path": "references/capsules/CAP-005-flow-first-frame-vs-ingredients-mutex.md"}, {"id": "CAP-006", "title": "写实生图防 2D 漂移纪律 × Nano Banana 锚定 + Seedream 5.5 无水印混编", "severity": "high", "trigger_phases": ["3.5", "6"], "trigger_models": ["all"], "evidence_project": "peach-oolong-wonderland", "path": "references/capsules/CAP-006-nanobanana-2d-drift-and-seedream-hybrid.md"}, {"id": "CAP-007", "title": "精细双手交互（拧盖/开盒/操作）须在首帧预摆起手势，勿靠视频模型补全", "severity": "high", "trigger_phases": ["4", "6", "7.5"], "trigger_models": ["all"], "evidence_project": "peach-oolong-wonderland", "path": "references/capsules/CAP-007-complex-hand-interaction-start-pose.md"}, {"id": "CAP-008", "title": "模型能力前置反推拆镜数：Phase 1 按单镜时长与槽位上限浓缩核心名场面", "severity": "high", "trigger_phases": ["1", "2", "4"], "trigger_models": ["all"], "evidence_project": "peach-oolong-wonderland", "path": "references/capsules/CAP-008-shot-budget-backpropagation.md"}]}</script>
+<script>
+(function() {
+  const DATA = JSON.parse(document.getElementById("muse-gallery-data").textContent);
+  let activeTab = "directors";
+  const basket = {
+    directors: [], // {id, name, weight, borrow_roles}
+    cases: [],     // {id, name}
+    craft: []      // {id, name, sub}
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const toast = (msg) => {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("show"), 1800);
+  };
+  const copyText = (text, label) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast("✅ 已复制：" + label));
+    } else {
+      const ta = document.createElement("textarea"); ta.value = text;
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+      document.body.removeChild(ta); toast("✅ 已复制：" + label);
+    }
+  };
+
+  $("cnt-directors").textContent = DATA.counts.directors;
+  $("cnt-cases").textContent = DATA.counts.cases;
+  $("cnt-craft").textContent = DATA.counts.craft;
+  $("cnt-forensics").textContent = DATA.counts.anti_cases + DATA.counts.capsules;
+  $("hero-summary").textContent =
+    `${DATA.counts.directors} 导演风格 DNA × ${DATA.counts.cases} 标杆案例 × ${DATA.counts.craft} 原子工艺配方 × ${DATA.counts.anti_cases + DATA.counts.capsules} 法医避坑胶囊（离线单页 · ${DATA.generated_at}）`;
+
+  function populateSubFilter() {
+    const sf = $("sub-filter");
+    sf.innerHTML = "";
+    const opts = {
+      directors: [
+        ["", "全部导演/流派分类"],
+        ["studio_style", "商业厂牌流派"],
+        ["commercial_director", "商业广告导演"],
+        ["auteur", "电影大师"],
+        ["oriental_aesthetic", "东方/国风美学"],
+        ["surreal_motion", "超现实/动态美学"]
+      ],
+      cases: [
+        ["", "全部证据等级"],
+        ["T1_frame_verified", "T1 逐帧实证"],
+        ["T2_video_analyzed", "T2 实片分析"],
+        ["T3_secondary_research", "T3 资料综述"]
+      ],
+      craft: [
+        ["", "全部工艺子库 (131)"],
+        ["shot", "shot · 镜头配方 (60)"],
+        ["lighting", "lighting · 布光配方 (25)"],
+        ["look", "look · 影调色板 (30)"],
+        ["hooks", "hooks · 3秒钩子与节奏蓝图 (16)"]
+      ],
+      forensics: [
+        ["", "全部避坑档案"],
+        ["anti", "🔬 失败案例法医库 (6)"],
+        ["capsule", "💊 实战避坑胶囊 (8)"]
+      ]
+    }[activeTab] || [["", "全部"]];
+    opts.forEach(([v, l]) => {
+      const o = document.createElement("option"); o.value = v; o.textContent = l; sf.appendChild(o);
+    });
+  }
+
+  function isSelected(kind, id) { return basket[kind].some(x => x.id === id); }
+
+  function toggleBasket(kind, item) {
+    const idx = basket[kind].findIndex(x => x.id === item.id);
+    if (idx >= 0) {
+      basket[kind].splice(idx, 1);
+      toast("已移出选片篮：" + item.id);
+    } else {
+      if (kind === "directors") {
+        const w = basket.directors.length === 0 ? 70 : 30;
+        const roles = basket.directors.length === 0 ? ["dp", "art-director"] : ["writer", "editor"];
+        basket.directors.push({ id: item.id, name: item.name, weight: w, borrow_roles: roles });
+      } else if (kind === "cases") {
+        basket.cases.push({ id: item.id, name: item.name });
+      } else {
+        basket.craft.push({ id: item.id, name: item.name, sub: item.sub });
+      }
+      toast("已加入选片篮：" + item.id);
+    }
+    updateBasketUI();
+    render();
+  }
+
+  function buildBriefJSON() {
+    const totalW = basket.directors.reduce((a, b) => a + b.weight, 0) || 100;
+    return {
+      muse_reference_brief: "v0.41.0",
+      director_notes: {
+        style_dna: basket.directors.map(d => ({
+          id: d.id,
+          weight: Number((d.weight / totalW).toFixed(2)),
+          borrow_roles: d.borrow_roles.length ? d.borrow_roles : ["all"]
+        }))
+      },
+      reference_cases: basket.cases.map(c => c.id),
+      craft_recipes: basket.craft.map(c => c.id),
+      recommended_commands: [
+        ...basket.directors.map(d => `python scripts/kb_search.py --director ${d.id} --role dp`),
+        ...basket.cases.map(c => `python scripts/kb_search.py --case ${c.id} --role art-director`)
+      ]
+    };
+  }
+
+  function buildHumanPrompt() {
+    const lines = ["请使用 Muse Video Skill 为我策划一支商业美学短片，注入以下选片参考："];
+    if (basket.directors.length) {
+      const totalW = basket.directors.reduce((a, b) => a + b.weight, 0) || 100;
+      const dnaStr = basket.directors.map(d => {
+        const pct = Math.round((d.weight / totalW) * 100);
+        return `${pct}% ${d.name} (${d.id}, 借用维度: ${d.borrow_roles.join("/") || "all"})`;
+      }).join(" + ");
+      lines.push(`- 导演风格 DNA 混血：${dnaStr}`);
+    }
+    if (basket.cases.length) {
+      lines.push(`- 标杆参考案例：${basket.cases.map(c => `${c.id} (${c.name})`).join("、")}`);
+    }
+    if (basket.craft.length) {
+      lines.push(`- 指定影视工艺配方：${basket.craft.map(c => `${c.id} ${c.name}`).join("、")}`);
+    }
+    lines.push("- 要求：严格走去导演名物理光学转译，完成 Phase 6 零 LLM lint_creative.py 与四席评审会后交付控制台。");
+    return lines.join("\n");
+  }
+
+  function updateBasketUI() {
+    const total = basket.directors.length + basket.cases.length + basket.craft.length;
+    $("basket-count").textContent = total;
+    const dBox = $("basket-directors");
+    dBox.innerHTML = basket.directors.length ? "" : '<div class="card-sub">尚未选择导演风格 DNA</div>';
+    basket.directors.forEach((d, i) => {
+      const div = document.createElement("div");
+      div.className = "basket-item";
+      const allRoles = ["dp", "art-director", "writer", "editor", "sound-designer", "all"];
+      div.innerHTML = `
+        <div class="basket-row">
+          <strong>${esc(d.name)} <span style="color:var(--muted)">(${esc(d.id)})</span></strong>
+          <button class="btn" data-rm-dir="${i}">移除</button>
+        </div>
+        <div style="margin-top:6px;display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:var(--muted)">混血权重:</span>
+          <input type="range" min="10" max="100" step="5" value="${d.weight}" data-w-dir="${i}" style="flex:1">
+          <span style="font-family:var(--mono);font-size:12px;color:var(--accent)">${d.weight}%</span>
+        </div>
+        <div class="role-checks">
+          ${allRoles.map(r => `<label><input type="checkbox" data-role-dir="${i}" value="${r}" ${d.borrow_roles.includes(r) ? "checked" : ""}>${r}</label>`).join("")}
+        </div>`;
+      dBox.appendChild(div);
+    });
+    dBox.querySelectorAll("[data-rm-dir]").forEach(btn => btn.onclick = () => {
+      basket.directors.splice(Number(btn.dataset.rmDir), 1); updateBasketUI(); render();
+    });
+    dBox.querySelectorAll("[data-w-dir]").forEach(inp => inp.oninput = () => {
+      basket.directors[Number(inp.dataset.wDir)].weight = Number(inp.value); updateBasketUI();
+    });
+    dBox.querySelectorAll("[data-role-dir]").forEach(chk => chk.onchange = () => {
+      const d = basket.directors[Number(chk.dataset.roleDir)];
+      const r = chk.value;
+      if (chk.checked && !d.borrow_roles.includes(r)) d.borrow_roles.push(r);
+      if (!chk.checked) d.borrow_roles = d.borrow_roles.filter(x => x !== r);
+      $("brief-preview").value = JSON.stringify(buildBriefJSON(), null, 2);
+    });
+
+    const cBox = $("basket-cases");
+    cBox.innerHTML = basket.cases.length ? basket.cases.map((c, i) => `
+      <div class="basket-item basket-row">
+        <span><strong>${esc(c.id)}</strong> · ${esc(c.name)}</span>
+        <button class="btn" data-rm-case="${i}">移除</button>
+      </div>`).join("") : '<div class="card-sub">尚未选择案例</div>';
+    cBox.querySelectorAll("[data-rm-case]").forEach(b => b.onclick = () => {
+      basket.cases.splice(Number(b.dataset.rmCase), 1); updateBasketUI(); render();
+    });
+
+    const kBox = $("basket-craft");
+    kBox.innerHTML = basket.craft.length ? basket.craft.map((c, i) => `
+      <div class="basket-item basket-row">
+        <span><strong>${esc(c.id)}</strong> · ${esc(c.name)}</span>
+        <button class="btn" data-rm-craft="${i}">移除</button>
+      </div>`).join("") : '<div class="card-sub">尚未选择工艺配方</div>';
+    kBox.querySelectorAll("[data-rm-craft]").forEach(b => b.onclick = () => {
+      basket.craft.splice(Number(b.dataset.rmCraft), 1); updateBasketUI(); render();
+    });
+
+    $("brief-preview").value = JSON.stringify(buildBriefJSON(), null, 2);
+  }
+
+  function render() {
+    const q = $("q-input").value.trim().toLowerCase();
+    const sc = $("scene-filter").value;
+    const sub = $("sub-filter").value;
+    const aiMin = Number($("ai-filter").value || 0);
+    const grid = $("cards-grid");
+    grid.innerHTML = "";
+    let shown = 0;
+
+    if (activeTab === "directors") {
+      const items = DATA.directors.filter(d => {
+        if (sub && d.tier !== sub) return false;
+        if (sc && !d.best_scenes.includes(sc)) return false;
+        if (aiMin && d.ai_replicability < aiMin) return false;
+        if (q) {
+          const hay = [d.id, d.name, d.en_name, d.tier_label, ...d.aliases, ...d.signature_cases, d.safe_prompt_core].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      shown = items.length;
+      items.forEach(d => {
+        const sel = isSelected("directors", d.id);
+        const card = document.createElement("article");
+        card.className = "card" + (sel ? " selected" : "");
+        const evBadge = d.evidence_status === "production_calibrated" ? "green" : (d.evidence_status === "deconstruct_verified" ? "cyan" : "");
+        card.innerHTML = `
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">${esc(d.name)}</h3>
+              <div class="card-sub">${esc(d.en_name)} · <code>${esc(d.id)}</code></div>
+            </div>
+            <span class="badge gold">${"★".repeat(d.ai_replicability)} ${d.ai_replicability}/5</span>
+          </div>
+          <div class="badges">
+            <span class="badge">${esc(d.tier_label)}</span>
+            <span class="badge ${evBadge}">${esc(d.evidence_status)}</span>
+            ${d.best_scenes.map(s => `<span class="badge">${esc(s)}</span>`).join("")}
+          </div>
+          <div class="card-sub">关联案例：${d.signature_cases.length ? d.signature_cases.map(x => `<code>${esc(x)}</code>`).join(" ") : "—"}</div>
+          <div class="card-sub">禁拍运镜：${d.forbidden_camera_moves.length ? esc(d.forbidden_camera_moves.join(" / ")) : "—"}</div>
+          <div class="mono-box">${esc(d.safe_prompt_core)}</div>
+          <div class="card-actions">
+            <button class="btn copy-core">📋 复制安全转译词</button>
+            <button class="btn ${sel ? "added" : ""} pick-btn">${sel ? "✓ 已入选片篮" : "+ 加入选片篮"}</button>
+          </div>`;
+        card.querySelector(".copy-core").onclick = () => copyText(d.safe_prompt_core, d.id + " 安全转译词");
+        card.querySelector(".pick-btn").onclick = () => toggleBasket("directors", d);
+        grid.appendChild(card);
+      });
+    } else if (activeTab === "cases") {
+      const items = DATA.cases.filter(c => {
+        if (sub && c.evidence_tier !== sub) return false;
+        if (sc && !c.scenes.includes(sc) && c.primary_scene !== sc && c.secondary_scene !== sc) return false;
+        if (aiMin && c.ai_replicability < aiMin) return false;
+        if (q) {
+          const hay = [c.id, c.name, c.director, c.type, c.director_dna_ref, ...c.tags, ...c.styles, ...c.techniques].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      shown = items.length;
+      const tierMap = { T1_frame_verified: ["T1 逐帧实证", "green"], T2_video_analyzed: ["T2 实片分析", "cyan"], T3_secondary_research: ["T3 资料综述", ""] };
+      items.forEach(c => {
+        const sel = isSelected("cases", c.id);
+        const [tLbl, tCls] = tierMap[c.evidence_tier] || [c.evidence_tier, ""];
+        const card = document.createElement("article");
+        card.className = "card" + (sel ? " selected" : "");
+        card.innerHTML = `
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">${esc(c.id)} · ${esc(c.name)}</h3>
+              <div class="card-sub">${esc(c.year)} · ${esc(c.director)}</div>
+            </div>
+            <span class="badge gold">${"★".repeat(c.ai_replicability)} ${c.ai_replicability}/5</span>
+          </div>
+          <div class="badges">
+            <span class="badge ${tCls}">${esc(tLbl)}</span>
+            <span class="badge">${esc(c.primary_scene)}</span>
+            ${c.director_dna_ref ? `<span class="badge gold">🧬 ${esc(c.director_dna_ref)}</span>` : ""}
+          </div>
+          <div class="card-sub">规范技法：${esc(c.techniques.join(" · ") || "—")}</div>
+          <div class="badges">${c.tags.map(t => `<span class="badge">${esc(t)}</span>`).join("")}</div>
+          <div class="card-actions">
+            <button class="btn copy-cmd">📋 切片命令</button>
+            <button class="btn ${sel ? "added" : ""} pick-btn">${sel ? "✓ 已入选片篮" : "+ 加入选片篮"}</button>
+          </div>`;
+        card.querySelector(".copy-cmd").onclick = () => copyText(`python scripts/kb_search.py --case ${c.id} --role dp`, c.id + " 切片命令");
+        card.querySelector(".pick-btn").onclick = () => toggleBasket("cases", c);
+        grid.appendChild(card);
+      });
+    } else if (activeTab === "craft") {
+      const items = DATA.craft.filter(k => {
+        if (sub && k.sub !== sub) return false;
+        if (sc && k.scenes.length && !k.scenes.includes(sc)) return false;
+        if (aiMin && (!k.ai_feasibility || k.ai_feasibility < aiMin)) return false;
+        if (q) {
+          const hay = [k.id, k.name, k.sub, k.category, k.mood, k.detail, k.prompt_tokens].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      shown = items.length;
+      items.forEach(k => {
+        const sel = isSelected("craft", k.id);
+        const card = document.createElement("article");
+        card.className = "card" + (sel ? " selected" : "");
+        const swHtml = k.swatches.length ? `<div class="swatches">${k.swatches.map(h => `<span class="swatch"><span class="swatch-dot" style="background:${esc(h)}"></span>${esc(h)}</span>`).join("")}</div>` : "";
+        card.innerHTML = `
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">${esc(k.id)} · ${esc(k.name)}</h3>
+              <div class="card-sub">${esc(k.category)} · ${esc(k.mood)}</div>
+            </div>
+            ${k.ai_feasibility ? `<span class="badge gold">${"★".repeat(k.ai_feasibility)} ${k.ai_feasibility}/5</span>` : ""}
+          </div>
+          ${swHtml}
+          <div class="card-sub">${esc(k.detail)}</div>
+          ${k.prompt_tokens ? `<div class="mono-box">${esc(k.prompt_tokens)}</div>` : ""}
+          <div class="card-actions">
+            <button class="btn copy-tok">${k.prompt_tokens ? "📋 复制 Prompt" : "📋 复制配方 ID"}</button>
+            <button class="btn ${sel ? "added" : ""} pick-btn">${sel ? "✓ 已入选片篮" : "+ 加入选片篮"}</button>
+          </div>`;
+        card.querySelector(".copy-tok").onclick = () => copyText(k.prompt_tokens || `${k.id} ${k.name}`, k.id);
+        card.querySelector(".pick-btn").onclick = () => toggleBasket("craft", k);
+        grid.appendChild(card);
+      });
+    } else {
+      const merged = [
+        ...DATA.anti_cases.map(a => ({ ...a, _kind: "anti" })),
+        ...DATA.capsules.map(c => ({ ...c, _kind: "capsule" }))
+      ].filter(x => {
+        if (sub && x._kind !== sub) return false;
+        if (q) {
+          const hay = JSON.stringify(x).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      shown = merged.length;
+      merged.forEach(x => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const sevCls = x.severity === "critical" ? "red" : "gold";
+        card.innerHTML = `
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">${x._kind === "anti" ? "🔬" : "💊"} ${esc(x.id)} · ${esc(x.title)}</h3>
+              <div class="card-sub">来源项目：${esc(x.evidence_project)}</div>
+            </div>
+            <span class="badge ${sevCls}">${esc(x.severity)}</span>
+          </div>
+          <div class="badges">
+            ${x.trigger_phases.map(p => `<span class="badge cyan">P${esc(p)}</span>`).join("")}
+            ${x.linter_rule && x.linter_rule !== "—" ? `<span class="badge red">Linter: ${esc(x.linter_rule)}</span>` : ""}
+            ${(x.related_capsules || []).map(c => `<span class="badge">${esc(c)}</span>`).join("")}
+          </div>
+          <div class="mono-box">${esc(x.path)}</div>
+          <div class="card-actions">
+            <button class="btn copy-q">📋 复制检索命令</button>
+          </div>`;
+        card.querySelector(".copy-q").onclick = () => {
+          const dom = x._kind === "anti" ? "anti-cases" : "capsules";
+          copyText(`python scripts/kb_search.py --domain ${dom} "${x.id}"`, x.id + " 检索命令");
+        };
+        grid.appendChild(card);
+      });
+    }
+    $("stats-line").textContent = `当前视图共展示 ${shown} 项结果（零外部 CDN · 本地全量索引）`;
+  }
+
+  document.querySelectorAll("#main-tabs .tab").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("#main-tabs .tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      populateSubFilter();
+      render();
+    };
+  });
+  ["q-input", "scene-filter", "sub-filter", "ai-filter"].forEach(id => {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+
+  const setDrawer = (open) => {
+    $("basket-drawer").classList.toggle("open", open);
+    $("drawer-backdrop").classList.toggle("open", open);
+  };
+  $("open-basket-btn").onclick = () => setDrawer(true);
+  $("close-basket-btn").onclick = () => setDrawer(false);
+  $("drawer-backdrop").onclick = () => setDrawer(false);
+  $("clear-basket-btn").onclick = () => {
+    basket.directors = []; basket.cases = []; basket.craft = [];
+    updateBasketUI(); render(); toast("已清空选片篮");
+  };
+  $("copy-prompt-btn").onclick = () => copyText(buildHumanPrompt(), "中文开拍指令");
+  $("copy-json-btn").onclick = () => copyText(JSON.stringify(buildBriefJSON(), null, 2), "Reference Brief JSON");
+
+  populateSubFilter();
+  updateBasketUI();
+  render();
+})();
+</script>
+</body>
+</html>

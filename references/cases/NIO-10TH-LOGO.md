@@ -8,46 +8,51 @@ director: 蔚来（NIO 内部设计团队）
 primary_scene: logo-animation
 secondary_scene: studio-ad
 tags:
-  - LOGO动画
-  - 3D动态图形
-  - 品牌里程碑
-  - 十周年
-  - 材质变换
-  - 设计驱动
-  - 无实拍CGI
+- LOGO动画
+- 3D动态图形
+- 品牌里程碑
+- 十周年
+- 材质变换
+- 设计驱动
+- 无实拍CGI
 techniques:
   narrative:
-    - LOGO载体与片头仪式
-    - 蒙太奇与密度递增
-    - 品牌宣言与敌我冲突
-    - 制造解剖与演进叙事
+  - LOGO载体与片头仪式
+  - 蒙太奇与密度递增
+  - 品牌宣言与敌我冲突
+  - 制造解剖与演进叙事
   cinematography:
-    - 对称与居中几何构图
-    - 第一人称主观穿梭
-    - 环绕旋转与悬浮运镜
-    - 微距凝视与内部透视
+  - 对称与居中几何构图
+  - 第一人称主观穿梭
+  - 环绕旋转与悬浮运镜
+  - 微距凝视与内部透视
   color:
-    - 场景色调对照与递进
-    - 地标保留与文化色谱
-    - 高饱和纯色爆发
-    - 品牌视觉锚点色
-    - 马卡龙高明度粉彩色谱
+  - 场景色调对照与递进
+  - 地标保留与文化色谱
+  - 高饱和纯色爆发
+  - 品牌视觉锚点色
+  - 马卡龙高明度粉彩色谱
   vfx:
-    - 材质变换与爆炸解剖
-    - 超现实变形与空间转场
-    - 粒子大气与流体模拟
-    - 屏幕界面与动态图形叠加
+  - 材质变换与爆炸解剖
+  - 超现实变形与空间转场
+  - 粒子大气与流体模拟
+  - 屏幕界面与动态图形叠加
   sound:
-    - 极简电子与合成器音景
-    - 拟音节奏化与材质音效
-    - 无旁白音乐视听驱动
+  - 极简电子与合成器音景
+  - 拟音节奏化与材质音效
+  - 无旁白音乐视听驱动
   creative:
-    - 品牌宣言与使命叙事
-    - 极限演示与工程信任背书
-styles: [elegant, futuristic]
+  - 品牌宣言与使命叙事
+  - 极限演示与工程信任背书
+styles:
+- elegant
+- futuristic
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
+ai_replicability: 5
+director_dna_ref: ''
 ---
 
 

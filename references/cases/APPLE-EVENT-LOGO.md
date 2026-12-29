@@ -8,43 +8,49 @@ director: Apple 内部设计团队（Apple Design Team / Marcom）
 primary_scene: logo-animation
 secondary_scene: studio-ad
 tags:
-  - LOGO动画
-  - 事件品牌化
-  - 单场次定制
-  - 粒子系统
-  - 液态金属
-  - 手绘线条
-  - AR融合
-  - 极简↔华丽双极
+- LOGO动画
+- 事件品牌化
+- 单场次定制
+- 粒子系统
+- 液态金属
+- 手绘线条
+- AR融合
+- 极简↔华丽双极
 techniques:
   narrative:
-    - LOGO载体与片头仪式
-    - 无对白视觉叙事
-    - 情绪蓄力与延迟释放
+  - LOGO载体与片头仪式
+  - 无对白视觉叙事
+  - 情绪蓄力与延迟释放
   cinematography:
-    - 对称与居中几何构图
-    - 微距凝视与内部透视
-    - 第一人称主观穿梭
-    - 环绕旋转与悬浮运镜
+  - 对称与居中几何构图
+  - 微距凝视与内部透视
+  - 第一人称主观穿梭
+  - 环绕旋转与悬浮运镜
   color:
-    - 品牌视觉锚点色
-    - 暗场高光与金属质感
+  - 品牌视觉锚点色
+  - 暗场高光与金属质感
   vfx:
-    - 材质变换与爆炸解剖
-    - 屏幕界面与动态图形叠加
-    - 定格与手绘逐帧融合
-    - 全CG世界与宏观奇观
-    - 帧匹配缝合与分屏合成
+  - 材质变换与爆炸解剖
+  - 屏幕界面与动态图形叠加
+  - 定格与手绘逐帧融合
+  - 全CG世界与宏观奇观
+  - 帧匹配缝合与分屏合成
   sound:
-    - 极简电子与合成器音景
-    - 拟音节奏化与材质音效
-    - 无旁白音乐视听驱动
+  - 极简电子与合成器音景
+  - 拟音节奏化与材质音效
+  - 无旁白音乐视听驱动
   creative:
-    - 城市地标与视觉签名绑定
-styles: [elegant, futuristic, sleek]
+  - 城市地标与视觉签名绑定
+styles:
+- elegant
+- futuristic
+- sleek
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 5
+director_dna_ref: apple-marcom
 ---
 
 

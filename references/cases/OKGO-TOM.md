@@ -8,40 +8,45 @@ director: Damian Kulash（OK Go 主唱，独立执导）
 primary_scene: product-demo
 secondary_scene: studio-ad
 tags:
-  - 超高速摄影
-  - 精密计时
-  - 单镜头实拍
-  - 色彩爆炸
-  - 破坏即创作
+- 超高速摄影
+- 精密计时
+- 单镜头实拍
+- 色彩爆炸
+- 破坏即创作
 techniques:
   narrative:
-    - 连锁反应与工程悬念
-    - 反转与预期违背
-    - 音乐与节拍驱动
+  - 连锁反应与工程悬念
+  - 反转与预期违背
+  - 音乐与节拍驱动
   cinematography:
-    - 超高速升格与慢动作
-    - 克制推拉与静态凝视
+  - 超高速升格与慢动作
+  - 克制推拉与静态凝视
   color:
-    - 高饱和纯色爆发
-    - 纯白极简与零空间留白
-    - 场景色调对照与递进
-    - 饱和度渐变与去色转场
+  - 高饱和纯色爆发
+  - 纯白极简与零空间留白
+  - 场景色调对照与递进
+  - 饱和度渐变与去色转场
   vfx:
-    - 零CGI纯实拍物理奇观
-    - 精密物理计时与同步阵列
+  - 零CGI纯实拍物理奇观
+  - 精密物理计时与同步阵列
   sound:
-    - 无旁白音乐视听驱动
-    - 拟音节奏化与材质音效
-    - 声效转场与节拍卡点
-    - 静默留白与爆发反差
+  - 无旁白音乐视听驱动
+  - 拟音节奏化与材质音效
+  - 声效转场与节拍卡点
+  - 静默留白与爆发反差
   creative:
-    - 反广告自嘲与荒诞病毒
-    - 极限演示与工程信任背书
-    - 情感蓄力与共情破圈
-styles: [colorful, energetic]
+  - 反广告自嘲与荒诞病毒
+  - 极限演示与工程信任背书
+  - 情感蓄力与共情破圈
+styles:
+- colorful
+- energetic
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 2
+director_dna_ref: satoshi-kon
 ---
 
 

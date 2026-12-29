@@ -8,33 +8,39 @@ director: Tom Kuntz（Wieden+Kennedy 代理）
 primary_scene: studio-ad
 secondary_scene: product-demo
 tags:
-  - 单镜头喜剧
-  - 连续转场
-  - 荒诞推销
-  - 打破第四面墙
-  - 病毒传播
+- 单镜头喜剧
+- 连续转场
+- 荒诞推销
+- 打破第四面墙
+- 病毒传播
 techniques:
   narrative:
-    - 打破第四面墙
-    - 荒诞喜剧与肢体滑稽
+  - 打破第四面墙
+  - 荒诞喜剧与肢体滑稽
   cinematography:
-    - 一镜到底与伪长镜头
-    - 分屏并置与高密度快切
-    - 视线高度与跟拍调度
+  - 一镜到底与伪长镜头
+  - 分屏并置与高密度快切
+  - 视线高度与跟拍调度
   color:
-    - 高饱和纯色爆发
-    - 纯白极简与零空间留白
-    - 暖金自然光生活色谱
+  - 高饱和纯色爆发
+  - 纯白极简与零空间留白
+  - 暖金自然光生活色谱
   vfx:
-    - 帧匹配缝合与分屏合成
+  - 帧匹配缝合与分屏合成
   sound:
-    - 自然口语与高速节奏旁白
+  - 自然口语与高速节奏旁白
   creative:
-    - 反广告自嘲与荒诞病毒
-styles: [absurd, energetic, humorous]
+  - 反广告自嘲与荒诞病毒
+styles:
+- absurd
+- energetic
+- humorous
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 2
+director_dna_ref: wieden-kennedy
 ---
 
 

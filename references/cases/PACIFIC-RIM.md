@@ -8,37 +8,44 @@ director: Guillermo del Toro
 primary_scene: sci-fi
 secondary_scene: logo-animation
 tags:
-  - 巨型机甲
-  - 怪兽设计
-  - 雨夜战斗
-  - 机械重量感
-  - 驾驶舱同步
+- 巨型机甲
+- 怪兽设计
+- 雨夜战斗
+- 机械重量感
+- 驾驶舱同步
 techniques:
   narrative:
-    - 双线并行与时空嵌套
-    - 世界观与环境叙事
-    - 情绪蓄力与延迟释放
+  - 双线并行与时空嵌套
+  - 世界观与环境叙事
+  - 情绪蓄力与延迟释放
   cinematography:
-    - 低角度仰拍与力量感
-    - 视线高度与跟拍调度
-    - 浅景深与焦平面分离
+  - 低角度仰拍与力量感
+  - 视线高度与跟拍调度
+  - 浅景深与焦平面分离
   color:
-    - 赛博霓虹与荧光夜景
-    - 暖金自然光生活色谱
-    - 冷灰反乌托邦工业色
+  - 赛博霓虹与荧光夜景
+  - 暖金自然光生活色谱
+  - 冷灰反乌托邦工业色
   vfx:
-    - 全CG世界与宏观奇观
-    - 粒子大气与流体模拟
-    - 全息投影与数码故障
+  - 全CG世界与宏观奇观
+  - 粒子大气与流体模拟
+  - 全息投影与数码故障
   sound:
-    - 拟音节奏化与材质音效
-    - 环境音前置与空间声景
-    - 管弦叙事与古典改编
+  - 拟音节奏化与材质音效
+  - 环境音前置与空间声景
+  - 管弦叙事与古典改编
   creative: []
-styles: [cyberpunk-adjacent, energetic, epic, gritty]
+styles:
+- cyberpunk-adjacent
+- energetic
+- epic
+- gritty
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T3_secondary_research
+ai_replicability: 4
+director_dna_ref: denis-villeneuve
 ---
 
 
