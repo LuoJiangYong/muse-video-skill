@@ -12,7 +12,7 @@ When the source video is behind a login/paywall (X/Twitter, streaming platforms,
 
 ### Download → Analyze → Create
 
-1. **User downloads the video** and places it at a known path (e.g. `C:\Users\钱多多\Desktop\<file>.mp4`)
+1. **User downloads the video** and places it at a known local path (e.g. `temp_videos/<file>.mp4`)
 2. **Run video_analyze twice**:
    - First pass: broad analysis — type, duration, narrative structure, every scene, color, sound, VFX
    - Second pass: targeted analysis — specific timestamps for transitions, exact colors, cat/dog details, shot types per scene

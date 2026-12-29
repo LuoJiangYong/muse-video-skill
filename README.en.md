@@ -362,7 +362,7 @@ Idea from the user
 | Short film | 2 | ACHROMA / Cosmos Laundromat |
 | Others | 4 | Piper (animation) / Koyaanisqatsi (documentary) / Machine Hallucination (experimental) / The One Moment (music video) |
 
-> Full registry + technique cross-reference → [`references/cases/INDEX.md`](references/cases/INDEX.md)
+> Full registry + controlled canonical technique cross-reference (92 canonical techniques, 0 warnings) → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Battle-tested pitfall capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md) ｜ Zero-dependency local search → `python scripts/kb_search.py "<query>"`
 
 ---
 
@@ -378,7 +378,8 @@ muse-video-skill/
 ├── .github/                    ← CI quality gate (syntax / index / contracts / adapter security tests) + PR template
 ├── docs/                       ← Showcase gallery + Pages previews + ADAPTER_SPEC + QA Benchmark
 ├── references/                 ← Domain knowledge (loaded on demand)
-│   ├── cases/                  ← 38 benchmark cases + index + frame assets
+│   ├── cases/                  ← 38 benchmark cases + canonical index + frame assets
+│   ├── capsules/               ← 8 verified production pitfall capsules + auto-index (topology, ref-isolation, Flow/Seedream)
 │   ├── compilers/              ← 7 video model dialect adapters + auto-index (Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent)
 │   ├── channels/               ← 3 orthogonal delivery channel specs (api_bundle / studio_runbook / agent_handoff)
 │   ├── providers/              ← Execution provider declarations (official / custom-openai / verified partners + auto-index)
@@ -386,13 +387,13 @@ muse-video-skill/
 │   ├── scenes/                 ← 4 scene templates + template for new scenes
 │   ├── pipelines/              ← 2 pipelines (default / fast-track)
 │   └── media/ · meta/ · *.md   ← Image-gen routing (Seedream 5.5 / Nano Banana) / checklists / compiler hub
-├── scripts/                    ← 11 deterministic scripts (index / validate / dry-run / handoff / synced console export)
+├── scripts/                    ← 12 deterministic scripts (FTS5 search & role slicing / index / validate / dry-run / handoff / synced console)
 ├── adapters/                   ← Optional external CLI runner (--dry-run default, idempotent resume + contract tests; never auto-called by Skill)
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema (the only interface between roles)
 │   ├── templates/              ← Script / storyboard / export templates (4 export formats)
 │   └── examples/               ← 2 complete example projects (with exports)
-└── metadata/                   ← fields.yaml / phase_gates.yaml / CHANGELOG
+└── metadata/                   ← taxonomy.yaml (92 canonical techniques) / fields.yaml / phase_gates.yaml / CHANGELOG
 ```
 
 ---
@@ -422,10 +423,14 @@ hermes skills install muse-video-skill
 ## Development Checks
 
 ```bash
-python scripts/build_index.py --check --deps   # cases + compilers + providers index & dead-link check (expect 0 errors)
+python scripts/build_index.py --check --deps   # cases + taxonomy + compilers + providers + capsules & dead-link check (0 errors / 0 warnings)
+python scripts/kb_search.py "cyberpunk single light" --role dp            # zero-dependency local FTS5/BM25 search
+python scripts/kb_search.py --case PUDONG-CAT --role art-director         # role-scoped case slice (saves 80–95% context)
+python scripts/kb_search.py --domain capsules --phase 6                   # recall verified production pitfall capsules
 python scripts/inventory.py --json             # file-level inventory (grouped by role)
 python scripts/validate_state.py --input <project-state.json> --phase 7   # phase-gate validation
 python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 dry-run validation
+python -m unittest discover -s scripts/tests -v                           # KB search, taxonomy & constitution tests
 python -m unittest discover -s adapters/tests -v                          # adapter contract & security tests (mocked)
 python -m compileall -q scripts adapters                                  # all scripts & adapters compile
 ```
@@ -446,4 +451,4 @@ Cases cite their works and creators; technique breakdowns are for study and rese
 
 ## Version
 
-[v0.38.0](metadata/CHANGELOG.md) — Orthogonal Execution Provider Layer & Ecosystem Governance (`references/providers/` declarative registry + optional opt-in `adapters/` runner with `--dry-run` default and idempotent resume + Delivery Console live route switcher for Official Direct / QA-verified partners / Custom Endpoints + Remote MCP one-click config + `ADAPTER_SPEC`, `PROVIDER_QA_BENCHMARK`, and `CONTRIBUTING`); 38-case library × six-role crew × 8+1 phase pipeline.
+[v0.39.0](metadata/CHANGELOG.md) — Knowledge Base Search Engine, Controlled Technique Taxonomy & Verified Experience Capsules (`metadata/taxonomy.yaml` 92 canonical techniques resolving 180 index warnings to 0 + zero-dependency SQLite FTS5/BM25 `scripts/kb_search.py` with role-scoped case slicing cutting context by 80–95% + 8 battle-tested `references/capsules/` production rules + 2026 media/sound doc refresh + 11 CI KB tests); 38-case library × six-role crew × 8+1 phase pipeline × orthogonal multi-model delivery console.

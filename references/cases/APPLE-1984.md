@@ -15,35 +15,22 @@ tags:
   - 敌我冲突
 techniques:
   narrative:
-    - 反乌托邦叙事
-    - 品牌宣言结构
-    - 敌我冲突模型
-    - 英雄之旅压缩
-    - 产品=武器
+    - 品牌宣言与敌我冲突
   cinematography:
-    - Ridley Scott 工业美学
-    - 队列vs个体
-    - Big Brother 超尺度屏幕
-    - 慢动作英雄冲锋
+    - 低角度仰拍与力量感
+    - 对称与居中几何构图
+    - 巨物美学与尺度对比
+    - 超高速升格与慢动作
   color:
-    - 蓝灰反乌托邦
-    - 蓝白屏幕统治
-    - 白色/红色自由
-    - 工业烟雾
+    - 冷灰反乌托邦工业色
+    - 色彩情绪分区与心理锚定
   vfx:
-    - 巨大屏幕实拍
-    - 烟雾爆破实拍
-    - 铝热剂爆炸
-    - 1984年纯实拍VFX
+    - 零CGI纯实拍物理奇观
   sound:
-    - 工业drone+静默
-    - 最后一句旁白
-    - 爆炸声=解放
+    - 静默留白与爆发反差
+    - 文学独白与克制旁白
   creative:
-    - 品牌宣言型广告
-    - 敌我冲突公式
-    - 一次性播出策略
-    - 文化事件制造
+    - 品牌宣言与使命叙事
 styles: [cyberpunk-adjacent, energetic, epic, gritty]
 scene_relations:
   extra_strong: []

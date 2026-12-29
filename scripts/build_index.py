@@ -29,7 +29,7 @@ from typing import Optional
 
 import yaml
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -133,6 +133,7 @@ class Case:
     techniques: dict = field(default_factory=dict)
     styles: list = field(default_factory=list)
     scene_relations: dict = field(default_factory=dict)
+    evidence_tier: str = ""
 
     @classmethod
     def from_frontmatter(cls, fm: dict, case_id: str) -> "Case":
@@ -168,6 +169,7 @@ class Case:
             techniques=techniques,
             styles=fm.get("styles", []),
             scene_relations={"strong": strong, "reference": reference},
+            evidence_tier=str(fm.get("evidence_tier", "") or "").strip(),
         )
 
 
@@ -260,10 +262,41 @@ def load_all_cases(cases_dir: Path) -> list[Case]:
     return cases
 
 
+# ─── Taxonomy Loader ──────────────────────────────────────────────────────────
+
+def load_taxonomy(skill_root: Path) -> Optional[dict]:
+    """Load controlled technique taxonomy from metadata/taxonomy.yaml if present."""
+    tax_path = skill_root / "metadata" / "taxonomy.yaml"
+    if not tax_path.exists():
+        return None
+    data = yaml.safe_load(tax_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("roles"), dict):
+        return None
+    canonical_by_role: dict[str, set[str]] = {}
+    alias_by_role: dict[str, dict[str, str]] = {}
+    for role, items in data["roles"].items():
+        canonical_by_role[role] = set()
+        alias_by_role[role] = {}
+        for it in (items or []):
+            lbl = str(it.get("label", "")).strip()
+            if not lbl:
+                continue
+            canonical_by_role[role].add(lbl)
+            for al in (it.get("aliases") or []):
+                al_s = str(al).strip()
+                if al_s:
+                    alias_by_role[role][al_s] = lbl
+    return {
+        "raw": data,
+        "canonical_by_role": canonical_by_role,
+        "alias_by_role": alias_by_role,
+    }
+
+
 # ─── Validator ────────────────────────────────────────────────────────────────
 
-def validate(cases: list[Case]) -> tuple[list[str], list[str]]:
-    """Validate all cases. Returns (errors, warnings)."""
+def validate(cases: list[Case], taxonomy: Optional[dict] = None) -> tuple[list[str], list[str]]:
+    """Validate all cases (and controlled taxonomy if present). Returns (errors, warnings)."""
     errors = []
     warnings = []
 
@@ -295,29 +328,73 @@ def validate(cases: list[Case]) -> tuple[list[str], list[str]]:
     for d in dupes:
         errors.append(f"  ✗ Duplicate case ID: '{d}'")
 
-    # Collect all technique names for similarity checking
+    # Validate techniques against controlled taxonomy (or fallback to fuzzy scan)
     all_techs: dict[str, list[str]] = defaultdict(list)
-    for c in cases:
-        for role, techs in c.techniques.items():
-            for t in techs:
-                t_clean = t.strip()
-                if t_clean:
-                    all_techs[t_clean].append(c.id)
+    if taxonomy:
+        canon_by_role = taxonomy["canonical_by_role"]
+        alias_by_role = taxonomy["alias_by_role"]
 
-    # Check for near-duplicate technique names
-    tech_names = sorted(all_techs.keys())
-    for i, t1 in enumerate(tech_names):
-        for t2 in tech_names[i + 1 :]:
-            # Simple heuristic: if one is a substring of the other, or edit distance <= 3
-            if t1 in t2 or t2 in t1:
-                warnings.append(
-                    f"  ⚠ Technique name overlap: '{t1}' and '{t2}' — consider merging"
-                )
-            elif _edit_distance(t1, t2) <= 3 and len(t1) > 4 and len(t2) > 4:
-                warnings.append(
-                    f"  ⚠ Similar technique names: '{t1}' vs '{t2}' — "
-                    f"may be duplicates"
-                )
+        # Verify taxonomy itself has no substring/near-duplicate canonical conflicts
+        all_canon = sorted({lbl for s in canon_by_role.values() for lbl in s})
+        for i, t1 in enumerate(all_canon):
+            for t2 in all_canon[i + 1 :]:
+                if t1 in t2 or t2 in t1:
+                    errors.append(
+                        f"  ✗ taxonomy.yaml canonical overlap: '{t1}' vs '{t2}'"
+                    )
+                elif _edit_distance(t1, t2) <= 3 and len(t1) > 4 and len(t2) > 4:
+                    warnings.append(
+                        f"  ⚠ taxonomy.yaml similar canonical labels: '{t1}' vs '{t2}'"
+                    )
+
+        for c in cases:
+            for role, techs in c.techniques.items():
+                if role not in ROLE_LABELS:
+                    warnings.append(f"  ⚠ {c.id}: unknown technique role '{role}'")
+                    continue
+                valid_set = canon_by_role.get(role, set())
+                role_aliases = alias_by_role.get(role, {})
+                for t in (techs or []):
+                    t_clean = str(t).strip()
+                    if not t_clean:
+                        continue
+                    if t_clean == "—":
+                        warnings.append(
+                            f"  ⚠ {c.id}.{role}: placeholder '—' should be removed (use [] instead)"
+                        )
+                        continue
+                    if t_clean in valid_set:
+                        all_techs[t_clean].append(c.id)
+                    elif t_clean in role_aliases:
+                        warnings.append(
+                            f"  ⚠ {c.id}.{role}: legacy alias '{t_clean}' → "
+                            f"use canonical '{role_aliases[t_clean]}'"
+                        )
+                    else:
+                        warnings.append(
+                            f"  ⚠ {c.id}.{role}: unregistered technique '{t_clean}' "
+                            f"(map to metadata/taxonomy.yaml or add canonical entry)"
+                        )
+    else:
+        for c in cases:
+            for role, techs in c.techniques.items():
+                for t in (techs or []):
+                    t_clean = str(t).strip()
+                    if t_clean:
+                        all_techs[t_clean].append(c.id)
+
+        tech_names = sorted(all_techs.keys())
+        for i, t1 in enumerate(tech_names):
+            for t2 in tech_names[i + 1 :]:
+                if t1 in t2 or t2 in t1:
+                    warnings.append(
+                        f"  ⚠ Technique name overlap: '{t1}' and '{t2}' — consider merging"
+                    )
+                elif _edit_distance(t1, t2) <= 3 and len(t1) > 4 and len(t2) > 4:
+                    warnings.append(
+                        f"  ⚠ Similar technique names: '{t1}' vs '{t2}' — "
+                        f"may be duplicates"
+                    )
 
     # Check style name consistency (case-insensitive)
     all_styles: dict[str, str] = {}
@@ -383,17 +460,24 @@ def sort_case_ids(case_ids: list[str], all_cases: list[Case]) -> list[str]:
 
 def build_master_registry(cases: list[Case]) -> str:
     """§一 主注册表"""
-    headers = ["ID", "名称", "类型", "年份", "导演/工作室", "主场景", "辅场景", "核心技法标签"]
+    headers = ["ID", "名称", "类型", "年份", "主场景", "辅场景", "证据", "核心标签"]
 
     type_order = {t: i for i, t in enumerate(CASE_TYPES)}
     sorted_cases = sorted(cases, key=lambda c: (type_order.get(c.type, 99), -int(c.year) if c.year.isdigit() else 0, c.id))
 
+    tier_badges = {
+        "T1_frame_verified": "T1 逐帧",
+        "T2_video_analyzed": "T2 实片",
+        "T3_secondary_research": "T3 综述",
+    }
+
     rows = []
     for c in sorted_cases:
-        key_tags = ", ".join(c.tags[:6]) if c.tags else "—"
+        key_tags = ", ".join(c.tags[:4]) if c.tags else "—"
+        tier = tier_badges.get(c.evidence_tier, "—")
         rows.append([
-            c.id, c.name, c.type, c.year, c.director,
-            c.primary_scene, c.secondary_scene, key_tags,
+            c.id, c.name, c.type, c.year,
+            c.primary_scene, c.secondary_scene, tier, key_tags,
         ])
 
     return f"""## 一、主注册表 Master Registry
@@ -404,19 +488,15 @@ def build_master_registry(cases: list[Case]) -> str:
 
 
 def build_technique_tables(cases: list[Case]) -> str:
-    """§二 技法→案例映射 (6 sub-tables)"""
-    # Build reverse index: role → {technique: [case_ids]}
+    """§二 技法→案例映射 (6 sub-tables, canonical taxonomy controlled)"""
     index: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     for c in cases:
         for role, techs in c.techniques.items():
             if role not in ROLE_LABELS:
                 continue
-            # creative only applies to commercial type
-            if role == "creative" and c.type != "commercial":
-                continue
-            for t in techs:
-                t_clean = t.strip()
-                if t_clean:
+            for t in (techs or []):
+                t_clean = str(t).strip()
+                if t_clean and t_clean != "—":
                     index[role][t_clean].append(c.id)
 
     sections = []
@@ -429,16 +509,17 @@ def build_technique_tables(cases: list[Case]) -> str:
 
         section = f"### {label} (→ {owner})\n\n"
         rows = []
-        for tech_name in sorted(tech_map.keys()):
+        # Sort by case count descending, then alphabetical — highest-signal patterns first
+        for tech_name in sorted(tech_map.keys(), key=lambda k: (-len(tech_map[k]), k)):
             case_ids = tech_map[tech_name]
-            rows.append([tech_name, ", ".join(sort_case_ids(case_ids, cases))])
+            rows.append([tech_name, str(len(case_ids)), ", ".join(sort_case_ids(case_ids, cases))])
 
-        section += md_table(["技法", "案例 ID"], rows)
+        section += md_table(["规范技法", "数", "案例 ID"], rows)
         sections.append(section)
 
-    return f"""## 二、技法 → 案例 Mapping
+    return f"""## 二、规范技法 → 案例 Mapping（受控词表：`metadata/taxonomy.yaml`）
 
-> Agent 查询路径：用户提到某个技法 → 查此表 → 加载对应案例文件 → 读取该技法的具体拆解。
+> **推荐检索路径（省 >95% Token）**：运行 `python scripts/kb_search.py "<关键词>" --scene <type>` 匹配案例，再运行 `python scripts/kb_search.py --case <ID> --role <role>` 按角色切片读取，避免整篇载入 30–67KB 案例全文。
 
 {chr(10).join(sections)}"""
 
@@ -877,23 +958,114 @@ def assemble_providers_index(providers: list[dict]) -> str:
     ])
 
 
+# ─── Experience capsules index builder ────────────────────────────────────────
+
+CAPSULE_REQUIRED_FIELDS = [
+    "id", "title", "severity", "status",
+    "trigger_phases", "trigger_models", "trigger_scenes",
+    "tags", "evidence_project", "date",
+]
+CAPSULE_SEVERITIES = ("critical", "high", "medium")
+CAPSULE_STATUSES = ("verified", "provisional")
+
+
+def load_all_capsules(capsules_dir: Path) -> tuple[list[dict], list[str]]:
+    """Scan references/capsules/*.md and validate YAML frontmatter."""
+    capsules: list[dict] = []
+    errors: list[str] = []
+
+    if not capsules_dir.exists():
+        return capsules, errors
+
+    seen_ids: set[str] = set()
+    for filepath in sorted(capsules_dir.glob("*.md")):
+        if filepath.name.startswith("_") or filepath.name == "INDEX.md":
+            continue
+        fm = parse_frontmatter(filepath)
+        if not isinstance(fm, dict):
+            errors.append(f"  ✗ capsules/{filepath.name}: missing valid YAML frontmatter")
+            continue
+        for req in CAPSULE_REQUIRED_FIELDS:
+            if req not in fm or fm[req] is None or (isinstance(fm[req], str) and not fm[req].strip()):
+                errors.append(f"  ✗ capsules/{filepath.name}: missing required field '{req}'")
+        cid = str(fm.get("id", "")).strip()
+        if cid:
+            if cid in seen_ids:
+                errors.append(f"  ✗ Duplicate capsule ID: '{cid}'")
+            seen_ids.add(cid)
+        sev = fm.get("severity")
+        if sev and sev not in CAPSULE_SEVERITIES:
+            errors.append(f"  ✗ capsules/{filepath.name}: invalid severity '{sev}' (expected {CAPSULE_SEVERITIES})")
+        st = fm.get("status")
+        if st and st not in CAPSULE_STATUSES:
+            errors.append(f"  ✗ capsules/{filepath.name}: invalid status '{st}' (expected {CAPSULE_STATUSES})")
+        fm["_filename"] = filepath.name
+        capsules.append(fm)
+
+    return capsules, errors
+
+
+def assemble_capsules_index(capsules: list[dict]) -> str:
+    """Generate references/capsules/INDEX.md from capsule frontmatter."""
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    sev_order = {"critical": 0, "high": 1, "medium": 2}
+    sev_badges = {"critical": "🔴 CRITICAL", "high": "🟠 HIGH", "medium": "🟡 MEDIUM"}
+
+    headers = ["ID", "级别", "触发阶段", "适用模型", "核心经验法则", "实证项目", "胶囊文件"]
+    rows = []
+    for cap in sorted(capsules, key=lambda x: (sev_order.get(str(x.get("severity", "")), 9), str(x.get("id", "")))):
+        phases = ", ".join(f"P{p}" for p in (cap.get("trigger_phases") or []))
+        models = ", ".join(str(m) for m in (cap.get("trigger_models") or []))
+        rows.append([
+            f"`{cap['id']}`",
+            sev_badges.get(str(cap.get("severity", "")), str(cap.get("severity", "—"))),
+            phases or "—",
+            models or "all",
+            cap.get("title", "—"),
+            str(cap.get("evidence_project", "—")),
+            f"`references/capsules/{cap['_filename']}`",
+        ])
+
+    return "\n".join([
+        "# 实战避坑经验胶囊索引 — Experience Capsules Index",
+        "",
+        "> 本文件由 `scripts/build_index.py --write` 从 `references/capsules/*.md` 的 YAML Frontmatter 自动生成。",
+        "> **定位**：沉淀真实项目踩坑与 QA 复盘，供 Agent 在 Phase 1 / 3.5 / 6 / 7.5 按需检索注入，避免重复踩雷。",
+        "> **快速检索**：`python scripts/kb_search.py --domain capsules --phase 6 --model google-flow-veo`",
+        "",
+        "---",
+        "",
+        "## 已验证经验胶囊清单",
+        "",
+        md_table(headers, rows),
+        "",
+        "---",
+        "",
+        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 经验胶囊总数：{len(capsules)}*",
+        "",
+    ])
+
+
 # ─── CLI ─────────────────────────────────────────────────────────────────────
 
 def check_deps(skill_root: Path) -> list[str]:
     """Check cross-file markdown references for dead links.
 
-    Scans references/ for inline file references like `references/roles/dp.md`
-    and verifies they exist on disk.
+    Scans references/ and SKILL.md for inline file references like `references/roles/dp.md`
+    or `metadata/taxonomy.yaml` and verifies they exist on disk.
     """
     errors = []
-    ref_pattern = re.compile(r'`(references/[^`]+\.(?:md|py|yaml|json))`')
+    ref_pattern = re.compile(r'`((?:references|metadata|scripts)/[^`]+\.(?:md|py|yaml|json))`')
 
+    files_to_scan = []
+    skill_md = skill_root / "SKILL.md"
+    if skill_md.exists():
+        files_to_scan.append(skill_md)
     refs_dir = skill_root / "references"
-    if not refs_dir.exists():
-        return errors
+    if refs_dir.exists():
+        files_to_scan.extend(sorted(refs_dir.rglob("*.md")))
 
-    for fpath in sorted(refs_dir.rglob("*.md")):
-        # Skip INDEX.md.bak
+    for fpath in files_to_scan:
         if fpath.suffix == ".bak":
             continue
         try:
@@ -978,11 +1150,13 @@ def main():
 
     # Load
     cases = load_all_cases(cases_dir)
+    taxonomy = load_taxonomy(skill_root)
     if not args.quiet:
-        print(f"✓ Loaded {len(cases)} cases from {cases_dir}", file=sys.stderr)
+        tax_note = f" (taxonomy: {sum(len(v) for v in taxonomy['canonical_by_role'].values())} canonical)" if taxonomy else ""
+        print(f"✓ Loaded {len(cases)} cases from {cases_dir}{tax_note}", file=sys.stderr)
 
     # Validate
-    errors, warnings = validate(cases)
+    errors, warnings = validate(cases, taxonomy=taxonomy)
     if warnings and not args.quiet:
         for w in warnings:
             print(w, file=sys.stderr)
@@ -1023,6 +1197,18 @@ def main():
     if providers and not args.quiet:
         print(f"✓ Loaded {len(providers)} execution provider(s) from {providers_dir}", file=sys.stderr)
 
+    # Validate experience capsules (if references/capsules/ exists)
+    capsules_dir = skill_root / "references" / "capsules"
+    capsules_index_path = capsules_dir / "INDEX.md"
+    capsules, cap_errors = load_all_capsules(capsules_dir)
+    if cap_errors:
+        print(f"\n❌ {len(cap_errors)} capsule validation error(s):", file=sys.stderr)
+        for e in cap_errors:
+            print(e, file=sys.stderr)
+        sys.exit(1)
+    if capsules and not args.quiet:
+        print(f"✓ Loaded {len(capsules)} experience capsule(s) from {capsules_dir}", file=sys.stderr)
+
     # --deps: check cross-file references
     if args.deps:
         dep_errors = check_deps(skill_root)
@@ -1038,6 +1224,7 @@ def main():
     new_index = assemble_index(cases)
     new_compilers_index = assemble_compilers_index(compilers) if compilers else ""
     new_providers_index = assemble_providers_index(providers) if providers else ""
+    new_capsules_index = assemble_capsules_index(capsules) if capsules else ""
 
     # --check mode: exit here
     if args.check:
@@ -1046,6 +1233,9 @@ def main():
             sys.exit(1)
         if providers and not providers_index_path.exists():
             print(f"❌ Missing generated index: {providers_index_path} (run --write)", file=sys.stderr)
+            sys.exit(1)
+        if capsules and not capsules_index_path.exists():
+            print(f"❌ Missing generated index: {capsules_index_path} (run --write)", file=sys.stderr)
             sys.exit(1)
         print("✓ All checks passed. INDEX.md would be generated successfully.", file=sys.stderr)
         return
@@ -1067,17 +1257,10 @@ def main():
     # --write mode: write file(s)
     if args.write:
         if not args.compilers_only and not args.providers_only:
-            # Backup old file if it exists
-            if output_path.exists():
-                backup_path = output_path.with_suffix(".md.bak")
-                output_path.replace(backup_path)
-                if not args.quiet:
-                    print(f"  Backed up old INDEX.md → {backup_path.name}", file=sys.stderr)
-
             output_path.write_text(new_index, encoding="utf-8")
             if not args.quiet:
                 print(f"✅ INDEX.md generated → {output_path}", file=sys.stderr)
-                print(f"   {len(cases)} cases, {len(new_index.splitlines())} lines", file=sys.stderr)
+                print(f"   {len(cases)} cases, {len(new_index.splitlines())} lines, {output_path.stat().st_size:,} bytes", file=sys.stderr)
 
         if compilers and not args.providers_only:
             compilers_index_path.write_text(new_compilers_index, encoding="utf-8")
@@ -1090,6 +1273,12 @@ def main():
             if not args.quiet:
                 print(f"✅ providers/INDEX.md generated → {providers_index_path}", file=sys.stderr)
                 print(f"   {len(providers)} execution provider(s)", file=sys.stderr)
+
+        if capsules and not args.compilers_only and not args.providers_only:
+            capsules_index_path.write_text(new_capsules_index, encoding="utf-8")
+            if not args.quiet:
+                print(f"✅ capsules/INDEX.md generated → {capsules_index_path}", file=sys.stderr)
+                print(f"   {len(capsules)} experience capsule(s)", file=sys.stderr)
         return
 
     # Default: print to stdout

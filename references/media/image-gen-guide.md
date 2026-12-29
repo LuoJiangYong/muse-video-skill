@@ -1,159 +1,74 @@
 # 生图指南 — Image Generation Guide
 
-> **定位**：各场景提示词模板的中枢 + AI 生图工具的参数速查。不教「怎么用 ComfyUI」——教「怎么写出能用的 prompt」。
-> **适用工具**：ComfyUI (Flux/SDXL/SD1.5) / ChatGPT Image (GPT-4o) / Midjourney / DALL-E / NanoBanana (Google) / 即梦 (Jimeng)。以 Flux/SDXL 为基准，标注其他工具的差异。
-> **宪法约束**：本文件是交叉参考——Art Director 和各场景文档的提示词模板最终都汇聚到这里。
-> **路由与参数**：用哪个模型 / 带哪些参考图 / 什么参数 → 见 `references/image-gen-routing.md`（本指南专注「prompt 怎么写」）。
+> **定位**：各场景提示词写法中枢 + 主流 AI 生图工具特性速查。专注「怎么写出可稳定驱动下游视频的高质量首帧与资产图」。
+> **适用工具**：Google Nano Banana / 火山引擎 Seedream 5.5 / ComfyUI (Flux / SDXL) / ChatGPT Image / Midjourney / 即梦 (Jimeng)。
+> **路由与命令**：选哪个模型 / 传哪几张参考图 / 实测命令行参数 → 见 `references/image-gen-routing.md`。
+> **宪法约束**：凡顶层 `file_registry` 已有的角色/产品/实景参考图，严格遵守 `references/reference-image-over-text.md`（不重述参考图已有细节）。
 
 ---
 
-## 工具速查
+## 2026 主流生图工具速查
 
-| 工具 | 最佳用途 | Prompt 特点 | 输出分辨率 | 注意 |
-|------|---------|------------|-----------|------|
-| **Flux (ComfyUI)** | 电影级静帧、概念图 | 自然语言 prompt，对质感和光照理解最好 | 1024-2048px | 对人脸的理解不如 SDXL 精细 |
-| **SDXL (ComfyUI)** | 角色设计、风格化图像 | 标签式 prompt + 权重语法 | 1024×1024 | 需要 negative prompt |
-| **SD1.5 (ComfyUI)** | 快速出图、低显存 | 标签式 prompt，需要更多引导 | 512×768 | 画质上限低，角色一致性难 |
-| **Midjourney** | 创意概念、氛围图 | 自然语言 + 参数（--ar, --style） | 1024-2048px | 可控性低，适合探索方向 |
-| **DALL-E 3** | 快速验证、文字渲染 | 自然语言，文字理解最好 | 1024×1024 | 风格化能力弱于 Flux |
-| **ChatGPT Image (GPT-4o)** | 文字渲染、多轮编辑、对话式出图 | 自然语言，支持对话迭代修改，文字渲染最强 | 1024×1024 / 1024×1536 | 风格化偏保守；多轮编辑是核心优势 |
-| **Nano Banana (Google)** | 商业实拍人像三视图、产品瓶身与精准中文贴标、多参考图编辑 | 自然语言，写实感强，**中文文字渲染极佳、无水印** | 1K–4K（`gemini-nano-banana-2.1`） | 写实项目忌用 `concept art/Miyazaki` 等词防漂移 2D；内置免费通道有配额冷却 |
-| **Seedream 5.5 (火山方舟)** | 电影级实拍 VFX、流体焦散、多参考图分镜批量出图 | 中英文自然语言，支持 `ref:file://D:/...` 多图注入 | 2K–4K（16:9 推荐 `2560x1440` 无损 PNG） | 默认带右下角浅灰「AI生成」标识；批量须每镜独立目录改名 |
-| **即梦 (Jimeng/字节)** | 中文语义生图/生视频、社交媒体素材 | 中文自然语言，对中国元素理解好 | 1024-2048px | 视频生成能力突出；集成抖音生态 |
+| 工具 | 最佳用途 | Prompt 特点 | 推荐分辨率 | 关键注意 |
+|------|---------|------------|-----------|---------|
+| **Google Nano Banana**（`gemini-nano-banana-2.1`） | 商业实拍人像三视图、产品标准瓶与**精准中文包装贴标**、多轮参考编辑 | 自然语言，写实摄影极强，**无水印** | 1K–4K | 写实项目严禁混入 `concept art / Miyazaki` 等词防漂移 2D（见 `CAP-006`）；内置免费通道有配额冷却 |
+| **Seedream 5.5**（`doubao-seedream-5-5-261028`） | 电影级实拍 VFX、流体焦散、**多参考图批量首帧连出** | 中英文自然语言，支持多 `ref:file://` 注入 | 2K–4K（16:9 实测 `2560x1440` PNG） | 加 `--watermark=false` 关闭右下角「AI生成」印记；批量生成须独立目录并立即改名 |
+| **ComfyUI (Flux)** | 本地免费电影级静帧、LoRA 定制角色、ControlNet 精准构图 | 自然语言，光照与材质物理感强，无需堆砌负面词 | `1024×576` / `1344×768` | 需本地 GPU；角色跨镜需配合 LoRA 或 IP-Adapter/FaceID |
+| **ChatGPT Image / GPT Image** | 对话式多轮改图、精准英文/版式文字渲染 | 自然语言对话迭代 | `1024×1024` / `1536×1024` | 商业摄影锐度与大片感略偏保守，适合排版与快速改图 |
+| **Midjourney** | 前期风格探索、极端艺术化 Moodboard | 短语风格词 + `--ar` / `--sref` / `--cref` | 1K–2K | 商业产品包装文字与精确构图可控性较弱 |
+| **即梦 (Jimeng)** | 中文语义与国风美学、社交媒体视觉 | 中文自然语言 | 1K–2K | 深度集成字节视频生态 |
+| **ComfyUI (SDXL)** | 特定风格化 LoRA 生态 | 标签式 Prompt + 权重语法 + Negative Prompt | `1024×1024` + Hires Fix | 仅在依赖历史 SDXL LoRA 时选用；新项目优先 Flux 或云端多模态 |
 
 ---
 
-## Prompt 模板
+## 核心 Prompt 模板
 
-### 通用电影感模板（Flux/SDXL）
+### 1. 电影级分镜首帧模板（面向下游视频驱动）
 
-```
-[主体描述], [环境], [灯光方案], [色调], [构图法], [画幅比例], [画质关键词]
-
-组成要素：
-1. 主体：什么 / 什么材质 / 什么状态 / 在做什么
-2. 环境：在哪里 / 什么天气 / 什么时间 / 什么氛围
-3. 灯光：主光源类型 + 方向 + 色温（详见 DP 的灯光方案模板）
-4. 色调：主色 hex 或颜色描述（详见 Art Director 的色调方案）
-5. 构图：构图法 + 镜头景别（详见 DP 的镜头词汇表）
-6. 画幅：16:9 / 9:16 / 1:1 / 2.39:1
-7. 画质：8K, cinematic, photorealistic, film grain, volumetric lighting
-```
-
-### 分镜图模板（每个 storyboard panel 一条）
-
-```
+```text
 [panel 编号]：[场景 slug]
-[主体] 在 [环境] 中，[动作]，[灯光] 来自 [方向]，[色调]，[景别]，[构图法]，[画幅比例]，电影级画面
-
-示例：
-"Panel 03：s02_confrontation
-穿长款风衣的男性角色在巨型混凝土走廊中，侧身站立望向远方，单一橙色顶光从上方洒下产生长阴影，尘橙色+蓝黑色调，全景，三分法（人物在左1/3），2.39:1，电影级画面，volumetric dust particles"
+[主体与起手势（已有参考图则仅写引用标识，不重述五官/服装）]，位于 [具体空间位置与物理路径]，
+[环境与前中远景层次]，[物理光源与方向/色温 visual_cause]，[色调锚点]，
+[景别 + 机位高度 + 构图法 + 焦段]，[画幅比例]，ARRI Alexa 实拍电影质感（或目标风格）
 ```
 
-### 产品图模板
+> **首帧可拍性自检（来自实战经验胶囊）**：
+> - 轨道/载具镜头：确认单轨连续无自交断头，载具前方留足行驶行程（`CAP-001`）；
+> - 滑行/入水镜头：主体位于上 1/3 高位起滑段，滑道末端与目标水面/落点透视直连（`CAP-002`）；
+> - 复杂手部动作（拧盖/开盒/操作）：首帧直接摆好起手势，不要让手处于完全静止远端再靠视频模型补全（`CAP-007`）。
 
+### 2. 角色三视图锚点模板（Phase 3.5 资产化）
+
+```text
+Commercial studio character turnaround sheet of [角色核心身份与年龄气质], three full-body views side by side (front view, 90-degree side profile view, back view), neutral studio backdrop (#ECEAE4), even softbox lighting, consistent face/hair/wardrobe across all three views, crisp fabric textures, photorealistic editorial photography, NO text, NO labels, NO watermark, [aspect_ratio]
 ```
-[产品名称/描述]，[材质关键词]，[角度]视角，[灯光]灯光，[背景]，产品摄影，商业广告，[画幅比例]，8K 高清
 
-材质关键词参考（VFX 材质库）：
-- 玻璃: glass material, caustics, transparent, refractive, clean edges
-- 金属: polished metal, chrome reflection, brushed aluminum, metallic sheen
-- 塑料: matte plastic, soft highlights, satin finish, smooth surface
-- 陶瓷: ceramic, matte glaze, subtle texture, warm white
-```
+### 3. 产品标准图与包装模板（Phase 3.5 资产化）
 
-### 角色设计图模板
-
-```
-[角色描述]，[年龄+性别]，[体型]，[发型+发色]，[服装风格]，[姿势]，[灯光]，[背景]，角色设计，概念艺术，[风格]
-
-示例：
-"25岁女性赛博朋克黑客，苗条体型，短发不对称染蓝色，穿着机能风黑色夹克+高领内搭，侧身站立查看全息投影手环，蓝色底光+品红色环境光，暗色背景，角色设计，概念艺术，cyberpunk style, character turnaround sheet"
+```text
+Commercial studio hero product photograph of [产品形态与材质], exact label text reading "【精准文案】" printed cleanly on front label, [材质物理细节如凝露/拉丝金属/玻璃折射], 45-degree front hero angle, large softbox key light + clean rim highlight, neutral studio backdrop, razor-sharp typography, zero distortion, NO watermark, [aspect_ratio]
 ```
 
 ---
 
-## 参数速查
+## 本地 ComfyUI 参数速查（仅本地工作流需要）
 
-### Flux (ComfyUI) 推荐参数
+| 模型 | Steps | CFG | 分辨率 | Sampler / 备注 |
+|------|-------|-----|--------|---------------|
+| **Flux** | 20–28 | 3.5–5.0 | `1024×576` / `1344×768` | Euler / Simple 或 Beta；对 Negative Prompt 不敏感 |
+| **SDXL** | 25–40 | 5.0–8.0 | `1024×1024`（非 1:1 需 Hires Fix 1.5–2×） | DPM++ 2M Karras；需配精简 Negative Prompt |
 
-| 参数 | 推荐值 | 说明 |
-|------|--------|------|
-| **Steps** | 20-28 | 25 步是画质/速度平衡点 |
-| **CFG** | 3.5-5.0 | Flux 的 CFG 远低于 SDXL |
-| **Resolution** | 1024×576 (16:9) / 1024×1792 (9:16) | Flux 支持非 1:1 原生分辨率 |
-| **Sampler** | Euler / DPM++ 2M | Euler 最稳定 |
-| **Scheduler** | Simple / Beta | Simple 更快，Beta 细节稍好 |
+### 精简负面约束（仅在模型支持或出现特定伪影时追加）
 
-### SDXL 推荐参数
-
-| 参数 | 推荐值 | 说明 |
-|------|--------|------|
-| **Steps** | 25-40 | 高步数改善细节 |
-| **CFG** | 5-8 | 过高会过饱和/失真 |
-| **Resolution** | 1024×1024 (原生) / 896×1152 (9:16) | 非 1:1 需要 Hires fix |
-| **Sampler** | DPM++ 2M Karras / Euler A | DPM++ 细节好，Euler A 创意多 |
-| **Hires Fix** | 1.5-2x upscale + 15-20 steps | 非 1:1 画幅必须开启 |
-
-### SD1.5 推荐参数
-
-| 参数 | 推荐值 | 说明 |
-|------|--------|------|
-| **Steps** | 20-30 | 30 步以上收益递减 |
-| **CFG** | 7-9 | SD1.5 需要较高 CFG |
-| **Resolution** | 512×768 (竖) / 768×512 (横) | 原生最佳分辨率 |
-| **Hires Fix** | 必须开启 | 直接生成高分辨率会多头/多肢 |
-
----
-
-## 负面提示词策略
-
-### 通用 Negative Prompt（SDXL/SD1.5）
-
-```
-ugly, deformed, blurry, low quality, bad anatomy, extra limbs, 
-poorly drawn face, disfigured, watermark, text, signature, 
-out of frame, cropped, jpeg artifacts, bad proportions,
-duplicate, cloned face, extra fingers, mutated hands
-```
-
-> Flux 通常不需要 negative prompt（Flux 对负面提示词不敏感）。如果 Flux 出图有问题，调整 CFG 比加负面词更有效。
-
-### 场景专属负面提示词
-
-| 场景 | 追加 Negative |
-|------|--------------|
-| 棚拍广告 | `cluttered background, harsh shadows, uneven lighting, amateur snapshot` |
-| 产品演示 | `blurry product, distorted shape, wrong color, reflection artifacts` |
-| LOGO 演绎 | `unreadable text, wrong font, messy background, low contrast` |
-| sci-fi | `cartoon, anime, illustration, low poly, video game graphics, unreal engine look` |
-| 角色设计 | `asymmetrical face, crossed eyes, bad hands, extra fingers, inconsistent clothing` |
+- **通用去伪影**：`watermark, logo overlay, deformed hands, extra fingers, distorted text, blurry product, plastic skin`
+- **写实项目防 2D 漂移**：`anime, 2D illustration, cel shading, hand-drawn outlines, cartoon, concept art painting`
 
 ---
 
 ## 提示词质量检查
 
-- [ ] 包含 7 要素：主体 + 环境 + 灯光 + 色调 + 构图 + 画幅 + 画质
-- [ ] 灯光有明确方向（不是 "good lighting" 而是 "key light from top-left"）
-- [ ] 色调有颜色词（不是 "nice colors" 而是 "warm amber tones"）
-- [ ] 构图有具体方法（不是 "good composition" 而是 "rule of thirds"）
-- [ ] 画质关键词 ≤ 5 个（不要堆砌 "8K, 4K, HD, high quality, ultra detailed, masterpiece"）
-- [ ] 负面提示词只针对已知问题（不要泛泛写 "bad, ugly, worst"）
-- [ ] 如果是产品图 → 产品名/材质/角度/背景都明确
-- [ ] 如果是角色 → 年龄/性别/体型/发型/服装/姿势都描述
-
----
-
-## Agent 注入 Prompt 段落
-
-```
-当你需要生成 AI 图像时：
-
-1. 从对应的场景文档/角色文档中提取 prompt 模板
-2. 填充 7 要素（主体+环境+灯光+色调+构图+画幅+画质）
-3. 根据目标工具选择参数（Flux: steps=25, CFG=4 / SDXL: steps=30, CFG=6）
-4. SDXL/SD1.5 添加通用 negative prompt
-5. 调用 image_gen 工具生成
-6. 生成后检查是否符合 prompt 描述（不要假设生成成功）
-```
+- [ ] **物理光因具体**：写清光源方向、色温与质地（来自 Art Director `visual_cause`），拒绝“good lighting”
+- [ ] **遵守参考图不重述**：参考图已锁定的五官/服装/建筑不再用大段文字重复描述
+- [ ] **拒绝咒语堆砌**：画质/机身词 ≤ 3 个，杜绝 `8K, masterpiece, ultra detailed, trending on artstation` 垃圾词堆叠
+- [ ] **动线与拓扑可拍**：首帧主体位置、起手势、路径连续性满足下游 4–8 秒视频运动空间
+- [ ] **中文文字精准**：需渲染文字的包装/标牌优先路由 Nano Banana 并明确用引号锁定逐字文案

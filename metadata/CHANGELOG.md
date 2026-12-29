@@ -6,6 +6,30 @@
 
 ---
 
+## [0.39.0] — 2026-12-29
+
+### 知识库检索底座、受控技法本体、实战避坑胶囊与技术债清零（Milestone 1）
+
+**背景**：全面审计发现 `references/cases/INDEX.md` 已膨胀至 50.4KB（1,025 行），893 条技法映射中 94.7% 为单案例孤儿标签且 `build_index.py` 产生 180 条近似重复告警；同时缺少本地结构化检索引擎与按角色切片能力，且多份媒体指南残留 2024 代际旧表述（SD1.5 / Runway Gen-3 / Pika / 仅 Seedance 2.0）与 4 处本机绝对路径；《桃韵奇境》等真实项目中高价值的踩坑法则（首帧拓扑死胡同、参考图污染、Flow 光流锁死等）也尚未沉淀为可检索经验库。
+
+**改动**：
+- **受控技法本体与 38 案例索引治理**：
+  - 新增 [`metadata/taxonomy.yaml`](../metadata/taxonomy.yaml)：六大角色共 92 条规范技法（含中英双语定义 + 840+ 历史别名全量映射，0 冲突、0 遗漏）。
+  - 规范化 38 个案例文件的 YAML frontmatter `techniques:` 字段（完整保留全部正文与具体表现描述），并为 `LJZ-COFFEE` / `PUDONG-CAT` 标注 `evidence_tier: T1_frame_verified`。
+  - 升级 [`scripts/build_index.py`](../scripts/build_index.py)（v0.4.0）：接入受控词表校验、新增 `references/capsules/` 校验与自动生成 `references/capsules/INDEX.md`、扩展 `SKILL.md` 死链扫描并移除 `.md.bak` 冗余产出；`cases/INDEX.md` 从 **1,025 行（50.4KB）精简至 288 行（26.5KB）**，孤儿技法率从 **94.7% 降至 0%**，索引校验告警从 **180 条归零（0 errors, 0 warnings, 0 dead links）**。
+- **零依赖本地知识库检索引擎**：
+  - 新增 [`scripts/kb_search.py`](../scripts/kb_search.py)（v0.1.0）：基于 Python 标准库 SQLite FTS5 + CJK 双字切分 BM25 排序，支持 `cases` / `capsules` / `taxonomy` / `all` 四域组合过滤查询（`--scene` / `--role` / `--phase` / `--model` / `--json`），以及 `--case <ID> --role <role> [--with-frames]` **按角色切片提取**（单次读取节省 80–95% 上下文）。
+  - 升级 [`scripts/inventory.py`](../scripts/inventory.py)（v0.3.0）识别 `capsule` 分类；新增 [`scripts/tests/test_kb_search.py`](../scripts/tests/test_kb_search.py)（11 项零外网单测，覆盖中文检索、角色切片、胶囊过滤、旧别名反查、零告警门禁与 `SKILL.md ≤3000` 字符预算），并接入 CI 门禁。
+- **实战避坑经验胶囊库**：
+  - 新增 [`references/capsules/`](../references/capsules/INDEX.md)（`_TEMPLATE.md` + 自动索引 `INDEX.md` + 首批 8 条实测验证胶囊 `CAP-001`–`CAP-008`：轨道拓扑死胡同预审、滑道高位起滑与末端直连、参考图污染隔离、Omni 1.2 Flash 光流锁死与编辑/重生成/裁切决策、Flow 首帧互斥、写实防 2D 漂移与 Seedream 5.5 `--watermark=false`、精细手部起手势预摆、Phase 1 拆镜预算反推）。
+- **技术债与代际漂移清理**：
+  - 清理 `BJIFF-SWIFT`、`LJZ-COFFEE`、`PUDONG-CAT`、`VOLCENGINE-FL` 及 `case-study-workflow.md` 中的本机绝对路径，删除残留 `INDEX.md.bak`。
+  - 现代化升级 `character-consistency.md`（2026 三层一致路线）、`tool-matrix.md`（移除 Runway Gen-3 / Pika / AnimateDiff 过期项）、`image-gen-guide.md`（移除 SD1.5、加入首帧可拍性检查）、`image-gen-routing.md`（补全 Seedream 5.5 `--watermark=false`）、`sound-designer.md`（建立按题材分化的 5 档混音层次表，修正 BR2049 一刀切问题）、`pipelines/default.md`（修正“仅 Seedance 2.0”并接入 `kb_search.py`）与 `art-director.md`。
+
+**迁移**：100% 向后兼容所有存量 `project-state.json` 与既有导出/编译脚本；`kb_search.py` 兼容全部 840+ 旧技法别名检索。
+
+---
+
 ## [0.38.0] — 2026-12-23
 
 ### 下游执行通道正交解耦、生态赞助治理与交付控制台多路由升级（P0 + P1）

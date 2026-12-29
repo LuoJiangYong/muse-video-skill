@@ -17,7 +17,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 SCAN_DIRS = ["references", "scripts", "adapters", "assets", "metadata"]
 SKIP_PATTERNS = ["__pycache__", "*.pyc", ".git", "INDEX.md.bak", "*.bak"]
@@ -61,6 +61,8 @@ def classify_role(rel_path: Path) -> str:
         return "scene"
     if p.startswith("references/cases/"):
         return "case"
+    if p.startswith("references/capsules/"):
+        return "capsule"
     if p.startswith("references/pipelines/"):
         return "pipeline"
     if p.startswith("references/compilers/"):

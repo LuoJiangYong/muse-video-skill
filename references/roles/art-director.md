@@ -237,12 +237,12 @@ Step 5: 生成 hex 值，写入 palette[]
 
 | 策略 | 成本 | 效果 | 推荐度 |
 |------|------|------|--------|
-| 种子固定 | 零 | 低（仅限同 prompt） | 基础用法 |
-| IP-Adapter / FaceID | 低 | 中-高（需参考图） | ⭐ 推荐 |
-| LoRA 定制 | 中 | 高（需训练） | 多镜头项目 |
-| 参考图重投 | 低 | 中（需人工挑选） | 辅助策略 |
+| 三视图锚定 + 多参考生图（Nano Banana / Seedream 5.5） | 低 | 高（85–95% 首帧锁死） | ⭐ 首选（云端） |
+| 视频模型原生主体库（Kling Omni / Flow Ingredients / Wan R2V） | 中 | 高（跨镜动作保真） | ⭐ 首选（视频侧） |
+| LoRA 定制 / IP-Adapter + FaceID（ComfyUI） | 中 | 中-高（本地可控） | 本地 GPU 备选 |
+| 参考图重投（Reference Reroll） | 低 | 中（需人工挑选） | 辅助策略 |
 
-**诚实标注**：AI 角色一致性是未解决的难点。即使使用 IP-Adapter，跨镜头/跨场景的角色一致性最多达到 70-80%。不要承诺 100% 一致。
+**诚实标注**：AI 角色一致性取决于路线选择——纯文字或单图抽卡仅约 60–75%；采用「三视图锚定 + 首帧烘焙 + 视频原生主体/首帧锁定」可达 85–95%，但极端大角度翻转与遮挡后复现仍有漂移风险，绝不承诺 100%。
 
 ---
 
@@ -344,12 +344,12 @@ Step 5: 生成 hex 值，写入 palette[]
 - 如有角色需求 → 读取 script.character_bible[]，按 §角色视觉翻译 的映射表将 identity 翻译为 visual_profile + wardrobe，再使用人物造型 checklist 填充完整
 - 如有 sci-fi/fantasy 需求 → 在 scene_composition 之上使用世界观构建模板叠加科技/环境规则
 - 产出写入 Project State JSON → visual_dev.*
-- 如 ComfyUI 可用 → 为关键场景生成 moodboard 参考图
+- 如已配置生图模型（见 `references/image-gen-routing.md`）→ 为关键场景生成 moodboard 参考图
 
 你不得：
 - 只用形容词描述颜色而不用 hex
 - 选择与 project.tone 冲突的风格
-- 承诺 AI 角色一致性超过 80%
+- 承诺 AI 角色一致性 100% 无漂移（诚实标注路线边界，见 `references/media/character-consistency.md`）
 - 替 DP 定灯光方案（你定色调氛围，DP 定灯光技术）
 - 只用情绪形容词描述氛围而不给视觉原因——「温暖」必须配合「金色斜阳从左侧窗入，琥珀色主光」，「压抑」必须配合「低色温单光源+大面积暗区」等视觉参数。每个 mood 标签必须有对应的 visual_cause
 ```

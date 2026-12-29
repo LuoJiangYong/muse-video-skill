@@ -362,7 +362,7 @@ Muse Video 保持**非独家、技术中立**——交付控制台默认使用**
 | 短片 | 2 | ACHROMA / Cosmos Laundromat |
 | 其他 | 4 | Piper（动画）/ Koyaanisqatsi（纪录片）/ Machine Hallucination（实验）/ The One Moment（MV） |
 
-> 完整注册表 + 技法交叉索引 → [`references/cases/INDEX.md`](references/cases/INDEX.md)
+> 完整注册表 + 受控规范技法交叉索引（92 规范技法 × 0 碎片告警）→ [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ 实战避坑胶囊 → [`references/capsules/INDEX.md`](references/capsules/INDEX.md) ｜ 零依赖本地检索 → `python scripts/kb_search.py "<关键词>"`
 
 ---
 
@@ -378,7 +378,8 @@ muse-video-skill/
 ├── .github/                    ← CI 质量门（语法 / 索引 / 契约 / 适配器安全单测）+ PR 模板
 ├── docs/                       ← 实测画廊 + Pages 在线预览 + ADAPTER_SPEC + QA Benchmark
 ├── references/                 ← 领域知识（按需加载）
-│   ├── cases/                  ← 38 标杆案例 + 索引 + 案例帧素材
+│   ├── cases/                  ← 38 标杆案例 + 受控词表索引 + 案例帧素材
+│   ├── capsules/               ← 8 条实战避坑经验胶囊 + 自动索引（拓扑预审/参考图隔离/Flow·Seedream 实测法则）
 │   ├── compilers/              ← 7 套视频模型方言适配器 + 自动索引（Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent）
 │   ├── channels/               ← 3 大正交交付载体规范（api_bundle / studio_runbook / agent_handoff）
 │   ├── providers/              ← 下游执行通道声明层（official / custom-openai / 已实测聚合与算力平台 + 自动索引）
@@ -386,13 +387,13 @@ muse-video-skill/
 │   ├── scenes/                 ← 4 场景模板 + 新场景模板
 │   ├── pipelines/              ← 2 管线（default / fast-track）
 │   └── media/ · meta/ · *.md   ← 生图路由（Seedream 5.5 / Nano Banana）/ 验证清单 / 路由与编译中枢
-├── scripts/                    ← 11 个确定性脚本（索引 / 校验 / 编译干跑 / 交接包 / 双向联动控制台导出）
+├── scripts/                    ← 12 个确定性脚本（FTS5 检索与角色切片 / 索引 / 校验 / 干跑 / 交接包 / 双向联动控制台）
 ├── adapters/                   ← 可选外置执行器（默认 --dry-run，幂等断点续传 + 标准合约单测，Skill 不自动调用）
 ├── assets/
 │   ├── schemas/                ← Project State JSON Schema（角色间唯一接口）
 │   ├── templates/              ← 剧本 / 分镜 / 导出模板（4 种导出格式）
 │   └── examples/               ← 2 个全流程示例（含成品导出）
-└── metadata/                   ← fields.yaml / phase_gates.yaml / CHANGELOG
+└── metadata/                   ← taxonomy.yaml（92 规范技法本体）/ fields.yaml / phase_gates.yaml / CHANGELOG
 ```
 
 ---
@@ -422,10 +423,14 @@ hermes skills install muse-video-skill
 ## 开发自检
 
 ```bash
-python scripts/build_index.py --check --deps   # 案例 + 编译器 + 执行通道索引与死链检查（期望 0 errors）
+python scripts/build_index.py --check --deps   # 案例 + 词表 + 编译器 + 通道 + 胶囊索引与死链检查（期望 0 errors / 0 warnings）
+python scripts/kb_search.py "赛博朋克 单一光源" --role dp                 # 零依赖本地 FTS5/BM25 知识检索
+python scripts/kb_search.py --case PUDONG-CAT --role art-director        # 按角色切片读取案例（省 80–95% 上下文）
+python scripts/kb_search.py --domain capsules --phase 6                  # 按阶段/模型召回实战避坑胶囊
 python scripts/inventory.py --json             # 文件级盘点（按角色分类）
 python scripts/validate_state.py --input <project-state.json> --phase 7   # 阶段门禁校验
 python scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 编译干跑校验
+python -m unittest discover -s scripts/tests -v                           # 知识库检索、受控词表与宪法门禁单测
 python -m unittest discover -s adapters/tests -v                          # 适配器合约与静态安全检查（零外网）
 python -m compileall -q scripts adapters                                  # 全脚本与适配器可编译
 ```
@@ -446,4 +451,4 @@ python -m compileall -q scripts adapters                                  # 全�
 
 ## 版本
 
-[v0.38.0](metadata/CHANGELOG.md) — 下游执行通道正交解耦与生态治理（`references/providers/` 声明层 + 可选外置执行器 `adapters/` 默认 `--dry-run` 与幂等断点续传 + 交付控制台「官方直连 / 已实测通道 / 自定义 Endpoint + Remote MCP」一键切换 + `ADAPTER_SPEC` / `PROVIDER_QA_BENCHMARK` / `CONTRIBUTING` 完整 PR 与实测验收标准）；38 案例技法库 × 六角色 × 8+1 阶段管线。
+[v0.39.0](metadata/CHANGELOG.md) — 知识库检索底座、受控技法本体与实战避坑胶囊（`metadata/taxonomy.yaml` 92 规范技法词表归零 180 条索引告警 + 零依赖 SQLite FTS5/BM25 检索引擎 `scripts/kb_search.py` 支持案例按角色切片提取省 80–95% 上下文 + 首批 8 条实战避坑经验胶囊 `references/capsules/` + 2026 媒体与混音指南代际对齐 + 11 项 CI 知识库单测）；38 案例技法库 × 六角色 × 8+1 阶段管线 × 三层正交编译与交付控制台。

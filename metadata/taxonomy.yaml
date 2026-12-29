@@ -1,0 +1,1322 @@
+# Muse Video Skill — Controlled Technique Taxonomy (受控技法本体词表)
+#
+# 架构原则（v0.39.0）：
+#   1. 案例 YAML frontmatter 中的 techniques 必须引用本表规范词（label），
+#      实现跨案例精准聚类与 0 碎片化索引。
+#   2. 案例专属具体表现（如「猫形红绿灯动画」「九大里程碑快切」）保留在正文与
+#      「## 技法标签」段，由 scripts/kb_search.py 的 SQLite FTS5 全文检索覆盖。
+#   3. 新增标准技法须先登记于本表，并确保不与已有规范词重叠或近似冲突。
+
+version: 1.0.0
+description: Muse Video 受控技法本体词表（Canonical Technique Taxonomy）。案例 YAML frontmatter 的 techniques 字段必须引用本表规范词，案例专属具体表现保留在正文与技法标签段，供
+  kb_search.py 全文检索。
+roles:
+  narrative:
+  - id: nar_visual_only
+    label: 无对白视觉叙事
+    en: Dialogue-Free Visual Storytelling
+    desc: 不依赖对白或解说，完全以画面动作、构图与视觉因果推进叙事。
+    aliases:
+    - Show-Don't-Tell 极致
+    - 完全无对白叙事
+    - 无叙事纯视觉宣言
+    - 无对白叙事
+    - 无对白微叙事
+    - 无对白情感
+    - 无对白成长叙事
+    - 无对白纯视觉叙事
+    - 无旁白纯视听叙事
+    - 非叙事纯视觉流
+    - 色彩即主角
+    - 色彩=希望隐喻叙事
+    - 文明行为叙事
+    - 微表情表演
+    - 身体驱动转场
+  - id: nar_minimal_vo
+    label: 极简旁白与留白
+    en: Minimalist VO & Narrative Silence
+    desc: 压缩台词与旁白密度，用沉默、停顿或单句金句为画面腾出呼吸与想象空间。
+    aliases:
+    - 沉默对白
+    - 留白叙事
+    - 极简旁白
+    - 极简信息设计
+    - 无旁白累积
+    - Moby Dick 式文学旁白
+    - 人生哲学旁白
+    - 女声非正式旁白
+    - 文字驱动叙事
+    - 未完成情感
+    - 等待即叙事
+    - 时代背景隐喻
+  - id: nar_emotional_build
+    label: 情绪蓄力与延迟释放
+    en: Emotional Escalation & Delayed Payoff
+    desc: 前半段克制铺垫情绪张力，将情感爆发或主题落地延后至高潮段集中释放。
+    aliases:
+    - 情感蓄力结构
+    - 5秒=完整情感弧线
+    - 灾难阶梯
+    - 牺牲主题
+    - 最后希望
+    - 六段压缩叙事弧线
+    - 音乐剧式三幕结构
+    - 试错学习结构
+    - 逐镜元素递增
+    - 三章递进结构
+  - id: nar_twist_subversion
+    label: 反转与预期违背
+    en: Twist & Expectation Subversion
+    desc: 先建立常规认知或情绪惯性，在关键转折点陡然颠覆预期以制造记忆冲击。
+    aliases:
+    - 反转结构
+    - 反转结局
+    - 情感反转陷阱
+    - 反广告叙事
+    - 反MV叙事
+    - 反向灰姑娘叙事
+    - 诗意→讽刺的调性切换
+    - 破坏即创作
+    - 信息释放节奏
+  - id: nar_fourth_wall
+    label: 打破第四面墙
+    en: Breaking the Fourth Wall
+    desc: 角色或讲述者直接面向镜头与观众对话，建立即时挑衅或亲密共谋感。
+    aliases:
+    - 打破第四面墙
+    - 无缝口头转场
+    - 工业设计自述
+  - id: nar_nonhuman_pov
+    label: 非人类与动物视角
+    en: Non-Human & Animal POV
+    desc: 以动物、器物或儿童等非成人常规视角观察世界，软化主题并建立新鲜感。
+    aliases:
+    - 动物代言人叙事
+    - 猫视角POV
+    - 非人类主角
+    - 非人类情感代言
+    - 非人类角色的拟人弧线
+    - 物的人类化
+    - 儿童视角
+    - 产品零件即角色
+    - 去人类中心叙事
+    - 去人类化入侵叙事
+    - 跨文化使者
+  - id: nar_micro_epic
+    label: 微观世界与微缩奇观
+    en: Micro-World & Miniature Epic
+    desc: 将日常器物、机器内部或微缩模型放大为宏大冒险舞台，制造尺度反差。
+    aliases:
+    - 微观史诗叙事
+    - 微缩城市叙事
+    - 机器内部=幻想世界
+    - 流水线=冒险旅程
+    - 文化符号巨型化叙事
+    - POV过山车叙事
+    - 地标符号化
+    - 韦斯安德森叙事美学
+  - id: nar_chain_reaction
+    label: 连锁反应与工程悬念
+    en: Chain-Reaction & Engineering Suspense
+    desc: 以物理因果链或精密流程步步推进，靠下一个触发点维持全程悬念。
+    aliases:
+    - 连锁反应叙事
+    - 多米诺悬念结构
+    - 单镜头工程叙事
+    - 极压时间叙事
+    - 极限制测试叙事
+    - 信任证明结构
+    - 产品演示即叙事
+  - id: nar_escalating_montage
+    label: 蒙太奇与密度递增
+    en: Escalating Montage & Info Compression
+    desc: 通过并置剪辑与信息密度阶梯式加速，在短时长内建立论点或产品压迫感。
+    aliases:
+    - 密度递增结构
+    - 蒙太奇即论点
+    - 因果推论式剪辑
+    - 隐喻剪辑
+    - 无故事纯信息叙事
+    - 产品速览叙事
+    - 产品对比排列
+    - 短时高压叙事
+    - 碎片化生活蒙太奇
+    - 双城蒙太奇
+    - 双片对比叙事
+    - 特征罗列叙事
+    - 功能叙事
+    - 九大里程碑快切叙事
+  - id: nar_craft_dissection
+    label: 制造解剖与演进叙事
+    en: Craft Dissection & Engineering Evolution
+    desc: 沿原材料、内部结构、装配工序或代际演进展开产品故事，以硬核工艺建立信任。
+    aliases:
+    - 制造过程叙事
+    - 工业解剖叙事
+    - 解构重组叙事
+    - 零件装配叙事
+    - 三段减薄递进
+    - 三段式产品叙事
+    - 极致轻薄叙事
+    - 悬浮失重隐喻
+    - 产品进化宣言
+    - 芯片聚光揭示
+    - 材质=品牌身份隐喻
+    - 入门即完整叙事
+  - id: nar_lifestyle_slice
+    label: 场景融入与微故事
+    en: Lifestyle Integration & Micro-Stories
+    desc: 将产品自然嵌入真实生活切片与人物互动，让产品退居工具位而非硬广主角。
+    aliases:
+    - 场景融入叙事
+    - 产品即场景配件
+    - 产品退位叙事
+    - 教室微故事叙事
+    - 师生共创叙事
+    - 展览即旅程
+    - 电影即城市
+  - id: nar_manifesto_conflict
+    label: 品牌宣言与敌我冲突
+    en: Brand Manifesto & Antagonist Conflict
+    desc: 构建旧秩序与革新者的鲜明对立，以英雄打破桎梏的象征动作宣告品牌立场。
+    aliases:
+    - 反乌托邦叙事
+    - 品牌宣言结构
+    - 敌我冲突模型
+    - 英雄之旅压缩
+    - 产品=武器
+    - 品牌使命叙事
+    - 品牌价值观序列开场
+    - 品牌庆典叙事
+    - 工业vs自然对立
+  - id: nar_pure_metaphor
+    label: 隐喻表达与去产品化
+    en: Metaphorical & Product-Free Narrative
+    desc: 全程隐去或延迟出现产品本身，用意象、神话或感官隐喻传递品牌精神。
+    aliases:
+    - 品牌隐喻叙事
+    - 完全无产品
+    - 无产品叙事
+    - 产品隐喻
+    - 产品=神圣之物
+    - 品牌=庇护所
+    - 明星叙事/逃离=产品隐喻
+    - CGI隐喻叙事
+    - AI能力隐喻叙事
+  - id: nar_worldbuilding
+    label: 世界观与环境叙事
+    en: Environmental World-Building
+    desc: 通过空间规则、生态细节与等级设定让观众自行拼出宏大世界，减少直白交代。
+    aliases:
+    - 环境叙事
+    - 环境即导师
+    - 极简角色+宏大世界观
+    - 怪兽分级
+    - AI生成叙事
+    - 数据叙事
+    - 机器幻觉作为叙事结构
+  - id: nar_parallel_nested
+    label: 双线并行与时空嵌套
+    en: Parallel & Nested Timelines
+    desc: 通过双线交织、画中画嵌套、循环回环或时空穿越制造结构纵深与宿命感。
+    aliases:
+    - 父子双线
+    - 双人共驾
+    - 同步叙事
+    - 电影嵌套叙事
+    - 影史致敬叙事
+    - 时空穿越叙事
+    - 循环结构叙事
+    - 重复结构
+  - id: nar_collective
+    label: 集体叙事与群体共鸣
+    en: Collective & Ensemble Narrative
+    desc: 弱化单一主角，以群像片段叠加汇聚成共同体情绪与普世精神。
+    aliases:
+    - 集体叙事
+    - 集体英雄主义
+    - 无主角史诗叙事
+  - id: nar_absurd_comedy
+    label: 荒诞喜剧与肢体滑稽
+    en: Absurdist & Physical Comedy
+    desc: 依靠反常逻辑跳接、夸张反差或物理喜剧节拍制造强传播趣味性。
+    aliases:
+    - 喜剧节奏公式
+    - 荒诞逻辑链
+    - 物理喜剧叙事
+  - id: nar_music_driven
+    label: 音乐与节拍驱动
+    en: Music & Rhythm-Driven Narrative
+    desc: 以音轨结构、BPM 节拍或听觉可视化作为叙事脊柱统领画面切换。
+    aliases:
+    - 音乐驱动叙事
+    - 音乐可视化叙事
+  - id: nar_logo_micro
+    label: LOGO载体与片头仪式
+    en: Logo-as-Narrative & Opening Ritual
+    desc: 将品牌标识本身人格化或事件化，在 3–10 秒内完成微型起承转合与演出仪式。
+    aliases:
+    - LOGO=事件品牌
+    - LOGO=叙事载体
+    - LOGO=角色IP
+    - 概念先行/一句话锚点
+    - 片头=「演出开始」仪式
+  - id: nar_delayed_anchor
+    label: 卖点与价格延迟揭示
+    en: Delayed Value & Price Reveal
+    desc: 先用质感与情绪建立高价值预期，在尾段抛出核心卖点或价格锚点制造惊喜反差。
+    aliases:
+    - 价格惊喜延迟揭示
+    - 价格锚点叙事
+  cinematography:
+  - id: cin_symmetry
+    label: 对称与居中几何构图
+    en: Symmetrical & Centered Composition
+    desc: 严格中轴对称或绝对居中构图，传达秩序感、庄严仪式或玩具屋式美学。
+    aliases:
+    - 绝对对称构图体系
+    - 对称建筑构图
+    - 对称史诗构图
+    - LOGO 居中固定构图
+    - LOGO 居中绝对构图
+    - 多产品并列构图
+    - 队列vs个体
+    - 色彩分组编排
+  - id: cin_frame_within
+    label: 框架反射与纵深构图
+    en: Frame-Within-Frame & Reflective Depth
+    desc: 借门窗、圆环、镜面、水面或前景遮挡嵌套画面，营造窥视、困囿或空间穿梭感。
+    aliases:
+    - 框架构图
+    - 环形构图
+    - 瓷盘圆形构图
+    - 镜面反射
+    - 反射构图
+    - 反射式构图
+    - 遮罩框式转场
+    - 遮挡式场景转场
+    - 遮挡转场运镜
+    - 轨道引导构图
+    - 无限纵深构图
+    - 数据密度透视
+  - id: cin_negative_space
+    label: 极简留白与负空间
+    en: Minimalist Negative Space
+    desc: 以纯白、纯黑或大片留白剥离环境干扰，将视觉焦点 100% 锁定于主体与材质。
+    aliases:
+    - 白色负空间构图
+    - 极简黑色背景
+    - 侧剖面零度视角
+    - 指尖接触式构图
+  - id: cin_scale_contrast
+    label: 巨物美学与尺度对比
+    en: Megalomania & Scale Contrast
+    desc: 广角极端比例将人物缩至画面极小占比，借巨构、巨浪或巨幕制造压迫与敬畏。
+    aliases:
+    - 巨物美学
+    - 巨物尺度对比
+    - 开篇巨物尺度
+    - 低角度巨物摄影
+    - 巨浪与微人对比
+    - Big Brother 超尺度屏幕
+    - 广角畸变
+    - 广角全景
+    - 城市天际线=情感高度
+    - 微距vs宏大交替
+    - 浪头即角色
+  - id: cin_low_angle
+    label: 低角度仰拍与力量感
+    en: Low-Angle Perspective
+    desc: 放低机位仰视主体或建筑，强化权威、史诗崇高感或日常物体的雕塑张力。
+    aliases:
+    - 低角度仰拍
+    - 极端低角度
+    - 仰拍建筑仪式感
+    - 低角度日常仰视
+    - 低角度动物跟拍
+    - 超低角度主观摄影
+    - 重量感运动
+    - Ridley Scott 工业美学
+  - id: cin_topdown_aerial
+    label: 俯视桌面与航拍鸟瞰
+    en: Top-Down Overhead & Aerial View
+    desc: 90° 垂直桌面俯拍或高空航拍俯瞰，建立上帝视角、秩序沙盘或地景世界观。
+    aliases:
+    - 俯视桌面视角
+    - 俯拍课堂全景
+    - 顶拍手部编舞
+    - 高空俯瞰世界构建
+    - 航拍地景即角色
+    - 多角度地标展示
+    - 微缩俯拍移轴
+  - id: cin_pov_flythrough
+    label: 第一人称主观穿梭
+    en: First-Person POV & Fly-Through
+    desc: 让镜头化身角色眼睛或高速飞行体穿越空间、隧道与门户，制造强沉浸体感。
+    aliases:
+    - 全程POV主观镜头
+    - 鸟瞰雨燕POV
+    - 第一人称穿越视角
+    - 第一视角穿越
+    - 第一人称沉浸视角
+    - POV 台灯视角
+    - 海浪主观镜头
+    - 影院主观镜头
+    - 穿梭式长镜头
+    - 胶片隧道穿梭
+    - 推拉穿越 O 形传送门
+    - 深度推拉进入LOGO内部
+    - 俯冲加速运动语言
+    - 减速停靠仪式感
+    - 潜空间连续飞行
+    - 虚拟空间漫游运镜
+  - id: cin_eye_level_track
+    label: 视线高度与跟拍调度
+    en: Eye-Level & Dynamic Tracking
+    desc: 贴合角色真实视线高度平视或动态跟拍，强化共情代入与连贯空间动线。
+    aliases:
+    - 儿童视线高度摄影
+    - 学生视线高度运镜
+    - 动态跟拍接力
+    - 跟拍微缩运动体
+    - 侧入→跳跟→反打
+    - 中景+特写交替
+    - 驾驶舱调度
+    - 手部交互运镜
+    - 身体即产品载体
+    - Jonas 直面镜头
+    - 人格化角色动画
+  - id: cin_macro_texture
+    label: 微距凝视与内部透视
+    en: Macro Texture & Internal Cutaway
+    desc: 贴近被摄物表面或穿入产品内部，以毫米级材质纹理与机械构造建立高级感。
+    aliases:
+    - 微距凝视
+    - 微距产品凝视
+    - 微距产品悬浮
+    - 微距材质凝视
+    - 微距材质特写
+    - 微距材质窥视
+    - 微观特写材质窥探
+    - 微距追踪
+    - 微距弹跳
+    - 微距浅景深
+    - 零件质感凝视
+    - 铝合金CNC微距
+    - 内部透视运镜
+    - CGI 内部透视
+  - id: cin_shallow_dof
+    label: 浅景深与焦平面分离
+    en: Shallow Depth of Field & Focus Isolation
+    desc: 大光圈或长焦压缩前后景，精准聚焦角色微表情或雨幕中的核心层次。
+    aliases:
+    - 浅景深
+    - 浅景深场景分离
+    - 浅景深表情捕捉
+    - 浅景深角色聚焦
+    - 雨中景深
+  - id: cin_restrained_static
+    label: 克制推拉与静态凝视
+    en: Restrained Dolly & Static Hold
+    desc: 摒弃浮躁炫技，用极慢匀速推轨、纯平面横移或固定机位凝视积累情绪重量。
+    aliases:
+    - 克制运动
+    - 平面化运镜
+    - 固定细节凝视
+    - 静态凝视镜头
+    - 静态广角凝视
+    - 中远景固定机位
+    - 静→动→静的史诗节奏
+  - id: cin_orbit_360
+    label: 环绕旋转与悬浮运镜
+    en: 360° Orbit & Zero-Gravity Camera
+    desc: 围绕主体 360° 环拍、螺旋旋转或失重悬浮，完整呈现雕塑体量与空间奇观。
+    aliases:
+    - 360° 环绕展示材质
+    - 360° 环绕运动
+    - 360°旋转展示
+    - 360°螺旋旋转
+    - 环绕产品摇镜
+    - 环绕地标拍摄
+    - 快速产品旋转展示
+    - 快速翻转产品展示
+    - 悬浮零重力运镜
+    - 零重力调度
+    - 荷兰角产品雕塑
+    - 荷兰角动态桌面
+  - id: cin_oner_illusion
+    label: 一镜到底与伪长镜头
+    en: Oner & Seamless Long-Take Illusion
+    desc: 通过实拍长镜头或隐藏剪辑点制造不间断空间穿越与奇观真实感。
+    aliases:
+    - 一镜到底航拍
+    - 单镜头错觉
+    - 连续单镜头错觉
+    - 连续追踪长镜头模拟
+    - 空间扭曲跟拍
+    - 镜头永远在「运动」
+  - id: cin_highspeed_slowmo
+    label: 超高速升格与慢动作
+    en: High-Speed & Slow-Motion Choreography
+    desc: 借高帧率升格凝固液体飞溅、人群涌动或英雄瞬间，赋予画面雕塑般仪式感。
+    aliases:
+    - 超高速摄影
+    - 慢动作仪式感
+    - 慢动作情感定格
+    - 慢动作英雄冲锋
+    - 慢动作人群编舞
+    - 子弹时间阵列
+    - 多机位同步复现
+    - 多机位调度
+    - 精确帧匹配编舞
+  - id: cin_timelapse_shutter
+    label: 延时摄影与特殊快门
+    en: Time-Lapse & Step-Print Shutter
+    desc: 通过延时压缩时间流逝、定格装配或慢快门步印制造抽离与记忆质感。
+    aliases:
+    - 延时摄影叙事
+    - 慢快门步印
+    - 定格装配镜头
+  - id: cin_handheld_dual
+    label: 手持临场与双摄影体系
+    en: Handheld Intimacy & Dual Camera Grammar
+    desc: 运用呼吸感手持拉近人物距离，或用动静两套摄影体系区分混乱与浪漫状态。
+    aliases:
+    - 手持亲密感
+    - 呼吸感手持模拟
+    - 手持追逐 vs 稳态浪漫双摄影体系
+    - 雨夜情绪摄影
+  - id: cin_split_fastcut
+    label: 分屏并置与高密度快切
+    en: Split-Screen & High-Velocity Editing
+    desc: 以分屏图形匹配、高密度快切或档案混剪压缩信息并强化动感节拍。
+    aliases:
+    - 分屏匹配
+    - 多分屏蒙太奇
+    - 高速剪辑
+    - 快速节奏剪辑
+    - 快速场景切换
+    - 产品密度
+    - 动态节奏
+    - 功能演示场景切换
+    - 发布会素材混剪
+    - 档案素材
+  - id: cin_single_light
+    label: 单一光源与自发光照明
+    en: Single-Source & Practical Lighting
+    desc: 坚持减法布光，每场仅以单一有动机主光源（含屏幕/自然窗光）塑形。
+    aliases:
+    - 单一光源
+    - 舞台聚光灯单光源
+    - 自然光模拟
+    - 自然光课堂摄影
+    - 温暖家庭光线
+    - 屏幕自发光照明
+  - id: cin_golden_backlight
+    label: 金色时刻与逆光剪影
+    en: Golden Hour & Backlit Silhouette
+    desc: 利用黎明或黄昏低角度逆光勾勒暖金轮廓光，赋予画面浪漫与史诗余晖。
+    aliases:
+    - 金色时刻逆光
+    - 黎明金色时刻
+  - id: cin_specialty_optics
+    label: 黑白银盐与混合虚拟光学
+    en: Monochrome & Hybrid Virtual Optics
+    desc: 采用纯黑白高反差摄影、热成像、AR 屏幕实拍融合或 AI 虚拟摄影机打破常规视角。
+    aliases:
+    - 黑白史诗摄影
+    - 热成像伪色镜头
+    - AI生成虚拟运镜
+    - AR虚实融合镜头
+    - CGI 实拍融合
+    - 动态插画融合
+    - 屏幕界面融入实拍
+  color:
+  - id: col_warm_cold_dual
+    label: 冷暖双色世界对照
+    en: Warm-Cool Dual World Contrast
+    desc: 以冷暖强烈色温分区区隔现实与幻想、室内与户外、科技与人文两大阵营。
+    aliases:
+    - 冷蓝雨夜→暖黄室内
+    - 冷霓虹都市 vs 暖金屋顶双色世界
+    - 冰冻地表 vs 地下城
+    - 户外冷蓝对比
+    - 工业冷调→竞技暖调转换
+    - 巴黎古典金vs上海现代蓝
+    - 自然暖色vs工业冷灰
+    - 夜景金蓝对比
+    - 霓虹色vs金属色对比
+    - 水下泡泡世界冷蓝
+    - 暖→冷→暖情感弧线
+  - id: col_scene_arc
+    label: 场景色调对照与递进
+    en: Scene-Driven Color Progression
+    desc: 随叙事章节或空间切换建立有序色谱演进曲线，让色彩本身讲出时间与情绪轨迹。
+    aliases:
+    - 场景色调对照
+    - 三段式色调递进
+    - 五世界专属色谱
+    - 五域色调体系
+    - 里程碑专属色谱九段递进
+    - 场景驱动色温切换
+    - 电影年代分色
+    - 数据驱动色谱递进
+    - 灰阶→深蓝→有机色谱三章递进
+    - 发光轨道变色体系
+    - 色彩分章节编组
+  - id: col_emotional_zoning
+    label: 色彩情绪分区与心理锚定
+    en: Emotional Color Zoning
+    desc: 为不同心理状态或压迫/希望主题分配固定色相，强化观众潜意识情绪识别。
+    aliases:
+    - 色彩情绪分区
+    - 暖橙=希望色谱
+    - 木星威胁色
+    - 被遗弃的灰暗
+    - 白色/红色自由
+    - 现实世界=去饱和灰 vs 幻想世界=超饱和暖金
+  - id: col_desat_gradient
+    label: 饱和度渐变与去色转场
+    en: Saturation & Desaturation Arc
+    desc: 通过彩色抽离至灰阶或灰度渐染为彩色的动态过程，外化角色心境蜕变。
+    aliases:
+    - 彩色→灰阶渐变叙事
+    - 自然饱和→完全去饱和转场
+    - 饱和度渐变
+    - 灰度→彩色渐变
+  - id: col_white_minimal
+    label: 纯白极简与零空间留白
+    en: Minimalist White & Void Backdrop
+    desc: 大面积高明度纯白/浅灰基底剔除视觉杂讯，凸显产品轮廓或色彩冲击。
+    aliases:
+    - 白色极简空间
+    - 白色极简负空间
+    - 白色零空间
+    - 纯白基准色调
+    - 白底亮色产品摄影
+    - 极简负空间留白
+    - 极简色调
+    - 纯白台灯
+    - 瑞典设计的明快
+    - 零件材质本色
+    - 零添加色彩
+  - id: col_dark_specular
+    label: 暗场高光与金属质感
+    en: Dark-Stage Specular & Metallic
+    desc: 深黑或冷金属暗场压低背景反射，以锐利轮廓高光雕刻工业硬件与科技奢感。
+    aliases:
+    - 暗场产品高光
+    - 暗场高光反差
+    - 暗场屏幕自发光对比
+    - 暗色产品台
+    - 暗黑背景=无限可能性
+    - 暗调影院沉浸
+    - 纯黑背景金属光泽
+    - 冷调金属色谱
+    - 钛金属色谱体系
+    - 阳极氧化色彩渐变
+    - 发布会现场光色
+    - 黑色 sans-serif 粗字标
+  - id: col_brand_anchor
+    label: 品牌视觉锚点色
+    en: Brand Anchor Color Signature
+    desc: 以高辨识度单色作为贯穿全片的视觉锚点，或在中性环境里用品牌色精准点睛。
+    aliases:
+    - 品牌色点缀
+    - 品牌色统一
+    - 品牌绿=可持续色谱
+    - Coca-Cola红=视觉锚点
+    - 紫色视觉锚点色谱
+    - 绿色鹦鹉=视觉焦点
+    - 浪花白=Guinness 泡沫白
+    - 每场专属配色方案
+    - 品牌色的「隐形」——极少直接使用六色苹果——而是「该事件的颜色即苹果的颜色」
+    - Pixar 蓝灰背景
+    - 产品原色色谱
+    - 产品色克制
+    - 色彩=产品功能
+  - id: col_pastel_wes
+    label: 马卡龙高明度粉彩色谱
+    en: Pastel & High-Key Whimsical Palette
+    desc: 高明度、低冲突的薄荷绿/淡粉/芥末黄组合，营造友好、童话与去压迫感视觉秩序。
+    aliases:
+    - 韦斯安德森马卡龙色谱
+    - 薄荷绿底色
+    - 粉彩社区配色
+    - 四色年轻化色谱
+  - id: col_primary_explosion
+    label: 高饱和纯色爆发
+    en: Hyper-Saturated Color Explosion
+    desc: 在低饱和中性背景中引爆 Pantone 级高饱和纯色与彩虹光谱，制造极强感官冲击。
+    aliases:
+    - Pantone 级纯色
+    - 光谱顺序排列
+    - 灰色街景 vs 极度饱和色
+    - 原色爆炸色谱
+    - 高对比场景色彩
+    - 孔雀尾羽彩虹渐变
+    - 全息彩虹科技色谱
+    - 学生服饰多彩色谱
+  - id: col_warm_golden
+    label: 暖金自然光生活色谱
+    en: Warm Golden Naturalism
+    desc: 以琥珀暖金、咖啡大地色与自然天光包裹主体，传达亲密、治愈与情感温度。
+    aliases:
+    - 金色时刻释放
+    - 自然光=品牌光
+    - 暖色调情感霸权
+    - 暖棕/金场景基调
+    - 暖色教室色谱
+    - 英国家庭暖色
+    - 圣诞装饰色谱
+    - 沙色暖金体系
+    - 咖啡色谱体系
+    - 晨曦暖金+金属银
+    - 产品黄金时刻
+    - 逆光羽翼半透明
+    - 逆光剪影
+    - 暖色科幻
+    - 驾驶舱暖金
+    - 沙漠红/蓝天蓝
+    - 柔光材质展示
+  - id: col_dystopian_cold
+    label: 冷灰反乌托邦工业色
+    en: Cold Dystopian Industrial Palette
+    desc: 低饱和蓝灰、烟雾与冰冷屏幕光构筑压抑的工业极权与未来疏离感。
+    aliases:
+    - 蓝灰反乌托邦
+    - 蓝白屏幕统治
+    - 工业烟雾
+    - 等离子蓝
+    - 核反应堆蓝白
+  - id: col_cyber_neon
+    label: 赛博霓虹与荧光夜景
+    en: Cyberpunk Neon & Bioluminescent Night
+    desc: 在雨夜暗底上叠加强烈霓虹、电子荧光与发光粒子，营造高能量赛博夜色。
+    aliases:
+    - 香港霓虹雨夜
+    - 都市霓虹夜景
+    - 霓虹电子色谱
+    - 怪兽蓝血荧光
+    - 粒子发光色谱
+    - 机器视觉色彩体系
+  - id: col_cultural_eastern
+    label: 地标保留与文化色谱
+    en: Cultural & Landmark Heritage Palette
+    desc: 尊重城市地标或古典工艺固有色，并叠加现代主题色（如故宫金、钴蓝金釉、赛博国潮）。
+    aliases:
+    - 地标色保留+主题色注入
+    - 故宫金+胶片棕体系
+    - 赛博国潮色谱
+    - 伊斯兰图案色谱
+    - 蓝金主调
+    - 瓷盘钴蓝+金釉
+    - 日落紫橙开场渐变
+  - id: col_monochrome
+    label: 高对比黑白银盐影调
+    en: High-Contrast Silver Monochrome
+    desc: 彻底去除色相信息，仅凭极端明暗反差、银盐颗粒与质感层次塑造史诗肃穆感。
+    aliases:
+    - 纯黑白影像
+    - 高对比银盐美学
+    - 红毯高对比黑白爆闪
+  - id: col_multi_colorway
+    label: 多色产品矩阵轮换
+    en: Multi-Colorway Product Rotation
+    desc: 围绕产品全线配色轮换场景与同色系配件，直观展示年轻化选择与工业设计统一性。
+    aliases:
+    - 四色机身轮换
+    - 多色机身轮换
+    - 配件同色系设计
+    - 三色极简调色
+  - id: col_costume_texture
+    label: 服化材质与环境纹理叙事
+    en: Costume, Material & Texture Density
+    desc: 借服装色彩更迭、墙纸密度、微缩材质还原或真实肤色多样性外化时代与人物关系。
+    aliases:
+    - 旗袍色彩叙事
+    - 墙纸视觉密度
+    - 微缩材质还原
+    - 肤色多样性
+    - 褪色档案质感
+  - id: col_grading_unify
+    label: 跨源素材色彩统一分级
+    en: Cross-Source Color Grading Unification
+    desc: 以统一色温、黑点与风格迁移 LUT 抹平多机位、档案素材或多 AI 工具间的色差。
+    aliases:
+    - AI素材色彩统一
+    - AI色彩风格迁移
+    - 跨时空色调统一
+  vfx:
+  - id: vfx_zero_cgi_practical
+    label: 零CGI纯实拍物理奇观
+    en: Zero-CGI Practical Physics & Stunts
+    desc: 拒绝 CG 讨巧，靠真实物理调度、特技实拍、烟雾爆破与真实重力制造无可替代的说服力。
+    aliases:
+    - 零 CGI 实拍
+    - 零CGI全实拍
+    - 零CGI人体极限
+    - 1984年纯实拍VFX
+    - 纯实拍零后期合成
+    - 无特效
+    - 台灯的人格化靠镜头而非CGI
+    - 实拍stunt
+    - 250K 弹力球物理
+    - 606次物理调度
+    - 大规模现场调度
+    - 真实巨浪实拍
+    - 真实重力/摩擦/磁力
+    - 巨大屏幕实拍
+    - 烟雾爆破实拍
+    - 铝热剂爆炸
+  - id: vfx_cg_live_blend
+    label: CG角色与实景融合
+    en: CG Character & Live-Action Integration
+    desc: 将写实 CG 动物、产品或数字地标无缝合入实拍底板，核心在于灯光匹配与阴影接地。
+    aliases:
+    - CGI 企鹅角色动画
+    - CGI鹦鹉群集成
+    - CG猫+实景融合
+    - CG雨燕+实景融合
+    - 鸟类飞行动画
+    - 情感表达身体语言
+    - 灯光匹配合成
+    - 场景实拍+产品合成
+    - 虚实手部交互合成
+    - 无缝数字天际线合成
+    - 浪中白马合成
+    - 外星巨舰合成
+    - 插画→实拍融合
+    - 超现实尺度匹配
+    - 文化符号巨型化
+  - id: vfx_full_cg_world
+    label: 全CG世界与宏观奇观
+    en: Full-CG World & Megastructure Building
+    desc: 从零构建幻想工厂、科幻行星工程或过山车轨道等全数字世界，辅以程序化集群。
+    aliases:
+    - 全CGI世界构建
+    - 全CG POV过山车管线
+    - 程序化人群系统
+    - 行星发动机
+    - 地球冻结
+    - 木星引力捕获
+    - 运载车集群
+    - 城市破坏
+    - 巨物缓动
+    - 机械物理模拟
+    - 物理模拟
+    - 物理模拟跳跃
+    - 软体挤压变形
+  - id: vfx_particles_fluid
+    label: 粒子大气与流体模拟
+    en: Atmospheric Particles & Fluid Simulation
+    desc: 利用非均匀尘埃、雨雪、烟雾、烟花与真实流体物理增强画面空气感与情绪爆发。
+    aliases:
+    - 粒子氛围
+    - 粒子系统+光线网络
+    - 粒子数据场
+    - 雨水粒子
+    - 沙粒粒子模拟
+    - 咖啡豆粒子散落
+    - 庆典粒子系统
+    - 飞羽粒子系统
+    - 烟花粒子
+    - 烟花=情感高潮视觉化
+    - 烟雾氛围层
+    - 蒸汽烟雾微缩匹配
+    - 真实流体模拟
+    - 水/泡沫流体模拟
+    - 怪兽流体
+    - 液体合成+微缩融合
+    - 阳极氧化液体CGI
+    - 体积光效
+  - id: vfx_material_exploded
+    label: 材质变换与爆炸解剖
+    en: Material Morph & Exploded-View CGI
+    desc: 通过 3D 材质流变、部件爆炸分解、内部组件透视或装配飞行直观展现工业工艺。
+    aliases:
+    - 3D材质变换
+    - 爆炸分解CGI
+    - Unibody一体成型CGI
+    - CGI 内部组件展示
+    - 均热板气液循环可视化
+    - 陶瓷盾牌刮擦模拟
+    - 零件飞入装配CGI
+    - 产品悬浮旋转CGI
+    - 慢动作悬浮合成
+    - 金色轨道材质变换
+    - 钻石项链CGI
+    - 发光晶体CG渲染
+    - 芯片聚光灯渲染
+    - 真实物理渲染
+    - 材质渲染
+    - 材质光泽层叠
+    - 胶片物理化
+  - id: vfx_sss_refraction
+    label: 毛发次表面与玻璃折射
+    en: SSS, Fur, Feather & Optical Refraction
+    desc: 高精度次表面散射、羽毛/毛皮动力学与真实全局光照折射，支撑照片级微距凝视。
+    aliases:
+    - 羽毛SSS次表面散射
+    - 羽毛渲染
+    - 毛皮/布料/粒子系统
+    - 玻璃材质实时反射/折射
+    - 自然光全局光照
+    - 自然光
+    - 光源实时照明
+    - 镜像无限反射
+  - id: vfx_surreal_transitions
+    label: 超现实变形与空间转场
+    en: Surreal Morph & Spatial Transitions
+    desc: 以物理空间拉伸、物体变形、传送门、水面反射或意识流无缝切换打破现实边界。
+    aliases:
+    - 超现实转场
+    - 物理空间拉伸
+    - O 形传送门转场
+    - 时空隧道转场
+    - 建筑→电影设备变形
+    - 图案→实物的意识流转场
+    - 水面反射空间切换
+    - 产品→产品转场
+    - 极速产品转场
+    - 色彩翻转切换
+    - 光学叠化转场
+    - 场记板=CUT转场
+  - id: vfx_match_stitch
+    label: 帧匹配缝合与分屏合成
+    en: Match-Cut Stitching & Split-Screen
+    desc: 以精确运动轨迹缝合多段素材、快速道具替换或分屏画中画制造丝滑连贯错觉。
+    aliases:
+    - 动态匹配转场
+    - 帧匹配缝合转场
+    - 分屏/画中画
+    - 场景道具快速替换
+    - 产品延迟揭示
+    - 多层深度合成
+    - 动态焦点切换
+  - id: vfx_ui_data_overlay
+    label: 屏幕界面与动态图形叠加
+    en: UI, Screen Compositing & Kinetic Graphics
+    desc: 将屏幕发光 UI、3D 字体、贴纸动效或功能可视化层有机融入画面而不显生硬。
+    aliases:
+    - 功能 UI 叠加
+    - 产品界面合成
+    - 屏幕界面合成
+    - 屏幕内容发光合成
+    - 功能可视化动画
+    - 字体动画节奏同步
+    - '"AIR"字体3D渲染'
+    - 速度线/动态文字
+    - 图标实体化动画
+    - 抽象几何动画合成
+    - 贴纸CGI叠加
+    - AR/空间计算融合
+    - 多面投影映射
+  - id: vfx_holo_glitch
+    label: 全息投影与数码故障
+    en: Holographic & Glitch Aesthetics
+    desc: 为科幻全息或科技视觉引入扫描线、RGB 色差分离与故障闪动，避免“过度完美假感”。
+    aliases:
+    - 全息投影
+    - 全息 UI
+    - glitch数码故障转场
+    - 色彩通道分离
+    - 雨夜霓虹
+  - id: vfx_ai_pipeline
+    label: 多AI管线与潜空间生成
+    en: Multi-AI Pipeline & Latent Morphing
+    desc: 整合扩散模型、GAN 潜空间连续演进、AI 形变转场与多模型混编，驯服生成一致性。
+    aliases:
+    - 扩散模型全流程生成
+    - 多AI管线素材融合
+    - AI morphing转场
+    - 风格迁移色彩抽离
+    - GAN潜空间连续生成
+    - AI数据雕塑
+    - 实时生成渲染
+  - id: vfx_precision_timing
+    label: 精密物理计时与同步阵列
+    en: Precision Timing & Multi-Cam Sync
+    desc: 毫秒级机械同步触发、Genlock 多机位锁相或概率管理，让复杂动作精准对位节拍。
+    aliases:
+    - 精密计时链
+    - 物理同步触发
+    - 概率管理单镜头
+    - Genlock多机位同步
+  - id: vfx_stopmotion_handdrawn
+    label: 定格与手绘逐帧融合
+    en: Stop-Motion & Hand-Drawn Hybrid
+    desc: 引入逐帧手绘线条、包装定格开启或定制化彩蛋动画，赋予作品手作温度与惊喜。
+    aliases:
+    - 手绘线条逐帧动画
+    - 包装开启定格CGI
+    - 猫形红绿灯动画
+    - 每部电影定制视觉元素
+  - id: vfx_speed_cleanup
+    label: 后期减法擦除与变速
+    en: Subtractive Cleanup & Optical Speed
+    desc: 后期坚持做减法（擦威亚/仅调色）或用机内升格/步印模拟控制时间质感。
+    aliases:
+    - 后期仅做减法
+    - 后期仅色彩分级
+    - 安全绳擦除
+    - 慢动作升格
+    - 机内慢动作
+    - 胶片时代延时控制
+    - 步印模拟
+  sound:
+  - id: snd_ambience_first
+    label: 环境音前置与空间声景
+    en: Ambience-First Spatial Soundscape
+    desc: 把风声、雨声、工业低频或城市/教室真实声底推至前景，建立可信的三维空间沉浸感。
+    aliases:
+    - 环境音优先
+    - 工业环境音
+    - 环境音景层次
+    - 环境音氛围层
+    - 环境音自然融入
+    - 异世界音景
+    - 教室环境声层
+    - 城市环境音微缩化
+    - 城市+电影声音叠加
+    - 雨中层次
+    - 低频嗡鸣
+    - 冰裂高频
+    - 庆典音效层次
+    - 竞技场环境声切入
+    - 片场同期声设计
+    - 声效=世界定义器
+    - 无猫叫的克制
+  - id: snd_silence_impact
+    label: 静默留白与爆发反差
+    en: Silence Hold & Explosive Impact
+    desc: 在情绪拐点或巨响前后骤然抽空配乐与杂音，以“安静即大声”制造最强听觉张力。
+    aliases:
+    - 静默爆发
+    - 爆发式巨响
+    - 工业drone+静默
+    - 静默品牌登场
+    - 影院呼吸感静默
+    - 沉默即呼吸
+    - 爆炸声=解放
+    - 城市噪音→寂静的情感降噪
+    - 配乐嘲讽式切断
+    - 对白省略
+  - id: snd_musical_contrast
+    label: 配乐情绪反差与对位
+    en: Musical Counterpoint & Tonal Contrast
+    desc: 用空灵安静的旋律对撞激烈视觉爆炸或极限动作，以声画错位放大荒诞或史诗感。
+    aliases:
+    - 音乐反差策略
+    - 柔美木吉他 vs 视觉爆炸
+    - 安静配乐革命
+    - 空灵女声反差
+    - Enya安静配乐
+    - 声画对位
+    - 极情绪化的钢琴配乐→无音乐「理性」旁白
+    - 海浪威胁→友好声音弧线
+  - id: snd_music_storytelling
+    label: 无旁白音乐视听驱动
+    en: Dialogue-Free Music-Driven Narrative
+    desc: 舍弃口播旁白，全凭配乐结构、情绪推进与视听咬合完成完整叙事弧线。
+    aliases:
+    - 无旁白纯视听叙事
+    - 无旁白音乐叙事
+    - 无对白音乐叙事
+    - 无对白无旁白
+    - 无对白无解说
+    - 无对白纯声音叙事
+    - 无旁白品牌声音
+    - 无声对白纯表现性声音
+    - 音乐驱动节奏
+    - 音乐驱动情感
+    - 音乐情感引导
+    - 音乐=情感导航
+    - 音乐跟随叙事情绪递进
+    - 音乐即论点
+    - 音乐即时间线
+    - 声音驱动视觉同步
+    - 无音效设计
+  - id: snd_rhythmic_foley
+    label: 拟音节奏化与材质音效
+    en: Rhythmic Foley & Material SFX
+    desc: 将零件撞击、咖啡器具、金属摩擦、动物步伐等真实或拟人拟音编排成打击乐节拍。
+    aliases:
+    - SFX 材质同步
+    - SFX同步材质声音
+    - 音效=材质定义器
+    - 零件撞击声即音乐
+    - 机械节奏作曲
+    - 器具拟音驱动节奏
+    - 工业拟音驱动节奏
+    - 功能拟音强化
+    - 打击乐同步音效
+    - 拟音同步打击
+    - 轻打击乐节奏同步
+    - 响指节奏锚点
+    - 金属碰撞拟音
+    - 材质触感拟音
+    - 拟人化动物拟音
+    - 无对白拟音叙事
+    - 轻量拟音点缀
+    - whoosh/金属碰撞/有机沙沙三层音效
+    - 无配乐无旁白
+    - 关节机械音
+    - 怪兽吼叫
+  - id: snd_audio_transitions
+    label: 声效转场与节拍卡点
+    en: Sonic Transitions & Beat Anchors
+    desc: 以盖章声、水声、心跳、系统音效或音乐主题锚点串联跨时空切镜并强化节奏递增。
+    aliases:
+    - 产品切换声音标记
+    - 水声反射转场
+    - 盖章声=旅程序幕
+    - 飞机起飞=空间跳跃
+    - 心跳=情绪节拍器
+    - 鼓点=心跳=等待
+    - 动态节奏
+    - 节奏递增
+    - 音乐锚点
+    - 系统音效叙事化
+    - 时间拉伸听觉设计
+    - 场景专属音效主题
+  - id: snd_minimal_synth
+    label: 极简电子与合成器音景
+    en: Minimalist Electronic & Synth Score
+    desc: 使用模拟合成器长音垫、极简重复音型或高能电子鼓点塑造现代科技与未来氛围。
+    aliases:
+    - 合成器留白
+    - 极简音乐
+    - Philip Glass极简主义配乐
+    - 电子氛围脉冲配乐
+    - 电子驱动节拍配乐
+    - 电子鼓打贝斯驱动
+    - 高能电子配乐
+    - Leftfield 黑暗电子驱动
+    - 环境电子氛围三章递进
+    - 空间音频生成式配乐
+    - 每场专属电子音轨
+    - 工业声音采样
+  - id: snd_orchestral_epic
+    label: 管弦叙事与古典改编
+    en: Orchestral Score & Classical Adaptation
+    desc: 借宏大管弦、空灵人声、钢琴弦乐或复古波尔卡华尔兹构建电影级情绪厚度。
+    aliases:
+    - Dune风格宏伟配乐
+    - 女声空灵咏叹
+    - 单一进化管弦主题
+    - Debussy《Clair de Lune》管弦改编
+    - 钢琴+弦乐优雅配乐
+    - 复古波尔卡/华尔兹配乐
+    - 电吉他交响
+    - 每部电影定制配乐
+  - id: snd_pop_cover_folk
+    label: 流行翻唱与民乐跨界
+    en: Indie Cover & Folk-Electronic Fusion
+    desc: 通过怀旧金曲翻唱、独立流行、人声采样或中国民乐与电音融合触发文化情感共鸣。
+    aliases:
+    - 翻唱编排策略
+    - nostalgia 音频触发
+    - indie-pop翻唱配乐
+    - 原创独立流行配乐
+    - 人声采样配乐
+    - 人声片段嵌入
+    - 中国民乐融合
+    - 国乐+EDM融合
+    - 编钟→电子递进音轨
+    - 经典电影原声采样
+  - id: snd_poetic_vo
+    label: 文学独白与克制旁白
+    en: Poetic Monologue & Restrained VO
+    desc: 旁白不复述画面，而以诗意、哲学或收尾一锤定音的方式提纯影片精神高度。
+    aliases:
+    - 文学旁白节奏
+    - Kidman 文学化独白
+    - 人生哲学旁白
+    - 最后一句旁白
+    - 旁白引导
+    - 信息层分离
+    - 温暖男声旁白
+    - 设计师自述旁白
+    - 女VP自述旁白
+  - id: snd_natural_comedy_vo
+    label: 自然口语与高速节奏旁白
+    en: Naturalistic, Comedic & Rapid VO
+    desc: 以精准喜剧断句、无 BGM 干声压迫、快节奏信息速览或真实人声广播拉近距离。
+    aliases:
+    - 喜剧 timing 控制
+    - 男中音旁白节奏
+    - 无背景音乐
+    - 女声快节奏旁白
+    - 教师自然对白
+    - 广播欢迎语开场
+    - 多语言广播
+    - 合唱人声即旁白
+    - 发布会现场声收束
+  - id: snd_sonic_branding
+    label: 品牌声音签名与微观ASMR
+    en: Sonic Branding & Micro ASMR
+    desc: 打造标志性品牌尾音/材质点击声签名，或切入微观机械 ASMR 制造触觉颅内愉悦。
+    aliases:
+    - Apple品牌尾音
+    - 灯泡「click」=品牌句号
+    - 产品声音焦点
+    - 机械弹簧 squeak+金属 hop+弹性 boing 三层声音签名
+    - 机械加工ASMR
+    - 微观听觉视角
+  creative:
+  - id: cre_pure_metaphor
+    label: 纯隐喻与去功能化表达
+    en: Pure Metaphor & Feature-Free Advertising
+    desc: 放弃参数罗列，用强烈视觉/感官隐喻直接占领消费者对品牌精神的认知高地。
+    aliases:
+    - 纯隐喻型广告
+    - Show-Don't-Tell 极致
+    - 无功能说明
+    - 无整车展示
+    - 感官体验替代功能叙述
+    - 感官替代功能
+    - 色彩=产品信息
+    - 等待=品牌哲学
+    - 史上最佳广告
+    - 产品=活着的魔法
+    - 快乐=生产过程的本质而非结果
+    - 机器=活体生态系统
+    - 每一口=一个世界的祝福
+    - 过山车=AI体验隐喻
+  - id: cre_manifesto_mission
+    label: 品牌宣言与使命叙事
+    en: Brand Manifesto & Mission Positioning
+    desc: 将商业片升格为文化事件或社会价值观宣言，以共同体精神与敌我冲突赢得认同。
+    aliases:
+    - 品牌宣言型广告
+    - 品牌使命型广告
+    - 品牌精神
+    - 敌我冲突公式
+    - 一次性播出策略
+    - 文化事件制造
+    - 集体共鸣
+    - Slogan 落地
+    - 影史传承叙事
+    - 「春天来北京看世界最好的电影」
+    - LOGO=品牌宣言
+    - 里程碑=品牌厚度
+    - 用户社区=终极里程碑
+  - id: cre_emotional_empathy
+    label: 情感蓄力与共情破圈
+    en: Emotional Build & Empathy Appeal
+    desc: 先讲打动人心的故事、逃离欲望或节日温情，最后再克制亮出品牌收获长尾口碑。
+    aliases:
+    - 情感蓄力公式
+    - 节日礼物叙事
+    - 品牌隐形策略
+    - 产品退位=品牌上位
+    - 奢侈品=逃离现实的许可
+    - 产品=情感经历的嗅觉锚
+    - 双城记的普世情感
+    - 教育场景=品牌场域
+    - 庆典仪式感构建
+  - id: cre_anti_ad_humor
+    label: 反广告自嘲与荒诞病毒
+    en: Anti-Ad Irony & Absurd Viral Hook
+    desc: 通过拆穿消费主义、反套路荒诞推销与病毒一句话公式突破观众广告防御心理。
+    aliases:
+    - 反广告的广告
+    - 消费主义自嘲
+    - 情感操控揭露
+    - 品牌=诚实的
+    - 荒诞夸大策略
+    - 幽默推销模型
+    - 直接对话感
+    - 病毒一句话公式
+    - 病毒MV公式
+    - 默片喜剧=跨文化无翻译
+  - id: cre_demo_as_stunt
+    label: 极限演示与工程信任背书
+    en: Demo-as-Stunt & Engineering Proof
+    desc: 把枯燥功能验证做成极限表演、606 次实拍挑战或制造全流程，用硬核事实证明品质。
+    aliases:
+    - 产品演示即表演
+    - 极限信任证明
+    - 工程精度=品质
+    - 失败606次=品牌执着
+    - 零件即品牌
+    - 制造即品牌叙事
+    - 极限运动场景绑定
+    - 好莱坞级功能展示
+    - 薄即信仰
+    - 悬浮=技术革命
+    - 设计即品牌
+    - A19 Pro=心脏揭示
+    - M4=性能无声承诺
+    - 钻石No.5吊坠=产品即珠宝
+    - 设计驱动理念可视化
+    - 工程即艺术
+  - id: cre_flash_density
+    label: 高密快闪与信息压缩
+    en: High-Density Flash & Info Compression
+    desc: 用密集功能卡点、文字信息层、对比矩阵与延迟价格惊喜在短视频流中瞬间锁屏。
+    aliases:
+    - 产品密度
+    - 节奏递增
+    - 功能叙事
+    - 信息压缩策略
+    - 快闪记忆点
+    - 发布会→社交内容转化
+    - 产品对比=购买决策工具
+    - 极简信息密度
+    - 文字=信息层
+    - 颜色=情感层
+    - 价格惊喜延迟揭示
+    - 入门价=惊喜锚定
+    - 入门即不妥协
+    - 四色=年轻化破圈
+  - id: cre_lifestyle_context
+    label: 产品融入与亲近触点
+    en: Lifestyle Fit & Tactile Proximity
+    desc: 借手部触碰、日常创作场景、真实人物背书与非正式语态消除科技冰冷距离感。
+    aliases:
+    - iPad=场景配件
+    - 日常即创作
+    - 产品隐形植入
+    - 身体/手=亲近感
+    - 手触=亲近感
+    - 女声非正式=可接近感
+    - VP真人代言
+    - 师生=品牌代言人
+    - 明星=普通人的欲望镜像
+    - 艺术家背书
+  - id: cre_mascot_culture
+    label: 萌宠代言与去政务化传播
+    en: Mascot Ambassador & De-Institutionalization
+    desc: 以动物/非人类形象替代刻板宣教，实现公益、艺术展与城市宣传的零门槛破圈。
+    aliases:
+    - 非人类角色共情
+    - 萌宠即文明代言人
+    - 猫=文化大使
+    - 雨燕=电影精神化身
+    - 去政务化文明叙事
+    - AI=文明新表达
+    - 艺术展览的「去门槛化」
+    - 分屏=生活方式并列
+    - 角色=永久品牌大使
+  - id: cre_city_landmark
+    label: 城市地标与视觉签名绑定
+    en: City Landmark & Iconic Visual Signature
+    desc: 将城市地标、微缩景观、标志色彩或几何图案绑定为品牌专属记忆锚点与事件入口。
+    aliases:
+    - 城市即品牌载体
+    - 地标情感绑定
+    - 城市文化=品牌厚度
+    - 地标索引式邀请
+    - 电影节=城市即片场
+    - 发布会即目的地
+    - 微缩模型传播力
+    - 紫色=Air视觉签名
+    - 图案=记忆锚点
+    - LOGO=事件营销第一枪
+    - 单场次定制=稀缺性
+    - 设计即媒体
+    - 预告片化LOGO
+    - LOGO=品牌第一印象
+    - 定制化=每部电影都「新」但 LOGO 不变

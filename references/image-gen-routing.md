@@ -73,7 +73,7 @@
 | 输入形式 | **`ref:file://D:/<正斜杠绝对路径>`（钉定通道，含空格路径加双引号）** / 公网 URL |
 | 输出尺寸 | `--size`（最低 ≈3.69M px：`2048x2048` 1:1 / **`2560x1440` 16:9 2.5K 实测通过** / `1440x2560` 9:16） |
 | 输出格式 | **5.5 默认输出无损 PNG（`ark-gen.png`）**；4.5 默认输出 JPEG（`ark-gen.jpeg`） |
-| 水印 | 右下角默认带浅灰「AI生成」标识（后期合成或构图留边时留意） |
+| 水印 | 右下角默认带浅灰「AI生成」标识，**实测加 `--watermark=false` 可彻底关闭**（见 `references/capsules/CAP-006-nanobanana-2d-drift-and-seedream-hybrid.md`） |
 
 ### 参数速查
 

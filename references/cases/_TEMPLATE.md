@@ -7,7 +7,8 @@
 > - 每个角色段落用「技法名称：具体表现」的格式，让 Agent 能直接提取为角色 prompt 注入。
 > - 避免泛泛而谈（「色调很美」→ 无效）。给出可操作参数（「主色 #B85C38，强调暖橙与深蓝黑的对比」→ 有效）。
 > - 每个技法标注「适用场景」，让 Agent 知道什么时候引用这段。
-> - YAML frontmatter 中的技法名尽量简短（2-6 字），与已有案例命名保持一致（`--check` 会检测相似名称）。
+> - **受控技法词表（v0.39.0）**：YAML frontmatter 中的 `techniques:` 必须引用 `metadata/taxonomy.yaml` 中的标准规范词（`label`），避免碎片化重复标签；案例专属的精彩变体（如「猫形红绿灯动画」）请写入正文「技法标签」与各角色小节，由 `scripts/kb_search.py` 全文检索覆盖。
+> - **证据等级（可选）**：`evidence_tier` 支持 `T1_frame_verified`（逐镜抽帧校验）/ `T2_video_analyzed`（双遍视频分析）/ `T3_secondary_research`（资料综述）。
 >
 > **Frontmatter 字段说明**：
 > - `type` — film / commercial / short-film / music-video / experimental / animation / documentary / logo-animation
@@ -53,6 +54,7 @@ styles: []
 scene_relations:
   extra_strong: []
   extra_reference: []
+evidence_tier: T2_video_analyzed
 
 ---
 

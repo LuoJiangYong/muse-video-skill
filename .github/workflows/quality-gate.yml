@@ -26,8 +26,11 @@ jobs:
       - name: Syntax check — all scripts & adapters compile
         run: python -m compileall -q scripts adapters
 
-      - name: Index and dead-link check (cases + compilers + providers)
+      - name: Index and dead-link check (cases + taxonomy + compilers + providers + capsules)
         run: python scripts/build_index.py --check --deps
+
+      - name: Knowledge base, taxonomy & constitution unit tests (zero network)
+        run: python -m unittest discover -s scripts/tests -v
 
       - name: Execution adapter contract & static security tests (mocked, zero network)
         run: python -m unittest discover -s adapters/tests -v

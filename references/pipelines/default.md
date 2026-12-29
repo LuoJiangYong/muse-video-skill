@@ -17,7 +17,7 @@ Phase 4: 脚本              → Writer→DP→Director 链式产出，含镜头
 Phase 5: 声音方向          → Sound Designer 定配乐/音效/旁白基调
 Phase 6: 分镜              → Storyboard 组装 + 生图（注入参考图 → 登记 file_registry）→ Director 审核
 Phase 7: 组装+调优         → prompt_assembler.py 产出 Creative Pack → HTML storyboard 确认门禁
-Phase 7.5: 模型编译        → Model Compiler 编译为模型调用指令（仅 Seedance 2.0）
+Phase 7.5: 模型编译        → Model Compiler 多模型·多载体编译（7 模型方言 × 3 交付载体，见 references/model-compiler.md）
 Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（不执行）
 ```
 
@@ -68,7 +68,8 @@ Phase 8: 下游工具引导      → 【预留】工具选择与费用预估（�
    - 确认后写入 Project State：`reference_analysis.techniques`（技法摘要）
    - 写入 `_meta: { phase: 1, action: "reference_deconstruct" }`
 
-3. 如用户提到具体风格/案例 → 加载 `references/cases/INDEX.md` → 匹配案例 → 注入参考
+3. 如用户提到具体风格/案例 → 优先运行 `python scripts/kb_search.py "<关键词>" --scene <type>`（或查阅 `references/cases/INDEX.md`）→ 用 `--case <ID> --role <role>` 按角色切片加载，避免整篇塞满上下文
+3b. **【避坑胶囊检索】** 如项目涉及高风险生成形态（连续轨道/滑行/精细手部交互/Flow 或 Seedream 混编），在 Phase 1 / 3.5 / 6 / 7.5 按需运行 `python scripts/kb_search.py --domain capsules --phase <N>` 注入已验证避坑规则
 4. Director 将确认结果写入 `project.*` 和 `director_notes.*`
 4b. Agent 从 vision 模板提取结构化字段：director_notes.has_characters（「有角色」→true、「无角色」→false、「不确定」→null）
 4c. 如用户提供了参考照片（vision 模板「参考照片」字段）→ 登记至顶层 `file_registry`（logical_name → local_path / role / source: "user"）

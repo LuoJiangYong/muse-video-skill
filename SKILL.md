@@ -1,7 +1,7 @@
 ---
 name: muse-video
 description: "When the user asks to 策划/构思/设计/写脚本/画分镜 for a video project — e.g. '帮我策划一个广告创意' '这个产品演示视频怎么拍' '帮我写科幻短片的分镜脚本' '给我这个品牌TVC的美术方向'。Not for actual video rendering/compositing or AI image/video generation."
-version: 0.38.0
+version: 0.39.0
 author: Hermes Agent + 钱多多
 license: MIT
 platforms: [linux, macos, windows]
@@ -26,7 +26,7 @@ metadata:
         └─ "帮我策划/设计/构思一个视频" → ✅ 激活本 Skill
                 │
                 ├─ 提供了参考视频？→ 触发 Phase 1 拉片拆解（references/pipelines/default.md）
-                ├─ 提到具体案例/风格？→ 查 references/cases/INDEX.md → 按需加载案例文件
+                ├─ 提到具体案例/风格？→ 运行 `scripts/kb_search.py "<关键词>"` 匹配案例，再用 `--case <ID> --role <role>` 切片注入（索引见 `references/cases/INDEX.md`）
                 ├─ 检测场景类型：
                 │   studio-ad:      "广告/棚拍/TVC/品牌片"
                 │   logo-animation: "LOGO/片头/品牌演绎/动画"
@@ -54,6 +54,6 @@ metadata:
 
 ## 导出、校验与索引
 
-- `scripts/export_html.py` · `scripts/export_handoff.py` · `scripts/export_xlsx.py`
-- 下游对接 → `references/downstream-integration.md`（可选执行器 `adapters/` 仅由用户手动调用）
-- 索引校验 → `scripts/build_index.py --check --deps` ｜ 交付自检 → `references/meta/verification-checklist.md`
+- 知识检索与避坑 → `scripts/kb_search.py`（案例角色切片 / `references/capsules/INDEX.md` 实战胶囊 / `metadata/taxonomy.yaml` 规范词表）
+- 导出与下游 → `scripts/export_html.py` · `scripts/export_handoff.py` · `scripts/export_xlsx.py` · `references/downstream-integration.md`（可选 `adapters/` 仅手动调用）
+- 校验与自检 → `scripts/build_index.py --check --deps` ｜ `references/meta/verification-checklist.md`
