@@ -1,13 +1,13 @@
-# 失败案例法医库索引 — Forensic Anti-Cases Index
+# 失败经验与避坑案例索引 — Failure Postmortems & Pitfall Guides
 
 > 本文件由 `scripts/build_index.py --write` 从 `references/cases/anti-cases/ANTI-*.md` 自动生成，切勿手工编辑。
-> **定位**：记录真实 AI 视频制作中的典型翻车现场（Before 错词/错帧解剖 → 根因诊断 → After 实测修好对照 → 关联胶囊与 Linter 守门规则），已接入 `scripts/kb_search.py --domain anti-cases`。
+> **定位**：记录真实 AI 视频制作中的典型翻车现场（Before 错词/错帧对照 → 根因诊断 → After 实测修正 → 关联避坑胶囊与 Linter 守门规则），已接入 `scripts/kb_search.py --domain anti-cases`。
 
 ---
 
-## 一、已归档失败案例法医清单
+## 一、已归档失败经验案例清单
 
-| ID | 失败模式 | 级别 | 分类 | 触发阶段 | 关联胶囊 | Linter 规则 | 法医档案 |
+| ID | 失败模式 | 级别 | 分类 | 触发阶段 | 关联胶囊 | Linter 规则 | 避坑档案 |
 |------|------|------|------|------|------|------|------|
 | `ANTI-001` | 首帧轨道/滑道拓扑死胡同与空间穿模 | 🔴 critical | physics_topology | P6, P7.5 | CAP-001, CAP-002 | `DYN-002` | `references/cases/anti-cases/ANTI-001-track-deadend.md` |
 | `ANTI-002` | 脏参考图池引发跨镜多主体污染与服装串戏 | 🔴 critical | ref_contamination | P3.5, P6, P7.5 | CAP-003, CAP-005 | — | `references/cases/anti-cases/ANTI-002-ref-contamination.md` |
@@ -18,4 +18,4 @@
 
 ---
 
-*自动生成于 2026-12-29 | build_index.py v0.7.0 | 失败法医案例总数：6*
+*自动生成于 2026-12-29 | build_index.py v0.7.0 | 失败经验案例总数：6*

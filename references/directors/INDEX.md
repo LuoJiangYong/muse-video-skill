@@ -1,7 +1,7 @@
 # 导演风格 DNA 档案库索引 — Director Style DNA Index
 
 > 本文件由 `scripts/build_index.py --write` 从 `references/directors/*.md` YAML frontmatter 自动生成，切勿手工编辑。
-> **活体扩容 & 混血法则（v0.41.0）**：支持 `kb_search.py --domain directors` 检索与 `--director <id> --role <role>` 按角色切片；商业项目可在 `director_notes.style_dna` 中按角色权重混搭主/副 DNA，并由 `lint_creative.py` 自动守门（严禁在 Prompt 中直写导演名防 2D/风格漂移）。新增导演/自建品牌风格请复制 `_TEMPLATE.md` 后运行 `build_index.py --write`。
+> **活体扩容 & 混合创作法则（v0.41.0）**：支持 `kb_search.py --domain directors` 检索与 `--director <id> --role <role>` 按角色切片；商业项目可在 `director_notes.style_dna` 中按角色权重混合多位导演 DNA，并由 `lint_creative.py` 自动守门（严禁在 Prompt 中直写导演名防 2D/风格漂移）。新增导演/自建品牌风格请复制 `_TEMPLATE.md` 后运行 `build_index.py --write`。
 
 ---
 

@@ -784,7 +784,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div id="basket-brand"></div>
     </div>
     <div class="drawer-section">
-      <h3>导演风格 DNA（支持主/副权重混血）</h3>
+      <h3>导演风格 DNA（支持多风格权重混合创作）</h3>
       <div id="basket-directors"></div>
     </div>
     <div class="drawer-section">
@@ -978,7 +978,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const pct = Math.round((d.weight / totalW) * 100);
         return `${pct}% ${d.name} (${d.id}, 借用维度: ${d.borrow_roles.join("/") || "all"})`;
       }).join(" + ");
-      lines.push(`- 导演风格 DNA 混血：${dnaStr}`);
+      lines.push(`- 导演风格 DNA 混合创作：${dnaStr}`);
     }
     if (basket.cases.length) {
       lines.push(`- 标杆参考案例：${basket.cases.map(c => `${c.id} (${c.name})`).join("、")}`);
@@ -1014,7 +1014,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <button type="button" class="card-btn" data-rm-dir="${i}">移除</button>
         </div>
         <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
-          <span style="font-size:11.5px;color:var(--text-secondary)">混血权重</span>
+          <span style="font-size:11.5px;color:var(--text-secondary)">混合权重</span>
           <input type="range" min="10" max="100" step="5" value="${d.weight}" data-w-dir="${i}" style="flex:1">
           <span style="font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;">${d.weight}%</span>
         </div>

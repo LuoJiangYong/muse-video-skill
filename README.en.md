@@ -2,11 +2,13 @@
 
 # Muse Video — Virtual Film-Crew Engine for Video Creation
 
-Everything a video needs before it shoots: script, storyboard, art direction, and prompts — compiled into model-ready call instructions and an interactive one-click-copy delivery console for downstream video models. **44 graded benchmark cases × 16 Director Style DNA profiles (with multi-DNA blending) × 131 cinema craft recipes × 6 forensic anti-cases × an 8-role crew × a 4-seat Review Council**, usable either as an end-to-end master skill or via 5 standalone sub-skills.
+Everything a video needs before it shoots: script, storyboard, art direction, and prompts — compiled into model-ready call instructions and an interactive one-click-copy delivery console for downstream video models. **44 graded benchmark cases × 16 Director Style DNA profiles (with multi-style mixing) × 131 cinema craft recipes × 14 failure postmortems & pitfall guides × an 8-role crew × a 4-seat Review Council**, usable either as an end-to-end master skill or via 5 standalone sub-skills.
 
-> Virtual film-crew engine for video creation — idea → script, storyboard, Director Style DNA blending, continuity & 4-seat review council → multi-model interactive delivery console. 44 graded cases × 16 Director DNAs × 131 craft recipes × 6 forensic anti-cases × 8-role crew.
-> 🎨 **[Open Interactive Muse Inspiration Gallery (Filter DNA/Cases/Craft → Export Reference Brief) →](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)** ｜ 🎬 **[MP4 Cinema Showcase →](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html)**
+> Virtual film-crew engine for video creation — idea → script, storyboard, multi-director Style DNA mixing, continuity & 4-seat review council → zero-cost Animatic preview, multi-model interactive console & NLE handoffs. 44 graded cases × 16 Director DNAs × 131 craft recipes × 14 pitfall guides × 8-role crew.
+>
 > Status: under development ｜ Universal Agent Skill (works with Antigravity, Claude Code, Hermes, and any skills-capable AI agent)
+
+🎨 **[Open Interactive Muse Inspiration Gallery (Mix Director DNAs / Cases / Craft Recipes → Export Brief) →](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)** &nbsp;｜&nbsp; 🎬 **[MP4 Cinema Showcase →](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html)**
 
 ---
 
@@ -15,7 +17,7 @@ Everything a video needs before it shoots: script, storyboard, art direction, an
 | Pain point | How Muse Video handles it |
 |------------|---------------------------|
 | Great idea, but no professional storyboard skills | Hollywood-format script + 6/9-grid storyboard + interactive delivery console + tech breakdown — four export formats in one pass |
-| You know the style you want but can't describe it | A 38-case technique library — saying "like Apple 1984" beats describing "dystopian blue-grey tones" |
+| You know the style you want but can't describe it | 44 graded cases + 16 Director Style DNAs (mix & blend) — saying "like Apple 1984" or "Wes Anderson framing × Apple pacing" beats vague mood adjectives |
 | Endless revision rounds, and it still sprawls | An 8+1 phase pipeline — Director reviews ≤2 rounds per phase, every output traceable via `_meta` |
 | A beautiful treatment a model still can't run | Phase 7.5 Multi-Model & Multi-Channel Compiler: orthogonal IR × 7 model adapters × 3 delivery channels (API/CLI, Google Flow Studio runbook, WorkBuddy copy-paste task packs), bidirectionally synced with the 3×3 storyboard |
 | Reference images everywhere, mismatched | Reference-image chain + asset registry (characters / products / key shots / props) — cited by asset ID end-to-end with Nano Banana + Seedream 5.5 hybrid image gen and one-click path copying |
@@ -353,7 +355,7 @@ Idea from the user (or direct modular entry via skills/*)
 
 ---
 
-## Case Library 2.0, Director Style DNA & Forensic Anti-Cases
+## Case Library 2.0, Director Style DNA & Pitfall Guides
 
 - **44 Graded Benchmark Cases (`T1_frame_verified` / `T2_video_analyzed` / `T3_secondary_research`)** covering all 7 scene templates with AI replicability scores (1–5★) and six controlled role-oriented technique indexes:
 
@@ -365,11 +367,12 @@ Idea from the user (or direct modular entry via skills/*)
 | Short film | 2 | ACHROMA / Cosmos Laundromat |
 | Others | 4 | Piper (animation) / Koyaanisqatsi (documentary) / Machine Hallucination (experimental) / The One Moment (music video) |
 
-- **16 Living Director Style DNA Profiles ([`references/directors/INDEX.md`](references/directors/INDEX.md))**: Commercial houses (`apple-marcom`, `wieden-kennedy`, `luxury-maison`, `spike-jonze`, `jonathan-glazer`), signature auteurs (`wes-anderson`, `denis-villeneuve`, `wong-kar-wai`, `david-fincher`, `christopher-nolan`, `ridley-scott`), oriental aesthetics (`zhang-yimou`, `hou-hsiao-hsien`, `oriental-neo-craft`), and surreal motion (`makoto-shinkai`, `satoshi-kon`) — featuring role-scoped slicing, name-drop-free optical prompt translation, cross-role Style DNA Blending (`director_notes.style_dna`), and continuous evolution via `muse-deconstruct`.
-- **6 Forensic Anti-Cases ([`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md))**: Real AI production failure postmortems (Before/After prompt & frame anatomy, root cause, verified fix, capsule & Linter rules).
+- **16 Living Director Style DNA Profiles ([`references/directors/INDEX.md`](references/directors/INDEX.md))**: Commercial houses (`apple-marcom`, `wieden-kennedy`, `luxury-maison`, `spike-jonze`, `jonathan-glazer`), signature auteurs (`wes-anderson`, `denis-villeneuve`, `wong-kar-wai`, `david-fincher`, `christopher-nolan`, `ridley-scott`), oriental aesthetics (`zhang-yimou`, `hou-hsiao-hsien`, `oriental-neo-craft`), and surreal motion (`makoto-shinkai`, `satoshi-kon`) — featuring role-scoped slicing, name-drop-free optical prompt translation, cross-role Style DNA mixing (`director_notes.style_dna`), and continuous evolution via `muse-deconstruct`.
+- **14 Failure Postmortems & Pitfall Guides ([`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) · [`references/capsules/INDEX.md`](references/capsules/INDEX.md))**: 6 real AI production Before/After failure breakdowns + 8 battle-tested pitfall capsules wired directly into the zero-LLM linter.
 
 > 🎨 **[Open Interactive Inspiration Gallery →](https://luojiangyong.com/muse-video-skill/docs/gallery/index.html)**
-> Cases → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Director DNA → [`references/directors/INDEX.md`](references/directors/INDEX.md) ｜ Cinema Craft (131) → [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ Anti-Cases → [`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) ｜ Capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md)
+>
+> Cases → [`references/cases/INDEX.md`](references/cases/INDEX.md) ｜ Director DNA → [`references/directors/INDEX.md`](references/directors/INDEX.md) ｜ Cinema Craft (131) → [`references/craft/INDEX.md`](references/craft/INDEX.md) ｜ Failure Postmortems → [`references/cases/anti-cases/INDEX.md`](references/cases/anti-cases/INDEX.md) ｜ Pitfall Capsules → [`references/capsules/INDEX.md`](references/capsules/INDEX.md)
 
 ---
 
@@ -387,7 +390,7 @@ muse-video-skill/
 ├── references/                 ← Domain knowledge (loaded on demand)
 │   ├── directors/              ← 16 living Director Style DNA profiles + auto-index (role-sliceable & blendable)
 │   ├── brand-kits/             ← Cross-campaign Brand Kits + auto-index (locked palette, default DNA, forbidden guardrails)
-│   ├── cases/                  ← 44 graded benchmark cases (T1/T2/T3 + AI replicability + DNA refs) + anti-cases/ forensics
+│   ├── cases/                  ← 44 graded benchmark cases (T1/T2/T3 + AI replicability + DNA refs) + anti-cases/ pitfall guides
 │   ├── craft/                  ← Cinema craft atomic library (60 shot + 25 lighting + 30 look + 12 hooks + 4 beats + 3 guides)
 │   ├── capsules/               ← 8 verified production pitfall capsules + auto-index (topology, ref-isolation, Flow/Seedream)
 │   ├── compilers/              ← 7 video model dialect adapters + auto-index (Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent)
