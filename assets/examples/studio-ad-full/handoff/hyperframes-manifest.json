@@ -1,0 +1,105 @@
+{
+  "schema": "muse-hyperframes-manifest/1.0",
+  "title": "光影之间",
+  "composition": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_s": 28.0
+  },
+  "video_track": [
+    {
+      "id": "S01",
+      "panel_id": 1,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s1\\shot_p1.mp4",
+      "data_start": 0.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.4,
+      "description": "全黑画面。一束极细的金色侧光从右上方扫入，触及表盘边缘。金属边框折射出暖金色光芒。背景纯黑。",
+      "cut_note": "光传递匹配硬切（右上金光延续） · J-Cut: 金属微距轻响提前 2 帧落点"
+    },
+    {
+      "id": "S02",
+      "panel_id": 2,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s2\\shot_p2.mp4",
+      "data_start": 5.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "表冠的拉丝钛合金纹理，硬顶光揭示微米级细节。金属表面呈现单向拉丝的精密质感。",
+      "cut_note": "0.3s 纯黑眨眼转场 · 冷金属清响切温润皮革轻擦 ASMR"
+    },
+    {
+      "id": "S03",
+      "panel_id": 3,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s2\\shot_p3.mp4",
+      "data_start": 9.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "表带的意大利小牛皮——微观镜头下可见天然毛孔纹理和柔软褶皱。柔和的侧光勾勒出皮革的温润质感。",
+      "cut_note": "正面位置匹配硬切 · 合成器 Pad 缓慢升压接清脆低频亮屏音"
+    },
+    {
+      "id": "S04",
+      "panel_id": 4,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s3\\shot_p4.mp4",
+      "data_start": 13.0,
+      "data_duration": 3.5,
+      "trim_start_s": 0.0,
+      "description": "表盘从息屏渐变亮屏的瞬间。AMOLED纯黑背景下，时间数字以优雅的无衬线字体浮现。屏幕边缘有微弱呼吸光。",
+      "cut_note": "连续动作顺切 · 40 BPM 低频心跳接指尖轻触反馈音"
+    },
+    {
+      "id": "S05",
+      "panel_id": 5,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s3\\shot_p5.mp4",
+      "data_start": 16.5,
+      "data_duration": 3.5,
+      "trim_start_s": 0.0,
+      "description": "手指从画面外伸入轻触表盘。指尖与玻璃的接触点有微弱蓝白色静电光效。表盘显示心率监测红色光波。",
+      "cut_note": "0.5s 屏幕光暗场柔化过渡 · 大提琴弦乐群切入叠加轻微西装袖口摩擦声"
+    },
+    {
+      "id": "S06",
+      "panel_id": 6,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s4\\shot_p6.mp4",
+      "data_start": 20.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "演员手腕从画面下方升起，手表佩戴完好。深灰色精纺羊毛西装袖口构成画面下半部的自然画框。手腕在画面中央偏上。",
+      "cut_note": "金色粒子延续匹配切 · 音乐于 28.5s 达峰值后干脆收声留 0.5s 静默接 4 字旁白"
+    },
+    {
+      "id": "S07",
+      "panel_id": 7,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s5\\shot_p7.mp4",
+      "data_start": 24.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "Hero Shot——手表从45°旋转至完全正面，金色粒子环绕成光轨。产品严格居中。品牌LOGO以淡入方式浮现。",
+      "cut_note": "1.0s 静止定格后淡黑 · 旁白后留 0.5s 粒子微响收尾"
+    }
+  ],
+  "subtitle_overlay_track": [
+    {
+      "id": "sub_001",
+      "data_start": 26.8,
+      "data_duration": 2.8,
+      "text_zh": "光影之间。",
+      "text_en": "BETWEEN LIGHT & SHADOW.",
+      "font_family": "sans",
+      "position": "bottom"
+    }
+  ],
+  "audio_notes": {
+    "music_style": "Vangelis式合成器氛围音景（参考BR2049原声）。双层结构：低频pad层（CS-80音色，持续温暖嗡鸣）+ 中频旋律碎片（偶尔出现，不连续）。整体音量保持在背景，不为音乐而音乐。",
+    "narration_tone": "低沉男声（30-40岁），中文普通话。语气冷静、克制，像在耳边的低语。只说4个字，不加任何情绪。",
+    "silence_usage": "关键策略：音乐在落版前0.5秒达到峰值后立即收束→留0.5秒纯环境音+粒子音效→然后静默淡出。静默是最后一个'音符'。参考BR2049的爆发式巨响后回到安静的手法。",
+    "sfx_notes": [
+      "场景1：金色微尘粒子音效（类似细沙流动的ASMR质感）",
+      "场景2：每个材质切换对应一个清脆的拟音（金属=银铃/皮革=轻擦/玻璃=叮/夜光=电子脉冲）",
+      "场景3：心率监测=低频心跳声（40BPM），触控=轻微点击+触觉反馈嗡声，亮屏=Mac开机声低频版",
+      "场景4：袖口与表带接触的布料摩擦声（极轻微）",
+      "场景5：粒子汇聚的'嗖'声（类似光剑收起），LOGO浮现=低频'嗡——'"
+    ]
+  }
+}

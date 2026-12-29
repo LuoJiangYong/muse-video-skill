@@ -16,7 +16,7 @@
 
 #### AI 生成提示词
 ```
-extreme wide shot of dystopian cyberpunk city, massive decaying brutalist buildings, orange dust sky, grey ash particles floating in air, small flying vehicles like tired insects between buildings, broken holographic billboard with scanlines and color shift on building side, Blade Runner 2049 aesthetic, volumetric fog, atmospheric perspective, cinematic, ultra-wide 2.39:1 aspect ratio, 8K
+Extreme wide establishing shot of a monumental brutalist dystopian city submerged in dense ochre dust haze, massive weathered concrete megastructures filling 90 percent of the frame, tiny battered flying vehicles crawling between towers, drifting grey ash particles, a flickering damaged holographic facade billboard with horizontal scanlines and color shift, single diffused 3000K ochre sky light, deep crushed shadows below 5 IRE, ARRI Alexa 65 24mm anamorphic lens, slow majestic stillness, 2.39:1 cinema frame, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -39,14 +39,14 @@ extreme wide shot of dystopian cyberpunk city, massive decaying brutalist buildi
 
 #### AI 生成提示词
 ```
-medium shot of a small concrete apartment interior, a man in silhouette sitting at a workbench facing away from camera, single cold blue light source from a neural interface device, scattered memory chips with handwritten faded labels on the workbench, cracked concrete walls, narrow claustrophobic space, Blade Runner 2049 K's apartment aesthetic, cinematic, moody, 2.39:1
+Medium shot inside a cramped raw-concrete apartment workshop, gaunt man in worn dark charcoal utility jacket seen strictly from behind at a workbench on the right, single 6500K cold steel-blue practical light emanating from an antique neural interface terminal, scattered translucent memory chips with faded tags, subtle warm ochre rim light leaking through a narrow right-side window crack, floating dust motes in blue beam, ARRI Alexa 65 35mm anamorphic lens, shallow depth of field, 2.39:1, no watermarks
 ```
 
 | 项目 | 内容 |
 |------|------|
 | **镜头备注** | 35mm→85mm（从空间建立到工作台推进），dolly极缓推进，单一冷蓝设备光源 |
 | **特效备注** | 设备光数据波纹+晶片插入的蓝白火花 |
-| **关联角色** | — |
+| **关联角色** | 1 |
 | **参考图** | — |
 | **状态** | ✅ 已审核 |
 
@@ -62,7 +62,7 @@ medium shot of a small concrete apartment interior, a man in silhouette sitting 
 
 #### AI 生成提示词
 ```
-a real green tree with leaves shimmering in genuine warm sunlight, clear blue sky background, seen through a distorted memory-vision filter, slight chromatic aberration and VHS noise at edges, nostalgic and dreamlike quality, stark contrast to a dusty orange dystopian world, cinematic, 50mm lens, high saturation for this scene only, 2.39:1
+Intimate subjective POV close-up of genuine vibrant green tree leaves shimmering in direct 5500K natural sunlight against an unpolluted crisp blue sky, gentle wind motion through foliage, subtle vintage analog film chromatic aberration and delicate memory-playback flicker near frame edges, stark high natural saturation contrasting with muted dystopia, 50mm anamorphic cinema lens, 2.39:1, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -85,7 +85,7 @@ a real green tree with leaves shimmering in genuine warm sunlight, clear blue sk
 
 #### AI 生成提示词
 ```
-extreme wide shot through a window of a massive brutalist building at dusk, orange dust sky, a gigantic mechanical arm moving extremely slowly across the building surface, building occupying 70% of frame, dust particles floating, last rays of orange twilight entering through window, Blade Runner 2049 scale contrast aesthetic, cinematic, volumetric lighting, 2.39:1, 8K
+Extreme wide shot framed through a narrow concrete apartment window at dusk, a colossal brutalist maintenance monolith occupying 70 percent of the frame under darkening ochre twilight haze, a gigantic industrial mechanical arm creeping across the concrete facade, faint blinking red aviation beacons, floating ash particles, cold interior steel-blue shadow edge meeting warm exterior ochre glow, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -108,14 +108,14 @@ extreme wide shot through a window of a massive brutalist building at dusk, oran
 
 #### AI 生成提示词
 ```
-extreme close-up of a gaunt man's eyes, bloodshot from staring at screens, faint green reflection in his pupils (the green memory), weathered skin texture, shallow depth of field at f/1.4, blurred rough concrete wall in background, single cold blue device light from below, intense observer's gaze, Blade Runner 2049 character portrait aesthetic, 85mm lens, cinematic, 2.39:1
+Extreme close-up portrait of a gaunt 40-year-old man's weathered eyes (matching char_kael_3view), bloodshot sclera from years of screen work, intense silent observer gaze, faint luminous emerald-green memory reflection gleaming inside his pupils, rough blurred concrete wall behind, single 6500K cold steel-blue light rising from console below, razor-thin f/1.4 shallow depth of field on ARRI Alexa 65 85mm anamorphic prime, tactile skin pores, 2.39:1, no watermarks
 ```
 
 | 项目 | 内容 |
 |------|------|
 | **镜头备注** | 85mm，静态，f/1.4极浅景深，冷蓝设备光为主（来自下方），眼中有绿色记忆反光 |
 | **特效备注** | 眼中绿色反光（后期合成）+bloom光晕 |
-| **关联角色** | — |
+| **关联角色** | 1 |
 | **参考图** | — |
 | **状态** | ✅ 已审核 |
 
@@ -131,7 +131,7 @@ extreme close-up of a gaunt man's eyes, bloodshot from staring at screens, faint
 
 #### AI 生成提示词
 ```
-extreme close-up of a rusty holographic projector pulled from a concrete wall crack, weathered hands holding it, rust and scratches on device surface, projecting fragmented encrypted data in pale green light - coordinates, a date, the words '绿色存在' in Chinese, scanlines and flicker on projection, the green light casting uneven glow on the weathered hands, Blade Runner 2049 imperfect hologram aesthetic, 100mm macro, 2.39:1
+Extreme macro close-up of weathered scarred hands holding a rusted cylindrical vintage holographic projector freshly pulled from a raw concrete wall crack, flaking olive paint and iron rust patina, emitting unstable pale botanical-green volumetric light with horizontal scanlines and soft chromatic flicker across scarred knuckles, dark crushed concrete background, 100mm cinema macro lens, 2.39:1, no readable gibberish text, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -154,7 +154,7 @@ extreme close-up of a rusty holographic projector pulled from a concrete wall cr
 
 #### AI 生成提示词
 ```
-wide shot through a window, distant view of a massive waste processing plant burning at the city edge, warm orange fire glow illuminating one third of the dark sky, smoke columns rising, distant building surfaces reflecting orange fire light, foreground interior with cold blue device light on a workbench, Blade Runner 2049 industrial landscape aesthetic, volumetric fire glow, atmospheric smoke particles, cinematic, 2.39:1, 8K
+Wide shot looking past a dimly lit cold-blue workbench out through a narrow concrete window toward the city perimeter at night, a colossal industrial waste incineration complex burning on the horizon, monumental warm 2400K amber fire glow illuminating one-third of the dark smoky sky with slow-rising volumetric smoke plumes, dual-color contrast of interior steel-blue practical light and distant amber firelight, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -177,14 +177,14 @@ wide shot through a window, distant view of a massive waste processing plant bur
 
 #### AI 生成提示词
 ```
-medium shot from inside a concrete apartment looking through a doorway frame, a man's silhouette walking away into thick orange dusty fog, empty apartment interior behind, a cracked memory chip left on the workbench with handwritten label '2089.4.15 绿色', cold blue device light still flickering, grey ash particles floating in the blue light, Blade Runner 2049 framing aesthetic, melancholic and poetic, cinematic, 2.39:1
+Poetic static medium shot from inside the empty concrete workshop framing the open apartment doorway on the left, the solitary man's dark silhouette receding into thick glowing ochre dust fog outside, while in sharp foreground focus on the right workbench sits a cracked translucent memory chip bathed in flickering 6500K cold-blue terminal light with drifting ash motes, strong geometric doorway framing, ARRI Alexa 65 50mm anamorphic lens, 2.39:1, no watermarks
 ```
 
 | 项目 | 内容 |
 |------|------|
 | **镜头备注** | 50mm（门框构图）→100mm微距（最后晶片），静态收束，冷蓝+尘橙双光 |
 | **特效备注** | volumetric fog（他消失在雾霾中）+晶片灰尘粒子+裂痕 |
-| **关联角色** | — |
+| **关联角色** | 1 |
 | **参考图** | — |
 | **状态** | ✅ 已审核 |
 
@@ -199,5 +199,5 @@ medium shot from inside a concrete apartment looking through a doorway frame, a 
 |------|-----|
 | **总镜数** | 8 |
 | **网格布局** | 3×3 |
-| **生成时间** | 2026-06-12T07:45:24Z |
+| **生成时间** | 2026-12-29T12:32:20Z |
 | **生成工具** | Muse Video Skill — storyboard_grid.py v0.3.0 |

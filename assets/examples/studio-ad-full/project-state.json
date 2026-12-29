@@ -6,7 +6,8 @@
     "duration_est": "30s",
     "genre": "luxury-minimalist",
     "platform": "all-platform",
-    "language": "zh-CN"
+    "language": "zh-CN",
+    "brand_kit_ref": "minimalist-tech-saas"
   },
   "director_notes": {
     "vision": "一支30秒的奢侈品级智能手表棚拍广告。用极简主义的灯光和构图，将产品从「科技配件」提升为「腕间艺术品」。核心视觉策略：减法灯光+高反差+液态金属流动感。每一帧都是精心设计的静物画，产品在光影交替中展现材质之美。",
@@ -37,8 +38,39 @@
     "_meta": {
       "role": "director",
       "revision": 1,
-      "director_approved": true
-    }
+      "director_approved": true,
+      "approval_status": "human_approved",
+      "approved_by": "human"
+    },
+    "has_characters": false,
+    "production_feasibility": {
+      "target_model_tier": "google-flow-omni1.2-flash",
+      "max_ref_slots": 3,
+      "target_shot_count": 7,
+      "budget_tier": "commercial-hero",
+      "notes": "适配 Google Flow (Omni 1.2 Flash) 4s/6s 离散档位与 ≤3 项参考图上限；720p 出片约 3 Credits/s（全片 30s ≈ 90 Credits），成片后右上角直接下载 1080p 高清重塑版；所有屏幕 UI 与品牌落版 Logo 走 HyperFrames 矢量叠层。"
+    },
+    "style_dna": [
+      {
+        "id": "apple-marcom",
+        "weight": 0.6,
+        "borrow_roles": [
+          "writer",
+          "editor",
+          "sound-designer"
+        ],
+        "notes": "一镜一材质焦点、零废话极简落版文案（4字）、96 BPM 精密拟音卡点剪辑。"
+      },
+      {
+        "id": "luxury-maison",
+        "weight": 0.4,
+        "borrow_roles": [
+          "dp",
+          "art-director"
+        ],
+        "notes": "减法单一光源雕刻黑曜石与香槟金高反差微距，严禁多灯乱打与廉价手持。"
+      }
+    ]
   },
   "script": {
     "logline": "一道光线划过暗夜，唤起一支腕表的觉醒——从材质到功能，从佩戴到身份，光影之间，时间有了形状。",
@@ -60,7 +92,10 @@
           "composition_notes": "表盘右侧1/3处，左侧留黑。金属边框的高光构成画面唯一亮部"
         },
         "vfx_notes": "金色微尘粒子漂浮（模拟BR2049式粒子氛围）",
-        "sound_notes": "极低频嗡鸣（模拟BR2049工业环境音），音量从无渐入"
+        "sound_notes": "极低频嗡鸣（模拟BR2049工业环境音），音量从无渐入",
+        "summary": "纯黑棚拍暗夜中，一束暖金侧光扫过表圈边缘唤醒产品",
+        "emotional_curve": "2→4（神秘悬念→初见锋芒）",
+        "narrative_function": "视觉钩子与减法布光定调"
       },
       {
         "scene_id": 2,
@@ -78,7 +113,10 @@
           "composition_notes": "每个材质特写填满画幅的60-80%，Hero Shot填满40%"
         },
         "vfx_notes": "镜头之间的光传递转场——上一个镜头的光源方向延续到下一个镜头的第一个1/3秒",
-        "sound_notes": "每切换一个材质，对应一个清脆的金属/皮革/玻璃音效（ASMR级别），叠加在持续的低频嗡鸣上"
+        "sound_notes": "每切换一个材质，对应一个清脆的金属/皮革/玻璃音效（ASMR级别），叠加在持续的低频嗡鸣上",
+        "summary": "100mm 微距硬光与柔光交替雕刻拉丝钛合金与小牛皮肌理",
+        "emotional_curve": "4→6（触觉愉悦→工艺信服）",
+        "narrative_function": "核心材质资产展示"
       },
       {
         "scene_id": 3,
@@ -96,7 +134,10 @@
           "composition_notes": "表盘始终居中，手指从右下方进入。触控瞬间构图转为三分法——表盘在左1/3，手指在右2/3"
         },
         "vfx_notes": "AMOLED屏幕光芒效果（纯黑下的像素级发光），触控静电光效（微弱蓝白色电弧），心率监测红色光波动画",
-        "sound_notes": "息屏→亮屏：渐强的电子合成器pad（模拟Vangelis CS-80音色）。亮屏瞬间：一声清脆的'叮'（类似Mac开机声但更低频）。心率监测：低频心跳声叠加。手指触控：一声轻微的点击+触觉反馈嗡嗡声"
+        "sound_notes": "息屏→亮屏：渐强的电子合成器pad（模拟Vangelis CS-80音色）。亮屏瞬间：一声清脆的'叮'（类似Mac开机声但更低频）。心率监测：低频心跳声叠加。手指触控：一声轻微的点击+触觉反馈嗡嗡声",
+        "summary": "AMOLED 纯黑表盘息屏点亮，指尖轻触触发冷蓝静电与心率波",
+        "emotional_curve": "6→7（静态器物→生命觉醒）",
+        "narrative_function": "科技功能高光转折"
       },
       {
         "scene_id": 4,
@@ -114,7 +155,10 @@
           "composition_notes": "三分法：手表在画面中央偏上1/3处。演员袖口和手腕构成自然画框（类似BR2049环形构图）。背景是渐变深灰（从底部纯黑到顶部30%灰）"
         },
         "vfx_notes": "演员腕部的柔和光晕（模拟高质感广告中的'皮肤辉光'），手表金属边框的微反射——映出摄影棚柔光箱的虚化倒影",
-        "sound_notes": "持续的低频pad逐渐加入弦乐群（大提琴+低音提琴），营造'佩戴仪式感'。0:20处加入一声极轻微的布料摩擦声（袖口与表带接触）"
+        "sound_notes": "持续的低频pad逐渐加入弦乐群（大提琴+低音提琴），营造'佩戴仪式感'。0:20处加入一声极轻微的布料摩擦声（袖口与表带接触）",
+        "summary": "深灰西装腕部缓缓升起，85mm 柔光下完成经典佩戴定格",
+        "emotional_curve": "7→8（功能→身份仪式感）",
+        "narrative_function": "人机尺度与审美代入"
       },
       {
         "scene_id": 5,
@@ -122,7 +166,7 @@
         "duration": "3s",
         "location": "摄影棚——正面Hero Shot + 品牌LOGO",
         "time_of_day": "无时间概念",
-        "dialogue": "旁白（低沉男声，中文）：'光影之间。'（仅4个字）",
+        "dialogue": "光影之间。",
         "action": "手表从45°展示面缓缓旋转至完全正面（Hero Shot），旋转过程中金色粒子从中涌出并在表盘周围形成环绕的光轨。旋转完成后，手表静止在画面正中。品牌LOGO从表盘上方以淡入方式浮现（小字号，下方配品牌标语）。画面保持1秒后淡出至黑。",
         "camera": {
           "shot_type": "Hero Shot——正面微俯中景",
@@ -132,41 +176,50 @@
           "composition_notes": "产品严格居中，占画幅45%。LOGO在产品上方15%位置。画面四角有极微弱的暗角（vignette）"
         },
         "vfx_notes": "金色粒子环绕光轨（3D粒子系统——在ComfyUI/HyperFrames中实现），LOGO淡入动画（0.5秒），画面暗角效果",
-        "sound_notes": "音乐在落版前0.5秒达到情绪高点（大提琴+合成器pad的和声峰值），旁白说完后音乐立即收束——留0.5秒纯环境音+粒子音效，然后静默淡出"
+        "sound_notes": "音乐在落版前0.5秒达到情绪高点（大提琴+合成器pad的和声峰值），旁白说完后音乐立即收束——留0.5秒纯环境音+粒子音效，然后静默淡出",
+        "summary": "正面 Hero Shot 旋转归正，金色微尘环绕后 4 字旁白与矢量 Logo 落版",
+        "emotional_curve": "8→5（峰值收束→克制余韵）",
+        "narrative_function": "品牌资产锁定与落版"
       }
     ],
     "_meta": {
       "writer_revision": 2,
       "dp_revision": 2,
       "director_approved": true
-    }
+    },
+    "synopsis": "30 秒高奢极简智能腕表棚拍片（5 场 7 镜）：黑曜石暗夜中一束暖金侧光唤醒拉丝钛合金表圈（S1）→ 微距光传递依次雕刻拉丝钛与意大利小牛皮肌理（S2）→ AMOLED 纯黑息屏点亮并响应指尖触控（S3）→ 深灰精纺西装袖口托举腕表展现佩戴仪式感（S4）→ 正面 Hero Shot 伴随微尘金光与 4 字低语「光影之间。」落版（S5）。"
   },
   "visual_dev": {
     "palette": [
       {
         "name": "深渊黑",
         "hex": "#0D0D0D",
-        "usage": "primary bg —— 所有场景的背景色，提供无限深的画布"
+        "usage": "primary bg —— 所有场景的背景色，提供无限深的画布",
+        "visual_cause": "吸光黑丝绒棚拍背景搭配全遮光旗板，严控暗部 IRE 0–5%"
       },
       {
         "name": "暖金",
         "hex": "#C8A96E",
-        "usage": "accent —— 主高光色，金属边框反光，粒子色，品牌LOGO色"
+        "usage": "accent —— 主高光色，金属边框反光，粒子色，品牌LOGO色",
+        "visual_cause": "右上方 45° 聚光筒加装 3200K 暖色温色片掠射钛金属倒角形成的镜面轮廓光"
       },
       {
         "name": "冷蓝",
         "hex": "#4A7FA5",
-        "usage": "secondary accent —— 屏幕光，科技感点缀，表盘夜光"
+        "usage": "secondary accent —— 屏幕光，科技感点缀，表盘夜光",
+        "visual_cause": "AMOLED 表盘自发光与蓝宝石防反光镀膜在 6500K 逆光边缘产生的冷色折射"
       },
       {
         "name": "暖白",
         "hex": "#F5F0E8",
-        "usage": "text / 柔光高光 —— 反光板反射色，文字色"
+        "usage": "text / 柔光高光 —— 反光板反射色，文字色",
+        "visual_cause": "4800K 大型顶置柔光箱经漫射布柔化后的皮肤与西装袖口过渡高光"
       },
       {
         "name": "深灰",
         "hex": "#2A2A2A",
-        "usage": "secondary bg —— 部分场景的渐变背景，袖口色"
+        "usage": "secondary bg —— 部分场景的渐变背景，袖口色",
+        "visual_cause": "精纺深灰羊毛西装织物在轮廓逆光下与纯黑背景形成的 20% 亮度分层"
       }
     ],
     "mood": "冷静克制的高级感。像走进一个只有一支表的黑色画廊——所有注意力都在产品上。金色光芒像液态金属在暗夜中流动。",
@@ -190,19 +243,19 @@
     "characters": [],
     "image_refs": [
       {
-        "prompt": "luxury smartwatch, black titanium case, sapphire glass, on pure black background, single golden rim light from top-right, minimalist product photography, 8K, ultra-detailed metal texture, cinematic lighting, fog-like gold dust particles floating",
+        "prompt": "Macro studio still of a matte black titanium luxury smartwatch resting in pure pitch-black void, single narrow 3200K warm golden rim beam from upper-right grazing the chamfered metal bezel, 90 percent negative black space, faint suspended golden dust motes, ARRI Alexa 35 100mm cinema macro lens f/2.8, sculptural chiaroscuro lighting, 16:9, no text, no watermarks",
         "generated_url": "",
         "approved": true,
         "notes": "场景1参考图：暗夜初醒"
       },
       {
-        "prompt": "extreme macro shot of brushed titanium watch case texture, hard top light revealing micro-details, industrial design, 100mm macro lens, pure black background, product photography, 8K ultra detailed",
+        "prompt": "Extreme macro material study of unidirectional brushed black titanium watch crown on pure black background, crisp hard overhead snoot key light exposing microscopic CNC radial ridges and chamfer reflection, precision Swiss horology commercial photography, 100mm macro lens, 16:9, no text, no watermarks",
         "generated_url": "",
         "approved": true,
         "notes": "场景2参考图：材质细节-拉丝金属"
       },
       {
-        "prompt": "luxury watch worn on wrist, dark grey wool suit cuff, top-down softbox lighting, elegant hand gesture, minimalist composition, the watch as the brightest element, golden light accent, cinema-grade photography",
+        "prompt": "Editorial studio portrait of a tailored dark charcoal wool suit cuff and elegant wrist wearing a black titanium smartwatch with dark brown calfskin strap, soft overhead 4800K diffused skylight softbox plus subtle warm golden side reflector, clean dark gradient backdrop, ARRI Alexa 35 85mm prime f/2.0, 16:9, no text, no watermarks",
         "generated_url": "",
         "approved": true,
         "notes": "场景4参考图：腕间佩戴"
@@ -211,7 +264,113 @@
     "_meta": {
       "revision": 2,
       "director_approved": true
-    }
+    },
+    "style_direction": "ARRI Alexa 35 顶级商业棚拍静物摄影：100mm 微距减法布光、90% 纯黑负空间画布、单向拉丝钛合金与蓝宝石玻璃精准高光过渡、后期无损矢量 UI 与品牌字卡分离合成。",
+    "visual_cause": "无边界吸光黑丝绒摄影棚形成 IRE<5% 纯黑底；所有高光仅由右上方 45° 束光筒 3200K 暖金主光、或 AMOLED 屏幕自身 6500K 像素级自发光产生，辅以单侧柔光反光板控制 8:1 奢华反差比。",
+    "scene_composition": [
+      {
+        "scene_id": 1,
+        "scene_title": "暗夜初醒",
+        "spatial_layout": {
+          "foreground": "极少数失焦飘过的金色微尘高光点",
+          "midground": "右侧三分点处的黑色拉丝钛合金表圈局部弧线",
+          "background": "90% 纯黑吸光黑丝绒负空间"
+        },
+        "key_props": [
+          {
+            "name": "旗舰黑色智能腕表（Chronos）",
+            "role": "绝对视觉锚点",
+            "material": "喷砂/拉丝黑钛合金 + 蓝宝石弧面玻璃",
+            "placement": "画面右 1/3 黄金分割线"
+          }
+        ],
+        "visual_focus": {
+          "primary": "表圈右上边缘被 3200K 金光点亮的一线金属高光",
+          "secondary": "蓝宝石玻璃倒角的微弱冷色折射",
+          "tertiary": "暗处缓慢漂浮的金色微尘",
+          "eye_path": "右上光束 → 表圈金属高光弧 → 黑色留白空间"
+        },
+        "depth_strategy": "f/2.8 极浅景深微距虚化 + 90% 纯黑负空间分离",
+        "space_contract": {
+          "orientation_anchor": "主光始终源自画面右上方 45°（右上→左下方向），表冠固定在表盘右侧 3 点钟方向",
+          "primary_view_bg": "无边界纯黑吸光棚拍幕布",
+          "reverse_view_bg": "顶部 30% 深灰渐变暗幕（仅 S4/S5）",
+          "entrances_exits": [
+            "S3 手指固定自画面右下方入画",
+            "S4 手腕固定自画面正下方缓缓升入"
+          ],
+          "fixed_landmarks": [
+            "表冠 3 点钟方向位置",
+            "右上方 3200K 暖金主轮廓光方向"
+          ],
+          "forbidden_swaps": [
+            "禁止表冠左右镜像翻转",
+            "禁止 S1→S2 主光方向由右上跳变为左上"
+          ]
+        },
+        "rationale": "全片严格锁定主光向量与表冠朝向，确保 7 镜快切与光传递转场零跳轴。"
+      },
+      {
+        "scene_id": 5,
+        "scene_title": "品牌落版",
+        "spatial_layout": {
+          "foreground": "极细金色微尘粒子呈柔和弧线掠过前景暗部",
+          "midground": "完全居中正面展示的腕表 Hero Shot（占画幅 45%）",
+          "background": "由底纯黑向顶 20% 炭灰过渡的极简棚拍幕布 + 上方 15% 预留 Logo 净空区"
+        },
+        "key_props": [
+          {
+            "name": "旗舰智能腕表正面 Hero 态",
+            "role": "品牌视觉图腾",
+            "material": "黑钛表壳 + 意大利深棕小牛皮表带",
+            "placement": "画面严格居中偏下 5%"
+          }
+        ],
+        "visual_focus": {
+          "primary": "正面腕表轮廓与金属三点高光",
+          "secondary": "表盘上方 15% 净空区（供后期 HyperFrames 无损叠印 Logo）",
+          "tertiary": "四周微暗角收拢视线",
+          "eye_path": "中央腕表 → 上升至上方品牌落版净空区"
+        },
+        "depth_strategy": "对称构图 + 顶部净空留白 + 四角轻微光学暗角",
+        "space_contract": {
+          "orientation_anchor": "对称三点商业棚拍布光（5600K 中性主光 + 两侧窄条柔光勾边），上方预留纯净黑区给后期矢量 Logo",
+          "primary_view_bg": "极简黑灰渐变棚拍背景",
+          "reverse_view_bg": "N/A",
+          "entrances_exits": [
+            "产品在电动转台上顺时针归正 45°→0°"
+          ],
+          "fixed_landmarks": [
+            "表盘居中轴线",
+            "上方 15% 无干扰 Logo 安全区"
+          ],
+          "forbidden_swaps": [
+            "禁止视频模型直接生成模糊扭曲的品牌文字或假 Logo"
+          ]
+        },
+        "rationale": "践行 minimalist-tech-saas 品牌档案铁律：视频承接物理材质与光影，品牌字体走后期矢量叠层。"
+      }
+    ],
+    "prop_assets": [
+      {
+        "prop_id": "prop_chronos_watch",
+        "name": "Chronos 旗舰黑钛智能腕表",
+        "scale_ref": "表径 44mm × 厚度 10.8mm，表带宽度 22mm",
+        "materials": [
+          "单向拉丝 5 级黑钛合金表壳",
+          "弧面抗反光蓝宝石玻璃",
+          "深棕意大利小牛皮表带",
+          "316L 镜面精钢表扣"
+        ],
+        "states": [
+          "息屏纯黑态（S1/S2）",
+          "亮屏微光显示态（S3）",
+          "腕部佩戴展示态（S4）",
+          "45°→正面归正 Hero 态（S5）"
+        ],
+        "text_guard": "遵守 brand_kit minimalist-tech-saas 规范：表盘精确数字 UI、心率波形与结尾品牌 Logo 均由 HyperFrames 后期矢量叠层，视频模型仅保留干净的光学发光与玻璃反光。"
+      }
+    ]
   },
   "cinematography": {
     "camera_style": "克制与精确。90%的镜头为静态或极缓的dolly推进/拉远。全片仅场景4有一个手持感微动（dolly模拟）。镜头语言服务于'凝视产品'的核心概念——让观众有时间看清每一个细节。",
@@ -244,6 +403,17 @@
     "_meta": {
       "revision": 1,
       "director_approved": true
+    },
+    "narration": {
+      "enabled": true,
+      "voice_gender": "male",
+      "voice_age": "30-40",
+      "pace": "克制慢速（1.3 字/秒）",
+      "tone": "低沉、冷静、耳边低语感",
+      "distance": "极近麦（Intimate close-mic）",
+      "reverb": "微弱黑厅短尾混响（0.3s）",
+      "language": "zh-CN",
+      "special_processing": "仅结尾落版 4 字「光影之间。」，落版前 0.5s 音乐干脆收声留纯粒子与呼吸感"
     }
   },
   "vfx": {
@@ -375,7 +545,7 @@
       "scene_id": 1,
       "layout": "extreme-close-up",
       "description": "全黑画面。一束极细的金色侧光从右上方扫入，触及表盘边缘。金属边框折射出暖金色光芒。背景纯黑。",
-      "prompt": "extreme close-up of luxury smartwatch edge, black titanium case, single golden rim light from top-right, 90% pure black frame, one golden highlight on metal edge, minimalist, cinematic product photography, fog-like gold dust particles floating, 8K ultra-detailed, 16:9",
+      "prompt": "Extreme close-up studio macro of a matte black titanium luxury smartwatch bezel emerging from 90 percent pure pitch-black negative space, single razor-thin 3200K warm golden rim light sweeping down from upper-right across the chamfered titanium edge and sapphire crystal bevel, sparse sunlit gold dust motes drifting slowly in dark air, ARRI Alexa 35 100mm cinema macro lens f/2.8, 16:9, no text, no watermarks",
       "character_ids": [],
       "camera_notes": "100mm微距，静态→极缓推进，单一金色侧光",
       "vfx_notes": "金色微尘粒子漂浮",
@@ -384,14 +554,17 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "prod_watch_hero_ref"
+      ]
     },
     {
       "panel_id": 2,
       "scene_id": 2,
       "layout": "extreme-close-up",
       "description": "表冠的拉丝钛合金纹理，硬顶光揭示微米级细节。金属表面呈现单向拉丝的精密质感。",
-      "prompt": "extreme macro shot of brushed titanium watch crown, hard top light revealing micro-details, industrial design precision engineering, pure black background, 100mm macro lens, product photography, 8K ultra detailed, 16:9",
+      "prompt": "Extreme macro material close-up of the watch crown on the right 3-o-clock side, unidirectional brushed black titanium texture under crisp directional upper-right hard snoot light revealing fine CNC machining grooves against a pure black void, high-contrast luxury horology studio photography, 100mm cinema macro lens, 16:9, no text, no watermarks",
       "character_ids": [],
       "camera_notes": "100mm微距，静态，硬顶光",
       "vfx_notes": "光传递转场——延续场景1金色侧光方向",
@@ -400,14 +573,18 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "prod_watch_hero_ref",
+        "ref_titanium_macro"
+      ]
     },
     {
       "panel_id": 3,
       "scene_id": 2,
       "layout": "extreme-close-up",
       "description": "表带的意大利小牛皮——微观镜头下可见天然毛孔纹理和柔软褶皱。柔和的侧光勾勒出皮革的温润质感。",
-      "prompt": "extreme macro of Italian calfskin leather watch strap, natural pore texture visible, soft side light, warm brown tones, pure black background, luxurious material study, 100mm macro, 8K ultra detailed, 16:9",
+      "prompt": "Extreme macro material close-up of a dark brown Italian calfskin leather watch strap curving softly on pure black background, natural fine grain pores and precision saddle stitching sculpted by a soft diffused side softbox light from upper-right, warm tactile richness, 100mm cinema macro lens f/2.8, 16:9, no text, no watermarks",
       "character_ids": [],
       "camera_notes": "100mm微距，静态，大型柔光箱侧光",
       "vfx_notes": "光传递转场",
@@ -416,14 +593,17 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "prod_watch_hero_ref"
+      ]
     },
     {
       "panel_id": 4,
       "scene_id": 3,
       "layout": "close-up",
       "description": "表盘从息屏渐变亮屏的瞬间。AMOLED纯黑背景下，时间数字以优雅的无衬线字体浮现。屏幕边缘有微弱呼吸光。",
-      "prompt": "close-up of smartwatch AMOLED screen turning on, pure black display, white minimal sans-serif digital time appearing, subtle blue edge glow, pure black background, futuristic interface, cinematic lighting from the screen itself, 8K, 16:9",
+      "prompt": "Close-up studio shot of the black titanium smartwatch face resting on pure pitch-black backdrop, sapphire crystal transitioning from completely dark off-state to a subtle cool-blue 6500K ambient edge glow reflecting across the inner metallic bezel, clean dark glass surface ready for post UI compositing, ARRI Alexa 35 100mm macro lens, 16:9, no readable gibberish text, no watermarks",
       "character_ids": [],
       "camera_notes": "100mm微距→50mm，极缓dolly拉远",
       "vfx_notes": "AMOLED屏幕像素级发光",
@@ -432,14 +612,17 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "prod_watch_hero_ref"
+      ]
     },
     {
       "panel_id": 5,
       "scene_id": 3,
       "layout": "medium",
       "description": "手指从画面外伸入轻触表盘。指尖与玻璃的接触点有微弱蓝白色静电光效。表盘显示心率监测红色光波。",
-      "prompt": "medium shot of human finger touching smartwatch screen, electrostatic blue-white sparkle at contact point, red heart-rate wave animation on AMOLED display, pure black background, soft top light, minimalist tech aesthetic, 50mm lens, 8K, 16:9",
+      "prompt": "Medium close-up of a poised human index finger entering smoothly from the lower-right frame to gently touch the sapphire glass of the black titanium smartwatch, subtle cool blue-white optical light ripple flaring cleanly at the glass contact point, soft overhead studio softbox on dark backdrop, ARRI Alexa 35 50mm prime lens f/2.0, 16:9, no readable gibberish text, no watermarks",
       "character_ids": [],
       "camera_notes": "50mm，静态→极缓拉远，屏幕光为主光+顶部柔光箱",
       "vfx_notes": "静电光效+心率光波动画",
@@ -448,14 +631,17 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "prod_watch_hero_ref"
+      ]
     },
     {
       "panel_id": 6,
       "scene_id": 4,
       "layout": "medium-close-up",
       "description": "演员手腕从画面下方升起，手表佩戴完好。深灰色精纺羊毛西装袖口构成画面下半部的自然画框。手腕在画面中央偏上。",
-      "prompt": "medium close-up of elegant wrist wearing luxury smartwatch, dark grey wool suit cuff, hand rising gracefully from bottom of frame, top-down large softbox lighting, golden accent rim light, pure dark gradient background, cinematic portrait, 85mm lens, 8K, 16:9, shallow depth of field",
+      "prompt": "Medium close-up of a composed wrist rising gracefully from the lower frame wearing the black titanium smartwatch with dark brown leather strap, framed naturally by a sharp dark charcoal worsted wool suit cuff, large overhead 4800K softbox sculpting clean skin and fabric highlights with a warm golden rim kick from upper-right against a smooth charcoal-to-black gradient backdrop, ARRI Alexa 35 85mm prime f/2.0, 16:9, no watermarks",
       "character_ids": [],
       "camera_notes": "85mm，dolly极缓推进（50%→70%），天窗柔光+金色反光板",
       "vfx_notes": "皮肤辉光+金属微反射",
@@ -464,14 +650,18 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "prod_watch_hero_ref",
+        "ref_wrist_wear"
+      ]
     },
     {
       "panel_id": 7,
       "scene_id": 5,
       "layout": "medium",
       "description": "Hero Shot——手表从45°旋转至完全正面，金色粒子环绕成光轨。产品严格居中。品牌LOGO以淡入方式浮现。",
-      "prompt": "hero shot of luxury black smartwatch, centered, front-facing, slightly top-down angle, golden particles orbiting in light trail around the watch, elegant brand logo fading in above, classic three-point studio lighting, dark gradient background, premium product photography, 50mm lens, 8K, 16:9, cinematic",
+      "prompt": "Symmetrical centered hero product shot of the black titanium luxury smartwatch facing straight forward on an invisible pedestal against a sleek charcoal-to-obsidian studio backdrop, refined three-point 5600K commercial lighting with twin vertical rim strips sculpting titanium and sapphire contours, subtle golden micro-dust drifting in a slow orbital arc, clean uninterrupted black upper 15 percent negative space reserved for post vector brand lockup, ARRI Alexa 35 50mm prime lens, 16:9, no text, no fake logos, no watermarks",
       "character_ids": [],
       "camera_notes": "50mm，静态（产品旋转由转台完成），三点布光",
       "vfx_notes": "金色粒子环绕光轨+LOGO淡入+暗角",
@@ -480,7 +670,10 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "prod_watch_hero_ref"
+      ]
     }
   ],
   "creative_pack": {
@@ -515,5 +708,1070 @@
       "note": "金色粒子的运动速度建议在0.5x-1x之间随机变化——等速运动看起来CG感太强",
       "priority": "medium"
     }
-  ]
+  ],
+  "file_registry": {
+    "prod_watch_hero_ref": {
+      "file_id": "PENDING",
+      "local_path": "frames/prod_watch_hero.png",
+      "role": "reference_image",
+      "weight": 0.95,
+      "source": "generated",
+      "asset": {
+        "asset_type": "product",
+        "asset_id": "prod_chronos_watch",
+        "is_canonical": true
+      }
+    },
+    "ref_titanium_macro": {
+      "file_id": "PENDING",
+      "local_path": "frames/ref_titanium_macro.png",
+      "role": "reference_image",
+      "weight": 0.7,
+      "source": "generated",
+      "asset": {
+        "asset_type": "prop",
+        "asset_id": "prop_titanium_texture",
+        "is_canonical": true
+      }
+    },
+    "ref_wrist_wear": {
+      "file_id": "PENDING",
+      "local_path": "frames/ref_wrist_wear.png",
+      "role": "reference_image",
+      "weight": 0.75,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_wrist_ref",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p1": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p1.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p1",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p2": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p2.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p2",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p3": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p3.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p3",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p4": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p4.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p4",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p5": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p5.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p5",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p6": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p6.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p6",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p7": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p7.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p7",
+        "is_canonical": true
+      }
+    }
+  },
+  "image_gen": {
+    "target_model": "google-nano-banana + doubao-seedream-5-5-261028",
+    "_meta": {
+      "selected_phase": "3.5",
+      "selection_note": "Nano Banana 生成零水印产品三视图锚点 prod_watch_hero_ref，Seedream 5.5 绑定产品锚点批量产出 7 格 16:9 棚拍微距首帧。",
+      "adapter_status": "measured"
+    }
+  },
+  "audio_gen": {
+    "route": "mixed",
+    "music": {
+      "target_model": "minimax-music-3.0",
+      "brief": "96 BPM 极简模拟合成器低频 Pad + 结尾 8 秒克制大提琴双音堆叠，-24dB 渐入，第 28.5 秒到达和声峰值后干脆收声留 0.5s 静默。",
+      "segments": [
+        {
+          "cue": "bgm_dark_awakening",
+          "scene_id": 1,
+          "duration_s": 14,
+          "status": "brief_ready"
+        },
+        {
+          "cue": "bgm_ritual_swell",
+          "scene_id": 4,
+          "duration_s": 16,
+          "status": "brief_ready"
+        }
+      ]
+    },
+    "voice": {
+      "target_tool": "volcengine-tts-v3",
+      "params": {
+        "enabled": true,
+        "voice_gender": "male",
+        "voice_age": "30-40",
+        "pace": "克制慢速（1.3 字/秒）",
+        "tone": "低沉、冷静、耳边低语感",
+        "distance": "极近麦（Intimate close-mic）",
+        "reverb": "微弱黑厅短尾混响（0.3s）",
+        "language": "zh-CN",
+        "special_processing": "仅结尾落版 4 字「光影之间。」，落版前 0.5s 音乐干脆收声留纯粒子与呼吸感"
+      },
+      "lines": [
+        {
+          "line_id": "v_01",
+          "scene_id": 5,
+          "panel_id": 7,
+          "speaker": "VO",
+          "text": "光影之间。",
+          "status": "brief_ready"
+        }
+      ]
+    },
+    "sfx": {
+      "sources": [
+        "fine gold dust shimmer ASMR subtle",
+        "precision brushed titanium metallic click",
+        "soft leather strap micro creak",
+        "minimalist low-pitched glass chime",
+        "wool cuff subtle fabric brush"
+      ]
+    },
+    "_meta": {
+      "selected_phase": "5",
+      "selection_note": "Google Flow 原生输出洁净棚拍微拟音（声明 no background music），主配乐、4 字男声旁白与精准 ASMR 材质点音在后期 NLE 叠合。",
+      "adapter_status": "measured"
+    }
+  },
+  "subtitles": [
+    {
+      "subtitle_id": "sub_001",
+      "panel_id": 7,
+      "scene_id": 5,
+      "text_zh": "光影之间。",
+      "text_en": "BETWEEN LIGHT & SHADOW.",
+      "language_mode": "bilingual",
+      "font_family": "sans",
+      "position": "bottom",
+      "source": "narration",
+      "timing_note": "与 4 字旁白同步淡入（0.8s 缓入），随后与矢量 Logo 一同保留 1.0s 后淡黑",
+      "speaker": "VO",
+      "_meta": {
+        "revision": 1
+      }
+    }
+  ],
+  "editorial": {
+    "pacing_curve": "5s 暗夜蓄势 → 8s 微距快切材质交响（含 0.3s 眨眼黑帧）→ 7s 屏幕觉醒交互 → 7s 佩戴慢推仪式 → 3s 落版归正收束（30s 精确商业片节奏）",
+    "bpm_anchor": 96,
+    "ai_trim_strategy": "Flow 按 4s/6s 离散档位出片，S02/S03 材质微距各取黄金 3.5–4.0s，S07 留足 1.0s 静止尾帧供 HyperFrames 叠印矢量 Logo。",
+    "cut_plan": [
+      {
+        "from_panel": 1,
+        "to_panel": 2,
+        "cut_type": "光传递匹配硬切（右上金光延续）",
+        "audio_lead": "J-Cut: 金属微距轻响提前 2 帧落点",
+        "target_edit_s": 5.0,
+        "generation_s": 6,
+        "motivation": "局部轮廓过渡至拉丝工艺细节"
+      },
+      {
+        "from_panel": 2,
+        "to_panel": 3,
+        "cut_type": "0.3s 纯黑眨眼转场",
+        "audio_lead": "冷金属清响切温润皮革轻擦 ASMR",
+        "target_edit_s": 4.0,
+        "generation_s": 4,
+        "motivation": "硬冷金属→柔软皮革触觉反差"
+      },
+      {
+        "from_panel": 3,
+        "to_panel": 4,
+        "cut_type": "正面位置匹配硬切",
+        "audio_lead": "合成器 Pad 缓慢升压接清脆低频亮屏音",
+        "target_edit_s": 4.0,
+        "generation_s": 4,
+        "motivation": "外在工艺转入内在智能唤醒"
+      },
+      {
+        "from_panel": 4,
+        "to_panel": 5,
+        "cut_type": "连续动作顺切",
+        "audio_lead": "40 BPM 低频心跳接指尖轻触反馈音",
+        "target_edit_s": 3.5,
+        "generation_s": 4,
+        "motivation": "屏幕点亮引发人机交互"
+      },
+      {
+        "from_panel": 5,
+        "to_panel": 6,
+        "cut_type": "0.5s 屏幕光暗场柔化过渡",
+        "audio_lead": "大提琴弦乐群切入叠加轻微西装袖口摩擦声",
+        "target_edit_s": 3.5,
+        "generation_s": 4,
+        "motivation": "桌面触控升级为腕间佩戴仪式"
+      },
+      {
+        "from_panel": 6,
+        "to_panel": 7,
+        "cut_type": "金色粒子延续匹配切",
+        "audio_lead": "音乐于 28.5s 达峰值后干脆收声留 0.5s 静默接 4 字旁白",
+        "target_edit_s": 6.0,
+        "generation_s": 4,
+        "motivation": "佩戴仪式收束至品牌图腾"
+      },
+      {
+        "from_panel": 7,
+        "to_panel": 7,
+        "cut_type": "1.0s 静止定格后淡黑",
+        "audio_lead": "旁白后留 0.5s 粒子微响收尾",
+        "target_edit_s": 4.0,
+        "generation_s": 4,
+        "motivation": "品牌落版与记忆锚定"
+      }
+    ],
+    "spotting_sheet": [
+      {
+        "time_s": "00:00.0",
+        "panel_id": 1,
+        "cue_type": "DRONE_IN",
+        "note": "-24dB 低频 CS-80 嗡鸣 + 金色微尘流沙声"
+      },
+      {
+        "time_s": "00:05.0",
+        "panel_id": 2,
+        "cue_type": "ASMR_METAL",
+        "note": "拉丝钛硬光扫过同步清脆金属微声"
+      },
+      {
+        "time_s": "00:13.0",
+        "panel_id": 4,
+        "cue_type": "WAKE_CHIME",
+        "note": "息屏点亮瞬间低频通透「叮」声"
+      },
+      {
+        "time_s": "00:26.5",
+        "panel_id": 7,
+        "cue_type": "PEAK_SILENCE",
+        "note": "弦乐和声峰值干脆收束 → 0.5s 呼吸静默"
+      },
+      {
+        "time_s": "00:27.0",
+        "panel_id": 7,
+        "cue_type": "VO_TAGLINE",
+        "note": "男声低语「光影之间。」+ HyperFrames 矢量 Logo 淡入"
+      }
+    ],
+    "_meta": {
+      "role": "editor",
+      "revision": 1,
+      "director_approved": true
+    }
+  },
+  "continuity_ledger": [
+    {
+      "panel_id": 1,
+      "scene_id": 1,
+      "axis_side": "棚拍正面微距轴",
+      "screen_direction": "金光自右上向左下扫过表圈",
+      "eyeline_direction": "N/A",
+      "landmark_anchors": [
+        "3点钟表冠",
+        "右上 3200K 金光"
+      ],
+      "state_in": {
+        "watch": "纯黑息屏"
+      },
+      "state_out": {
+        "watch": "表圈右缘点亮"
+      },
+      "ref_isolation_check": "PASS（仅单产品锚点）",
+      "topology_preflight": "N/A",
+      "notes": "锚定全片右上→左下主光方向"
+    },
+    {
+      "panel_id": 2,
+      "scene_id": 2,
+      "axis_side": "右侧表冠微距轴",
+      "screen_direction": "拉丝纹理水平，高光右→左流动",
+      "eyeline_direction": "N/A",
+      "landmark_anchors": [
+        "3点钟表冠齿纹"
+      ],
+      "state_in": {
+        "light": "右上金光延续"
+      },
+      "state_out": {
+        "light": "硬顶光定格"
+      },
+      "ref_isolation_check": "PASS（prod_watch_hero_ref + ref_titanium_macro）",
+      "topology_preflight": "N/A",
+      "notes": "表冠位置严守右侧不镜像"
+    },
+    {
+      "panel_id": 3,
+      "scene_id": 2,
+      "axis_side": "表带斜侧微距轴",
+      "screen_direction": "表带自左下向右上延伸",
+      "eyeline_direction": "N/A",
+      "landmark_anchors": [
+        "深棕小牛皮缝线"
+      ],
+      "state_in": {
+        "material": "金属刚性"
+      },
+      "state_out": {
+        "material": "皮革温润"
+      },
+      "ref_isolation_check": "PASS（单一产品锚点）",
+      "topology_preflight": "N/A",
+      "notes": "保持右上柔和主光方向"
+    },
+    {
+      "panel_id": 4,
+      "scene_id": 3,
+      "axis_side": "表盘正面垂直轴",
+      "screen_direction": "呼吸光由边缘向中心微弱扩散",
+      "eyeline_direction": "N/A",
+      "landmark_anchors": [
+        "正圆黑钛表圈",
+        "蓝宝石倒角"
+      ],
+      "state_in": {
+        "screen": "纯黑息屏"
+      },
+      "state_out": {
+        "screen": "边缘 6500K 呼吸冷蓝微亮"
+      },
+      "ref_isolation_check": "PASS（纯首帧单轨防乱码 UI）",
+      "topology_preflight": "N/A",
+      "notes": "可读时间数字走 HyperFrames 后期叠加"
+    },
+    {
+      "panel_id": 5,
+      "scene_id": 3,
+      "axis_side": "正面微俯互动轴",
+      "screen_direction": "食指自右下向中心轻触表盘",
+      "eyeline_direction": "N/A",
+      "landmark_anchors": [
+        "表盘左 1/3",
+        "右下入画食指"
+      ],
+      "state_in": {
+        "hand": "画外预备"
+      },
+      "state_out": {
+        "hand": "指尖轻触玻璃激发蓝白微光"
+      },
+      "ref_isolation_check": "PASS（单指轻触规避双手穿模 CAP-007）",
+      "topology_preflight": "N/A",
+      "notes": "单指直线轻点，不做复杂滑屏旋转"
+    },
+    {
+      "panel_id": 6,
+      "scene_id": 4,
+      "axis_side": "正面 85mm 佩戴肖像轴",
+      "screen_direction": "手腕自底端垂直稳步升至中央偏上",
+      "eyeline_direction": "N/A",
+      "landmark_anchors": [
+        "深灰精纺羊毛袖口",
+        "表盘正对镜头"
+      ],
+      "state_in": {
+        "wrist": "底端入画"
+      },
+      "state_out": {
+        "wrist": "居中定格迎顶光"
+      },
+      "ref_isolation_check": "PASS（prod_watch_hero_ref + ref_wrist_wear，总计 3 项以内）",
+      "topology_preflight": "N/A",
+      "notes": "袖口深灰与黑底保持清晰轮廓光分离"
+    },
+    {
+      "panel_id": 7,
+      "scene_id": 5,
+      "axis_side": "正面严格对称 Hero 轴",
+      "screen_direction": "电动转台顺时针由 45° 归正至 0°",
+      "eyeline_direction": "N/A",
+      "landmark_anchors": [
+        "画面中轴线",
+        "上方 15% 纯净黑区"
+      ],
+      "state_in": {
+        "angle": "45° 展示面"
+      },
+      "state_out": {
+        "angle": "0° 正面静止 Hero Shot"
+      },
+      "ref_isolation_check": "PASS（纯首帧单轨锁定几何对称）",
+      "topology_preflight": "N/A",
+      "notes": "顶部 15% 绝对无杂物，供 HyperFrames 叠印矢量 Logo"
+    }
+  ],
+  "review_council": [
+    {
+      "review_id": "rc_studioad_p6_r1",
+      "phase": "phase6",
+      "round": 1,
+      "mode": "multi_agent_parallel",
+      "lint_summary": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "tool": "scripts/lint_creative.py v0.3.0"
+      },
+      "verdict": "APPROVE",
+      "findings": [
+        {
+          "reviewer": "copy_audio_auditor",
+          "severity": "P1",
+          "target": "script.scenes[4].dialogue",
+          "issue": "初版将旁白声线注释混写在 dialogue 字段中，触发语速过载告警（COPY-003）",
+          "recommendation": "将声线参数移至 sound.narration，dialogue 仅保留纯口播 4 字「光影之间。」",
+          "resolved": true
+        },
+        {
+          "reviewer": "brand_compliance_auditor",
+          "severity": "P1",
+          "target": "storyboard[3,4,6].prompt",
+          "issue": "依据品牌档案 minimalist-tech-saas 规范，可读 UI 与落版 Logo 不应交给视频模型直出",
+          "recommendation": "视频层专注蓝宝石微光与净空留白，数字 UI 与品牌落版统一经 HyperFrames 矢量叠层",
+          "resolved": true
+        }
+      ],
+      "director_resolution": "已完成文案净化、品牌档案守门校验与去画质咒语改写，Linter 实检 0 P0 / 0 P1 / 0 P2，批准导出 Google Flow 操作卡与 NLE 交接工程。",
+      "approved_by": "human"
+    }
+  ],
+  "model_compilation": {
+    "_meta": {
+      "compiler_version": "2.0.0",
+      "target_model": "google-flow-omni1.2-flash",
+      "provider": "google-flow",
+      "delivery_channel": "studio_runbook",
+      "adapter_status": "measured",
+      "source_phases": [
+        "script",
+        "cinematography",
+        "visual_dev",
+        "sound",
+        "storyboard",
+        "subtitles",
+        "editorial",
+        "continuity_ledger"
+      ],
+      "director_approved": true
+    },
+    "target_model": "google-flow-omni1.2-flash",
+    "provider": "google-flow-veo",
+    "delivery_channel": "studio_runbook",
+    "adapter_status": "measured",
+    "prompt_style_label": "Flow 电影导演式英文叙事（首帧锁定 / 参考图互斥）",
+    "output_root": "renders",
+    "execution_provider": {
+      "id": "official",
+      "protocol": "native"
+    },
+    "shots": [
+      {
+        "shot_id": "S01",
+        "scene_id": 1,
+        "panel_id": 1,
+        "duration": 6,
+        "resolution": "720p",
+        "sub_model": "Frames to Video",
+        "shot_intent": "first_frame_lock",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Slow hypnotic macro studio commercial shot (6s, 16:9). Starting from the exact first frame of the matte black titanium luxury smartwatch in pitch-black darkness, a single narrow 3200K warm golden rim beam glides smoothly from upper-right across the chamfered titanium bezel as the watch rotates a subtle 10 degrees on a silent motorized pedestal. Sparse golden dust motes drift gently through the dark air. Ultra-steady motion-control micro-dolly push-in, pure quiet studio ambience, no background music, no text.",
+        "negative_prompt": "fake logo, garbled text, 2D cartoon, extra fingers, shaky handheld camera, harsh multi-color neon",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p1",
+          "image_refs": []
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p1",
+            "role": "first_frame",
+            "model_slot": "Start Frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p1.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "product_driven",
+          "max_slots": 3,
+          "allocated": [
+            {
+              "slot": "Start Frame",
+              "key": "first_frame_p1"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "studio_guide",
+          "upload_steps": [
+            "Step 0: 先在 Google Flow 项目素材库批量拖入 frames/ 下全部首帧图与 prod_watch_hero.png / ref_wrist_wear.png",
+            "本镜在 Flow 对话框选择 Frames to Video，挂载上述 1 张素材（严格 ≤3 项上限）",
+            "生成 720p 成片验收后，在右上角下载菜单选择「1080p 已高清重塑」直接落盘"
+          ],
+          "command_or_payload": "Slow hypnotic macro studio commercial shot (6s, 16:9). Starting from the exact first frame of the matte black titanium luxury smartwatch in pitch-black darkness, a single narrow 3200K warm golden rim beam glides smoothly from upper-right across the chamfered titanium bezel as the watch rotates a subtle 10 degrees on a silent motorized pedestal. Sparse golden dust motes drift gently through the dark air. Ultra-steady motion-control micro-dolly push-in, pure quiet studio ambience, no background music, no text.",
+          "output_filename": "shot_p1.mp4",
+          "output_dir": "renders/s1",
+          "handoff_group": "s1",
+          "notes": "Omni 1.2 Flash 720p 实测约 18 Credits（3 点/秒）；下载 1080p 高清重塑免二次扣点。"
+        },
+        "cost_estimate": {
+          "unit": "credits",
+          "amount": 18,
+          "currency": "CREDITS",
+          "approx_display": "~18 Credits (6s · 720p→1080p重塑)"
+        },
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S02",
+        "scene_id": 2,
+        "panel_id": 2,
+        "duration": 4,
+        "resolution": "720p",
+        "sub_model": "Reference to Video (Omni 1.2 Flash)",
+        "shot_intent": "subject_fidelity",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Precision 100mm macro commercial shot (4s, 16:9). Exact composition from the first frame showing the unidirectional brushed black titanium watch crown against pure black. A crisp directional upper-right light beam sweeps smoothly across the fine CNC radial grooves, catching razor-sharp metallic highlights. Camera remains locked with minimal micro-parallax. Crisp subtle metallic studio foley, no background music, no text.",
+        "negative_prompt": "fake logo, garbled text, 2D cartoon, extra fingers, shaky handheld camera, harsh multi-color neon",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p2",
+          "image_refs": [
+            "prod_watch_hero_ref"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p2",
+            "role": "first_frame",
+            "model_slot": "分镜图 (图1)",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p2.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "prod_watch_hero_ref",
+            "role": "product_anchor",
+            "model_slot": "Ingredient #1",
+            "weight_hint": 0.95,
+            "local_path": "frames/prod_watch_hero.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "product_driven",
+          "max_slots": 3,
+          "allocated": [
+            {
+              "slot": "分镜图 (图1)",
+              "key": "first_frame_p2"
+            },
+            {
+              "slot": "Ingredient #1",
+              "key": "prod_watch_hero_ref"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "studio_guide",
+          "upload_steps": [
+            "Step 0: 先在 Google Flow 项目素材库批量拖入 frames/ 下全部首帧图与 prod_watch_hero.png / ref_wrist_wear.png",
+            "本镜在 Flow 对话框选择 Reference to Video (Omni 1.2 Flash)，挂载上述 2 张素材（严格 ≤3 项上限）",
+            "生成 720p 成片验收后，在右上角下载菜单选择「1080p 已高清重塑」直接落盘"
+          ],
+          "command_or_payload": "Precision 100mm macro commercial shot (4s, 16:9). Exact composition from the first frame showing the unidirectional brushed black titanium watch crown against pure black. A crisp directional upper-right light beam sweeps smoothly across the fine CNC radial grooves, catching razor-sharp metallic highlights. Camera remains locked with minimal micro-parallax. Crisp subtle metallic studio foley, no background music, no text.",
+          "output_filename": "shot_p2.mp4",
+          "output_dir": "renders/s2",
+          "handoff_group": "s2",
+          "notes": "Omni 1.2 Flash 720p 实测约 12 Credits（3 点/秒）；下载 1080p 高清重塑免二次扣点。"
+        },
+        "cost_estimate": {
+          "unit": "credits",
+          "amount": 12,
+          "currency": "CREDITS",
+          "approx_display": "~12 Credits (4s · 720p→1080p重塑)"
+        },
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S03",
+        "scene_id": 2,
+        "panel_id": 3,
+        "duration": 4,
+        "resolution": "720p",
+        "sub_model": "Frames to Video",
+        "shot_intent": "first_frame_lock",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Tactile 100mm macro study (4s, 16:9). Starting from the exact first frame of the dark brown Italian calfskin leather watch strap on pure black, soft diffused upper-right studio light glides slowly along the supple grain pores and saddle stitching, emphasizing warm luxury craftsmanship. Ultra-smooth slow micro-dolly glide. Faint tactile leather whisper, no background music, no text.",
+        "negative_prompt": "fake logo, garbled text, 2D cartoon, extra fingers, shaky handheld camera, harsh multi-color neon",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p3",
+          "image_refs": []
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p3",
+            "role": "first_frame",
+            "model_slot": "Start Frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p3.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "product_driven",
+          "max_slots": 3,
+          "allocated": [
+            {
+              "slot": "Start Frame",
+              "key": "first_frame_p3"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "studio_guide",
+          "upload_steps": [
+            "Step 0: 先在 Google Flow 项目素材库批量拖入 frames/ 下全部首帧图与 prod_watch_hero.png / ref_wrist_wear.png",
+            "本镜在 Flow 对话框选择 Frames to Video，挂载上述 1 张素材（严格 ≤3 项上限）",
+            "生成 720p 成片验收后，在右上角下载菜单选择「1080p 已高清重塑」直接落盘"
+          ],
+          "command_or_payload": "Tactile 100mm macro study (4s, 16:9). Starting from the exact first frame of the dark brown Italian calfskin leather watch strap on pure black, soft diffused upper-right studio light glides slowly along the supple grain pores and saddle stitching, emphasizing warm luxury craftsmanship. Ultra-smooth slow micro-dolly glide. Faint tactile leather whisper, no background music, no text.",
+          "output_filename": "shot_p3.mp4",
+          "output_dir": "renders/s2",
+          "handoff_group": "s2",
+          "notes": "Omni 1.2 Flash 720p 实测约 12 Credits（3 点/秒）；下载 1080p 高清重塑免二次扣点。"
+        },
+        "cost_estimate": {
+          "unit": "credits",
+          "amount": 12,
+          "currency": "CREDITS",
+          "approx_display": "~12 Credits (4s · 720p→1080p重塑)"
+        },
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S04",
+        "scene_id": 3,
+        "panel_id": 4,
+        "duration": 4,
+        "resolution": "720p",
+        "sub_model": "Frames to Video",
+        "shot_intent": "first_frame_lock",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Minimalist tech studio close-up (4s, 16:9). Locked on the exact first frame of the black titanium smartwatch face in pure black void. Over 2.5 seconds in silky slow motion, a delicate cool-blue 6500K optical breathing glow awakens smoothly along the inner sapphire crystal bevel while keeping the central dark glass clean for post UI compositing. Imperceptibly slow dolly pull-back. Subtle resonant low chime, no background music, no readable text.",
+        "negative_prompt": "fake logo, garbled text, 2D cartoon, extra fingers, shaky handheld camera, harsh multi-color neon",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p4",
+          "image_refs": []
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p4",
+            "role": "first_frame",
+            "model_slot": "Start Frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p4.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "product_driven",
+          "max_slots": 3,
+          "allocated": [
+            {
+              "slot": "Start Frame",
+              "key": "first_frame_p4"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "studio_guide",
+          "upload_steps": [
+            "Step 0: 先在 Google Flow 项目素材库批量拖入 frames/ 下全部首帧图与 prod_watch_hero.png / ref_wrist_wear.png",
+            "本镜在 Flow 对话框选择 Frames to Video，挂载上述 1 张素材（严格 ≤3 项上限）",
+            "生成 720p 成片验收后，在右上角下载菜单选择「1080p 已高清重塑」直接落盘"
+          ],
+          "command_or_payload": "Minimalist tech studio close-up (4s, 16:9). Locked on the exact first frame of the black titanium smartwatch face in pure black void. Over 2.5 seconds in silky slow motion, a delicate cool-blue 6500K optical breathing glow awakens smoothly along the inner sapphire crystal bevel while keeping the central dark glass clean for post UI compositing. Imperceptibly slow dolly pull-back. Subtle resonant low chime, no background music, no readable text.",
+          "output_filename": "shot_p4.mp4",
+          "output_dir": "renders/s3",
+          "handoff_group": "s3",
+          "notes": "Omni 1.2 Flash 720p 实测约 12 Credits（3 点/秒）；下载 1080p 高清重塑免二次扣点。"
+        },
+        "cost_estimate": {
+          "unit": "credits",
+          "amount": 12,
+          "currency": "CREDITS",
+          "approx_display": "~12 Credits (4s · 720p→1080p重塑)"
+        },
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S05",
+        "scene_id": 3,
+        "panel_id": 5,
+        "duration": 4,
+        "resolution": "720p",
+        "sub_model": "Reference to Video (Omni 1.2 Flash)",
+        "shot_intent": "subject_fidelity",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Minimalist interaction studio shot (4s, 16:9). Starting from the exact first frame, a poised human index finger enters smoothly from lower-right and lightly taps the sapphire watch crystal once; a delicate cool blue-white optical reflection ripples briefly across the glass bevel before settling. Rock-steady 50mm studio camera, overhead softbox lighting on pure black background. Crisp gentle glass tap foley, no background music, no text.",
+        "negative_prompt": "fake logo, garbled text, 2D cartoon, extra fingers, shaky handheld camera, harsh multi-color neon",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p5",
+          "image_refs": [
+            "prod_watch_hero_ref"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p5",
+            "role": "first_frame",
+            "model_slot": "分镜图 (图1)",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p5.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "prod_watch_hero_ref",
+            "role": "product_anchor",
+            "model_slot": "Ingredient #1",
+            "weight_hint": 0.95,
+            "local_path": "frames/prod_watch_hero.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "product_driven",
+          "max_slots": 3,
+          "allocated": [
+            {
+              "slot": "分镜图 (图1)",
+              "key": "first_frame_p5"
+            },
+            {
+              "slot": "Ingredient #1",
+              "key": "prod_watch_hero_ref"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "studio_guide",
+          "upload_steps": [
+            "Step 0: 先在 Google Flow 项目素材库批量拖入 frames/ 下全部首帧图与 prod_watch_hero.png / ref_wrist_wear.png",
+            "本镜在 Flow 对话框选择 Reference to Video (Omni 1.2 Flash)，挂载上述 2 张素材（严格 ≤3 项上限）",
+            "生成 720p 成片验收后，在右上角下载菜单选择「1080p 已高清重塑」直接落盘"
+          ],
+          "command_or_payload": "Minimalist interaction studio shot (4s, 16:9). Starting from the exact first frame, a poised human index finger enters smoothly from lower-right and lightly taps the sapphire watch crystal once; a delicate cool blue-white optical reflection ripples briefly across the glass bevel before settling. Rock-steady 50mm studio camera, overhead softbox lighting on pure black background. Crisp gentle glass tap foley, no background music, no text.",
+          "output_filename": "shot_p5.mp4",
+          "output_dir": "renders/s3",
+          "handoff_group": "s3",
+          "notes": "Omni 1.2 Flash 720p 实测约 12 Credits（3 点/秒）；下载 1080p 高清重塑免二次扣点。"
+        },
+        "cost_estimate": {
+          "unit": "credits",
+          "amount": 12,
+          "currency": "CREDITS",
+          "approx_display": "~12 Credits (4s · 720p→1080p重塑)"
+        },
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S06",
+        "scene_id": 4,
+        "panel_id": 6,
+        "duration": 4,
+        "resolution": "720p",
+        "sub_model": "Reference to Video (Omni 1.2 Flash)",
+        "shot_intent": "subject_fidelity",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Haute commercial wrist shot (4s, 16:9). Starting from the exact first frame, a composed wrist clad in a tailored dark charcoal wool suit cuff rises slowly and gracefully from lower frame, turning gently by 15 degrees so overhead 4800K softbox light and a warm golden rim accent caress the black titanium bezel and sapphire glass, then holds steady in final 1 second. Smooth slow 85mm dolly push-in, subtle fabric brush foley, no background music, no text.",
+        "negative_prompt": "fake logo, garbled text, 2D cartoon, extra fingers, shaky handheld camera, harsh multi-color neon",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p6",
+          "image_refs": [
+            "prod_watch_hero_ref",
+            "ref_wrist_wear"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p6",
+            "role": "first_frame",
+            "model_slot": "分镜图 (图1)",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p6.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "prod_watch_hero_ref",
+            "role": "product_anchor",
+            "model_slot": "Ingredient #1",
+            "weight_hint": 0.95,
+            "local_path": "frames/prod_watch_hero.png"
+          },
+          {
+            "priority": 3,
+            "registry_key": "ref_wrist_wear",
+            "role": "scene_mood",
+            "model_slot": "Ingredient #2",
+            "weight_hint": 0.75,
+            "local_path": "frames/ref_wrist_wear.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "product_driven",
+          "max_slots": 3,
+          "allocated": [
+            {
+              "slot": "分镜图 (图1)",
+              "key": "first_frame_p6"
+            },
+            {
+              "slot": "Ingredient #1",
+              "key": "prod_watch_hero_ref"
+            },
+            {
+              "slot": "Ingredient #2",
+              "key": "ref_wrist_wear"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "studio_guide",
+          "upload_steps": [
+            "Step 0: 先在 Google Flow 项目素材库批量拖入 frames/ 下全部首帧图与 prod_watch_hero.png / ref_wrist_wear.png",
+            "本镜在 Flow 对话框选择 Reference to Video (Omni 1.2 Flash)，挂载上述 3 张素材（严格 ≤3 项上限）",
+            "生成 720p 成片验收后，在右上角下载菜单选择「1080p 已高清重塑」直接落盘"
+          ],
+          "command_or_payload": "Haute commercial wrist shot (4s, 16:9). Starting from the exact first frame, a composed wrist clad in a tailored dark charcoal wool suit cuff rises slowly and gracefully from lower frame, turning gently by 15 degrees so overhead 4800K softbox light and a warm golden rim accent caress the black titanium bezel and sapphire glass, then holds steady in final 1 second. Smooth slow 85mm dolly push-in, subtle fabric brush foley, no background music, no text.",
+          "output_filename": "shot_p6.mp4",
+          "output_dir": "renders/s4",
+          "handoff_group": "s4",
+          "notes": "Omni 1.2 Flash 720p 实测约 12 Credits（3 点/秒）；下载 1080p 高清重塑免二次扣点。"
+        },
+        "cost_estimate": {
+          "unit": "credits",
+          "amount": 12,
+          "currency": "CREDITS",
+          "approx_display": "~12 Credits (4s · 720p→1080p重塑)"
+        },
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S07",
+        "scene_id": 5,
+        "panel_id": 7,
+        "duration": 4,
+        "resolution": "720p",
+        "sub_model": "Frames to Video",
+        "shot_intent": "first_frame_lock",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Symmetrical luxury hero product shot (4s, 16:9). Starting from the exact centered first frame on an invisible pedestal against a sleek charcoal-to-black studio backdrop, the black titanium smartwatch smoothly rotates the final 15 degrees into exact front-facing symmetry as delicate golden micro-dust drifts in a slow orbital trail around the bezel, then locks motionless for the final 1.5 seconds leaving the upper 15 percent pure black space completely clean for post vector logo lockup. Static 50mm studio camera, soft shimmering dust foley, no background music, no generated text or logo.",
+        "negative_prompt": "fake logo, garbled text, 2D cartoon, extra fingers, shaky handheld camera, harsh multi-color neon",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p7",
+          "image_refs": []
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p7",
+            "role": "first_frame",
+            "model_slot": "Start Frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p7.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "product_driven",
+          "max_slots": 3,
+          "allocated": [
+            {
+              "slot": "Start Frame",
+              "key": "first_frame_p7"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "studio_guide",
+          "upload_steps": [
+            "Step 0: 先在 Google Flow 项目素材库批量拖入 frames/ 下全部首帧图与 prod_watch_hero.png / ref_wrist_wear.png",
+            "本镜在 Flow 对话框选择 Frames to Video，挂载上述 1 张素材（严格 ≤3 项上限）",
+            "生成 720p 成片验收后，在右上角下载菜单选择「1080p 已高清重塑」直接落盘"
+          ],
+          "command_or_payload": "Symmetrical luxury hero product shot (4s, 16:9). Starting from the exact centered first frame on an invisible pedestal against a sleek charcoal-to-black studio backdrop, the black titanium smartwatch smoothly rotates the final 15 degrees into exact front-facing symmetry as delicate golden micro-dust drifts in a slow orbital trail around the bezel, then locks motionless for the final 1.5 seconds leaving the upper 15 percent pure black space completely clean for post vector logo lockup. Static 50mm studio camera, soft shimmering dust foley, no background music, no generated text or logo.",
+          "output_filename": "shot_p7.mp4",
+          "output_dir": "renders/s5",
+          "handoff_group": "s5",
+          "notes": "Omni 1.2 Flash 720p 实测约 12 Credits（3 点/秒）；下载 1080p 高清重塑免二次扣点。"
+        },
+        "cost_estimate": {
+          "unit": "credits",
+          "amount": 12,
+          "currency": "CREDITS",
+          "approx_display": "~12 Credits (4s · 720p→1080p重塑)"
+        },
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      }
+    ],
+    "subtitles": [
+      {
+        "subtitle_id": "sub_001",
+        "panel_id": 7,
+        "start_s": 26.8,
+        "end_s": 29.6,
+        "text_zh": "光影之间。",
+        "text_en": "BETWEEN LIGHT & SHADOW.",
+        "language_mode": "bilingual",
+        "font_family": "sans",
+        "position": "bottom",
+        "style_note": "极简无衬线暖白 #F5F0E8，与上方矢量品牌 Logo 经 HyperFrames 同期叠印"
+      }
+    ],
+    "shot_chain": {
+      "strategy": "independent_cuts",
+      "chain": [
+        "S01 (6s→裁5s) → 光传递硬切 S02 (4s)",
+        "S02 → 0.3s 眨眼黑帧 S03 (4s)",
+        "S03 → 正面位置匹配 S04 (4s)",
+        "S04 → 顺切交互 S05 (4s)",
+        "S05 → 0.5s 暗场柔化 S06 (4s)",
+        "S06 → 金色微尘延续 S07 (4s) + HyperFrames 矢量 Logo & 字幕叠层"
+      ]
+    },
+    "batch_groups": [
+      {
+        "group_id": "s1_s2",
+        "title": "场1–2 · 暗夜初醒与材质微距（S01–S03）",
+        "shot_ids": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "output_dir": "renders/s1_s2",
+        "global_rules": [
+          "主光方向严格锁定右上→左下",
+          "所有镜头声明 no background music"
+        ]
+      },
+      {
+        "group_id": "s3_s5",
+        "title": "场3–5 · 交互觉醒与品牌落版（S04–S07）",
+        "shot_ids": [
+          "S04",
+          "S05",
+          "S06",
+          "S07"
+        ],
+        "output_dir": "renders/s3_s5",
+        "global_rules": [
+          "表盘可读 UI 与结尾 Logo 交由 HyperFrames 矢量叠层，禁止模型乱画文字"
+        ]
+      }
+    ]
+  },
+  "post_production": {
+    "take_log_path": "renders/take-log.csv",
+    "repair_summary": {
+      "keep": 6,
+      "trim_only": 1,
+      "video_edit": 0,
+      "regen": 0
+    },
+    "nle_exports": {
+      "fcpxml": "handoff/timeline.fcpxml",
+      "jianying": "handoff/draft_muse_timeline.json",
+      "hyperframes": "handoff/hyperframes-manifest.json"
+    }
+  }
 }

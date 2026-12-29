@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p24" frameDuration="1/24s" width="1920" height="1080" />
+    <asset id="r_clip_1" name="S01_P1" start="0/1s" duration="288/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/sci-fi-short/renders/s1/shot_p1.mp4" />
+    </asset>
+    <asset id="r_clip_2" name="S02_P2" start="0/1s" duration="288/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/sci-fi-short/renders/s2/shot_p2.mp4" />
+    </asset>
+    <asset id="r_clip_3" name="S03_P3" start="0/1s" duration="240/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/sci-fi-short/renders/s3/shot_p3.mp4" />
+    </asset>
+    <asset id="r_clip_4" name="S04_P4" start="0/1s" duration="240/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/sci-fi-short/renders/s4/shot_p4.mp4" />
+    </asset>
+    <asset id="r_clip_5" name="S05_P5" start="0/1s" duration="288/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/sci-fi-short/renders/s5/shot_p5.mp4" />
+    </asset>
+    <asset id="r_clip_6" name="S06_P6" start="0/1s" duration="240/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/sci-fi-short/renders/s6/shot_p6.mp4" />
+    </asset>
+    <asset id="r_clip_7" name="S07_P7" start="0/1s" duration="240/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/sci-fi-short/renders/s7/shot_p7.mp4" />
+    </asset>
+    <asset id="r_clip_8" name="S08_P8" start="0/1s" duration="288/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/sci-fi-short/renders/s8/shot_p8.mp4" />
+    </asset>
+  </resources>
+  <library>
+    <event name="Muse Video Timeline">
+      <project name="最后的记忆贩">
+        <sequence format="r1" duration="1994/24s" tcStart="0/1s" tcFormat="NDF">
+          <spine>
+            <asset-clip name="S01_P1" ref="r_clip_1" offset="0/24s" start="0/24s" duration="276/24s">
+              <marker start="0/24s" duration="1/24s" value="建立镜头：尘橙天空下的巨型粗野主义建筑群。灰烬粒子漂浮。飞行车在建筑间穿行（占画面&lt;3%）。残破的全息广告牌在建筑侧面闪烁。 | 24mm广角，极缓dolly推进+微俯摇（12秒），单一尘橙太阳光源 | 光色匹配硬切（冷蓝窗口→冷蓝终端） · J-Cut: 终端 40Hz 低频嗡鸣提前 0.5s 切入" />
+            </asset-clip>
+            <asset-clip name="S02_P2" ref="r_clip_2" offset="276/24s" start="10/24s" duration="259/24s">
+              <marker start="10/24s" duration="1/24s" value="记忆贩的巢穴——逼仄的混凝土空间。他（背影）坐在工作台前，冷蓝色设备光是唯一光源。工作台上散落着带手写标签的记忆晶片。 | 35mm→85mm（从空间建立到工作台推进），dolly极缓推进，单一冷蓝设备光源 | 闭眼柔化叠化（0.4s） · J-Cut: 真实树叶沙沙声突入打破工业底噪" />
+            </asset-clip>
+            <asset-clip name="S03_P3" ref="r_clip_3" offset="535/24s" start="0/24s" duration="228/24s">
+              <marker start="0/24s" duration="1/24s" value="记忆回放中的异常画面——一棵真实的树在绿色叶子在阳光下摇曳，背景是蓝色的天空。画质有旧胶片式的色彩偏移和边缘VHS噪点。这是全片最饱和的画面。 | 28mm（主观POV）+ 50mm（树），微晃手持感，真实阳光 | 0.3s 噪点断裂硬切 · L-Cut: 电子反馈切断后 0.3s 绝对静默接低频重击" />
+            </asset-clip>
+            <asset-clip name="S04_P4" ref="r_clip_4" offset="763/24s" start="0/24s" duration="240/24s">
+              <marker start="0/24s" duration="1/24s" value="窗外视角——巨型建筑在黄昏中。一个巨大的机械臂以极缓速度在建筑表面移动。建筑占画面70%。尘橙暮光从窗外射入。 | 24mm广角，dolly推向窗口→向上摇至巨物，尘橙暮光为主光+冷蓝室内光为辅 | 黄昏入夜亮度跳切 · 巨型机械臂 25Hz 金属呻吟延留至室内特写" />
+            </asset-clip>
+            <asset-clip name="S05_P5" ref="r_clip_5" offset="1003/24s" start="0/24s" duration="264/24s">
+              <marker start="0/24s" duration="1/24s" value="记忆贩的第一次全脸特写——双眼布满血丝，极浅景深。眼神中映出绿色记忆的微弱反光。粗糙的混凝土墙在背景虚化。这是角色情感的最高点。 | 85mm，静态，f/1.4极浅景深，冷蓝设备光为主（来自下方），眼中有绿色记忆反光 | 0.5s 全音切断微静默转场 · 静默后以混凝土碎裂清脆 Foley 破冰" />
+            </asset-clip>
+            <asset-clip name="S06_P6" ref="r_clip_6" offset="1267/24s" start="12/24s" duration="223/24s">
+              <marker start="12/24s" duration="1/24s" value="从混凝土裂缝中取出的锈蚀全息投影器。他的手握着投影器，表面有锈迹和划痕。投影器投射出破碎的信息——坐标、日期、'绿色存在'四字。淡绿色投影光照在他手上。 | 100mm微距，dolly推进至手部大特写，淡绿全息光为新主光源 | 淡绿光熄灭硬切冷蓝屏 · 设备自检三连提示音衔接高频读取嗡鸣" />
+            </asset-clip>
+            <asset-clip name="S07_P7" ref="r_clip_7" offset="1490/24s" start="0/24s" duration="228/24s">
+              <marker start="0/24s" duration="1/24s" value="窗外远景——城市边缘的巨型垃圾处理厂燃烧着。暖橙色的火光辉光照亮天空1/3，烟柱升腾。远处的建筑表面被火光映成暖橙色。冷蓝设备光在室内前景。 | 24mm广角，从室内工作台快速拉远至窗外远景，冷蓝+暖橙双光交汇 | 暖橙火光→推门尘橙光色匹配 · 垃圾厂轰隆火声自然过渡为门外风声涌入" />
+            </asset-clip>
+            <asset-clip name="S08_P8" ref="r_clip_8" offset="1718/24s" start="0/24s" duration="276/24s">
+              <marker start="0/24s" duration="1/24s" value="结尾画面——门框构图。记忆贩的背影在尘橙雾霾中远去。空荡荡的公寓内，工作台上遗留着一枚裂了一角的晶片，标签上写着'2089.4.15 绿色'。冷蓝色设备光仍在闪烁。 | 50mm（门框构图）→100mm微距（最后晶片），静态收束，冷蓝+尘橙双光 | 2.0s 缓慢淡黑收尾 · 全音退场后保留 2.0s 绝对黑场静默" />
+            </asset-clip>
+            <gap name="SUB_sub_001" offset="816/24s" duration="67/24s" />
+            <marker start="816/24s" duration="67/24s" value="[sub_001 · bottom] 这不是模拟。 / This isn't a simulation." />
+            <gap name="SUB_sub_002" offset="1356/24s" duration="96/24s" />
+            <marker start="1356/24s" duration="96/24s" value="[sub_002 · center] 2089.5.1 · 绿色存在 / 2089.5.1 · GREEN EXISTS" />
+            <gap name="SUB_sub_003" offset="1872/24s" duration="144/24s" />
+            <marker start="1872/24s" duration="144/24s" value="[sub_003 · bottom] 2089.4.15 — 绿色 / 2089.4.15 — GREEN" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

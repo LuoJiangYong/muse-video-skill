@@ -1,0 +1,137 @@
+{
+  "schema": "muse-hyperframes-manifest/1.0",
+  "title": "最后的记忆贩",
+  "composition": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_s": 83.1
+  },
+  "video_track": [
+    {
+      "id": "S01",
+      "panel_id": 1,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\sci-fi-short\\renders\\s1\\shot_p1.mp4",
+      "data_start": 0.0,
+      "data_duration": 11.5,
+      "trim_start_s": 0.0,
+      "description": "建立镜头：尘橙天空下的巨型粗野主义建筑群。灰烬粒子漂浮。飞行车在建筑间穿行（占画面<3%）。残破的全息广告牌在建筑侧面闪烁。",
+      "cut_note": "光色匹配硬切（冷蓝窗口→冷蓝终端） · J-Cut: 终端 40Hz 低频嗡鸣提前 0.5s 切入"
+    },
+    {
+      "id": "S02",
+      "panel_id": 2,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\sci-fi-short\\renders\\s2\\shot_p2.mp4",
+      "data_start": 11.5,
+      "data_duration": 10.8,
+      "trim_start_s": 0.4,
+      "description": "记忆贩的巢穴——逼仄的混凝土空间。他（背影）坐在工作台前，冷蓝色设备光是唯一光源。工作台上散落着带手写标签的记忆晶片。",
+      "cut_note": "闭眼柔化叠化（0.4s） · J-Cut: 真实树叶沙沙声突入打破工业底噪"
+    },
+    {
+      "id": "S03",
+      "panel_id": 3,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\sci-fi-short\\renders\\s3\\shot_p3.mp4",
+      "data_start": 22.3,
+      "data_duration": 9.5,
+      "trim_start_s": 0.0,
+      "description": "记忆回放中的异常画面——一棵真实的树在绿色叶子在阳光下摇曳，背景是蓝色的天空。画质有旧胶片式的色彩偏移和边缘VHS噪点。这是全片最饱和的画面。",
+      "cut_note": "0.3s 噪点断裂硬切 · L-Cut: 电子反馈切断后 0.3s 绝对静默接低频重击"
+    },
+    {
+      "id": "S04",
+      "panel_id": 4,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\sci-fi-short\\renders\\s4\\shot_p4.mp4",
+      "data_start": 31.8,
+      "data_duration": 10.0,
+      "trim_start_s": 0.0,
+      "description": "窗外视角——巨型建筑在黄昏中。一个巨大的机械臂以极缓速度在建筑表面移动。建筑占画面70%。尘橙暮光从窗外射入。",
+      "cut_note": "黄昏入夜亮度跳切 · 巨型机械臂 25Hz 金属呻吟延留至室内特写"
+    },
+    {
+      "id": "S05",
+      "panel_id": 5,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\sci-fi-short\\renders\\s5\\shot_p5.mp4",
+      "data_start": 41.8,
+      "data_duration": 11.0,
+      "trim_start_s": 0.0,
+      "description": "记忆贩的第一次全脸特写——双眼布满血丝，极浅景深。眼神中映出绿色记忆的微弱反光。粗糙的混凝土墙在背景虚化。这是角色情感的最高点。",
+      "cut_note": "0.5s 全音切断微静默转场 · 静默后以混凝土碎裂清脆 Foley 破冰"
+    },
+    {
+      "id": "S06",
+      "panel_id": 6,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\sci-fi-short\\renders\\s6\\shot_p6.mp4",
+      "data_start": 52.8,
+      "data_duration": 9.3,
+      "trim_start_s": 0.5,
+      "description": "从混凝土裂缝中取出的锈蚀全息投影器。他的手握着投影器，表面有锈迹和划痕。投影器投射出破碎的信息——坐标、日期、'绿色存在'四字。淡绿色投影光照在他手上。",
+      "cut_note": "淡绿光熄灭硬切冷蓝屏 · 设备自检三连提示音衔接高频读取嗡鸣"
+    },
+    {
+      "id": "S07",
+      "panel_id": 7,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\sci-fi-short\\renders\\s7\\shot_p7.mp4",
+      "data_start": 62.1,
+      "data_duration": 9.5,
+      "trim_start_s": 0.0,
+      "description": "窗外远景——城市边缘的巨型垃圾处理厂燃烧着。暖橙色的火光辉光照亮天空1/3，烟柱升腾。远处的建筑表面被火光映成暖橙色。冷蓝设备光在室内前景。",
+      "cut_note": "暖橙火光→推门尘橙光色匹配 · 垃圾厂轰隆火声自然过渡为门外风声涌入"
+    },
+    {
+      "id": "S08",
+      "panel_id": 8,
+      "src": "D:\\hermes workspace\\muse video skill\\assets\\examples\\sci-fi-short\\renders\\s8\\shot_p8.mp4",
+      "data_start": 71.6,
+      "data_duration": 11.5,
+      "trim_start_s": 0.0,
+      "description": "结尾画面——门框构图。记忆贩的背影在尘橙雾霾中远去。空荡荡的公寓内，工作台上遗留着一枚裂了一角的晶片，标签上写着'2089.4.15 绿色'。冷蓝色设备光仍在闪烁。",
+      "cut_note": "2.0s 缓慢淡黑收尾 · 全音退场后保留 2.0s 绝对黑场静默"
+    }
+  ],
+  "subtitle_overlay_track": [
+    {
+      "id": "sub_001",
+      "data_start": 34.0,
+      "data_duration": 2.8,
+      "text_zh": "这不是模拟。",
+      "text_en": "This isn't a simulation.",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_002",
+      "data_start": 56.5,
+      "data_duration": 4.0,
+      "text_zh": "2089.5.1 · 绿色存在",
+      "text_en": "2089.5.1 · GREEN EXISTS",
+      "font_family": "sans",
+      "position": "center"
+    },
+    {
+      "id": "sub_003",
+      "data_start": 78.0,
+      "data_duration": 6.0,
+      "text_zh": "2089.4.15 — 绿色",
+      "text_en": "2089.4.15 — GREEN",
+      "font_family": "serif",
+      "position": "bottom"
+    }
+  ],
+  "audio_notes": {
+    "music_style": "Vangelis式合成器氛围音景（直接继承BR2049声音哲学）。双层结构：低频CS-80 pad层（持续嗡鸣，40-60Hz）+ 中频旋律碎片（偶尔出现，不连续，像被遗忘的旋律）。全片只有两段明确的旋律片段——场景5回闪时的高频CS-80旋律（1秒）+ 场景8结尾前的弦乐群（大提琴+低音提琴——但在完全出现前被切断）。大部分时间，声音是'环境'不是'音乐'。",
+    "narration_tone": "无旁白——全片以沉默为对白（学习BR2049的沉默对白技法）。仅一句台词——场景4的'这不是模拟'。",
+    "silence_usage": "本片声音设计的结构性元素——不是'没有声音'而是'静默作为一种声音'。全片有4个关键静默时刻：（1）场景3记忆断裂后；（2）场景5认知拆解结尾——所有声音切断后0.5秒静默；（3）场景7读到'E.V.E.'后——警告声被切断的0.3秒静默；（4）结尾——黑色画面后的2秒完全静默。每次静默都承担叙事功能——给角色和观众'消化信息'的空间。",
+    "sfx_notes": [
+      "世界呼吸（全片持续）：远程飞行引擎的低频嗡鸣+建筑金属结构的热胀冷缩声+粒子漂浮沙沙声",
+      "场景1：全息广告牌电流声（间歇性+信号丢失噼啪声）+ 灰烬粒子沙沙",
+      "场景2：神经接口设备嗡鸣（40Hz）+ 晶片插入的清脆'咔嗒'+ 数据流电子音（微弱）",
+      "场景3：CRT电视式电流嗡鸣+ 树叶沙沙声（全片唯一的自然声音——纯净、清晰、与尘橙世界形成音质上的极致对比）+ 记忆断裂的电子反馈声+静默",
+      "场景4：BR2049式爆发式巨响——低频重击(0.5秒)→立刻回静→巨型机械臂金属呻吟(20-40Hz)",
+      "场景5：椅子慢动作倒下的金属拖拽声+ 晶片落地的回响延长'叮——'+ CS-80高频旋律突然插入→立即消失+ 所有声音融合为工业嗡鸣→突然切断+静默0.5秒",
+      "场景6：混凝土碎裂脆响(ASMR)+ 电路重接电流声+ 全息投影启动的3声提示音",
+      "场景7：设备嗡鸣声频率升高(40→80Hz)+ 电子脉冲警告声(被中途切断)+ 垃圾处理厂低频火焰轰隆(20-30Hz)",
+      "场景8：椅子摩擦声+ 外部世界声音涌入+ 逐渐减弱+ 只剩设备嗡鸣+粒子沙沙→黑色静默2秒"
+    ]
+  }
+}

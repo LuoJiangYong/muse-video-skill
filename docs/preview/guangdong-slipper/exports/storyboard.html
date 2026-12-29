@@ -5,15 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>把广东省拖拍成奢侈品大片 — 分镜展示</title>
 <style>
-  /* ── 分镜卡片网格 ── */
+  /* ── 分镜卡片网格（与 Phase 7.5 交付控制台双向联动）── */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
 
   :root {
     --bg: #faf9f5;
     --card-bg: #ffffff;
+    --surface: #f5f3ef;
     --text: #141413;
     --text-secondary: #666;
     --accent: #cc785c;
+    --accent-dark: #a95b41;
+    --ok: #1e7f46;
+    --ok-bg: #e6f4ea;
     --border: #e0ddd5;
     --shadow: 0 1px 3px rgba(0,0,0,0.08);
     --shadow-hover: 0 4px 12px rgba(0,0,0,0.12);
@@ -33,50 +37,66 @@
 
   /* ── Header ── */
   .header {
-    max-width: 1200px;
-    margin: 0 auto 2rem;
-    padding-bottom: 1.5rem;
+    max-width: 1240px;
+    margin: 0 auto 1.6rem;
+    padding-bottom: 1.2rem;
     border-bottom: 2px solid var(--accent);
   }
+  .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .header h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .header .subtitle { font-size: 0.9rem; color: var(--text-secondary); }
 
-  .header h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 0.3rem;
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    transition: all 0.15s ease;
   }
+  .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-link.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .nav-link.primary:hover { background: var(--accent-dark); color: #fff; }
 
-  .header .subtitle {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-  }
-
-  .header .grid-info {
-    display: inline-block;
-    margin-top: 0.5rem;
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-top: 0.75rem; }
+  .grid-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
     padding: 0.2em 0.8em;
     background: var(--accent);
     color: white;
-    border-radius: 4px;
-    font-size: 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
     font-weight: 600;
   }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2em 0.8em;
+    background: #f0ede6;
+    color: var(--text);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .chip.done-sync { background: var(--ok-bg); color: var(--ok); }
 
   /* ── Grid ── */
   .storyboard-grid {
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  /* For 2×3 layout */
-  .storyboard-grid.layout-2x3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .storyboard-grid.layout-3x3 {
-    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
   }
 
   /* ── Card ── */
@@ -86,91 +106,46 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
   }
-
-  .card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-2px);
-  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card.is-rendered { border-color: #7cc496; }
+  .card.is-rendered .card-header { background: #eef6f0; }
+  .card.flash-target { box-shadow: 0 0 0 3px var(--accent), var(--shadow-hover); }
 
   .card-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.8rem 1rem;
-    background: #f5f3ef;
+    gap: 0.5rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
-
-  .card-header .panel-id {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--accent);
-  }
-
-  .card-header .scene-ref {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-  }
-
+  .card-header .panel-id { font-weight: 700; font-size: 1.05rem; color: var(--accent); }
+  .card-header .scene-ref { font-size: 0.78rem; color: var(--text-secondary); margin-left: auto; }
   .card-header .layout-badge {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     padding: 0.15em 0.5em;
     background: var(--text);
     color: white;
     border-radius: 3px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
+  .render-pill {
+    display: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.12em 0.55em;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .card.is-rendered .render-pill { display: inline-block; }
 
-  .card-body {
-    padding: 1rem;
-  }
-
-  .card-body .description {
-    font-size: 0.95rem;
-    margin-bottom: 0.8rem;
-    line-height: 1.5;
-  }
-
-  .card-body .prompt {
-    background: #f8f8f8;
-    padding: 0.6rem 0.8rem;
-    border-radius: 6px;
-    font-family: 'Courier New', monospace;
-    font-size: 0.8rem;
-    color: #555;
-    line-height: 1.4;
-    margin-bottom: 0.8rem;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
-  .card-body .subtitle-line {
-    background: #fffbe8;
-    border-left: 3px solid #e8c75a;
-    padding: 0.5rem 0.7rem;
-    border-radius: 0 6px 6px 0;
-    font-size: 0.8rem;
-    color: #6b5a1e;
-    margin-bottom: 0.8rem;
-    line-height: 1.5;
-  }
-
-  .card-body .tech-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-  }
-
-  .card-body .tech-meta .tag {
-    padding: 0.15em 0.5em;
-    background: #eee;
-    border-radius: 3px;
-    color: #555;
-  }
+  .card-body { padding: 0.95rem; flex: 1; display: flex; flex-direction: column; }
 
   .card-body .image-placeholder {
     width: 100%;
@@ -180,79 +155,105 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #bbb;
+    color: #999;
     font-size: 0.85rem;
     margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .card-body .image-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .card-body .description { font-size: 0.92rem; margin-bottom: 0.7rem; line-height: 1.5; }
+
+  .compile-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+    padding: 0.45rem 0.6rem;
+    background: #f8f6f1;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+  .compile-strip code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
+
+  details.prompt-box { margin-bottom: 0.7rem; }
+  details.prompt-box summary {
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+  }
+  .card-body .prompt {
+    background: #f8f8f8;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    color: #555;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 
-  .card-body .image-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 6px;
+  .card-body .subtitle-line {
+    background: #fffbe8;
+    border-left: 3px solid #e8c75a;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.78rem;
+    color: #6b5a1e;
+    margin-bottom: 0.7rem;
+    line-height: 1.45;
   }
+
+  .card-body .tech-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.74rem; margin-top: auto; }
+  .card-body .tech-meta .tag { padding: 0.15em 0.5em; background: #eee; border-radius: 3px; color: #555; }
 
   .card-footer {
-    padding: 0.6rem 1rem;
+    padding: 0.6rem 0.95rem;
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.75rem;
+    gap: 0.5rem;
+    font-size: 0.76rem;
     color: var(--text-secondary);
   }
-
-  .status-badge {
-    padding: 0.15em 0.6em;
-    border-radius: 10px;
+  .jump-btn {
+    text-decoration: none;
     font-weight: 600;
-    font-size: 0.7rem;
+    color: var(--accent);
+    padding: 0.2em 0.55em;
+    border-radius: 5px;
+    border: 1px solid #e7c8bc;
+    background: #fdf6f3;
+    transition: all 0.12s ease;
   }
+  .jump-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-  .status-badge.approved {
-    background: #d4edda;
-    color: #155724;
-  }
-
-  .status-badge.pending {
-    background: #fff3cd;
-    color: #856404;
-  }
+  .status-badge { padding: 0.15em 0.6em; border-radius: 10px; font-weight: 600; font-size: 0.7rem; }
+  .status-badge.approved { background: #d4edda; color: #155724; }
+  .status-badge.pending { background: #fff3cd; color: #856404; }
 
   /* ── Sound design panel ── */
   .sound-panel {
-    max-width: 1200px;
-    margin: 2rem auto 0;
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1rem 1.2rem;
   }
+  .sound-panel h2 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--accent); }
+  .sound-panel .sound-row { display: flex; gap: 0.6rem; font-size: 0.85rem; margin-bottom: 0.35rem; line-height: 1.5; }
+  .sound-panel .sound-k { flex: 0 0 6.5em; color: var(--text-secondary); font-weight: 600; }
 
-  .sound-panel h2 {
-    font-size: 1rem;
-    margin-bottom: 0.6rem;
-    color: var(--accent);
-  }
-
-  .sound-panel .sound-row {
-    display: flex;
-    gap: 0.6rem;
-    font-size: 0.85rem;
-    margin-bottom: 0.35rem;
-    line-height: 1.5;
-  }
-
-  .sound-panel .sound-k {
-    flex: 0 0 6.5em;
-    color: var(--text-secondary);
-    font-weight: 600;
-  }
-
-  /* ── Footer ── */
   .footer {
-    max-width: 1200px;
-    margin: 2rem auto 0;
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
     text-align: center;
@@ -260,67 +261,106 @@
     color: var(--text-secondary);
   }
 
-  /* ── Responsive ── */
-  @media (max-width: 900px) {
-    .storyboard-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
+  @media (max-width: 960px) { .storyboard-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .storyboard-grid { grid-template-columns: 1fr; } body { padding: 1rem; } }
 
-  @media (max-width: 600px) {
-    .storyboard-grid {
-      grid-template-columns: 1fr;
-    }
-    body { padding: 1rem; }
+  /* ── Animatic Dynamic Preview Modal (v0.42.0 · 0元节奏验收) ── */
+  .animatic-overlay {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(10, 12, 16, 0.94);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1.2rem; color: #f1f3f8;
   }
-
-  /* ── Print ── */
-  @media print {
-    body { background: white; }
-    .card { box-shadow: none; break-inside: avoid; }
-    .card:hover { transform: none; }
+  .animatic-overlay.open { display: flex; }
+  .animatic-shell {
+    width: min(1060px, 96vw); background: #131722; border: 1px solid #2b3347;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column;
   }
-
-  /* ── Dark mode ── */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141413;
-      --card-bg: #1e1e1c;
-      --text: #e0e0e0;
-      --text-secondary: #999;
-      --border: #333;
-      --shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
-    .card-header { background: #252523; }
-    .card-body .prompt { background: #252523; color: #aaa; }
-    .card-body .image-placeholder { background: #252523; }
-    .card-body .tech-meta .tag { background: #333; color: #aaa; }
-    .card-body .subtitle-line { background: #2a2618; color: #d8c98a; }
-    .sound-panel .sound-k { color: #aaa; }
-    .status-badge.approved { background: #1a3a24; color: #8fdf9f; }
-    .status-badge.pending { background: #3a3010; color: #dfc860; }
+  .animatic-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+    padding: 0.7rem 1rem; background: #0d1018; border-bottom: 1px solid #252d40; font-size: 0.85rem;
   }
+  .animatic-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #07090d;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .animatic-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .animatic-placeholder { text-align: center; padding: 2rem; color: #9aa7bf; max-width: 80%; }
+  .animatic-hud-top {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
+  }
+  .animatic-pill {
+    background: rgba(11, 14, 20, 0.78); border: 1px solid rgba(255,255,255,0.16);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; color: #e8edf6;
+  }
+  .animatic-sub {
+    position: absolute; left: 6%; right: 6%; text-align: center; pointer-events: none;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+  }
+  .animatic-sub.pos-bottom { bottom: 20px; }
+  .animatic-sub.pos-top { top: 48px; }
+  .animatic-sub.pos-center { top: 50%; transform: translateY(-50%); }
+  .animatic-sub-box {
+    display: inline-block; background: rgba(0,0,0,0.62); padding: 6px 14px; border-radius: 8px;
+    font-size: 1.05rem; font-weight: 600; color: #fff;
+  }
+  .animatic-sub-en { display: block; font-size: 0.82rem; font-weight: 400; color: #dbe2f0; margin-top: 2px; }
+  .animatic-meta-bar {
+    padding: 0.65rem 1rem; background: #161c2a; border-top: 1px solid #252d40;
+    font-size: 0.8rem; color: #b9c5db; display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem;
+  }
+  .animatic-timeline {
+    display: flex; gap: 3px; padding: 0.55rem 1rem 0.25rem; background: #10141e;
+  }
+  .animatic-seg {
+    height: 8px; border-radius: 4px; background: #263047; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .animatic-seg-fill { height: 100%; width: 0%; background: var(--accent); }
+  .animatic-seg.done .animatic-seg-fill { width: 100%; background: #5fb882; }
+  .animatic-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 1rem; background: #0d1018; border-top: 1px solid #252d40;
+  }
+  .animatic-btn {
+    padding: 0.36rem 0.75rem; border-radius: 7px; border: 1px solid #323c54;
+    background: #1a2132; color: #edf1f7; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+  }
+  .animatic-btn:hover { border-color: var(--accent); color: #fff; }
+  .animatic-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 </style>
 </head>
-<body>
+<body data-project-title="把广东省拖拍成奢侈品大片">
 
 <!-- ═══ Header ═══ -->
 <header class="header">
-  <h1>把广东省拖拍成奢侈品大片</h1>
-  <div class="subtitle">
-    studio-ad · 90s · 16:9
+  <div class="header-top">
+    <div>
+      <h1>把广东省拖拍成奢侈品大片</h1>
+      <div class="subtitle">studio-ad · 90s · 16:9</div>
+    </div>
+    <nav class="nav-links">
+      <button type="button" class="nav-link primary" id="openAnimaticBtn">▶ 动态预演 Animatic</button>
+      <a class="nav-link primary" href="compilation-preview.html">🚀 打开交付控制台</a><a class="nav-link" href="script-literary.html">📖 文学剧本</a>
+    </nav>
   </div>
-  <span class="grid-info">3×3 网格 · 19 镜</span>
+  <div class="meta-bar">
+    <span class="grid-info">3×3 网格 · 19 镜</span>
+    <span class="chip">📎 关联素材 25 张（6 全局参考 + 19 分镜首帧）</span>
+    <span class="chip done-sync" id="sbDoneChip">✅ 已出片 0 / 19 镜（与交付控制台实时联动）</span>
+  </div>
 </header>
 
 <!-- ═══ Storyboard Grid ═══ -->
 <div class="storyboard-grid layout-3x3">
 
 
-  <article class="card">
+  <article class="card" id="panel-1" data-shot-id="S01">
     <header class="card-header">
       <span class="panel-id">#1</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 1</span>
     </header>
 
@@ -330,13 +370,18 @@
         <img src="../frames/storyboard_p1.jpg" alt="鞋底波纹在暖光下起伏，像某种地形（微距；不出现完整产品）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">鞋底波纹在暖光下起伏，像某种地形（微距；不出现完整产品）</div>
 
       
-      <div class="prompt">以参考图中拖鞋的材质与配色为准，生成奢侈品广告风格超微距静物：红色塑料人字拖鞋底的波纹结构，暖光下如地形起伏；琥珀橙#B85C38到深赭#5C2E1E暖调背景渐变；3200K 暖钨丝柔光、高光沿棱线流动、浅景深；不出现完整产品；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S01</b> · 5s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p1.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图中拖鞋的材质与配色为准，生成奢侈品广告风格超微距静物：红色塑料人字拖鞋底的波纹结构，暖光下如地形起伏；琥珀橙#B85C38到深赭#5C2E1E暖调背景渐变；3200K 暖钨丝柔光、高光沿棱线流动、浅景深；不出现完整产品；16:9，无文字</div>
+      </details>
       
 
       
@@ -351,19 +396,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S01">🚀 去交付控制台 S01 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-2" data-shot-id="S02">
     <header class="card-header">
       <span class="panel-id">#2</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 1</span>
     </header>
 
@@ -373,13 +422,18 @@
         <img src="../frames/storyboard_p2.jpg" alt="人字带织纹特写，焦点缓移向边缘透光" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">人字带织纹特写，焦点缓移向边缘透光</div>
 
       
-      <div class="prompt">以参考图中拖鞋的材质与配色为准，生成超微距：人字带织物织纹特写，焦点从纹路缓移到边缘透光；琥珀橙暖调；3200K 暖钨丝柔光；浅景深；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S02</b> · 5s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p2.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图中拖鞋的材质与配色为准，生成超微距：人字带织物织纹特写，焦点从纹路缓移到边缘透光；琥珀橙暖调；3200K 暖钨丝柔光；浅景深；16:9，无文字</div>
+      </details>
       
 
       
@@ -394,19 +448,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S02">🚀 去交付控制台 S02 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-3" data-shot-id="S03">
     <header class="card-header">
       <span class="panel-id">#3</span>
       <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 1</span>
     </header>
 
@@ -416,13 +474,18 @@
         <img src="../frames/storyboard_p3.jpg" alt="半透明塑料透光层次，极缓拉远收在静帧" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">半透明塑料透光层次，极缓拉远收在静帧</div>
 
       
-      <div class="prompt">以参考图中拖鞋的材质与配色为准，生成静物特写：半透明红色塑料在侧逆光中透出层次光泽，极缓拉远收在静帧；琥珀橙到深赭暖调；3200K；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S03</b> · 4s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p3.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图中拖鞋的材质与配色为准，生成静物特写：半透明红色塑料在侧逆光中透出层次光泽，极缓拉远收在静帧；琥珀橙到深赭暖调；3200K；16:9，无文字</div>
+      </details>
       
 
       
@@ -437,19 +500,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S03">🚀 去交付控制台 S03 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-4" data-shot-id="S04">
     <header class="card-header">
       <span class="panel-id">#4</span>
       <span class="layout-badge">wide</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 2</span>
     </header>
 
@@ -459,13 +526,18 @@
         <img src="../frames/storyboard_p4.jpg" alt="图纸上的省拖（v3 终版）：图纸清晰绘出人字拖俯视工程线稿+尺寸标注，三色实物（红款粉红底缘）环列映照" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">图纸上的省拖（v3 终版）：图纸清晰绘出人字拖俯视工程线稿+尺寸标注，三色实物（红款粉红底缘）环列映照</div>
 
       
-      <div class="prompt">以参考图中拖鞋的材质与配色为准（红款：奶白鞋床、红色人字带、白色中底侧壁、底缘一圈粉红色；绿款：半透明翠绿），生成奢侈品广告风格俯拍图纸场景：米白工程图纸铺满画面，图纸上清晰绘有人字拖的俯视工程线稿——鞋底轮廓、人字带结构、夹趾点与鞋床纹路（工程制图细线+构造虚线），另绘尺寸标注线（箭头与刻度、数字示意）与红蓝铅笔批注线迹；三只实物拖鞋（红/绿/白）在图纸上列位，红款实物紧邻其线稿、互为映照，标注引线自实物边缘自然引出；4200K 均匀柔光、纸面反光干净、浅景深、电影级调色；16:9（数字与笔迹为示意级）</div>
+      <div class="compile-strip"><span>🎯 <b>S04</b> · 5s · 📎 引用 2 张（首帧 1 + 参考 1）</span><span>💾 输出：<code>shot_p4.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图中拖鞋的材质与配色为准（红款：奶白鞋床、红色人字带、白色中底侧壁、底缘一圈粉红色；绿款：半透明翠绿），生成奢侈品广告风格俯拍图纸场景：米白工程图纸铺满画面，图纸上清晰绘有人字拖的俯视工程线稿——鞋底轮廓、人字带结构、夹趾点与鞋床纹路（工程制图细线+构造虚线），另绘尺寸标注线（箭头与刻度、数字示意）与红蓝铅笔批注线迹；三只实物拖鞋（红/绿/白）在图纸上列位，红款实物紧邻其线稿、互为映照，标注引线自实物边缘自然引出；4200K 均匀柔光、纸面反光干净、浅景深、电影级调色；16:9（数字与笔迹为示意级）</div>
+      </details>
       
 
       
@@ -480,19 +552,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 3</span>
+      <div>
+        <span>Rev 3</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S04">🚀 去交付控制台 S04 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-5" data-shot-id="S05">
     <header class="card-header">
       <span class="panel-id">#5</span>
       <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 2</span>
     </header>
 
@@ -502,13 +578,18 @@
         <img src="../frames/storyboard_p5.jpg" alt="图纸上的三只拖鞋制图（红/绿/白·淡彩上色；无实物、无色卡）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">图纸上的三只拖鞋制图（红/绿/白·淡彩上色；无实物、无色卡）</div>
 
       
-      <div class="prompt">奢侈品广告风格俯拍图纸特写：米白工程图纸上绘有三只人字拖的工程制图，红色款、绿色款、白色款各一只，线稿配淡彩上色（红、翠绿、奶白），人字带与夹趾点结构准确；辅以尺寸标注线与铅笔批注线迹（示意）；画面中无实物拖鞋、无色卡；4200K 均匀柔光、纸面反光干净、浅景深、电影级调色；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S05</b> · 5s · 📎 引用 2 张（首帧 1 + 参考 1）</span><span>💾 输出：<code>shot_p5.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">奢侈品广告风格俯拍图纸特写：米白工程图纸上绘有三只人字拖的工程制图，红色款、绿色款、白色款各一只，线稿配淡彩上色（红、翠绿、奶白），人字带与夹趾点结构准确；辅以尺寸标注线与铅笔批注线迹（示意）；画面中无实物拖鞋、无色卡；4200K 均匀柔光、纸面反光干净、浅景深、电影级调色；16:9，无文字</div>
+      </details>
       
 
       
@@ -523,19 +604,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 2</span>
+      <div>
+        <span>Rev 2</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S05">🚀 去交付控制台 S05 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-6" data-shot-id="S06">
     <header class="card-header">
       <span class="panel-id">#6</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 2</span>
     </header>
 
@@ -545,13 +630,18 @@
         <img src="../frames/storyboard_p6.jpg" alt="标注线与材质边缘微距，收静帧" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">标注线与材质边缘微距，收静帧</div>
 
       
-      <div class="prompt">以参考图（图纸场景）的视觉语言为准，生成超微距：铅笔标注线与塑料材质边缘的对照细节；骑楼白基底；4200K；侧光强调纸纹与塑料对比；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S06</b> · 6s · 📎 引用 2 张（首帧 1 + 参考 1）</span><span>💾 输出：<code>shot_p6.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图（图纸场景）的视觉语言为准，生成超微距：铅笔标注线与塑料材质边缘的对照细节；骑楼白基底；4200K；侧光强调纸纹与塑料对比；16:9，无文字</div>
+      </details>
       
 
       
@@ -566,19 +656,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S06">🚀 去交付控制台 S06 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-7" data-shot-id="S07">
     <header class="card-header">
       <span class="panel-id">#7</span>
       <span class="layout-badge">establishing</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 3</span>
     </header>
 
@@ -588,13 +682,18 @@
         <img src="../frames/storyboard_p7.jpg" alt="金色时刻骑楼石街纵深，光从柱列间涌入（英雄登场前空镜）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">金色时刻骑楼石街纵深，光从柱列间涌入（英雄登场前空镜）</div>
 
       
-      <div class="prompt">以参考图的场景与金色时刻光感为准，生成英雄登场前的空镜：岭南骑楼石街纵深，光从柱列间涌入，空气中可见浮尘与镜头光斑；大面积柔光、浅景深、电影级调色；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S07</b> · 5s · 📎 引用 2 张（首帧 1 + 参考 1）</span><span>💾 输出：<code>shot_p7.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图的场景与金色时刻光感为准，生成英雄登场前的空镜：岭南骑楼石街纵深，光从柱列间涌入，空气中可见浮尘与镜头光斑；大面积柔光、浅景深、电影级调色；16:9，无文字</div>
+      </details>
       
 
       
@@ -609,19 +708,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S07">🚀 去交付控制台 S07 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-8" data-shot-id="S08">
     <header class="card-header">
       <span class="panel-id">#8</span>
       <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 3</span>
     </header>
 
@@ -631,13 +734,18 @@
         <img src="../frames/storyboard_p8.jpg" alt="红拖立于光斑中央的 Hero 镜头，逆光镶金" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">红拖立于光斑中央的 Hero 镜头，逆光镶金</div>
 
       
-      <div class="prompt">以参考图的拖鞋材质配色与金色时刻光感为准，生成奢侈品广告风格 Hero 镜头：红色塑料人字拖立于石板光斑中央，逆光在边缘镶上金边；暖金#E8B04B；浅景深；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S08</b> · 6s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p8.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图的拖鞋材质配色与金色时刻光感为准，生成奢侈品广告风格 Hero 镜头：红色塑料人字拖立于石板光斑中央，逆光在边缘镶上金边；暖金#E8B04B；浅景深；16:9，无文字</div>
+      </details>
       
 
       
@@ -652,19 +760,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S08">🚀 去交付控制台 S08 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-9" data-shot-id="S09">
     <header class="card-header">
       <span class="panel-id">#9</span>
       <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 3</span>
     </header>
 
@@ -674,13 +786,18 @@
         <img src="../frames/storyboard_p9.jpg" alt="侧逆光剪影，柱廊形成引导线" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">侧逆光剪影，柱廊形成引导线</div>
 
       
-      <div class="prompt">以参考图的金色时刻骑楼场景为准，生成电影感中景：柱廊下产品侧逆光剪影，柱廊线条引导纵深；暖金主调；光比 1:3；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S09</b> · 4s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p9.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图的金色时刻骑楼场景为准，生成电影感中景：柱廊下产品侧逆光剪影，柱廊线条引导纵深；暖金主调；光比 1:3；16:9，无文字</div>
+      </details>
       
 
       
@@ -695,19 +812,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S09">🚀 去交付控制台 S09 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-10" data-shot-id="S10">
     <header class="card-header">
       <span class="panel-id">#10</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 3</span>
     </header>
 
@@ -717,13 +838,18 @@
         <img src="../frames/storyboard_p10.jpg" alt="浮尘光斑掠过鞋面（微距）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">浮尘光斑掠过鞋面（微距）</div>
 
       
-      <div class="prompt">以参考图1的拖鞋造型与配色为准（人字带为清晰的 V 字形分叉、夹趾点位于鞋床前部、带与鞋床连接处自然无变形），以参考图2的金色时刻光感为氛围，生成超微距：浮尘与光斑掠过红色塑料人字拖的鞋面与鞋带，逆光透射；暖金#E8B04B；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S10</b> · 4s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p10.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图1的拖鞋造型与配色为准（人字带为清晰的 V 字形分叉、夹趾点位于鞋床前部、带与鞋床连接处自然无变形），以参考图2的金色时刻光感为氛围，生成超微距：浮尘与光斑掠过红色塑料人字拖的鞋面与鞋带，逆光透射；暖金#E8B04B；16:9，无文字</div>
+      </details>
       
 
       
@@ -738,19 +864,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 2</span>
+      <div>
+        <span>Rev 2</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S10">🚀 去交付控制台 S10 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-11" data-shot-id="S11">
     <header class="card-header">
       <span class="panel-id">#11</span>
       <span class="layout-badge">wide</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 4</span>
     </header>
 
@@ -760,13 +890,18 @@
         <img src="../frames/storyboard_p11.jpg" alt="阿广走过骑楼柱廊，明暗条带交替扫过身体（Steadicam 跟随）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">阿广走过骑楼柱廊，明暗条带交替扫过身体（Steadicam 跟随）</div>
 
       
-      <div class="prompt">以参考图1-3的人物为同一人（保持同一张脸、同一套穿着），以参考图4为场景：他抬步走过骑楼柱廊，明暗条带交替扫过身体；午后斜光、背景虚化、电影级调色、浅景深；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S11</b> · 6s · 📎 引用 4 张（首帧 1 + 参考 3）</span><span>💾 输出：<code>shot_p11.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图1-3的人物为同一人（保持同一张脸、同一套穿着），以参考图4为场景：他抬步走过骑楼柱廊，明暗条带交替扫过身体；午后斜光、背景虚化、电影级调色、浅景深；16:9，无文字</div>
+      </details>
       
 
       
@@ -781,19 +916,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S11">🚀 去交付控制台 S11 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-12" data-shot-id="S12">
     <header class="card-header">
       <span class="panel-id">#12</span>
       <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 4</span>
     </header>
 
@@ -803,13 +942,18 @@
         <img src="../frames/storyboard_p12.jpg" alt="柱廊间驻足，平直前视（框架构图）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">柱廊间驻足，平直前视（框架构图）</div>
 
       
-      <div class="prompt">以参考图1-3的人物为同一人（保持同一张脸、同一套穿着），以参考图4为场景：他在柱廊间驻足，平直目光望向纵深，面无表情的松弛；午后斜光、框架构图、浅景深；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S12</b> · 5s · 📎 引用 4 张（首帧 1 + 参考 3）</span><span>💾 输出：<code>shot_p12.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图1-3的人物为同一人（保持同一张脸、同一套穿着），以参考图4为场景：他在柱廊间驻足，平直目光望向纵深，面无表情的松弛；午后斜光、框架构图、浅景深；16:9，无文字</div>
+      </details>
       
 
       
@@ -824,19 +968,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S12">🚀 去交付控制台 S12 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-13" data-shot-id="S13">
     <header class="card-header">
       <span class="panel-id">#13</span>
       <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 4</span>
     </header>
 
@@ -846,13 +994,18 @@
         <img src="../frames/storyboard_p13.jpg" alt="双脚与红拖走过石板的低角度插入镜头" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">双脚与红拖走过石板的低角度插入镜头</div>
 
       
-      <div class="prompt">以参考图中的红色人字拖与双脚为准，生成低角度插入镜头：一双脚穿着红色塑料人字拖走过石板路，步伐松弛；午后斜光；浅景深；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S13</b> · 5s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p13.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图中的红色人字拖与双脚为准，生成低角度插入镜头：一双脚穿着红色塑料人字拖走过石板路，步伐松弛；午后斜光；浅景深；16:9，无文字</div>
+      </details>
       
 
       
@@ -867,19 +1020,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S13">🚀 去交付控制台 S13 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-14" data-shot-id="S14">
     <header class="card-header">
       <span class="panel-id">#14</span>
       <span class="layout-badge">wide</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 5</span>
     </header>
 
@@ -889,13 +1046,18 @@
         <img src="../frames/storyboard_p14.jpg" alt="暗巷近黑，一束余光从巷口斜切（85% 暗区）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">暗巷近黑，一束余光从巷口斜切（85% 暗区）</div>
 
       
-      <div class="prompt">奢侈品广告风格暗调场景：岭南暗巷近黑，一束暖色余光从巷口斜切进来，石板路面有漫长光影；暗夜棕#2A211C；2800K 单一余光；暗部纯净不浑浊；电影级调色；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S14</b> · 4s · 📎 引用 1 张（首帧 1）</span><span>💾 输出：<code>shot_p14.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">奢侈品广告风格暗调场景：岭南暗巷近黑，一束暖色余光从巷口斜切进来，石板路面有漫长光影；暗夜棕#2A211C；2800K 单一余光；暗部纯净不浑浊；电影级调色；16:9，无文字</div>
+      </details>
       
 
       
@@ -910,19 +1072,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S14">🚀 去交付控制台 S14 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-15" data-shot-id="S15">
     <header class="card-header">
       <span class="panel-id">#15</span>
       <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 5</span>
     </header>
 
@@ -932,13 +1098,18 @@
         <img src="../frames/storyboard_p15.jpg" alt="红色拖鞋静置于光影交界，镜头 0.2m/s 逼近" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">红色拖鞋静置于光影交界，镜头 0.2m/s 逼近</div>
 
       
-      <div class="prompt">以参考图1的红色拖鞋造型与配色为准（红色人字带加奶白鞋床），以参考图2的暗调场景光线为准，生成静物特写：红色塑料人字拖静置于光影交界处——一半在暖光里、一半藏在阴影里，明暗把画面切开；暗夜棕#2A211C；2800K 单一余光；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S15</b> · 4s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p15.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图1的红色拖鞋造型与配色为准（红色人字带加奶白鞋床），以参考图2的暗调场景光线为准，生成静物特写：红色塑料人字拖静置于光影交界处——一半在暖光里、一半藏在阴影里，明暗把画面切开；暗夜棕#2A211C；2800K 单一余光；16:9，无文字</div>
+      </details>
       
 
       
@@ -953,19 +1124,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 2</span>
+      <div>
+        <span>Rev 2</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S15">🚀 去交付控制台 S15 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-16" data-shot-id="S16">
     <header class="card-header">
       <span class="panel-id">#16</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 5</span>
     </header>
 
@@ -975,13 +1150,18 @@
         <img src="../frames/storyboard_p16.jpg" alt="脚跟抬起、带子受力、落下（「啪嗒」的视觉化微距）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">脚跟抬起、带子受力、落下（「啪嗒」的视觉化微距）</div>
 
       
-      <div class="prompt">以参考图1的暗调场景与参考图2的拖鞋材质为准，生成超微距：脚跟抬起、人字带受力、落下的瞬间，微尘与光影轻震；暗夜棕；低角度侧光；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S16</b> · 4s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p16.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图1的暗调场景与参考图2的拖鞋材质为准，生成超微距：脚跟抬起、人字带受力、落下的瞬间，微尘与光影轻震；暗夜棕；低角度侧光；16:9，无文字</div>
+      </details>
       
 
       
@@ -996,19 +1176,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S16">🚀 去交付控制台 S16 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-17" data-shot-id="S17">
     <header class="card-header">
       <span class="panel-id">#17</span>
       <span class="layout-badge">wide</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 6</span>
     </header>
 
@@ -1018,13 +1202,18 @@
         <img src="../frames/storyboard_p17.jpg" alt="夜街空镜：单盏街灯下街心放置拖鞋，大留白" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">夜街空镜：单盏街灯下街心放置拖鞋，大留白</div>
 
       
-      <div class="prompt">以参考图的夜景场景为准：单盏街灯下、街心静静放着一双塑料人字拖；暗部纯净、大面积留白、克制构图、电影级调色；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S17</b> · 5s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p17.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图的夜景场景为准：单盏街灯下、街心静静放着一双塑料人字拖；暗部纯净、大面积留白、克制构图、电影级调色；16:9，无文字</div>
+      </details>
       
 
       
@@ -1039,19 +1228,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S17">🚀 去交付控制台 S17 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-18" data-shot-id="S18">
     <header class="card-header">
       <span class="panel-id">#18</span>
       <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 6</span>
     </header>
 
@@ -1061,13 +1254,18 @@
         <img src="../frames/storyboard_p18.jpg" alt="极缓推近至街心的拖鞋（收束呼吸）" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">极缓推近至街心的拖鞋（收束呼吸）</div>
 
       
-      <div class="prompt">以参考图的夜景场景与构图为准，生成：镜头极缓推近街心静置的塑料人字拖，街灯顶光在地面拉出微光；暗夜棕加暖金；16:9，无文字</div>
+      <div class="compile-strip"><span>🎯 <b>S18</b> · 5s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>shot_p18.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">以参考图的夜景场景与构图为准，生成：镜头极缓推近街心静置的塑料人字拖，街灯顶光在地面拉出微光；暗夜棕加暖金；16:9，无文字</div>
+      </details>
       
 
       
@@ -1082,19 +1280,23 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S18">🚀 去交付控制台 S18 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-19" data-shot-id="S19">
     <header class="card-header">
       <span class="panel-id">#19</span>
       <span class="layout-badge">wide</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 6</span>
     </header>
 
@@ -1104,13 +1306,18 @@
         <img src="../frames/storyboard_p19.jpg" alt="落版帧（生成尝试·字标示意）：GDST +「广东省拖」暖金字标于暗夜棕底；正片仍以后期精排为准" loading="lazy">
       </div>
       
-      
-      
 
       <div class="description">落版帧（生成尝试·字标示意）：GDST +「广东省拖」暖金字标于暗夜棕底；正片仍以后期精排为准</div>
 
       
-      <div class="prompt">奢侈品广告风格落版帧：暗夜棕#2A211C 纯净底色，画面中央暖金色衬线字标「GDST」大字（轻 bloom），下方小字「广东省拖」；大面积留白、克制、电影级打光；16:9</div>
+      <div class="compile-strip"><span>🎯 <b>S19</b> · 4s · 📎 引用 1 张（首帧 1）</span><span>💾 输出：<code>shot_p19.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">奢侈品广告风格落版帧：暗夜棕#2A211C 纯净底色，画面中央暖金色衬线字标「GDST」大字（轻 bloom），下方小字「广东省拖」；大面积留白、克制、电影级打光；16:9</div>
+      </details>
       
 
       
@@ -1125,11 +1332,14 @@
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge approved">✓ 已审核</span>
-      
-      
+      <a class="jump-btn" href="compilation-preview.html#shot-S19">🚀 去交付控制台 S19 →</a>
       
     </footer>
   </article>
@@ -1150,11 +1360,255 @@
 </section>
 
 
-<!-- ═══ Footer ═══ -->
 <footer class="footer">
-  Generated by Muse Video Skill · 2026-09-30T08:11:12Z<br>
+  Generated by Muse Video Skill · 2026-12-29T12:33:48Z<br>
   总镜数 19 · 网格 3×3
 </footer>
 
+<!-- ═══ Animatic Dynamic Preview Modal (v0.42.0) ═══ -->
+<div class="animatic-overlay" id="animaticOverlay" aria-hidden="true">
+  <div class="animatic-shell">
+    <div class="animatic-top">
+      <div><strong>▶ Animatic 动态分镜预演</strong> · <span id="aniTitle">把广东省拖拍成奢侈品大片</span></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="aniClock" style="font-family:ui-monospace,monospace;color:#f0c377;">00:00.0 / 00:00.0</span>
+        <button type="button" class="animatic-btn" id="aniCloseBtn">✕ 关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="animatic-stage" id="aniStage">
+      <div class="animatic-hud-top">
+        <span class="animatic-pill" id="aniShotBadge">#1</span>
+        <span class="animatic-pill" id="aniCamBadge">📷 —</span>
+      </div>
+      <img id="aniImg" alt="" style="display:none;">
+      <div class="animatic-placeholder" id="aniPlaceholder"></div>
+      <div class="animatic-sub pos-bottom" id="aniSubWrap" style="display:none;">
+        <span class="animatic-sub-box" id="aniSubBox"></span>
+      </div>
+    </div>
+    <div class="animatic-timeline" id="aniTimeline"></div>
+    <div class="animatic-meta-bar">
+      <span id="aniDesc">画面：—</span>
+      <span id="aniAudio">🔊 声景：—</span>
+    </div>
+    <div class="animatic-controls">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="animatic-btn" id="aniPrevBtn">⏮ 上一镜</button>
+        <button type="button" class="animatic-btn primary" id="aniPlayBtn">▶ 播放 (Space)</button>
+        <button type="button" class="animatic-btn" id="aniNextBtn">⏭ 下一镜</button>
+        <button type="button" class="animatic-btn" id="aniLoopBtn">🔁 循环：关</button>
+        <button type="button" class="animatic-btn" id="aniTtsBtn">🎙 本地语音试听：关</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;font-size:0.8rem;color:#9aa7bf;">
+        <span>倍速：</span>
+        <select id="aniSpeedSel" class="animatic-btn" style="padding:0.28rem 0.5rem;">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="museAnimaticData" type="application/json">[{"panel_id": 1, "shot_id": "S01", "scene_id": 1, "layout": "extreme-close-up", "duration_s": 5.0, "image_url": "../frames/storyboard_p1.jpg", "description": "鞋底波纹在暖光下起伏，像某种地形（微距；不出现完整产品）", "camera_notes": "100mm 微距，极缓 dolly-in（≤0.3m/s），暖钨丝柔光箱 45° 侧光+反光板", "subtitle_zh": "在广东，它比天气更常见。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称·冷静带笑意；音色 Phase 5 定）：\n① 在广东，它比天气更常见。\n② 它贴着地面，也贴着我们的日子。\n③ 熟悉到，没人认真看过它第二眼。\n④ 这一次，我们认真看它第二眼。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 2, "shot_id": "S02", "scene_id": 1, "layout": "extreme-close-up", "duration_s": 5.0, "image_url": "../frames/storyboard_p2.jpg", "description": "人字带织纹特写，焦点缓移向边缘透光", "camera_notes": "100mm 微距，静态（焦点缓移）", "subtitle_zh": "它贴着地面，也贴着我们的日子。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称·冷静带笑意；音色 Phase 5 定）：\n① 在广东，它比天气更常见。\n② 它贴着地面，也贴着我们的日子。\n③ 熟悉到，没人认真看过它第二眼。\n④ 这一次，我们认真看它第二眼。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 3, "shot_id": "S03", "scene_id": 1, "layout": "close-up", "duration_s": 4.0, "image_url": "../frames/storyboard_p3.jpg", "description": "半透明塑料透光层次，极缓拉远收在静帧", "camera_notes": "85mm，静态→极缓拉远，侧逆光", "subtitle_zh": "熟悉到，没人认真看过它第二眼。 ｜ 这一次，我们认真看它第二眼。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称·冷静带笑意；音色 Phase 5 定）：\n① 在广东，它比天气更常见。\n② 它贴着地面，也贴着我们的日子。\n③ 熟悉到，没人认真看过它第二眼。\n④ 这一次，我们认真看它第二眼。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 4, "shot_id": "S04", "scene_id": 2, "layout": "wide", "duration_s": 5.0, "image_url": "../frames/storyboard_p4.jpg", "description": "图纸上的省拖（v3 终版）：图纸清晰绘出人字拖俯视工程线稿+尺寸标注，三色实物（红款粉红底缘）环列映照", "camera_notes": "50mm 俯视全景，极缓 pedestal 下降，均匀柔光", "subtitle_zh": "把它放上纸面，一切就严肃了起来。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 把它放上纸面，一切就严肃了起来。\n② 荔枝红、榕荫绿、骑楼白——它一直有自己的色号。\n③ 只是从来没人问过。\n④ 两片塑料，一条带子——结构简单得没有一句废话。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 5, "shot_id": "S05", "scene_id": 2, "layout": "close-up", "duration_s": 5.0, "image_url": "../frames/storyboard_p5.jpg", "description": "图纸上的三只拖鞋制图（红/绿/白·淡彩上色；无实物、无色卡）", "camera_notes": "85mm，静态微横移", "subtitle_zh": "荔枝红、榕荫绿、骑楼白——它一直有自己的色号。 ｜ 只是从来没人问过。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 把它放上纸面，一切就严肃了起来。\n② 荔枝红、榕荫绿、骑楼白——它一直有自己的色号。\n③ 只是从来没人问过。\n④ 两片塑料，一条带子——结构简单得没有一句废话。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 6, "shot_id": "S06", "scene_id": 2, "layout": "extreme-close-up", "duration_s": 6.0, "image_url": "../frames/storyboard_p6.jpg", "description": "标注线与材质边缘微距，收静帧", "camera_notes": "100mm 微距，静态，侧光强调纸纹与塑料对比", "subtitle_zh": "两片塑料，一条带子——结构简单得没有一句废话。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 把它放上纸面，一切就严肃了起来。\n② 荔枝红、榕荫绿、骑楼白——它一直有自己的色号。\n③ 只是从来没人问过。\n④ 两片塑料，一条带子——结构简单得没有一句废话。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 7, "shot_id": "S07", "scene_id": 3, "layout": "establishing", "duration_s": 5.0, "image_url": "../frames/storyboard_p7.jpg", "description": "金色时刻骑楼石街纵深，光从柱列间涌入（英雄登场前空镜）", "camera_notes": "35mm，低角度极缓 dolly-in；haze 让光束可见", "subtitle_zh": "现在，让它走进光里。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 现在，让它走进光里。\n② 真正的经典，从不挑剔舞台。\n③ 它进过大排档，也进过演唱会。\n④ 不是它高攀了光——是光选对了脚。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 8, "shot_id": "S08", "scene_id": 3, "layout": "close-up", "duration_s": 6.0, "image_url": "../frames/storyboard_p8.jpg", "description": "红拖立于光斑中央的 Hero 镜头，逆光镶金", "camera_notes": "50mm，静态低角度，逆光主光+金色反光板", "subtitle_zh": "真正的经典，从不挑剔舞台。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 现在，让它走进光里。\n② 真正的经典，从不挑剔舞台。\n③ 它进过大排档，也进过演唱会。\n④ 不是它高攀了光——是光选对了脚。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 9, "shot_id": "S09", "scene_id": 3, "layout": "medium", "duration_s": 4.0, "image_url": "../frames/storyboard_p9.jpg", "description": "侧逆光剪影，柱廊形成引导线", "camera_notes": "50mm，极缓侧移", "subtitle_zh": "它进过大排档，也进过演唱会。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 现在，让它走进光里。\n② 真正的经典，从不挑剔舞台。\n③ 它进过大排档，也进过演唱会。\n④ 不是它高攀了光——是光选对了脚。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 10, "shot_id": "S10", "scene_id": 3, "layout": "extreme-close-up", "duration_s": 4.0, "image_url": "../frames/storyboard_p10.jpg", "description": "浮尘光斑掠过鞋面（微距）", "camera_notes": "100mm 微距，静态，逆光透射", "subtitle_zh": "不是它高攀了光——是光选对了脚。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 现在，让它走进光里。\n② 真正的经典，从不挑剔舞台。\n③ 它进过大排档，也进过演唱会。\n④ 不是它高攀了光——是光选对了脚。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 11, "shot_id": "S11", "scene_id": 4, "layout": "wide", "duration_s": 6.0, "image_url": "../frames/storyboard_p11.jpg", "description": "阿广走过骑楼柱廊，明暗条带交替扫过身体（Steadicam 跟随）", "camera_notes": "35mm，Steadicam 步行速跟随；柱廊明暗条带", "subtitle_zh": "接着，穿它的人出现了。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 接着，穿它的人出现了。\n② 他走得很慢，慢得像整条街都在等他。\n③ 穿它的人，不需要向任何人解释。\n④ 有人喊他老板，有人喊他阿广——他都应。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 12, "shot_id": "S12", "scene_id": 4, "layout": "medium", "duration_s": 5.0, "image_url": "../frames/storyboard_p12.jpg", "description": "柱廊间驻足，平直前视（框架构图）", "camera_notes": "50mm，静态（人物入出画），轮廓光分离暖衣与暖墙", "subtitle_zh": "他走得很慢，慢得像整条街都在等他。 ｜ 穿它的人，不需要向任何人解释。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 接着，穿它的人出现了。\n② 他走得很慢，慢得像整条街都在等他。\n③ 穿它的人，不需要向任何人解释。\n④ 有人喊他老板，有人喊他阿广——他都应。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 13, "shot_id": "S13", "scene_id": 4, "layout": "close-up", "duration_s": 5.0, "image_url": "../frames/storyboard_p13.jpg", "description": "双脚与红拖走过石板的低角度插入镜头", "camera_notes": "50mm，低角度静态→微摇", "subtitle_zh": "有人喊他老板，有人喊他阿广——他都应。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 接着，穿它的人出现了。\n② 他走得很慢，慢得像整条街都在等他。\n③ 穿它的人，不需要向任何人解释。\n④ 有人喊他老板，有人喊他阿广——他都应。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 14, "shot_id": "S14", "scene_id": 5, "layout": "wide", "duration_s": 4.0, "image_url": "../frames/storyboard_p14.jpg", "description": "暗巷近黑，一束余光从巷口斜切（85% 暗区）", "camera_notes": "35mm，静态；单一余光动机", "subtitle_zh": "它没有后跟。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 它没有后跟。\n② 真正往前走的人，不需要后跟。\n③ 一条带子，夹住脚，也夹得住日子。\n④ 啪嗒，啪嗒——松弛，是有声音的。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 15, "shot_id": "S15", "scene_id": 5, "layout": "close-up", "duration_s": 4.0, "image_url": "../frames/storyboard_p15.jpg", "description": "红色拖鞋静置于光影交界，镜头 0.2m/s 逼近", "camera_notes": "85mm，极缓 dolly-in（0.2m/s）", "subtitle_zh": "真正往前走的人，不需要后跟。 ｜ 一条带子，夹住脚，也夹得住日子。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 它没有后跟。\n② 真正往前走的人，不需要后跟。\n③ 一条带子，夹住脚，也夹得住日子。\n④ 啪嗒，啪嗒——松弛，是有声音的。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 16, "shot_id": "S16", "scene_id": 5, "layout": "extreme-close-up", "duration_s": 4.0, "image_url": "../frames/storyboard_p16.jpg", "description": "脚跟抬起、带子受力、落下（「啪嗒」的视觉化微距）", "camera_notes": "100mm 微距，静态，低角度侧光", "subtitle_zh": "啪嗒，啪嗒——松弛，是有声音的。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 它没有后跟。\n② 真正往前走的人，不需要后跟。\n③ 一条带子，夹住脚，也夹得住日子。\n④ 啪嗒，啪嗒——松弛，是有声音的。", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 17, "shot_id": "S17", "scene_id": 6, "layout": "wide", "duration_s": 5.0, "image_url": "../frames/storyboard_p17.jpg", "description": "夜街空镜：单盏街灯下街心放置拖鞋，大留白", "camera_notes": "35mm，静态；2700K 单盏街灯唯一亮源", "subtitle_zh": "夜深了，它被留在街心。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 夜深了，它被留在街心。\n② 它不是便宜——是不肯贵。\n③ 真正的自由，是一双不怕弄脏的鞋。\n④（设计字幕）广东省拖 · GDST", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 18, "shot_id": "S18", "scene_id": 6, "layout": "medium", "duration_s": 5.0, "image_url": "../frames/storyboard_p18.jpg", "description": "极缓推近至街心的拖鞋（收束呼吸）", "camera_notes": "50mm，极缓 dolly-in", "subtitle_zh": "它不是便宜——是不肯贵。 ｜ 真正的自由，是一双不怕弄脏的鞋。", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "旁白（第一人称）：\n① 夜深了，它被留在街心。\n② 它不是便宜——是不肯贵。\n③ 真正的自由，是一双不怕弄脏的鞋。\n④（设计字幕）广东省拖 · GDST", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}, {"panel_id": 19, "shot_id": "S19", "scene_id": 6, "layout": "wide", "duration_s": 4.0, "image_url": "../frames/storyboard_p19.jpg", "description": "落版帧（生成尝试·字标示意）：GDST +「广东省拖」暖金字标于暗夜棕底；正片仍以后期精排为准", "camera_notes": "50mm 落版静帧；暗夜棕底+暖金字标光", "subtitle_zh": "广东省拖 · GDST", "subtitle_en": "", "subtitle_pos": "center", "dialogue": "旁白（第一人称）：\n① 夜深了，它被留在街心。\n② 它不是便宜——是不肯贵。\n③ 真正的自由，是一双不怕弄脏的鞋。\n④（设计字幕）广东省拖 · GDST", "sound_cue": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。 · 静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。"}]</script>
+<script>
+(function() {
+  const projTitle = document.body.getAttribute('data-project-title') || 'default';
+  const STORAGE_KEY = 'muse_video_done::' + projTitle;
+
+  function syncDoneState() {
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+    let done = 0, total = 0;
+    document.querySelectorAll('article.card[data-shot-id]').forEach(card => {
+      const sid = card.getAttribute('data-shot-id');
+      if (!sid) return;
+      total += 1;
+      const isDone = !!map[sid];
+      card.classList.toggle('is-rendered', isDone);
+      if (isDone) done += 1;
+    });
+    const chip = document.getElementById('sbDoneChip');
+    if (chip && total > 0) {
+      chip.textContent = '✅ 已出片 ' + done + ' / ' + total + ' 镜（与交付控制台实时联动）';
+    }
+  }
+
+  function highlightHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (!h) return;
+    const el = document.getElementById(h);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('flash-target');
+      setTimeout(() => el.classList.remove('flash-target'), 2000);
+    }
+  }
+
+  syncDoneState();
+  highlightHash();
+  window.addEventListener('storage', syncDoneState);
+  window.addEventListener('hashchange', highlightHash);
+
+  // ── Animatic Player (0-cost offline pacing preview) ──
+  let shots = [];
+  try { shots = JSON.parse((document.getElementById('museAnimaticData') || {}).textContent || '[]'); } catch {}
+  const overlay = document.getElementById('animaticOverlay');
+  const openBtn = document.getElementById('openAnimaticBtn');
+  if (!overlay || !openBtn || !shots.length) return;
+
+  let cur = 0, elapsedInShot = 0, playing = false, loopOn = false, ttsOn = false, speed = 1.0, rafId = null, lastTs = 0;
+  const totalDur = shots.reduce((a, s) => a + (Number(s.duration_s) || 4), 0);
+  const fmtT = (sec) => {
+    const m = Math.floor(sec / 60), s = (sec % 60).toFixed(1).padStart(4, '0');
+    return String(m).padStart(2, '0') + ':' + s;
+  };
+  const tl = document.getElementById('aniTimeline');
+  shots.forEach((s, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'animatic-seg';
+    seg.style.flex = String(Number(s.duration_s) || 4);
+    seg.title = (s.shot_id || ('#' + s.panel_id)) + ' (' + s.duration_s + 's)';
+    seg.innerHTML = '<div class="animatic-seg-fill"></div>';
+    seg.onclick = () => { jumpTo(i, true); };
+    tl.appendChild(seg);
+  });
+
+  function speakShot(s) {
+    if (!ttsOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const txt = s.subtitle_zh || s.dialogue || s.subtitle_en || '';
+      if (!txt) return;
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = /[\u4e00-\u9fff]/.test(txt) ? 'zh-CN' : 'en-US';
+      u.rate = Math.min(1.6, Math.max(0.7, speed));
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  function renderFrame() {
+    const s = shots[cur];
+    if (!s) return;
+    const dur = Number(s.duration_s) || 4;
+    const prevDur = shots.slice(0, cur).reduce((a, x) => a + (Number(x.duration_s) || 4), 0);
+    document.getElementById('aniClock').textContent = fmtT(prevDur + elapsedInShot) + ' / ' + fmtT(totalDur);
+    document.getElementById('aniShotBadge').textContent =
+      (s.shot_id || ('#' + s.panel_id)) + ' · Scene ' + (s.scene_id || '-') + ' · ' + dur + 's (' + (cur + 1) + '/' + shots.length + ')';
+    document.getElementById('aniCamBadge').textContent = '📷 ' + (s.camera_notes || s.layout || '—');
+    document.getElementById('aniDesc').textContent = '🎬 ' + (s.description || '—');
+    document.getElementById('aniAudio').textContent = '🔊 ' + (s.sound_cue || '—');
+
+    const img = document.getElementById('aniImg');
+    const ph = document.getElementById('aniPlaceholder');
+    if (s.image_url) {
+      if (img.getAttribute('src') !== s.image_url) img.src = s.image_url;
+      img.style.display = 'block'; ph.style.display = 'none';
+    } else {
+      img.style.display = 'none'; ph.style.display = 'block';
+      ph.innerHTML = '<div style="font-size:1.1rem;font-weight:700;margin-bottom:8px;">' + (s.shot_id || ('#' + s.panel_id)) + ' · ' + (s.layout || '') + '</div><div>' + (s.description || '待生成分镜图') + '</div>';
+    }
+
+    const subWrap = document.getElementById('aniSubWrap');
+    const subBox = document.getElementById('aniSubBox');
+    const pos = s.subtitle_pos || 'bottom';
+    subWrap.className = 'animatic-sub pos-' + pos;
+    if (s.subtitle_zh || s.subtitle_en || s.dialogue) {
+      subWrap.style.display = 'block';
+      subBox.textContent = s.subtitle_zh || s.dialogue || s.subtitle_en;
+      if (s.subtitle_en && (s.subtitle_zh || s.dialogue)) {
+        const en = document.createElement('span');
+        en.className = 'animatic-sub-en';
+        en.textContent = s.subtitle_en;
+        subBox.appendChild(en);
+      }
+    } else {
+      subWrap.style.display = 'none';
+    }
+
+    Array.from(tl.children).forEach((seg, idx) => {
+      seg.classList.toggle('done', idx < cur);
+      const fill = seg.firstChild;
+      if (idx < cur) fill.style.width = '100%';
+      else if (idx === cur) fill.style.width = Math.min(100, (elapsedInShot / dur) * 100) + '%';
+      else fill.style.width = '0%';
+    });
+  }
+
+  function jumpTo(idx, triggerSpeech) {
+    cur = Math.max(0, Math.min(shots.length - 1, idx));
+    elapsedInShot = 0;
+    renderFrame();
+    if (triggerSpeech && playing) speakShot(shots[cur]);
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = ((ts - lastTs) / 1000) * speed;
+    lastTs = ts;
+    elapsedInShot += dt;
+    const dur = Number(shots[cur].duration_s) || 4;
+    if (elapsedInShot >= dur) {
+      if (cur + 1 < shots.length) {
+        cur += 1; elapsedInShot = 0; speakShot(shots[cur]);
+      } else if (loopOn) {
+        cur = 0; elapsedInShot = 0; speakShot(shots[cur]);
+      } else {
+        elapsedInShot = dur; setPlaying(false);
+      }
+    }
+    renderFrame();
+    if (playing) rafId = requestAnimationFrame(tick);
+  }
+
+  function setPlaying(p) {
+    playing = p;
+    lastTs = 0;
+    document.getElementById('aniPlayBtn').textContent = playing ? '⏸ 暂停 (Space)' : '▶ 播放 (Space)';
+    if (playing) {
+      if (cur === shots.length - 1 && elapsedInShot >= (Number(shots[cur].duration_s) || 4)) { cur = 0; elapsedInShot = 0; }
+      speakShot(shots[cur]);
+      rafId = requestAnimationFrame(tick);
+    } else {
+      if (rafId) cancelAnimationFrame(rafId);
+      if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
+    }
+  }
+
+  function closeModal() {
+    setPlaying(false);
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  openBtn.onclick = () => {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    renderFrame();
+  };
+  document.getElementById('aniCloseBtn').onclick = closeModal;
+  document.getElementById('aniPlayBtn').onclick = () => setPlaying(!playing);
+  document.getElementById('aniPrevBtn').onclick = () => jumpTo(cur - 1, true);
+  document.getElementById('aniNextBtn').onclick = () => jumpTo(cur + 1, true);
+  document.getElementById('aniLoopBtn').onclick = (e) => {
+    loopOn = !loopOn; e.target.textContent = '🔁 循环：' + (loopOn ? '开' : '关');
+  };
+  document.getElementById('aniTtsBtn').onclick = (e) => {
+    ttsOn = !ttsOn; e.target.textContent = '🎙 本地语音试听：' + (ttsOn ? '开' : '关');
+    if (!ttsOn && 'speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
+  };
+  document.getElementById('aniSpeedSel').onchange = (e) => { speed = Number(e.target.value) || 1.0; };
+  document.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === 'ArrowLeft') jumpTo(cur - 1, true);
+    else if (e.key === 'ArrowRight') jumpTo(cur + 1, true);
+  });
+})();
+</script>
 </body>
 </html>

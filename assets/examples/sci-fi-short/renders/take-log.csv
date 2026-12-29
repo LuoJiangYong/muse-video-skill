@@ -1,0 +1,9 @@
+shot_id,panel_id,take_no,status,defect_code,usable_in_s,usable_out_s,notes
+S01,1,1,approved,none,0.0,11.5,开场巨物建筑与冷蓝窗下摇完美，直接锁定
+S02,2,1,approved,tail_glitch,0.4,11.2,最后 0.8s 蓝光轻微闪烁，走 TRIM_ONLY 0 算力裁切保留中段
+S03,3,1,approved,none,0.0,9.5,真实绿树与噪点撕裂反差到位
+S04,4,1,approved,none,0.0,10.0,巨型机械臂缓动极具压迫感
+S05,5,2,approved,none,0.0,11.0,Take 2 瞳孔微绿反光与冷蓝底光精准
+S06,6,1,approved,head_stiff,0.5,9.8,前 0.5s 起手略僵，走 TRIM_ONLY 裁去起步保留全息点亮段
+S07,7,1,approved,none,0.0,9.5,远景火光烟柱与前景冷蓝工作台双光平衡
+S08,8,1,approved,none,0.0,11.5,门框构图与裂角晶片收束完美，后期加 2s 黑场静默

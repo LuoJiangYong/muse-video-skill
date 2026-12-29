@@ -38,8 +38,39 @@
     "_meta": {
       "role": "director",
       "revision": 3,
-      "director_approved": true
-    }
+      "director_approved": true,
+      "approval_status": "human_approved",
+      "approved_by": "human"
+    },
+    "has_characters": true,
+    "production_feasibility": {
+      "target_model_tier": "doubao-seedance-2-0-260128",
+      "max_ref_slots": 5,
+      "target_shot_count": 8,
+      "budget_tier": "festival-indie",
+      "notes": "2.39:1 超宽银幕成片按 16:9 生成后在 NLE 工程中做 2.39:1 遮幅裁切；每镜控制在 4–12s（Seedance 2.0 实测稳态窗口），参考图每镜 ≤3 张防多主体污染（CAP-003）。"
+    },
+    "style_dna": [
+      {
+        "id": "denis-villeneuve",
+        "weight": 0.75,
+        "borrow_roles": [
+          "dp",
+          "art-director",
+          "sound-designer"
+        ],
+        "notes": "继承单一高对比光源、巨物尺度反差与次低频声景；所有生图/视频 Prompt 严格执行去导演名与去片名的物理光学转译（DNA-001）。"
+      },
+      {
+        "id": "ridley-scott",
+        "weight": 0.25,
+        "borrow_roles": [
+          "art-director",
+          "vfx"
+        ],
+        "notes": "吸收破旧近未来实用科技质感、可见大气尘埃与有缺陷的全息扫描线。"
+      }
+    ]
   },
   "script": {
     "logline": "2089年，一个记忆贩子在回收记忆的过程中，发现了一段不该存在的片段——关于绿色。他开始质疑这个尘橙世界的真实性。",
@@ -61,7 +92,10 @@
           "composition_notes": "开场4秒——建筑在画面中占比>90%，飞行车<3%。4秒后摇下——建筑的粗野主义质感（裸露混凝土）逐渐清晰。8秒后——窗口的冷蓝色光在橙色画面中形成唯一的冷色对比点"
         },
         "vfx_notes": "全息广告牌（BR2049式'不完美'全息：扫描线+色彩偏移+边缘闪烁+间歇性信号丢失），灰烬粒子系统（密度不均匀，有团块，慢速随机运动），大气雾霾（volumetric fog,橙色散射）",
-        "sound_notes": "工业环境音优先（BR2049声音层次）：远处飞行引擎的低频嗡鸣(40%) + 灰烬粒子沙沙声(25%) + 全息广告牌的电流声(20%) + 风声(15%)。无音乐。"
+        "sound_notes": "工业环境音优先（BR2049声音层次）：远处飞行引擎的低频嗡鸣(40%) + 灰烬粒子沙沙声(25%) + 全息广告牌的电流声(20%) + 风声(15%)。无音乐。",
+        "summary": "尘橙雾霾巨物城市建立，冷蓝孤窗锁定工坊位置",
+        "emotional_curve": "2→3（压抑→好奇）",
+        "narrative_function": "世界观建立与尺度锚定"
       },
       {
         "scene_id": 2,
@@ -79,7 +113,10 @@
           "composition_notes": "空间建立时：记忆贩在画面左1/3，工作台在右2/3。推进后：晶片在画面正中（类似产品广告Hero Shot——但这里是'反Hero'——晶片是破旧的，标签是手写的）"
         },
         "vfx_notes": "神经接口终端——设备光在混凝土墙上的数据波纹（类似水纹但带有数字扫描线），记忆晶片插入时接口的微弱蓝白色火花，标签上的手写字迹是环境的一部分（BR2049文字作为环境）",
-        "sound_notes": "设备低频嗡鸣(50%) + 微弱的数据流电子音(20%) + 晶片插入的清脆金属声(15%) + 窗外远处偶尔传来的飞行引擎声(10%) + 记忆贩的呼吸声(5%，仅在插入晶片的前一秒——制造紧张感)"
+        "sound_notes": "设备低频嗡鸣(50%) + 微弱的数据流电子音(20%) + 晶片插入的清脆金属声(15%) + 窗外远处偶尔传来的飞行引擎声(10%) + 记忆贩的呼吸声(5%，仅在插入晶片的前一秒——制造紧张感)",
+        "summary": "混凝土工坊内 Kael 清洁并插入空白标签记忆晶片",
+        "emotional_curve": "3→4（日常麻木→微弱悬念）",
+        "narrative_function": "角色动作引入与核心道具建立"
       },
       {
         "scene_id": 3,
@@ -97,7 +134,10 @@
           "composition_notes": "绿色记忆出现在画面的0:05-0:07——仅2秒。以1.5倍速度播放（现实中2秒=主观感受3秒）。树在画面正中，树叶占画幅60%。蓝天的饱和度与尘橙天空形成极致冲突"
         },
         "vfx_notes": "记忆画面的视觉处理：轻微的色彩偏移(像旧胶片)、间歇性闪烁、边缘有微弱的VHS式噪点带。正常记忆→绿色记忆的过渡是一瞬间的'撕裂感'——画面横向撕裂0.3秒后突然切换到绿色。记忆断裂→现实的过渡是雪花噪点+白屏闪烁(0.5秒)",
-        "sound_notes": "记忆回放时：微弱的电流嗡鸣(类似旧CRT电视)+ 破碎的人声片段（听不清内容）。绿色记忆出现的2秒：突然插入一段极纯净的声音——风吹树叶的沙沙声（这是全片唯一一次出现'自然声音'）。记忆断裂：尖锐的电子反馈声(0.2秒)→ 静默(0.3秒)→ 回到设备嗡鸣（现实）"
+        "sound_notes": "记忆回放时：微弱的电流嗡鸣(类似旧CRT电视)+ 破碎的人声片段（听不清内容）。绿色记忆出现的2秒：突然插入一段极纯净的声音——风吹树叶的沙沙声（这是全片唯一一次出现'自然声音'）。记忆断裂：尖锐的电子反馈声(0.2秒)→ 静默(0.3秒)→ 回到设备嗡鸣（现实）",
+        "summary": "意识回放突现 2 秒真实绿树蓝天随后噪点断裂",
+        "emotional_curve": "4→7（常规→视觉剧震）",
+        "narrative_function": "激励事件（Inciting Incident）"
       },
       {
         "scene_id": 4,
@@ -105,7 +145,7 @@
         "duration": "10s",
         "location": "记忆贩的公寓",
         "time_of_day": "室内——时间流逝（窗外从黄昏进入夜晚）",
-        "dialogue": "记忆贩（自言自语，沙哑低声）：'这不是模拟。'（唯一一句台词）",
+        "dialogue": "这不是模拟。",
         "action": "回到现实。记忆贩猛地睁开眼睛——这是他多年来第一次对一段记忆产生情绪反应。他拔下晶片，翻转它——背面刻着一行小字：'2089.4.15 — 最后一次看见绿色。'他的手微微颤抖。他抬头看向窗外——尘橙色的天空正在变暗（从黄昏到夜晚的过渡）。窗外，一座巨型建筑正在缓慢地进行日常维护——一个机械臂以极慢的速度在建筑表面移动，像一只巨大的昆虫在舔舐混凝土。",
         "camera": {
           "shot_type": "中特写（记忆贩的侧面——仍不露全脸）→ 第一人称主观（窗外视角）→ 回到中特写",
@@ -115,7 +155,10 @@
           "composition_notes": "巨物美学在此场景全面展开：窗外建筑占画面70%，机械臂以极缓速度移动（10秒内移动画面的5%宽度）。记忆贩在观察它时，他在画面右下角——人在巨物面前的比例<10%"
         },
         "vfx_notes": "黄昏→夜晚的光线过渡（3秒内的天空色渐变——尘橙→深蓝黑），机械臂的巨物缓动（BR2049式关键帧极小间距+ease-in-out长尾，持续10秒+），巨型建筑上的维护灯光（微弱的红色闪烁——建筑'活着'的迹象）",
-        "sound_notes": "BR2049式爆发式巨响手法：在长时间的设备低频嗡鸣后，当记忆贩看到背面刻字时→突然插入一声低频的重击（类似心跳但更工业，持续0.5秒）→立刻回到安静。然后窗外：巨型机械臂发出极低频的金属呻吟（20-40Hz），这个声音覆盖了整个后半段——它是'世界的呼吸'"
+        "sound_notes": "BR2049式爆发式巨响手法：在长时间的设备低频嗡鸣后，当记忆贩看到背面刻字时→突然插入一声低频的重击（类似心跳但更工业，持续0.5秒）→立刻回到安静。然后窗外：巨型机械臂发出极低频的金属呻吟（20-40Hz），这个声音覆盖了整个后半段——它是'世界的呼吸'",
+        "summary": "Kael 翻转晶片发现刻字，窗外巨型机械臂缓动",
+        "emotional_curve": "7→6（震惊→宿命压迫）",
+        "narrative_function": "唯一台词确认与巨物压迫"
       },
       {
         "scene_id": 5,
@@ -133,7 +176,10 @@
           "composition_notes": "第7个镜头（眼睛特写）是核心——第一次展示角色的全脸。单眼充满画面（占80%画幅），极浅景深（f/1.4），眼神中有绿色记忆的微弱反光（后期合成——暗示'绿色'已在他眼中扎根）。最后镜头：公寓窗口在巨型建筑面前只有1/50大小——学习BR2049的尺度对比"
         },
         "vfx_notes": "回闪片段（镜头6）的视觉处理——比场景3中的原始记忆更明亮、更饱和、更清晰——因为记忆在被'记住'的过程中变得更强烈（记忆的不可靠性）。最后大远景中的冷蓝色剪影——光晕效果（bloom）+ 粒子漂浮",
-        "sound_notes": "本场景是BR2049声音层次的实践。层次1：持续的设备低频嗡鸣（底层，50%）→ 层次2：椅子慢动作倒下的声音被拉长为一声低沉的金属拖拽（20%）→ 层次3：晶片落地的声音被放大——每片晶片落地都是一声清晰但被回响延长的'叮——'（15%）→ 层次4：第6镜头出现的瞬间，突然插入一段Vangelis式CS-80合成器高频旋律（只持续1秒，立刻消失）→ 层次5：最后拉远时，所有声音逐渐融合为一声持续的、逐渐增强的工业嗡鸣——然后突然切断（静默0.5秒）→ 转场到场景6"
+        "sound_notes": "本场景是BR2049声音层次的实践。层次1：持续的设备低频嗡鸣（底层，50%）→ 层次2：椅子慢动作倒下的声音被拉长为一声低沉的金属拖拽（20%）→ 层次3：晶片落地的声音被放大——每片晶片落地都是一声清晰但被回响延长的'叮——'（15%）→ 层次4：第6镜头出现的瞬间，突然插入一段Vangelis式CS-80合成器高频旋律（只持续1秒，立刻消失）→ 层次5：最后拉远时，所有声音逐渐融合为一声持续的、逐渐增强的工业嗡鸣——然后突然切断（静默0.5秒）→ 转场到场景6",
+        "summary": "工坊内无声认知拆解，首次完整露眼并映出微绿反光",
+        "emotional_curve": "6→9（内在崩塌高潮）",
+        "narrative_function": "情感顶点与人性觉醒"
       },
       {
         "scene_id": 6,
@@ -151,7 +197,10 @@
           "composition_notes": "全息投影器的锈迹是一个重要细节——它不是'未来科技产品'而是'被遗弃的旧科技'，与BR2049的美学一致。投影信息的碎片在空气中不稳定地闪烁（有扫描线+色彩偏移+间歇信号丢失）"
         },
         "vfx_notes": "全息投影（BR2049式不完美全息——扫描线+边缘闪烁+色彩偏移+间歇信号丢失），投影的淡绿色光在记忆贩脸上的映射（不是均匀照亮，而是有扫描线在脸上扫过），从裂缝中取出的数据线上的锈迹纹理",
-        "sound_notes": "撬墙时：混凝土碎裂的脆响（被放大——ASMR质感）。数据线被拉出时：微弱的电流声（像重新接通电路）。全息投影启动时：设备自检的提示音序列（3个不同音高的短促'哔'声）+ 微弱的绿色光闪烁声（类似荧光灯启动）"
+        "sound_notes": "撬墙时：混凝土碎裂的脆响（被放大——ASMR质感）。数据线被拉出时：微弱的电流声（像重新接通电路）。全息投影启动时：设备自检的提示音序列（3个不同音高的短促'哔'声）+ 微弱的绿色光闪烁声（类似荧光灯启动）",
+        "summary": "撬开墙缝取出锈蚀全息投影器，显现 E.V.E. 坐标与「绿色存在」",
+        "emotional_curve": "9→7（绝望→微弱线索）",
+        "narrative_function": "转折点与新目标建立"
       },
       {
         "scene_id": 7,
@@ -169,7 +218,10 @@
           "composition_notes": "记忆贩读数据时——他的双眼反射出屏幕上的数据流（蓝白色字符在他眼中流动）——与场景5中的'绿色记忆反光'形成对照：蓝=已知的科技世界，绿=未知的自然世界。最后窗外大远景：巨物垃圾处理厂的火光映亮天空1/3面积——这不是晨曦，这是'世界的真相'——城市靠燃烧垃圾获得能源"
         },
         "vfx_notes": "屏幕数据流的视觉设计——不被美化的实用界面：白字蓝底，命令行风格，有闪烁的光标等待输入。远处垃圾处理厂的火光——暖橙色辉光(volumetric light)+烟柱升腾（粒子系统）+远处建筑被火光映亮的表面",
-        "sound_notes": "设备嗡鸣声频率逐渐升高（象征他在突破安全协议——音高从40Hz升至80Hz）。读到'E.V.E.'时——插入一段极短(0.3秒)的电子脉冲声——类似'系统被入侵'的警告声，但被中途切断（暗示信息被主动删除）。最后窗外：垃圾处理厂的低频火焰燃烧声（持续的轰隆声，20-30Hz）"
+        "sound_notes": "设备嗡鸣声频率逐渐升高（象征他在突破安全协议——音高从40Hz升至80Hz）。读到'E.V.E.'时——插入一段极短(0.3秒)的电子脉冲声——类似'系统被入侵'的警告声，但被中途切断（暗示信息被主动删除）。最后窗外：垃圾处理厂的低频火焰燃烧声（持续的轰隆声，20-30Hz）",
+        "summary": "绕过协议读取晶片元数据，窗外垃圾处理厂火光映天",
+        "emotional_curve": "7→8（真相揭露→沉重决断）",
+        "narrative_function": "世界真相揭晓"
       },
       {
         "scene_id": 8,
@@ -187,56 +239,88 @@
           "composition_notes": "门框构图——学习BR2049的环形构图原则。门框在画面中形成一个矩形框架，记忆贩在框架中远去——框架=他逃离的'旧世界'。最后晶片占据画面中心80%——标签上的'绿色'二字是视觉焦点——但晶片本身是裂了一角的（他在场景5中摔到的）——暗示'绿色'的信息也是残缺的"
         },
         "vfx_notes": "门外的尘橙雾霾(volumetric fog)——他的背影在其中逐渐被吞没（5秒淡出）。最后晶片上的灰尘粒子在设备光中缓慢漂浮——提醒观众粒子始终存在（世界的'活着'的证据）。淡出至黑——黑色持续2秒——给观众处理情绪的空间（学习BR2049的'安静就是大声'）",
-        "sound_notes": "最终声音设计（BR2049式多层收束）：\n层次1：他站起身时——椅子与地面的摩擦声（清晰，被放大）\n层次2：门打开——尘橙世界的外部声音涌入（远处的飞行引擎+工业噪音+风声——这是全片第一次清晰听到'外部世界'的声音）\n层次3：他离开后——外部声音逐渐减弱（他走远了），室内声音重新浮现——设备嗡鸣（忠诚的、持续的）\n层次4：最后晶片的特写——所有声音收束到只剩两个：设备低频嗡鸣(60%) + 灰烬粒子漂浮的细微沙沙声(40%)\n层次5：淡出至黑——声音在黑色画面出现后1秒完全消失。黑色静默持续2秒（给观众'呼吸'的空间）——然后全片结束"
+        "sound_notes": "最终声音设计（BR2049式多层收束）：\n层次1：他站起身时——椅子与地面的摩擦声（清晰，被放大）\n层次2：门打开——尘橙世界的外部声音涌入（远处的飞行引擎+工业噪音+风声——这是全片第一次清晰听到'外部世界'的声音）\n层次3：他离开后——外部声音逐渐减弱（他走远了），室内声音重新浮现——设备嗡鸣（忠诚的、持续的）\n层次4：最后晶片的特写——所有声音收束到只剩两个：设备低频嗡鸣(60%) + 灰烬粒子漂浮的细微沙沙声(40%)\n层次5：淡出至黑——声音在黑色画面出现后1秒完全消失。黑色静默持续2秒（给观众'呼吸'的空间）——然后全片结束",
+        "summary": "Kael 收好晶片推门步入尘橙雾霾，桌留裂角「绿色」晶片",
+        "emotional_curve": "8→5（决绝→诗意留白）",
+        "narrative_function": "开放式收束与主题回响"
       }
     ],
     "_meta": {
       "writer_revision": 3,
       "dp_revision": 3,
       "director_approved": true
-    }
+    },
+    "synopsis": "2089 年尘橙雾霾笼罩的洛杉矶废墟中，孤独的记忆贩子 Kael 在逼仄混凝土工坊里日复一日地回收并转卖旧记忆晶片。一次例行读取时，一枚空白标签晶片闪现出违背世界常识的 2 秒真实绿色树影与蔚蓝晴空。他在墙体裂缝中掘出加密信标「E.V.E. 生态验证工程」，目睹窗外垃圾处理厂的工业火光后，留下裂角晶片独自步入尘橙雾霾，走向城市边缘寻找绿色的真相。",
+    "character_bible": [
+      {
+        "character_id": "char_kael",
+        "name": "Kael（记忆贩）",
+        "identity": {
+          "archetype": "孤独的废土档案员 / 沉默观察者",
+          "personality": "克制、警觉、情感钝化但手部操作极其精准",
+          "background": "2089 年洛杉矶废墟底层的地下记忆回收商，常年独居在无自然光的中层混凝土公寓",
+          "motivation": "维持生计并麻木地归档他人记忆，直到「真实绿色」触发他对世界真实性的质疑",
+          "flaw": "长期逃避外部现实，习惯将情感封存在别人的旧晶片里",
+          "role_arc": "情感麻木的旁观者 → 认知崩塌的怀疑者 → 走出门框寻找真相的行动者"
+        },
+        "voice": {
+          "speech_style": "极简、沙哑、近乎自言自语",
+          "pace": "极缓，句尾留白",
+          "catchphrase": "这不是模拟。",
+          "vocal_quality": "低沉干涩的 40 岁男声，近麦无混响"
+        }
+      }
+    ]
   },
   "visual_dev": {
     "palette": [
       {
         "name": "尘橙",
         "hex": "#B85C38",
-        "usage": "primary —— 室外主色调，天空、雾霾、粒子、建筑表面。直接继承BR2049洛杉矶街头尘橙色"
+        "usage": "primary —— 室外主色调，天空、雾霾、粒子、建筑表面。直接继承BR2049洛杉矶街头尘橙色",
+        "visual_cause": "低角度日光穿过高浓度沙尘与工业霾层后的强米氏散射天光（约 3000K）"
       },
       {
         "name": "深蓝黑",
         "hex": "#1A1A2E",
-        "usage": "室外暗部 —— 建筑的暗面、夜晚天空。与尘橙形成冷暖对比"
+        "usage": "室外暗部 —— 建筑的暗面、夜晚天空。与尘橙形成冷暖对比",
+        "visual_cause": "粗野主义巨型建筑背光面完全无补光形成的 IRE<5% 实拍负补光阴影"
       },
       {
         "name": "冷蓝灰",
         "hex": "#4A6FA5",
-        "usage": "室内主光源 —— 设备光、屏幕光、K公寓式全息光。控制所有室内场景的情绪"
+        "usage": "室内主光源 —— 设备光、屏幕光、K公寓式全息光。控制所有室内场景的情绪",
+        "visual_cause": "封闭混凝土室内工作台神经读取终端屏幕发出的 6500K 实用冷色硬光"
       },
       {
         "name": "暖金",
         "hex": "#D4A84B",
-        "usage": "accent —— 垃圾处理厂火光、晶片标签的褪色、尘橙光的暖调成分。继承BR2049华莱士总部金色"
+        "usage": "accent —— 垃圾处理厂火光、晶片标签的褪色、尘橙光的暖调成分。继承BR2049华莱士总部金色",
+        "visual_cause": "城市边缘垃圾焚烧厂 2400K 工业火焰辉光与旧纸质标签氧化反光"
       },
       {
         "name": "病态绿",
         "hex": "#4A9E4A",
-        "usage": "special —— 记忆中的绿色（自然树木）、E.V.E.全息投影的淡绿光。全片最稀有的颜色——出现<5%"
+        "usage": "special —— 记忆中的绿色（自然树木）、E.V.E.全息投影的淡绿光。全片最稀有的颜色——出现<5%",
+        "visual_cause": "仅源自未污染自然日光照射叶绿体（5500K）及老旧全息管淡绿荧光投影"
       },
       {
         "name": "褪色金",
         "hex": "#C4A35A",
-        "usage": "辅色 —— 晶片的金属表面、旧照片的褪色。继承BR2049赌场废墟褪色金"
+        "usage": "辅色 —— 晶片的金属表面、旧照片的褪色。继承BR2049赌场废墟褪色金",
+        "visual_cause": "老化金属触点与氧化玻璃复合晶片在低照度下的微弱镜面高光"
       },
       {
         "name": "深灰",
         "hex": "#2A2A3A",
-        "usage": "室内暗部 —— 混凝土墙壁、阴影。继承BR2049 K公寓深灰"
+        "usage": "室内暗部 —— 混凝土墙壁、阴影。继承BR2049 K公寓深灰",
+        "visual_cause": "吸光率高的潮湿裸露混凝土墙面在冷蓝散射光边缘的漫反射衰减"
       },
       {
         "name": "灰白",
         "hex": "#E8E0D0",
-        "usage": "记忆中的天空色、最后晶片标签的文字色。继承BR2049结尾雪景灰白"
+        "usage": "记忆中的天空色、最后晶片标签的文字色。继承BR2049结尾雪景灰白",
+        "visual_cause": "无霾晴空自然天光与手写纸签在冷蓝光斜射下的可读高光字迹"
       }
     ],
     "mood": "压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。",
@@ -268,25 +352,66 @@
         "role": "Protagonist",
         "traits": "35-45岁男性。瘦削，长期在室内工作导致肤色苍白。深色短发，有白发。眼睛因长时间盯着神经接口屏幕而略有血丝。穿着破旧的深灰色工装外套（多个口袋，用于装晶片和工具）。手指有旧伤疤——修理设备时留下的。不修边幅但手指动作极其精准（手是'工具'）。",
         "mood": "疲惫而警觉。多年回收记忆让他对大多数人类情感麻木——但绿色记忆打破了这个麻木。表情以'看'为主（学习BR2049 K的'观察者'角色），不通过表情向观众传递情绪——通过动作和环境。",
-        "ref_image_prompt": "a gaunt man in his late 30s, pale skin from working indoors, short dark hair with grey streaks, bloodshot eyes from staring at screens, wearing a worn dark grey utility jacket with multiple pockets, rough hands with old scars on fingers, sits in a dimly lit concrete room lit only by blue device light, cyberpunk noir aesthetic, cinematic, 85mm portrait lens, shallow depth of field, moody, 2.39:1",
-        "consistency_notes": "关键特征：瘦削的脸型（颧骨突出） / 深灰工装外套（所有场景中持续穿着） / 手指伤疤（在大特写手部镜头中可见） / 眼神中持续的'观察者'凝视。面部只在场景5和7中完全展示——在此之前保持神秘（背影/侧面/暗部）"
+        "ref_image_prompt": "Character turnaround reference sheet (front, side, back) of a gaunt 40-year-old man, pale skin from working indoors, short dark hair with grey streaks, tired bloodshot eyes, wearing a weathered dark charcoal canvas utility jacket with multiple chest pockets, old tool scars on fingers, neutral flat studio lighting on matte mid-grey backdrop, photorealistic ARRI Alexa 35 portrait, 85mm prime lens, no text, no watermarks",
+        "consistency_notes": "关键特征：瘦削的脸型（颧骨突出） / 深灰工装外套（所有场景中持续穿着） / 手指伤疤（在大特写手部镜头中可见） / 眼神中持续的'观察者'凝视。面部只在场景5和7中完全展示——在此之前保持神秘（背影/侧面/暗部）",
+        "character_id": "char_kael",
+        "visual_profile": {
+          "age_range": "38–42岁",
+          "gender_presentation": "男性",
+          "height_build": "瘦削清癯，微驼背",
+          "face_features": "颧骨突出、胡茬稀疏、法令纹深，前4场保持暗部/背影隐藏全脸",
+          "hair": "短黑发夹杂零星灰白发丝",
+          "eyes": "长期盯屏导致的轻微血丝，瞳孔具强反光捕捉能力",
+          "skin_tone": "常年不见阳光的冷调苍白",
+          "distinguishing_marks": "右手食指与虎口处有陈旧金属划伤疤痕"
+        },
+        "wardrobe": {
+          "style": "破旧实用主义近未来工装",
+          "color_palette": [
+            "#2A2A3A",
+            "#1A1A2E",
+            "#4A4E5A"
+          ],
+          "key_pieces": [
+            "磨损深灰多袋帆布工装外套",
+            "褪色深蓝高领棉质内搭",
+            "旧皮革工具腰带"
+          ],
+          "materials": [
+            "重磅水洗帆布",
+            "氧化黄铜拉链",
+            "磨砂旧牛皮"
+          ],
+          "avoid": [
+            "亮面赛博反光材质",
+            "发光LED条纹",
+            "荧光霓虹色块"
+          ]
+        },
+        "props": [
+          "空白手写标签记忆晶片（裂角）",
+          "精密金属清洁探针",
+          "锈蚀墙缝全息投影器"
+        ],
+        "silhouette": "窄肩、略宽工装下摆，在巨型混凝土与门框中始终呈孤立垂直细长剪影",
+        "generation_notes": "使用 Nano Banana 生成无水印三视图主锚点 char_kael_3view；仅在 P5 眼部大特写与 P8 门框背影严格绑定，避免在 P1/P4 远景塞入角色卡。"
       }
     ],
     "image_refs": [
       {
-        "prompt": "dystopian cyberpunk cityscape, orange dust sky, massive brutalist decaying buildings, flying vehicles like tired insects between buildings, grey ash particles floating, broken holographic billboard with scanlines, cinematic wide shot, Blade Runner 2049 aesthetic, 2.39:1, volumetric fog, atmospheric perspective, 8K",
+        "prompt": "Monumental brutalist dystopian cityscape under thick ochre dust sky, towering decaying concrete monoliths, tiny battered spinner vehicles drifting like insects, floating grey ash motes, flickering damaged holographic billboard with chromatic scanlines on a dark facade, single high-altitude diffused 3000K ochre sun, volumetric atmospheric haze, shot on ARRI Alexa 65 24mm anamorphic lens, 2.39:1 widescreen cinema frame, no text, no watermarks",
         "generated_url": "",
         "approved": true,
         "notes": "场景1参考图：尘橙之城建立镜头"
       },
       {
-        "prompt": "interior of a small concrete apartment room, dim blue light from a neural interface device on a workbench, scattered memory chips with handwritten labels, cracked concrete walls, a man's silhouette sitting at the workbench facing away from camera, narrow space, cyberpunk noir, Blade Runner 2049 K's apartment aesthetic, single light source, cinematic, 2.39:1",
+        "prompt": "Claustrophobic bare concrete apartment workshop, solitary man in dark grey canvas jacket seen from behind at a scarred metal workbench, single 6500K cold steel-blue practical light from an aged neural interface terminal, scattered translucent memory chips with worn paper tags, damp cracked concrete walls with faint warm ochre rim leak from a narrow right window, shot on ARRI Alexa 65 35mm anamorphic lens, deep shadows below 5 IRE, 2.39:1, no watermarks",
         "generated_url": "",
         "approved": true,
         "notes": "场景2参考图：记忆贩的巢穴"
       },
       {
-        "prompt": "a real green tree with leaves shimmering in genuine sunlight, blue sky background, seen through a distorted memory-vision filter, slight chromatic aberration at edges, nostalgic and dreamlike, contrasting with a dark orange dystopian world, cinematic, 50mm lens, 2.39:1",
+        "prompt": "Subjective POV of a genuine living green oak tree with sunlit leaves swaying gently against a clear natural cobalt-blue sky, direct 5500K morning sunlight through foliage, subtle analog film chromatic aberration and faint scanline memory texture at frame edges, stark vivid natural saturation, 50mm cinema lens, 2.39:1, no watermarks",
         "generated_url": "",
         "approved": true,
         "notes": "场景3参考图：绿色记忆"
@@ -295,7 +420,141 @@
     "_meta": {
       "revision": 3,
       "director_approved": true
-    }
+    },
+    "style_direction": "ARRI Alexa 65 变形宽银幕实拍科幻新黑色电影质感：高密度大气尘橙散射光、裸露粗野主义混凝土与锈蚀工业金属、每场严格单一方向主光源与 IRE<5% 深暗部压黑、全片自然悬浮微粒。",
+    "visual_cause": "室外受大气重度沙尘雾霾对 3200K 低角度日光的瑞利/米氏散射形成均一尘橙天幕；室内完全隔绝自然光，仅由工作台神经终端 6500K 冷蓝屏幕作为唯一实用光源（Practical Key），仅在记忆闪回与 E.V.E. 投影瞬间允许自然植物绿破开单色体系。",
+    "scene_composition": [
+      {
+        "scene_id": 1,
+        "scene_title": "尘橙之城",
+        "spatial_layout": {
+          "foreground": "漂浮的灰烬微粒与近景建筑粗粝混凝土屋檐边缘暗影",
+          "midground": "数栋倾斜巨型粗野主义高楼与缓慢穿行的破旧飞行车（占比<3%）",
+          "background": "无边无际的尘橙色体积雾霾天幕与若隐若现的远景巨塔轮廓"
+        },
+        "key_props": [
+          {
+            "name": "残破全息广告牌",
+            "role": "世界破败度线索",
+            "material": "带扫描线与色偏的不完美全息光",
+            "placement": "中景左建筑立面"
+          },
+          {
+            "name": "冷蓝孤窗",
+            "role": "下一场空间入口锚点",
+            "material": "透出 6500K 冷蓝光的狭窄玻璃窗",
+            "placement": "画面下移后右下三分点"
+          }
+        ],
+        "visual_focus": {
+          "primary": "压迫感巨型混凝土建筑群与尘橙天幕",
+          "secondary": "建筑侧面闪烁失真的全息广告牌",
+          "tertiary": "下摇后唯一亮起的冷蓝色小窗",
+          "eye_path": "尘橙天际 → 巨型建筑体量 → 残破广告牌 → 右下冷蓝窗口"
+        },
+        "depth_strategy": "多层体积尘雾空气透视（Atmospheric Perspective）+ 建筑体量尺度反差",
+        "space_contract": {
+          "orientation_anchor": "主天光自画面左上方斜射穿透尘雾；目标公寓窗口位于建筑中下层右侧立面",
+          "primary_view_bg": "无尽尘橙雾霾与层叠粗野主义巨塔",
+          "reverse_view_bg": "从室内透过小窗回望右侧巨型维护塔与远端火光地平线",
+          "entrances_exits": [
+            "公寓正门位于工坊左侧走廊",
+            "窄窗位于工作台右侧墙面"
+          ],
+          "fixed_landmarks": [
+            "左侧残破全息立面",
+            "右窗外巨型维护建筑"
+          ],
+          "forbidden_swaps": [
+            "禁止室内外冷暖主光位置左右互换",
+            "禁止给混凝土墙面添加多余霓虹灯牌"
+          ]
+        },
+        "rationale": "以绝对尺度与单一冷蓝孤窗完成从宏观末日世界到微观工坊的空间漏斗式收束。"
+      },
+      {
+        "scene_id": 2,
+        "scene_title": "记忆贩的巢穴",
+        "spatial_layout": {
+          "foreground": "画面左侧虚化的门框与散落桌面边缘的旧晶片",
+          "midground": "工作台与背对镜头的 Kael 剪影、老旧神经接口读取终端",
+          "background": "带裂缝与水渍的裸露混凝土墙及右侧透入极微弱尘橙缝光的窄窗"
+        },
+        "key_props": [
+          {
+            "name": "神经接口读取终端",
+            "role": "唯一室内实用主光源",
+            "material": "磨损黑漆钢壳与冷蓝 CRT 面板",
+            "placement": "画面右三分之二工作台中心"
+          },
+          {
+            "name": "手写标签记忆晶片",
+            "role": "叙事核心道具",
+            "material": "深灰半透明玻璃复合片 + 泛黄纸签",
+            "placement": "工作台前缘特写焦点"
+          }
+        ],
+        "visual_focus": {
+          "primary": "冷蓝终端屏幕与 Kael 精准操作的双手",
+          "secondary": "带手写日期的旧晶片群",
+          "tertiary": "背景混凝土墙面上的蓝光数据波纹与暗裂缝",
+          "eye_path": "Kael 背影 → 工作台冷蓝终端 → 插入的空白晶片 → 墙面细缝"
+        },
+        "depth_strategy": "极浅景深前景遮挡 + 单一冷蓝点光源向四周快速衰减",
+        "space_contract": {
+          "orientation_anchor": "工作台紧靠正面混凝土墙，窄窗固定在 Kael 右侧，门口固定在画面左后方",
+          "primary_view_bg": "裂缝混凝土正面墙与旧笔记",
+          "reverse_view_bg": "左后方公寓铁门与门外尘橙走廊",
+          "entrances_exits": [
+            "左后方公寓门（第8场出走通道）",
+            "正面墙体右下方暗裂缝（第6场藏匿点）"
+          ],
+          "fixed_landmarks": [
+            "工作台中央神经终端",
+            "右侧窄窗透入的微弱尘橙边光"
+          ],
+          "forbidden_swaps": [
+            "工作台不得离墙居中摆放",
+            "窄窗不得移至画面左侧"
+          ]
+        },
+        "rationale": "锁死工坊三维空间合同，保证第2、4、5、6、7、8场反复回到同一房间时零越轴穿帮。"
+      }
+    ],
+    "prop_assets": [
+      {
+        "prop_id": "prop_memory_chip",
+        "name": "空白/刻字记忆晶片",
+        "scale_ref": "约 4.5cm × 3.0cm × 0.3cm（拇指与食指可捏持尺寸）",
+        "materials": [
+          "半透明深灰复合材料",
+          "微氧化铜绿金属金手指",
+          "褪色微黄手写纸标签"
+        ],
+        "states": [
+          "完好未插槽（S2）",
+          "插入终端泛微弱蓝白火花（S2/S7）",
+          "背面刻字展示（S4）",
+          "右下角摔裂留桌（S5/S8）"
+        ],
+        "text_guard": "晶片上的中文/日期字迹在视频模型中不要求精确可读，清晰可读的「2089.4.15 绿色」由后期静态特写叠层或字幕层保障。"
+      },
+      {
+        "prop_id": "prop_holo_projector",
+        "name": "墙缝锈蚀全息投影器",
+        "scale_ref": "手掌大小圆柱旧军工外壳（高约 9cm）",
+        "materials": [
+          "剥落绿灰漆铸铝",
+          "15–30% 铁锈覆层",
+          "微裂光学透镜"
+        ],
+        "states": [
+          "断电锈蚀态（取出瞬间）",
+          "通电投射带扫描线淡绿碎片态（S6）"
+        ],
+        "text_guard": "全息中「绿色存在」四字由后期字幕/合成层叠印，生图/视频仅保留抽象淡绿光学扫描线与坐标噪点感。"
+      }
+    ]
   },
   "cinematography": {
     "camera_style": "BR2049式克制——全片约60%镜头使用dolly极缓运动（速度≤步行1/4），30%完全静态，10%手持（仅在场景5的认知拆解段落）。镜头不是'叙述者'而是'观察者'——它不牵引观众，而是让观众沉浸在环境中。核心Dolly原则：一个推镜头持续10-20秒——观众意识不到镜头在动，但环境在缓慢变化。",
@@ -333,6 +592,17 @@
     "_meta": {
       "revision": 2,
       "director_approved": true
+    },
+    "narration": {
+      "enabled": true,
+      "voice_gender": "male",
+      "voice_age": "38-45",
+      "pace": "极缓低语",
+      "tone": "沙哑、克制、零戏剧腔",
+      "distance": "近麦贴耳（Close-mic）",
+      "reverb": "极干（Dry，无混响）",
+      "language": "zh-CN",
+      "special_processing": "仅第 4 场单句台词「这不是模拟。」，其余全片保持沉默对白与工业环境声景"
     }
   },
   "vfx": {
@@ -529,7 +799,7 @@
       "scene_id": 1,
       "layout": "extreme-wide",
       "description": "建立镜头：尘橙天空下的巨型粗野主义建筑群。灰烬粒子漂浮。飞行车在建筑间穿行（占画面<3%）。残破的全息广告牌在建筑侧面闪烁。",
-      "prompt": "extreme wide shot of dystopian cyberpunk city, massive decaying brutalist buildings, orange dust sky, grey ash particles floating in air, small flying vehicles like tired insects between buildings, broken holographic billboard with scanlines and color shift on building side, Blade Runner 2049 aesthetic, volumetric fog, atmospheric perspective, cinematic, ultra-wide 2.39:1 aspect ratio, 8K",
+      "prompt": "Extreme wide establishing shot of a monumental brutalist dystopian city submerged in dense ochre dust haze, massive weathered concrete megastructures filling 90 percent of the frame, tiny battered flying vehicles crawling between towers, drifting grey ash particles, a flickering damaged holographic facade billboard with horizontal scanlines and color shift, single diffused 3000K ochre sky light, deep crushed shadows below 5 IRE, ARRI Alexa 65 24mm anamorphic lens, slow majestic stillness, 2.39:1 cinema frame, no watermarks",
       "character_ids": [],
       "camera_notes": "24mm广角，极缓dolly推进+微俯摇（12秒），单一尘橙太阳光源",
       "vfx_notes": "全息广告牌不完美系统+灰烬粒子+volumetric fog",
@@ -538,15 +808,20 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "mood_ochre_city"
+      ]
     },
     {
       "panel_id": 2,
       "scene_id": 2,
       "layout": "medium",
       "description": "记忆贩的巢穴——逼仄的混凝土空间。他（背影）坐在工作台前，冷蓝色设备光是唯一光源。工作台上散落着带手写标签的记忆晶片。",
-      "prompt": "medium shot of a small concrete apartment interior, a man in silhouette sitting at a workbench facing away from camera, single cold blue light source from a neural interface device, scattered memory chips with handwritten faded labels on the workbench, cracked concrete walls, narrow claustrophobic space, Blade Runner 2049 K's apartment aesthetic, cinematic, moody, 2.39:1",
-      "character_ids": [],
+      "prompt": "Medium shot inside a cramped raw-concrete apartment workshop, gaunt man in worn dark charcoal utility jacket seen strictly from behind at a workbench on the right, single 6500K cold steel-blue practical light emanating from an antique neural interface terminal, scattered translucent memory chips with faded tags, subtle warm ochre rim light leaking through a narrow right-side window crack, floating dust motes in blue beam, ARRI Alexa 65 35mm anamorphic lens, shallow depth of field, 2.39:1, no watermarks",
+      "character_ids": [
+        1
+      ],
       "camera_notes": "35mm→85mm（从空间建立到工作台推进），dolly极缓推进，单一冷蓝设备光源",
       "vfx_notes": "设备光数据波纹+晶片插入的蓝白火花",
       "generated_url": "",
@@ -554,14 +829,18 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "char_kael_3view",
+        "mood_workshop_blue"
+      ]
     },
     {
       "panel_id": 3,
       "scene_id": 3,
       "layout": "close-up",
       "description": "记忆回放中的异常画面——一棵真实的树在绿色叶子在阳光下摇曳，背景是蓝色的天空。画质有旧胶片式的色彩偏移和边缘VHS噪点。这是全片最饱和的画面。",
-      "prompt": "a real green tree with leaves shimmering in genuine warm sunlight, clear blue sky background, seen through a distorted memory-vision filter, slight chromatic aberration and VHS noise at edges, nostalgic and dreamlike quality, stark contrast to a dusty orange dystopian world, cinematic, 50mm lens, high saturation for this scene only, 2.39:1",
+      "prompt": "Intimate subjective POV close-up of genuine vibrant green tree leaves shimmering in direct 5500K natural sunlight against an unpolluted crisp blue sky, gentle wind motion through foliage, subtle vintage analog film chromatic aberration and delicate memory-playback flicker near frame edges, stark high natural saturation contrasting with muted dystopia, 50mm anamorphic cinema lens, 2.39:1, no watermarks",
       "character_ids": [],
       "camera_notes": "28mm（主观POV）+ 50mm（树），微晃手持感，真实阳光",
       "vfx_notes": "记忆视觉滤镜——色彩偏移+闪烁+VHS噪点+突然高饱和度",
@@ -570,14 +849,17 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "mood_green_memory"
+      ]
     },
     {
       "panel_id": 4,
       "scene_id": 4,
       "layout": "extreme-wide",
       "description": "窗外视角——巨型建筑在黄昏中。一个巨大的机械臂以极缓速度在建筑表面移动。建筑占画面70%。尘橙暮光从窗外射入。",
-      "prompt": "extreme wide shot through a window of a massive brutalist building at dusk, orange dust sky, a gigantic mechanical arm moving extremely slowly across the building surface, building occupying 70% of frame, dust particles floating, last rays of orange twilight entering through window, Blade Runner 2049 scale contrast aesthetic, cinematic, volumetric lighting, 2.39:1, 8K",
+      "prompt": "Extreme wide shot framed through a narrow concrete apartment window at dusk, a colossal brutalist maintenance monolith occupying 70 percent of the frame under darkening ochre twilight haze, a gigantic industrial mechanical arm creeping across the concrete facade, faint blinking red aviation beacons, floating ash particles, cold interior steel-blue shadow edge meeting warm exterior ochre glow, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks",
       "character_ids": [],
       "camera_notes": "24mm广角，dolly推向窗口→向上摇至巨物，尘橙暮光为主光+冷蓝室内光为辅",
       "vfx_notes": "巨物缓动（10秒+）+黄昏→夜晚过渡+建筑维护红灯闪烁",
@@ -586,15 +868,21 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "mood_ochre_city",
+        "mood_workshop_blue"
+      ]
     },
     {
       "panel_id": 5,
       "scene_id": 5,
       "layout": "extreme-close-up",
       "description": "记忆贩的第一次全脸特写——双眼布满血丝，极浅景深。眼神中映出绿色记忆的微弱反光。粗糙的混凝土墙在背景虚化。这是角色情感的最高点。",
-      "prompt": "extreme close-up of a gaunt man's eyes, bloodshot from staring at screens, faint green reflection in his pupils (the green memory), weathered skin texture, shallow depth of field at f/1.4, blurred rough concrete wall in background, single cold blue device light from below, intense observer's gaze, Blade Runner 2049 character portrait aesthetic, 85mm lens, cinematic, 2.39:1",
-      "character_ids": [],
+      "prompt": "Extreme close-up portrait of a gaunt 40-year-old man's weathered eyes (matching char_kael_3view), bloodshot sclera from years of screen work, intense silent observer gaze, faint luminous emerald-green memory reflection gleaming inside his pupils, rough blurred concrete wall behind, single 6500K cold steel-blue light rising from console below, razor-thin f/1.4 shallow depth of field on ARRI Alexa 65 85mm anamorphic prime, tactile skin pores, 2.39:1, no watermarks",
+      "character_ids": [
+        1
+      ],
       "camera_notes": "85mm，静态，f/1.4极浅景深，冷蓝设备光为主（来自下方），眼中有绿色记忆反光",
       "vfx_notes": "眼中绿色反光（后期合成）+bloom光晕",
       "generated_url": "",
@@ -602,14 +890,18 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "char_kael_3view",
+        "mood_workshop_blue"
+      ]
     },
     {
       "panel_id": 6,
       "scene_id": 6,
       "layout": "extreme-close-up",
       "description": "从混凝土裂缝中取出的锈蚀全息投影器。他的手握着投影器，表面有锈迹和划痕。投影器投射出破碎的信息——坐标、日期、'绿色存在'四字。淡绿色投影光照在他手上。",
-      "prompt": "extreme close-up of a rusty holographic projector pulled from a concrete wall crack, weathered hands holding it, rust and scratches on device surface, projecting fragmented encrypted data in pale green light - coordinates, a date, the words '绿色存在' in Chinese, scanlines and flicker on projection, the green light casting uneven glow on the weathered hands, Blade Runner 2049 imperfect hologram aesthetic, 100mm macro, 2.39:1",
+      "prompt": "Extreme macro close-up of weathered scarred hands holding a rusted cylindrical vintage holographic projector freshly pulled from a raw concrete wall crack, flaking olive paint and iron rust patina, emitting unstable pale botanical-green volumetric light with horizontal scanlines and soft chromatic flicker across scarred knuckles, dark crushed concrete background, 100mm cinema macro lens, 2.39:1, no readable gibberish text, no watermarks",
       "character_ids": [],
       "camera_notes": "100mm微距，dolly推进至手部大特写，淡绿全息光为新主光源",
       "vfx_notes": "全息不完美系统+淡绿光面部映射+扫描线",
@@ -618,14 +910,18 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "prop_holo_projector_ref",
+        "mood_workshop_blue"
+      ]
     },
     {
       "panel_id": 7,
       "scene_id": 7,
       "layout": "wide",
       "description": "窗外远景——城市边缘的巨型垃圾处理厂燃烧着。暖橙色的火光辉光照亮天空1/3，烟柱升腾。远处的建筑表面被火光映成暖橙色。冷蓝设备光在室内前景。",
-      "prompt": "wide shot through a window, distant view of a massive waste processing plant burning at the city edge, warm orange fire glow illuminating one third of the dark sky, smoke columns rising, distant building surfaces reflecting orange fire light, foreground interior with cold blue device light on a workbench, Blade Runner 2049 industrial landscape aesthetic, volumetric fire glow, atmospheric smoke particles, cinematic, 2.39:1, 8K",
+      "prompt": "Wide shot looking past a dimly lit cold-blue workbench out through a narrow concrete window toward the city perimeter at night, a colossal industrial waste incineration complex burning on the horizon, monumental warm 2400K amber fire glow illuminating one-third of the dark smoky sky with slow-rising volumetric smoke plumes, dual-color contrast of interior steel-blue practical light and distant amber firelight, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks",
       "character_ids": [],
       "camera_notes": "24mm广角，从室内工作台快速拉远至窗外远景，冷蓝+暖橙双光交汇",
       "vfx_notes": "火光辉光+烟柱粒子+建筑表面火光映照",
@@ -634,15 +930,21 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "mood_ochre_city",
+        "mood_workshop_blue"
+      ]
     },
     {
       "panel_id": 8,
       "scene_id": 8,
       "layout": "medium",
       "description": "结尾画面——门框构图。记忆贩的背影在尘橙雾霾中远去。空荡荡的公寓内，工作台上遗留着一枚裂了一角的晶片，标签上写着'2089.4.15 绿色'。冷蓝色设备光仍在闪烁。",
-      "prompt": "medium shot from inside a concrete apartment looking through a doorway frame, a man's silhouette walking away into thick orange dusty fog, empty apartment interior behind, a cracked memory chip left on the workbench with handwritten label '2089.4.15 绿色', cold blue device light still flickering, grey ash particles floating in the blue light, Blade Runner 2049 framing aesthetic, melancholic and poetic, cinematic, 2.39:1",
-      "character_ids": [],
+      "prompt": "Poetic static medium shot from inside the empty concrete workshop framing the open apartment doorway on the left, the solitary man's dark silhouette receding into thick glowing ochre dust fog outside, while in sharp foreground focus on the right workbench sits a cracked translucent memory chip bathed in flickering 6500K cold-blue terminal light with drifting ash motes, strong geometric doorway framing, ARRI Alexa 65 50mm anamorphic lens, 2.39:1, no watermarks",
+      "character_ids": [
+        1
+      ],
       "camera_notes": "50mm（门框构图）→100mm微距（最后晶片），静态收束，冷蓝+尘橙双光",
       "vfx_notes": "volumetric fog（他消失在雾霾中）+晶片灰尘粒子+裂痕",
       "generated_url": "",
@@ -650,7 +952,11 @@
       "_meta": {
         "revision": 1,
         "director_approved": true
-      }
+      },
+      "refs_used": [
+        "char_kael_3view",
+        "mood_workshop_blue"
+      ]
     }
   ],
   "creative_pack": {
@@ -690,5 +996,1442 @@
       "note": "Kael的面部只在场景5（第7个镜头）和场景7（第3个镜头）中完全展示——之前的所有镜头中，确保他的面部处于暗部/背影/侧面/遮挡状态。这是叙事手段——'看到他的脸'='看到他的人性'",
       "priority": "high"
     }
-  ]
+  ],
+  "file_registry": {
+    "char_kael_3view": {
+      "file_id": "PENDING",
+      "local_path": "frames/char_kael_3view.png",
+      "role": "reference_image",
+      "weight": 0.9,
+      "source": "generated",
+      "asset": {
+        "asset_type": "character",
+        "asset_id": "char_kael",
+        "is_canonical": true
+      }
+    },
+    "prop_holo_projector_ref": {
+      "file_id": "PENDING",
+      "local_path": "frames/prop_holo_projector.png",
+      "role": "reference_image",
+      "weight": 0.85,
+      "source": "generated",
+      "asset": {
+        "asset_type": "prop",
+        "asset_id": "prop_holo_projector",
+        "is_canonical": true
+      }
+    },
+    "mood_ochre_city": {
+      "file_id": "PENDING",
+      "local_path": "frames/mood_ochre_city.png",
+      "role": "reference_image",
+      "weight": 0.6,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_mood_city",
+        "is_canonical": true
+      }
+    },
+    "mood_workshop_blue": {
+      "file_id": "PENDING",
+      "local_path": "frames/mood_workshop_blue.png",
+      "role": "reference_image",
+      "weight": 0.65,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_mood_workshop",
+        "is_canonical": true
+      }
+    },
+    "mood_green_memory": {
+      "file_id": "PENDING",
+      "local_path": "frames/mood_green_memory.png",
+      "role": "reference_image",
+      "weight": 0.55,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_mood_green",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p1": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p1.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p1",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p2": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p2.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p2",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p3": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p3.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p3",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p4": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p4.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p4",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p5": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p5.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p5",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p6": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p6.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p6",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p7": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p7.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p7",
+        "is_canonical": true
+      }
+    },
+    "first_frame_p8": {
+      "file_id": "PENDING",
+      "local_path": "frames/storyboard_p8.png",
+      "role": "first_frame",
+      "weight": 1.0,
+      "source": "generated",
+      "asset": {
+        "asset_type": "key_shot",
+        "asset_id": "shot_p8",
+        "is_canonical": true
+      }
+    }
+  },
+  "image_gen": {
+    "target_model": "doubao-seedream-5-5-261028",
+    "_meta": {
+      "selected_phase": "3.5",
+      "selection_note": "混编策略：Google Nano Banana 生成无水印 char_kael_3view 与道具三视图，Seedream 5.5 携带角色/气氛参考图批量生成 8 格 2.39:1 分镜首帧。",
+      "adapter_status": "measured"
+    }
+  },
+  "audio_gen": {
+    "route": "mixed",
+    "music": {
+      "target_model": "minimax-music-3.0",
+      "brief": "64 BPM 极简模拟合成器低频氛围（CS-80 质感 40-60Hz 持续底噪），零流行鼓点，仅在 S5 闪回与 S8 尾声浮现克制大提琴长音碎片。",
+      "segments": [
+        {
+          "cue": "bgm_world_drone",
+          "scene_id": 1,
+          "duration_s": 40,
+          "status": "brief_ready"
+        },
+        {
+          "cue": "bgm_memory_swell",
+          "scene_id": 5,
+          "duration_s": 22,
+          "status": "brief_ready"
+        },
+        {
+          "cue": "bgm_ending_decay",
+          "scene_id": 8,
+          "duration_s": 28,
+          "status": "brief_ready"
+        }
+      ]
+    },
+    "voice": {
+      "target_tool": "volcengine-tts-v3",
+      "params": {
+        "enabled": true,
+        "voice_gender": "male",
+        "voice_age": "38-45",
+        "pace": "极缓低语",
+        "tone": "沙哑、克制、零戏剧腔",
+        "distance": "近麦贴耳（Close-mic）",
+        "reverb": "极干（Dry，无混响）",
+        "language": "zh-CN",
+        "special_processing": "仅第 4 场单句台词「这不是模拟。」，其余全片保持沉默对白与工业环境声景"
+      },
+      "lines": [
+        {
+          "line_id": "v_01",
+          "scene_id": 4,
+          "panel_id": 4,
+          "speaker": "Kael",
+          "text": "这不是模拟。",
+          "status": "brief_ready"
+        }
+      ]
+    },
+    "sfx": {
+      "sources": [
+        "industrial sub-bass drone 30Hz",
+        "hologram static crackle scanline",
+        "crisp real oak leaves wind rustle dry recording",
+        "heavy distant mechanical crane metal groan",
+        "waste incinerator low rumble fire"
+      ]
+    },
+    "_meta": {
+      "selected_phase": "5",
+      "selection_note": "Seedance 2.0 原生生成环境拟音底轨，外部独立生成 CS-80 氛围配乐与单句干声台词，在 NLE 中精确雕刻 4 处结构性静默。",
+      "adapter_status": "measured"
+    }
+  },
+  "subtitles": [
+    {
+      "subtitle_id": "sub_001",
+      "panel_id": 4,
+      "scene_id": 4,
+      "text_zh": "这不是模拟。",
+      "text_en": "This isn't a simulation.",
+      "language_mode": "bilingual",
+      "font_family": "serif",
+      "position": "bottom",
+      "source": "dialogue",
+      "timing_note": "台词出口前留 0.5s 爆发重击与微静默，字幕持续 2.4s",
+      "speaker": "Kael",
+      "_meta": {
+        "revision": 1
+      }
+    },
+    {
+      "subtitle_id": "sub_002",
+      "panel_id": 6,
+      "scene_id": 6,
+      "text_zh": "2089.5.1 · 绿色存在",
+      "text_en": "2089.5.1 · GREEN EXISTS",
+      "language_mode": "bilingual",
+      "font_family": "sans",
+      "position": "center",
+      "source": "design",
+      "timing_note": "后期矢量叠印模拟全息解码字卡，禁止交由视频模型直接渲染文字",
+      "_meta": {
+        "revision": 1
+      }
+    },
+    {
+      "subtitle_id": "sub_003",
+      "panel_id": 8,
+      "scene_id": 8,
+      "text_zh": "2089.4.15 — 绿色",
+      "text_en": "2089.4.15 — GREEN",
+      "language_mode": "bilingual",
+      "font_family": "serif",
+      "position": "bottom",
+      "source": "design",
+      "timing_note": "尾镜裂角晶片特写落版字幕，淡出至 2s 纯黑静默前收尾",
+      "_meta": {
+        "revision": 1
+      }
+    }
+  ],
+  "editorial": {
+    "pacing_curve": "12s 宏大建立 → 12s 工坊沉浸 → 10s 记忆突袭 → 10s 压迫确认 → 12s 内在加速拆解 → 10s 暗缝探秘 → 10s 真相揭示 → 9s 诗意长静收束（总成片 85s，含 5s 头尾黑场与静默达 90s）",
+    "bpm_anchor": 64,
+    "ai_trim_strategy": "所有 10–12s Seedance 生成镜均预留 0.5s 起步与 1.0s 尾段安全余量；如末段出现粒子漂移或全息抖动，Phase 8 优先走 TRIM_ONLY 零算力裁切。",
+    "cut_plan": [
+      {
+        "from_panel": 1,
+        "to_panel": 2,
+        "cut_type": "光色匹配硬切（冷蓝窗口→冷蓝终端）",
+        "audio_lead": "J-Cut: 终端 40Hz 低频嗡鸣提前 0.5s 切入",
+        "target_edit_s": 11.5,
+        "generation_s": 12,
+        "motivation": "空间漏斗收束"
+      },
+      {
+        "from_panel": 2,
+        "to_panel": 3,
+        "cut_type": "闭眼柔化叠化（0.4s）",
+        "audio_lead": "J-Cut: 真实树叶沙沙声突入打破工业底噪",
+        "target_edit_s": 11.0,
+        "generation_s": 12,
+        "motivation": "现实→记忆意识切入"
+      },
+      {
+        "from_panel": 3,
+        "to_panel": 4,
+        "cut_type": "0.3s 噪点断裂硬切",
+        "audio_lead": "L-Cut: 电子反馈切断后 0.3s 绝对静默接低频重击",
+        "target_edit_s": 9.5,
+        "generation_s": 10,
+        "motivation": "梦境惊醒冲击"
+      },
+      {
+        "from_panel": 4,
+        "to_panel": 5,
+        "cut_type": "黄昏入夜亮度跳切",
+        "audio_lead": "巨型机械臂 25Hz 金属呻吟延留至室内特写",
+        "target_edit_s": 10.0,
+        "generation_s": 10,
+        "motivation": "外部巨物压力内化为情感崩塌"
+      },
+      {
+        "from_panel": 5,
+        "to_panel": 6,
+        "cut_type": "0.5s 全音切断微静默转场",
+        "audio_lead": "静默后以混凝土碎裂清脆 Foley 破冰",
+        "target_edit_s": 11.0,
+        "generation_s": 12,
+        "motivation": "觉醒转向主动探查"
+      },
+      {
+        "from_panel": 6,
+        "to_panel": 7,
+        "cut_type": "淡绿光熄灭硬切冷蓝屏",
+        "audio_lead": "设备自检三连提示音衔接高频读取嗡鸣",
+        "target_edit_s": 9.5,
+        "generation_s": 10,
+        "motivation": "线索回归终端解密"
+      },
+      {
+        "from_panel": 7,
+        "to_panel": 8,
+        "cut_type": "暖橙火光→推门尘橙光色匹配",
+        "audio_lead": "垃圾厂轰隆火声自然过渡为门外风声涌入",
+        "target_edit_s": 9.5,
+        "generation_s": 10,
+        "motivation": "真相驱动行动决断"
+      },
+      {
+        "from_panel": 8,
+        "to_panel": 8,
+        "cut_type": "2.0s 缓慢淡黑收尾",
+        "audio_lead": "全音退场后保留 2.0s 绝对黑场静默",
+        "target_edit_s": 11.0,
+        "generation_s": 12,
+        "motivation": "开放式余韵留白"
+      }
+    ],
+    "spotting_sheet": [
+      {
+        "time_s": "00:00.0",
+        "panel_id": 1,
+        "cue_type": "AMBIENCE",
+        "note": "尘橙城市远景风声与引擎次低频渐入"
+      },
+      {
+        "time_s": "00:22.5",
+        "panel_id": 3,
+        "cue_type": "NATURAL_FOLEY",
+        "note": "全片唯一纯净自然声：无混响树叶沙沙声（2s）"
+      },
+      {
+        "time_s": "00:32.0",
+        "panel_id": 4,
+        "cue_type": "IMPACT+DIALOGUE",
+        "note": "0.5s 工业重击 → 干声台词「这不是模拟。」"
+      },
+      {
+        "time_s": "00:53.0",
+        "panel_id": 5,
+        "cue_type": "SILENCE",
+        "note": "0.5s 绝对静默断点（认知拆解收口）"
+      },
+      {
+        "time_s": "01:23.0",
+        "panel_id": 8,
+        "cue_type": "SILENCE_OUT",
+        "note": "黑场后 2.0s 完全静默结束全片"
+      }
+    ],
+    "_meta": {
+      "role": "editor",
+      "revision": 1,
+      "director_approved": true
+    }
+  },
+  "continuity_ledger": [
+    {
+      "panel_id": 1,
+      "scene_id": 1,
+      "axis_side": "室外远景高空南向俯视",
+      "screen_direction": "飞行车左→右缓慢横穿",
+      "eyeline_direction": "N/A",
+      "landmark_anchors": [
+        "左侧残破全息立面",
+        "右下冷蓝孤窗"
+      ],
+      "state_in": {
+        "sky": "尘橙黄昏"
+      },
+      "state_out": {
+        "focus": "锁定冷蓝窗口"
+      },
+      "ref_isolation_check": "PASS（无人物卡污染远景）",
+      "topology_preflight": "N/A",
+      "notes": "建立主天光左上→右下方向"
+    },
+    {
+      "panel_id": 2,
+      "scene_id": 2,
+      "axis_side": "室内门侧（180°轴内）",
+      "screen_direction": "人物朝向画面右前方工作台",
+      "eyeline_direction": "微俯视终端屏幕",
+      "landmark_anchors": [
+        "正面裂缝混凝土墙",
+        "右侧窄窗"
+      ],
+      "state_in": {
+        "chip": "空白标签待插入"
+      },
+      "state_out": {
+        "chip": "已插入终端"
+      },
+      "ref_isolation_check": "PASS（char_kael_3view + 室内蓝调参考）",
+      "topology_preflight": "N/A",
+      "notes": "严守背影/暗部，不露全脸"
+    },
+    {
+      "panel_id": 3,
+      "scene_id": 3,
+      "axis_side": "主观意识 POV",
+      "screen_direction": "枝叶随微风左→右轻摆",
+      "eyeline_direction": "略仰视树冠与蓝天",
+      "landmark_anchors": [
+        "真实绿树冠",
+        "5500K 左上日光"
+      ],
+      "state_in": {
+        "mode": "记忆闪回开启"
+      },
+      "state_out": {
+        "mode": "雪花噪点断裂"
+      },
+      "ref_isolation_check": "PASS（独立记忆气氛参考，零冷蓝设备混入）",
+      "topology_preflight": "N/A",
+      "notes": "全片绿色曝光占比控制 <5%"
+    },
+    {
+      "panel_id": 4,
+      "scene_id": 4,
+      "axis_side": "室内面向右窗（顺接 S2）",
+      "screen_direction": "机械臂自右向左极缓爬行",
+      "eyeline_direction": "由手心晶片抬眼望向右窗外",
+      "landmark_anchors": [
+        "右侧窄窗框",
+        "窗外巨型维护塔"
+      ],
+      "state_in": {
+        "time": "黄昏暮光",
+        "chip": "手持翻看"
+      },
+      "state_out": {
+        "time": "天色转暗"
+      },
+      "ref_isolation_check": "PASS（仅场景锚点，避免人物脸部误入）",
+      "topology_preflight": "N/A",
+      "notes": "保持左冷蓝+右尘橙双光方向一致"
+    },
+    {
+      "panel_id": 5,
+      "scene_id": 5,
+      "axis_side": "工作台内侧反打特写",
+      "screen_direction": "瞳孔凝视屏幕方向一致",
+      "eyeline_direction": "平视微下（对应终端屏幕）",
+      "landmark_anchors": [
+        "背景粗糙混凝土墙",
+        "下方 6500K 蓝光"
+      ],
+      "state_in": {
+        "face_reveal": "首次全脸眼部特写"
+      },
+      "state_out": {
+        "emotion": "瞳孔残留微绿反光"
+      },
+      "ref_isolation_check": "PASS（强绑定 char_kael_3view 权重 0.9）",
+      "topology_preflight": "N/A",
+      "notes": "第一次完整展现 Kael 眼神人性觉醒"
+    },
+    {
+      "panel_id": 6,
+      "scene_id": 6,
+      "axis_side": "正面墙缝微距（轴内）",
+      "screen_direction": "双手自墙缝向左前方拉出投影器",
+      "eyeline_direction": "聚焦掌心淡绿投影",
+      "landmark_anchors": [
+        "正面墙体裂缝",
+        "右手虎口旧疤"
+      ],
+      "state_in": {
+        "projector": "断电锈蚀"
+      },
+      "state_out": {
+        "projector": "投射淡绿扫描光"
+      },
+      "ref_isolation_check": "PASS（绑定 prop_holo_projector_ref 独立锚点）",
+      "topology_preflight": "N/A",
+      "notes": "中文字卡由后期字幕层叠印，防止生图乱码"
+    },
+    {
+      "panel_id": 7,
+      "scene_id": 7,
+      "axis_side": "室内工作台望向右窗（同 S4）",
+      "screen_direction": "火光烟柱由地平线垂直缓升",
+      "eyeline_direction": "从屏幕蓝光转向远方火光",
+      "landmark_anchors": [
+        "前景冷蓝工作台",
+        "远景燃烧处理厂"
+      ],
+      "state_in": {
+        "sky": "深夜暗黑"
+      },
+      "state_out": {
+        "sky": "火光映亮 1/3 天幕"
+      },
+      "ref_isolation_check": "PASS（双光冷暖空间位置未反转）",
+      "topology_preflight": "N/A",
+      "notes": "冷蓝前景与暖橙远景形成视觉闭环"
+    },
+    {
+      "panel_id": 8,
+      "scene_id": 8,
+      "axis_side": "室内深处向左侧铁门静态观察",
+      "screen_direction": "Kael 由前景向左侧门外纵深远去",
+      "eyeline_direction": "背影面向门外尘橙地平线",
+      "landmark_anchors": [
+        "左侧门框矩形框架",
+        "右侧工作台裂角晶片"
+      ],
+      "state_in": {
+        "kael": "起身离席"
+      },
+      "state_out": {
+        "kael": "融入雾霾，晶片独留桌面"
+      },
+      "ref_isolation_check": "PASS（门在左、台在右，严守 S2 空间合同）",
+      "topology_preflight": "N/A",
+      "notes": "裂角晶片呼应 S5 摔落物理状态"
+    }
+  ],
+  "review_council": [
+    {
+      "review_id": "rc_scifi_p6_r1",
+      "phase": "phase6",
+      "round": 1,
+      "mode": "multi_agent_parallel",
+      "lint_summary": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "tool": "scripts/lint_creative.py v0.3.0"
+      },
+      "verdict": "APPROVE_WITH_CONDITIONS",
+      "findings": [
+        {
+          "reviewer": "visual_prompt_auditor",
+          "severity": "P1",
+          "target": "storyboard[0..7].prompt",
+          "issue": "初版分镜 Prompt 直接出现片名标签与 8K 画质咒语，易触发风格复读或塑料感",
+          "recommendation": "全部替换为 ARRI Alexa 65 变形宽银幕物理光学、单一光源色温与裸露混凝土材质描述",
+          "resolved": true
+        },
+        {
+          "reviewer": "continuity_auditor",
+          "severity": "P1",
+          "target": "visual_dev.scene_composition[1]",
+          "issue": "工坊 6 次复现缺少左右方位合同，S4 与 S8 门窗位置存在镜像风险",
+          "recommendation": "锁定「左门、正面墙与工作台、右窄窗」空间合同并写入 continuity_ledger",
+          "resolved": true
+        },
+        {
+          "reviewer": "copy_audio_auditor",
+          "severity": "P2",
+          "target": "subtitles[1]",
+          "issue": "S6 全息投影中的中文「绿色存在」若由视频模型直出易乱码",
+          "recommendation": "拆出至独立 subtitles[] 烧录层，视频 Prompt 仅保留淡绿光学扫描线质感",
+          "resolved": true
+        }
+      ],
+      "director_resolution": "全部 P1/P2 建议已采纳并完成修订；确定性 Linter 复检 0 P0 / 0 P1 / 0 P2，批准进入 Phase 7 Animatic 预演与 Phase 7.5 Seedance 编译。",
+      "approved_by": "human"
+    }
+  ],
+  "model_compilation": {
+    "_meta": {
+      "compiler_version": "2.0.0",
+      "target_model": "doubao-seedance-2-0-260128",
+      "provider": "volcengine",
+      "delivery_channel": "api_bundle",
+      "adapter_status": "measured",
+      "source_phases": [
+        "script",
+        "cinematography",
+        "visual_dev",
+        "sound",
+        "storyboard",
+        "subtitles",
+        "editorial",
+        "continuity_ledger"
+      ],
+      "director_approved": true
+    },
+    "target_model": "doubao-seedance-2-0-260128",
+    "provider": "seedance",
+    "delivery_channel": "api_bundle",
+    "adapter_status": "measured",
+    "prompt_style_label": "六段式物理光学运动优先",
+    "output_root": "renders",
+    "execution_provider": {
+      "id": "official",
+      "protocol": "native"
+    },
+    "shots": [
+      {
+        "shot_id": "S01",
+        "scene_id": 1,
+        "panel_id": 1,
+        "duration": 12,
+        "resolution": "1080p",
+        "sub_model": "doubao-seedance-2-0-260128",
+        "shot_intent": "first_frame_lock",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Shot 1 (12s, 2.39:1 crop in 16:9). Locked first frame of monumental brutalist dystopian megastructures under thick 3000K ochre dust haze. Camera performs an ultra-slow majestic dolly-in combined with a subtle downward tilt over 12 seconds, moving from the decaying skyline and flickering scanline hologram billboard down toward a solitary cold steel-blue window on a lower concrete facade. Tiny battered flying vehicles drift lazily between towers while grey ash motes float through volumetric haze. Low industrial sub-bass wind and distant engine hum, no background music.",
+        "negative_prompt": "2D anime, cel shading, neon pink cyberpunk cliché, readable gibberish text, watermark, shaky camera",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p1",
+          "image_refs": [
+            "mood_ochre_city"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p1",
+            "role": "first_frame",
+            "model_slot": "first_frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p1.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "mood_ochre_city",
+            "role": "scene_mood",
+            "model_slot": "reference_image_1",
+            "weight_hint": 0.6,
+            "local_path": "frames/mood_ochre_city.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "graphic_driven",
+          "max_slots": 5,
+          "allocated": [
+            {
+              "slot": "first_frame",
+              "key": "first_frame_p1"
+            },
+            {
+              "slot": "reference_image_1",
+              "key": "mood_ochre_city"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "cli",
+          "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+          "upload_steps": [
+            "先将 frames/storyboard_p1.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.first_frame_p1.file_id",
+            "先将 frames/mood_ochre_city.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_ochre_city.file_id"
+          ],
+          "command_or_payload": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 1 (12s, 2.39:1 crop in 16:9). Locked first frame of monumental brutalist dystopian megastructures under thick 3000K ochre dust haze. Camera performs an ultra-slow majestic dol...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 12, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+          "output_filename": "shot_p1.mp4",
+          "output_dir": "renders/s1",
+          "handoff_group": "s1",
+          "notes": "按 16:9 1080p 生成后在 NLE（FCPXML/剪映）中加 2.39:1 电影遮幅裁切，禁止在 Prompt 中要求模型画黑边。"
+        },
+        "cost_estimate": {
+          "unit": "tokens",
+          "amount": 288000,
+          "currency": "CNY",
+          "approx_display": "~¥17.4 (12s · 1080p)"
+        },
+        "arkcli_command": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 1 (12s, 2.39:1 crop in 16:9). Locked first frame of monumental brutalist dystopian megastructures under thick 3000K ochre dust haze. Camera performs an ultra-slow majestic dol...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 12, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+        "estimated_tokens": 288000,
+        "estimated_cost_cny": "~¥17.4",
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S02",
+        "scene_id": 2,
+        "panel_id": 2,
+        "duration": 12,
+        "resolution": "1080p",
+        "sub_model": "doubao-seedance-2-0-260128",
+        "shot_intent": "subject_fidelity",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Shot 2 (12s). Locked first frame inside the bare-concrete workshop lit solely by a 6500K cold steel-blue neural terminal. Camera holds static for 4 seconds then glides in an imperceptibly slow dolly push toward the workbench. Seen strictly from behind, the gaunt man in dark grey utility jacket carefully cleans a translucent memory chip with a precision probe and inserts it into the terminal slot; a tiny crisp blue-white contact spark flashes and soft blue data ripples dance across the cracked concrete wall. Quiet 40Hz terminal hum and crisp metallic click.",
+        "negative_prompt": "2D anime, cel shading, neon pink cyberpunk cliché, readable gibberish text, watermark, shaky camera",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p2",
+          "image_refs": [
+            "char_kael_3view",
+            "mood_workshop_blue"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p2",
+            "role": "first_frame",
+            "model_slot": "first_frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p2.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "char_kael_3view",
+            "role": "character_anchor",
+            "model_slot": "reference_image_1",
+            "weight_hint": 0.9,
+            "local_path": "frames/char_kael_3view.png"
+          },
+          {
+            "priority": 3,
+            "registry_key": "mood_workshop_blue",
+            "role": "scene_mood",
+            "model_slot": "reference_image_2",
+            "weight_hint": 0.65,
+            "local_path": "frames/mood_workshop_blue.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "character_driven",
+          "max_slots": 5,
+          "allocated": [
+            {
+              "slot": "first_frame",
+              "key": "first_frame_p2"
+            },
+            {
+              "slot": "reference_image_1",
+              "key": "char_kael_3view"
+            },
+            {
+              "slot": "reference_image_2",
+              "key": "mood_workshop_blue"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "cli",
+          "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+          "upload_steps": [
+            "先将 frames/storyboard_p2.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.first_frame_p2.file_id",
+            "先将 frames/char_kael_3view.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.char_kael_3view.file_id",
+            "先将 frames/mood_workshop_blue.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_workshop_blue.file_id"
+          ],
+          "command_or_payload": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 2 (12s). Locked first frame inside the bare-concrete workshop lit solely by a 6500K cold steel-blue neural terminal. Camera holds static for 4 seconds then glides in an imperc...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 12, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+          "output_filename": "shot_p2.mp4",
+          "output_dir": "renders/s2",
+          "handoff_group": "s2",
+          "notes": "按 16:9 1080p 生成后在 NLE（FCPXML/剪映）中加 2.39:1 电影遮幅裁切，禁止在 Prompt 中要求模型画黑边。"
+        },
+        "cost_estimate": {
+          "unit": "tokens",
+          "amount": 288000,
+          "currency": "CNY",
+          "approx_display": "~¥17.4 (12s · 1080p)"
+        },
+        "arkcli_command": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 2 (12s). Locked first frame inside the bare-concrete workshop lit solely by a 6500K cold steel-blue neural terminal. Camera holds static for 4 seconds then glides in an imperc...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 12, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+        "estimated_tokens": 288000,
+        "estimated_cost_cny": "~¥17.4",
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S03",
+        "scene_id": 3,
+        "panel_id": 3,
+        "duration": 10,
+        "resolution": "1080p",
+        "sub_model": "doubao-seedance-2-0-260128",
+        "shot_intent": "free_generation",
+        "prompt_mode": "full_visual",
+        "compiled_prompt": "Shot 3 (10s). Subjective POV memory playback transitioning from faded grey analog haze through a brief 0.3s horizontal scanline tear into a vivid sunlit real green oak tree swaying beneath a clear natural cobalt-blue sky in direct 5500K warm sunlight. Gentle organic handheld breathing feel, subtle vintage film chromatic aberration near edges. Pure dry recording of wind rustling through real tree leaves before ending in an abrupt static burst.",
+        "negative_prompt": "2D anime, cel shading, neon pink cyberpunk cliché, readable gibberish text, watermark, shaky camera",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p3",
+          "image_refs": [
+            "mood_green_memory"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p3",
+            "role": "first_frame",
+            "model_slot": "first_frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p3.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "mood_green_memory",
+            "role": "scene_mood",
+            "model_slot": "reference_image_1",
+            "weight_hint": 0.55,
+            "local_path": "frames/mood_green_memory.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "graphic_driven",
+          "max_slots": 5,
+          "allocated": [
+            {
+              "slot": "first_frame",
+              "key": "first_frame_p3"
+            },
+            {
+              "slot": "reference_image_1",
+              "key": "mood_green_memory"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "cli",
+          "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+          "upload_steps": [
+            "先将 frames/storyboard_p3.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.first_frame_p3.file_id",
+            "先将 frames/mood_green_memory.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_green_memory.file_id"
+          ],
+          "command_or_payload": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 3 (10s). Subjective POV memory playback transitioning from faded grey analog haze through a brief 0.3s horizontal scanline tear into a vivid sunlit real green oak tree swaying...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 10, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+          "output_filename": "shot_p3.mp4",
+          "output_dir": "renders/s3",
+          "handoff_group": "s3",
+          "notes": "按 16:9 1080p 生成后在 NLE（FCPXML/剪映）中加 2.39:1 电影遮幅裁切，禁止在 Prompt 中要求模型画黑边。"
+        },
+        "cost_estimate": {
+          "unit": "tokens",
+          "amount": 240000,
+          "currency": "CNY",
+          "approx_display": "~¥14.5 (10s · 1080p)"
+        },
+        "arkcli_command": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 3 (10s). Subjective POV memory playback transitioning from faded grey analog haze through a brief 0.3s horizontal scanline tear into a vivid sunlit real green oak tree swaying...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 10, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+        "estimated_tokens": 240000,
+        "estimated_cost_cny": "~¥14.5",
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S04",
+        "scene_id": 4,
+        "panel_id": 4,
+        "duration": 10,
+        "resolution": "1080p",
+        "sub_model": "doubao-seedance-2-0-260128",
+        "shot_intent": "first_frame_lock",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Shot 4 (10s). Locked first frame looking out through the narrow concrete workshop window at dusk. Camera pushes slowly toward the window then tilts slightly upward. Outside, a colossal brutalist monolith fills 70 percent of the frame as a gigantic mechanical maintenance arm creeps imperceptibly across the concrete wall, casting a slow moving shadow into the room while ochre twilight deepens toward dark slate blue and red aviation beacons blink softly. Deep 25Hz metallic structure groan.",
+        "negative_prompt": "2D anime, cel shading, neon pink cyberpunk cliché, readable gibberish text, watermark, shaky camera",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p4",
+          "image_refs": [
+            "mood_ochre_city",
+            "mood_workshop_blue"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p4",
+            "role": "first_frame",
+            "model_slot": "first_frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p4.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "mood_ochre_city",
+            "role": "scene_mood",
+            "model_slot": "reference_image_1",
+            "weight_hint": 0.6,
+            "local_path": "frames/mood_ochre_city.png"
+          },
+          {
+            "priority": 3,
+            "registry_key": "mood_workshop_blue",
+            "role": "scene_mood",
+            "model_slot": "reference_image_2",
+            "weight_hint": 0.65,
+            "local_path": "frames/mood_workshop_blue.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "graphic_driven",
+          "max_slots": 5,
+          "allocated": [
+            {
+              "slot": "first_frame",
+              "key": "first_frame_p4"
+            },
+            {
+              "slot": "reference_image_1",
+              "key": "mood_ochre_city"
+            },
+            {
+              "slot": "reference_image_2",
+              "key": "mood_workshop_blue"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "cli",
+          "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+          "upload_steps": [
+            "先将 frames/storyboard_p4.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.first_frame_p4.file_id",
+            "先将 frames/mood_ochre_city.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_ochre_city.file_id",
+            "先将 frames/mood_workshop_blue.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_workshop_blue.file_id"
+          ],
+          "command_or_payload": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 4 (10s). Locked first frame looking out through the narrow concrete workshop window at dusk. Camera pushes slowly toward the window then tilts slightly upward. Outside, a colo...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 10, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+          "output_filename": "shot_p4.mp4",
+          "output_dir": "renders/s4",
+          "handoff_group": "s4",
+          "notes": "按 16:9 1080p 生成后在 NLE（FCPXML/剪映）中加 2.39:1 电影遮幅裁切，禁止在 Prompt 中要求模型画黑边。"
+        },
+        "cost_estimate": {
+          "unit": "tokens",
+          "amount": 240000,
+          "currency": "CNY",
+          "approx_display": "~¥14.5 (10s · 1080p)"
+        },
+        "arkcli_command": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 4 (10s). Locked first frame looking out through the narrow concrete workshop window at dusk. Camera pushes slowly toward the window then tilts slightly upward. Outside, a colo...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 10, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+        "estimated_tokens": 240000,
+        "estimated_cost_cny": "~¥14.5",
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S05",
+        "scene_id": 5,
+        "panel_id": 5,
+        "duration": 12,
+        "resolution": "1080p",
+        "sub_model": "doubao-seedance-2-0-260128",
+        "shot_intent": "subject_fidelity",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Shot 5 (12s). Locked extreme close-up of the gaunt 40-year-old man's weathered bloodshot eyes lit from below by 6500K cold steel-blue terminal light, f/1.4 shallow depth of field against blurred concrete. Camera remains rock-steady while his pupils subtly widen in quiet existential shock, catching a faint luminous emerald-green memory reflection across the cornea; fine dust motes drift slowly across the blue light cone. Tense low terminal hum cutting abruptly to silence.",
+        "negative_prompt": "2D anime, cel shading, neon pink cyberpunk cliché, readable gibberish text, watermark, shaky camera",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p5",
+          "image_refs": [
+            "char_kael_3view",
+            "mood_workshop_blue"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p5",
+            "role": "first_frame",
+            "model_slot": "first_frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p5.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "char_kael_3view",
+            "role": "character_anchor",
+            "model_slot": "reference_image_1",
+            "weight_hint": 0.9,
+            "local_path": "frames/char_kael_3view.png"
+          },
+          {
+            "priority": 3,
+            "registry_key": "mood_workshop_blue",
+            "role": "scene_mood",
+            "model_slot": "reference_image_2",
+            "weight_hint": 0.65,
+            "local_path": "frames/mood_workshop_blue.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "character_driven",
+          "max_slots": 5,
+          "allocated": [
+            {
+              "slot": "first_frame",
+              "key": "first_frame_p5"
+            },
+            {
+              "slot": "reference_image_1",
+              "key": "char_kael_3view"
+            },
+            {
+              "slot": "reference_image_2",
+              "key": "mood_workshop_blue"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "cli",
+          "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+          "upload_steps": [
+            "先将 frames/storyboard_p5.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.first_frame_p5.file_id",
+            "先将 frames/char_kael_3view.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.char_kael_3view.file_id",
+            "先将 frames/mood_workshop_blue.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_workshop_blue.file_id"
+          ],
+          "command_or_payload": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 5 (12s). Locked extreme close-up of the gaunt 40-year-old man's weathered bloodshot eyes lit from below by 6500K cold steel-blue terminal light, f/1.4 shallow depth of field a...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 12, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+          "output_filename": "shot_p5.mp4",
+          "output_dir": "renders/s5",
+          "handoff_group": "s5",
+          "notes": "按 16:9 1080p 生成后在 NLE（FCPXML/剪映）中加 2.39:1 电影遮幅裁切，禁止在 Prompt 中要求模型画黑边。"
+        },
+        "cost_estimate": {
+          "unit": "tokens",
+          "amount": 288000,
+          "currency": "CNY",
+          "approx_display": "~¥17.4 (12s · 1080p)"
+        },
+        "arkcli_command": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 5 (12s). Locked extreme close-up of the gaunt 40-year-old man's weathered bloodshot eyes lit from below by 6500K cold steel-blue terminal light, f/1.4 shallow depth of field a...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 12, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+        "estimated_tokens": 288000,
+        "estimated_cost_cny": "~¥17.4",
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S06",
+        "scene_id": 6,
+        "panel_id": 6,
+        "duration": 10,
+        "resolution": "1080p",
+        "sub_model": "doubao-seedance-2-0-260128",
+        "shot_intent": "subject_fidelity",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Shot 6 (10s). Locked 100mm macro shot of scarred weathered hands holding the rusted vintage cylindrical projector pulled from a concrete wall crack. Camera performs a slow micro-dolly forward as his thumb clicks the mechanical switch; unstable pale botanical-green volumetric hologram light with horizontal scanlines and subtle chromatic flicker ignites upward, casting uneven striped green glow across his scarred knuckles and cracked concrete. Crisp switch click and faint fluorescent hum.",
+        "negative_prompt": "2D anime, cel shading, neon pink cyberpunk cliché, readable gibberish text, watermark, shaky camera",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p6",
+          "image_refs": [
+            "prop_holo_projector_ref",
+            "mood_workshop_blue"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p6",
+            "role": "first_frame",
+            "model_slot": "first_frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p6.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "prop_holo_projector_ref",
+            "role": "prop_anchor",
+            "model_slot": "reference_image_1",
+            "weight_hint": 0.85,
+            "local_path": "frames/prop_holo_projector.png"
+          },
+          {
+            "priority": 3,
+            "registry_key": "mood_workshop_blue",
+            "role": "scene_mood",
+            "model_slot": "reference_image_2",
+            "weight_hint": 0.65,
+            "local_path": "frames/mood_workshop_blue.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "graphic_driven",
+          "max_slots": 5,
+          "allocated": [
+            {
+              "slot": "first_frame",
+              "key": "first_frame_p6"
+            },
+            {
+              "slot": "reference_image_1",
+              "key": "prop_holo_projector_ref"
+            },
+            {
+              "slot": "reference_image_2",
+              "key": "mood_workshop_blue"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "cli",
+          "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+          "upload_steps": [
+            "先将 frames/storyboard_p6.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.first_frame_p6.file_id",
+            "先将 frames/prop_holo_projector.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.prop_holo_projector_ref.file_id",
+            "先将 frames/mood_workshop_blue.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_workshop_blue.file_id"
+          ],
+          "command_or_payload": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 6 (10s). Locked 100mm macro shot of scarred weathered hands holding the rusted vintage cylindrical projector pulled from a concrete wall crack. Camera performs a slow micro-do...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 10, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+          "output_filename": "shot_p6.mp4",
+          "output_dir": "renders/s6",
+          "handoff_group": "s6",
+          "notes": "按 16:9 1080p 生成后在 NLE（FCPXML/剪映）中加 2.39:1 电影遮幅裁切，禁止在 Prompt 中要求模型画黑边。"
+        },
+        "cost_estimate": {
+          "unit": "tokens",
+          "amount": 240000,
+          "currency": "CNY",
+          "approx_display": "~¥14.5 (10s · 1080p)"
+        },
+        "arkcli_command": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 6 (10s). Locked 100mm macro shot of scarred weathered hands holding the rusted vintage cylindrical projector pulled from a concrete wall crack. Camera performs a slow micro-do...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 10, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+        "estimated_tokens": 240000,
+        "estimated_cost_cny": "~¥14.5",
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S07",
+        "scene_id": 7,
+        "panel_id": 7,
+        "duration": 10,
+        "resolution": "1080p",
+        "sub_model": "doubao-seedance-2-0-260128",
+        "shot_intent": "first_frame_lock",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Shot 7 (10s). Locked wide interior-to-exterior shot looking past the cold steel-blue workbench out the narrow concrete window at night. Camera executes a steady slow pull-back revealing both the flickering console foreground and the colossal burning waste-processing complex on the distant horizon, where monumental 2400K warm amber fire glow illuminates one-third of the dark sky with slowly rising volumetric smoke plumes. Rising 40-to-80Hz terminal tone merging into distant low fire rumble.",
+        "negative_prompt": "2D anime, cel shading, neon pink cyberpunk cliché, readable gibberish text, watermark, shaky camera",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p7",
+          "image_refs": [
+            "mood_ochre_city",
+            "mood_workshop_blue"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p7",
+            "role": "first_frame",
+            "model_slot": "first_frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p7.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "mood_ochre_city",
+            "role": "scene_mood",
+            "model_slot": "reference_image_1",
+            "weight_hint": 0.6,
+            "local_path": "frames/mood_ochre_city.png"
+          },
+          {
+            "priority": 3,
+            "registry_key": "mood_workshop_blue",
+            "role": "scene_mood",
+            "model_slot": "reference_image_2",
+            "weight_hint": 0.65,
+            "local_path": "frames/mood_workshop_blue.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "graphic_driven",
+          "max_slots": 5,
+          "allocated": [
+            {
+              "slot": "first_frame",
+              "key": "first_frame_p7"
+            },
+            {
+              "slot": "reference_image_1",
+              "key": "mood_ochre_city"
+            },
+            {
+              "slot": "reference_image_2",
+              "key": "mood_workshop_blue"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "cli",
+          "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+          "upload_steps": [
+            "先将 frames/storyboard_p7.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.first_frame_p7.file_id",
+            "先将 frames/mood_ochre_city.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_ochre_city.file_id",
+            "先将 frames/mood_workshop_blue.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_workshop_blue.file_id"
+          ],
+          "command_or_payload": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 7 (10s). Locked wide interior-to-exterior shot looking past the cold steel-blue workbench out the narrow concrete window at night. Camera executes a steady slow pull-back reve...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 10, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+          "output_filename": "shot_p7.mp4",
+          "output_dir": "renders/s7",
+          "handoff_group": "s7",
+          "notes": "按 16:9 1080p 生成后在 NLE（FCPXML/剪映）中加 2.39:1 电影遮幅裁切，禁止在 Prompt 中要求模型画黑边。"
+        },
+        "cost_estimate": {
+          "unit": "tokens",
+          "amount": 240000,
+          "currency": "CNY",
+          "approx_display": "~¥14.5 (10s · 1080p)"
+        },
+        "arkcli_command": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 7 (10s). Locked wide interior-to-exterior shot looking past the cold steel-blue workbench out the narrow concrete window at night. Camera executes a steady slow pull-back reve...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 10, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+        "estimated_tokens": 240000,
+        "estimated_cost_cny": "~¥14.5",
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      },
+      {
+        "shot_id": "S08",
+        "scene_id": 8,
+        "panel_id": 8,
+        "duration": 12,
+        "resolution": "1080p",
+        "sub_model": "doubao-seedance-2-0-260128",
+        "shot_intent": "subject_fidelity",
+        "prompt_mode": "motion_first",
+        "compiled_prompt": "Shot 8 (12s). Locked static poetic medium shot from inside the empty concrete workshop framing the open apartment doorway on the left. The solitary man in dark charcoal jacket steps across the threshold and walks slowly away into thick glowing ochre dust fog until his silhouette gradually dissolves into haze; in sharp right-foreground focus on the workbench, a cracked memory chip remains bathed in flickering cold-blue light with drifting grey ash particles. Distant muffled exterior wind fading back to solitary terminal hum.",
+        "negative_prompt": "2D anime, cel shading, neon pink cyberpunk cliché, readable gibberish text, watermark, shaky camera",
+        "multimodal_refs": {
+          "first_frame_ref": "first_frame_p8",
+          "image_refs": [
+            "char_kael_3view",
+            "mood_workshop_blue"
+          ]
+        },
+        "ordered_assets": [
+          {
+            "priority": 1,
+            "registry_key": "first_frame_p8",
+            "role": "first_frame",
+            "model_slot": "first_frame",
+            "weight_hint": 1.0,
+            "local_path": "frames/storyboard_p8.png"
+          },
+          {
+            "priority": 2,
+            "registry_key": "char_kael_3view",
+            "role": "character_anchor",
+            "model_slot": "reference_image_1",
+            "weight_hint": 0.9,
+            "local_path": "frames/char_kael_3view.png"
+          },
+          {
+            "priority": 3,
+            "registry_key": "mood_workshop_blue",
+            "role": "scene_mood",
+            "model_slot": "reference_image_2",
+            "weight_hint": 0.65,
+            "local_path": "frames/mood_workshop_blue.png"
+          }
+        ],
+        "slot_allocation": {
+          "strategy": "character_driven",
+          "max_slots": 5,
+          "allocated": [
+            {
+              "slot": "first_frame",
+              "key": "first_frame_p8"
+            },
+            {
+              "slot": "reference_image_1",
+              "key": "char_kael_3view"
+            },
+            {
+              "slot": "reference_image_2",
+              "key": "mood_workshop_blue"
+            }
+          ],
+          "overflow": []
+        },
+        "execution": {
+          "format": "cli",
+          "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+          "upload_steps": [
+            "先将 frames/storyboard_p8.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.first_frame_p8.file_id",
+            "先将 frames/char_kael_3view.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.char_kael_3view.file_id",
+            "先将 frames/mood_workshop_blue.png 上传至 Volcengine Files API 获取 file_id 并回填 file_registry.mood_workshop_blue.file_id"
+          ],
+          "command_or_payload": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 8 (12s). Locked static poetic medium shot from inside the empty concrete workshop framing the open apartment doorway on the left. The solitary man in dark charcoal jacket step...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 12, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+          "output_filename": "shot_p8.mp4",
+          "output_dir": "renders/s8",
+          "handoff_group": "s8",
+          "notes": "按 16:9 1080p 生成后在 NLE（FCPXML/剪映）中加 2.39:1 电影遮幅裁切，禁止在 Prompt 中要求模型画黑边。"
+        },
+        "cost_estimate": {
+          "unit": "tokens",
+          "amount": 288000,
+          "currency": "CNY",
+          "approx_display": "~¥17.4 (12s · 1080p)"
+        },
+        "arkcli_command": "arkcli video generate --model doubao-seedance-2-0-260128 --prompt \"Shot 8 (12s). Locked static poetic medium shot from inside the empty concrete workshop framing the open apartment doorway on the left. The solitary man in dark charcoal jacket step...\" --extra-body '{\"ratio\": \"16:9\", \"duration\": 12, \"resolution\": \"1080p\", \"generate_audio\": true, \"watermark\": false}'",
+        "estimated_tokens": 288000,
+        "estimated_cost_cny": "~¥17.4",
+        "_quality": {
+          "overall": "GOOD",
+          "warnings": []
+        }
+      }
+    ],
+    "subtitles": [
+      {
+        "subtitle_id": "sub_001",
+        "panel_id": 4,
+        "start_s": 34.0,
+        "end_s": 36.8,
+        "text_zh": "这不是模拟。",
+        "text_en": "This isn't a simulation.",
+        "language_mode": "bilingual",
+        "font_family": "serif",
+        "position": "bottom",
+        "style_note": "中文衬线主字 + 英文副字（100:78 字号比），后期烧录不进视频 Prompt"
+      },
+      {
+        "subtitle_id": "sub_002",
+        "panel_id": 6,
+        "start_s": 56.5,
+        "end_s": 60.5,
+        "text_zh": "2089.5.1 · 绿色存在",
+        "text_en": "2089.5.1 · GREEN EXISTS",
+        "language_mode": "bilingual",
+        "font_family": "sans",
+        "position": "center",
+        "style_note": "淡绿 #4A9E4A 扫描线质感等宽/无衬线矢量叠层"
+      },
+      {
+        "subtitle_id": "sub_003",
+        "panel_id": 8,
+        "start_s": 78.0,
+        "end_s": 84.0,
+        "text_zh": "2089.4.15 — 绿色",
+        "text_en": "2089.4.15 — GREEN",
+        "language_mode": "bilingual",
+        "font_family": "serif",
+        "position": "bottom",
+        "style_note": "极简低透明度灰白 #E8E0D0，留 2s 黑场静默"
+      }
+    ],
+    "shot_chain": {
+      "strategy": "independent_cuts",
+      "chain": [
+        "S01 (12s) → 光色硬切 S02 (12s)",
+        "S02 → 闭眼叠化 S03 (10s)",
+        "S03 → 0.3s 噪点断裂硬切 S04 (10s)",
+        "S04 → 入夜跳切 S05 (12s)",
+        "S05 → 0.5s 静默切 S06 (10s)",
+        "S06 → 硬切 S07 (10s)",
+        "S07 → 火光光色匹配 S08 (12s) → 2s 黑场静默"
+      ]
+    },
+    "batch_groups": [
+      {
+        "group_id": "act1",
+        "title": "Act 1 · 世界建立与记忆发现（S01–S03）",
+        "shot_ids": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "output_dir": "renders/act1",
+        "global_rules": [
+          "统一 16:9 1080p 出片，后期统一加 2.39:1 遮幅"
+        ]
+      },
+      {
+        "group_id": "act2",
+        "title": "Act 2 · 压迫与认知拆解（S04–S06）",
+        "shot_ids": [
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "output_dir": "renders/act2",
+        "global_rules": [
+          "严守左门右窗空间合同与单光源冷蓝基调"
+        ]
+      },
+      {
+        "group_id": "act3",
+        "title": "Act 3 · 真相与开放收束（S07–S08）",
+        "shot_ids": [
+          "S07",
+          "S08"
+        ],
+        "output_dir": "renders/act3",
+        "global_rules": [
+          "保留末镜 2s 静态余量供 NLE 淡黑静默"
+        ]
+      }
+    ]
+  },
+  "post_production": {
+    "take_log_path": "renders/take-log.csv",
+    "repair_summary": {
+      "keep": 6,
+      "trim_only": 2,
+      "video_edit": 0,
+      "regen": 0
+    },
+    "nle_exports": {
+      "fcpxml": "handoff/timeline.fcpxml",
+      "jianying": "handoff/draft_muse_timeline.json",
+      "hyperframes": "handoff/hyperframes-manifest.json"
+    }
+  }
 }

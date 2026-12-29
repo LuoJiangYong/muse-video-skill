@@ -5,15 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>最后的记忆贩 — 分镜展示</title>
 <style>
-  /* ── 分镜卡片网格 ── */
+  /* ── 分镜卡片网格（与 Phase 7.5 交付控制台双向联动）── */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
 
   :root {
     --bg: #faf9f5;
     --card-bg: #ffffff;
+    --surface: #f5f3ef;
     --text: #141413;
     --text-secondary: #666;
     --accent: #cc785c;
+    --accent-dark: #a95b41;
+    --ok: #1e7f46;
+    --ok-bg: #e6f4ea;
     --border: #e0ddd5;
     --shadow: 0 1px 3px rgba(0,0,0,0.08);
     --shadow-hover: 0 4px 12px rgba(0,0,0,0.12);
@@ -33,50 +37,66 @@
 
   /* ── Header ── */
   .header {
-    max-width: 1200px;
-    margin: 0 auto 2rem;
-    padding-bottom: 1.5rem;
+    max-width: 1240px;
+    margin: 0 auto 1.6rem;
+    padding-bottom: 1.2rem;
     border-bottom: 2px solid var(--accent);
   }
+  .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .header h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .header .subtitle { font-size: 0.9rem; color: var(--text-secondary); }
 
-  .header h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 0.3rem;
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    transition: all 0.15s ease;
   }
+  .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-link.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .nav-link.primary:hover { background: var(--accent-dark); color: #fff; }
 
-  .header .subtitle {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-  }
-
-  .header .grid-info {
-    display: inline-block;
-    margin-top: 0.5rem;
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-top: 0.75rem; }
+  .grid-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
     padding: 0.2em 0.8em;
     background: var(--accent);
     color: white;
-    border-radius: 4px;
-    font-size: 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
     font-weight: 600;
   }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2em 0.8em;
+    background: #f0ede6;
+    color: var(--text);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .chip.done-sync { background: var(--ok-bg); color: var(--ok); }
 
   /* ── Grid ── */
   .storyboard-grid {
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  /* For 2×3 layout */
-  .storyboard-grid.layout-2x3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .storyboard-grid.layout-3x3 {
-    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
   }
 
   /* ── Card ── */
@@ -86,80 +106,46 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
   }
-
-  .card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-2px);
-  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card.is-rendered { border-color: #7cc496; }
+  .card.is-rendered .card-header { background: #eef6f0; }
+  .card.flash-target { box-shadow: 0 0 0 3px var(--accent), var(--shadow-hover); }
 
   .card-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.8rem 1rem;
-    background: #f5f3ef;
+    gap: 0.5rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
-
-  .card-header .panel-id {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--accent);
-  }
-
-  .card-header .scene-ref {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-  }
-
+  .card-header .panel-id { font-weight: 700; font-size: 1.05rem; color: var(--accent); }
+  .card-header .scene-ref { font-size: 0.78rem; color: var(--text-secondary); margin-left: auto; }
   .card-header .layout-badge {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     padding: 0.15em 0.5em;
     background: var(--text);
     color: white;
     border-radius: 3px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
+  .render-pill {
+    display: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.12em 0.55em;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .card.is-rendered .render-pill { display: inline-block; }
 
-  .card-body {
-    padding: 1rem;
-  }
-
-  .card-body .description {
-    font-size: 0.95rem;
-    margin-bottom: 0.8rem;
-    line-height: 1.5;
-  }
-
-  .card-body .prompt {
-    background: #f8f8f8;
-    padding: 0.6rem 0.8rem;
-    border-radius: 6px;
-    font-family: 'Courier New', monospace;
-    font-size: 0.8rem;
-    color: #555;
-    line-height: 1.4;
-    margin-bottom: 0.8rem;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
-  .card-body .tech-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-  }
-
-  .card-body .tech-meta .tag {
-    padding: 0.15em 0.5em;
-    background: #eee;
-    border-radius: 3px;
-    color: #555;
-  }
+  .card-body { padding: 0.95rem; flex: 1; display: flex; flex-direction: column; }
 
   .card-body .image-placeholder {
     width: 100%;
@@ -169,49 +155,105 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #bbb;
+    color: #999;
     font-size: 0.85rem;
     margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .card-body .image-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .card-body .description { font-size: 0.92rem; margin-bottom: 0.7rem; line-height: 1.5; }
+
+  .compile-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+    padding: 0.45rem 0.6rem;
+    background: #f8f6f1;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+  .compile-strip code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
+
+  details.prompt-box { margin-bottom: 0.7rem; }
+  details.prompt-box summary {
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+  }
+  .card-body .prompt {
+    background: #f8f8f8;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    color: #555;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 
-  .card-body .image-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 6px;
+  .card-body .subtitle-line {
+    background: #fffbe8;
+    border-left: 3px solid #e8c75a;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.78rem;
+    color: #6b5a1e;
+    margin-bottom: 0.7rem;
+    line-height: 1.45;
   }
+
+  .card-body .tech-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.74rem; margin-top: auto; }
+  .card-body .tech-meta .tag { padding: 0.15em 0.5em; background: #eee; border-radius: 3px; color: #555; }
 
   .card-footer {
-    padding: 0.6rem 1rem;
+    padding: 0.6rem 0.95rem;
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.75rem;
+    gap: 0.5rem;
+    font-size: 0.76rem;
     color: var(--text-secondary);
   }
-
-  .status-badge {
-    padding: 0.15em 0.6em;
-    border-radius: 10px;
+  .jump-btn {
+    text-decoration: none;
     font-weight: 600;
-    font-size: 0.7rem;
+    color: var(--accent);
+    padding: 0.2em 0.55em;
+    border-radius: 5px;
+    border: 1px solid #e7c8bc;
+    background: #fdf6f3;
+    transition: all 0.12s ease;
   }
+  .jump-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-  .status-badge.approved {
-    background: #d4edda;
-    color: #155724;
+  .status-badge { padding: 0.15em 0.6em; border-radius: 10px; font-weight: 600; font-size: 0.7rem; }
+  .status-badge.approved { background: #d4edda; color: #155724; }
+  .status-badge.pending { background: #fff3cd; color: #856404; }
+
+  /* ── Sound design panel ── */
+  .sound-panel {
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
   }
+  .sound-panel h2 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--accent); }
+  .sound-panel .sound-row { display: flex; gap: 0.6rem; font-size: 0.85rem; margin-bottom: 0.35rem; line-height: 1.5; }
+  .sound-panel .sound-k { flex: 0 0 6.5em; color: var(--text-secondary); font-weight: 600; }
 
-  .status-badge.pending {
-    background: #fff3cd;
-    color: #856404;
-  }
-
-  /* ── Footer ── */
   .footer {
-    max-width: 1200px;
-    margin: 2rem auto 0;
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
     text-align: center;
@@ -219,369 +261,487 @@
     color: var(--text-secondary);
   }
 
-  /* ── Responsive ── */
-  @media (max-width: 900px) {
-    .storyboard-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
+  @media (max-width: 960px) { .storyboard-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .storyboard-grid { grid-template-columns: 1fr; } body { padding: 1rem; } }
 
-  @media (max-width: 600px) {
-    .storyboard-grid {
-      grid-template-columns: 1fr;
-    }
-    body { padding: 1rem; }
+  /* ── Animatic Dynamic Preview Modal (v0.42.0 · 0元节奏验收) ── */
+  .animatic-overlay {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(10, 12, 16, 0.94);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1.2rem; color: #f1f3f8;
   }
-
-  /* ── Print ── */
-  @media print {
-    body { background: white; }
-    .card { box-shadow: none; break-inside: avoid; }
-    .card:hover { transform: none; }
+  .animatic-overlay.open { display: flex; }
+  .animatic-shell {
+    width: min(1060px, 96vw); background: #131722; border: 1px solid #2b3347;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column;
   }
-
-  /* ── Dark mode ── */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141413;
-      --card-bg: #1e1e1c;
-      --text: #e0e0e0;
-      --text-secondary: #999;
-      --border: #333;
-      --shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
-    .card-header { background: #252523; }
-    .card-body .prompt { background: #252523; color: #aaa; }
-    .card-body .image-placeholder { background: #252523; }
-    .card-body .tech-meta .tag { background: #333; color: #aaa; }
-    .status-badge.approved { background: #1a3a24; color: #8fdf9f; }
-    .status-badge.pending { background: #3a3010; color: #dfc860; }
+  .animatic-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+    padding: 0.7rem 1rem; background: #0d1018; border-bottom: 1px solid #252d40; font-size: 0.85rem;
   }
+  .animatic-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #07090d;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .animatic-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .animatic-placeholder { text-align: center; padding: 2rem; color: #9aa7bf; max-width: 80%; }
+  .animatic-hud-top {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
+  }
+  .animatic-pill {
+    background: rgba(11, 14, 20, 0.78); border: 1px solid rgba(255,255,255,0.16);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; color: #e8edf6;
+  }
+  .animatic-sub {
+    position: absolute; left: 6%; right: 6%; text-align: center; pointer-events: none;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+  }
+  .animatic-sub.pos-bottom { bottom: 20px; }
+  .animatic-sub.pos-top { top: 48px; }
+  .animatic-sub.pos-center { top: 50%; transform: translateY(-50%); }
+  .animatic-sub-box {
+    display: inline-block; background: rgba(0,0,0,0.62); padding: 6px 14px; border-radius: 8px;
+    font-size: 1.05rem; font-weight: 600; color: #fff;
+  }
+  .animatic-sub-en { display: block; font-size: 0.82rem; font-weight: 400; color: #dbe2f0; margin-top: 2px; }
+  .animatic-meta-bar {
+    padding: 0.65rem 1rem; background: #161c2a; border-top: 1px solid #252d40;
+    font-size: 0.8rem; color: #b9c5db; display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem;
+  }
+  .animatic-timeline {
+    display: flex; gap: 3px; padding: 0.55rem 1rem 0.25rem; background: #10141e;
+  }
+  .animatic-seg {
+    height: 8px; border-radius: 4px; background: #263047; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .animatic-seg-fill { height: 100%; width: 0%; background: var(--accent); }
+  .animatic-seg.done .animatic-seg-fill { width: 100%; background: #5fb882; }
+  .animatic-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 1rem; background: #0d1018; border-top: 1px solid #252d40;
+  }
+  .animatic-btn {
+    padding: 0.36rem 0.75rem; border-radius: 7px; border: 1px solid #323c54;
+    background: #1a2132; color: #edf1f7; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+  }
+  .animatic-btn:hover { border-color: var(--accent); color: #fff; }
+  .animatic-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 </style>
 </head>
-<body>
+<body data-project-title="最后的记忆贩">
 
 <!-- ═══ Header ═══ -->
 <header class="header">
-  <h1>最后的记忆贩</h1>
-  <div class="subtitle">
-    sci-fi · 90s · 2.39:1
+  <div class="header-top">
+    <div>
+      <h1>最后的记忆贩</h1>
+      <div class="subtitle">sci-fi · 90s · 2.39:1</div>
+    </div>
+    <nav class="nav-links">
+      <button type="button" class="nav-link primary" id="openAnimaticBtn">▶ 动态预演 Animatic</button>
+      <a class="nav-link primary" href="compilation-console.html">🚀 打开交付控制台</a><a class="nav-link" href="sci-fi-literary.html">📖 文学剧本</a>
+    </nav>
   </div>
-  <span class="grid-info">3×3 网格 · 8 镜</span>
+  <div class="meta-bar">
+    <span class="grid-info">3×3 网格 · 8 镜</span>
+    <span class="chip">📎 关联素材 13 张（5 全局参考 + 8 分镜首帧）</span>
+    <span class="chip done-sync" id="sbDoneChip">✅ 已出片 0 / 8 镜（与交付控制台实时联动）</span>
+  </div>
 </header>
 
 <!-- ═══ Storyboard Grid ═══ -->
-<div class="storyboard-grid layout-">
+<div class="storyboard-grid layout-3x3">
 
 
-  <article class="card">
+  <article class="card" id="panel-1" data-shot-id="S01">
     <header class="card-header">
       <span class="panel-id">#1</span>
       <span class="layout-badge">extreme-wide</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 1</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="建立镜头：尘橙天空下的巨型粗野主义建筑群。灰烬粒子漂浮。飞行车在建筑间穿行（占画面<3%）。残破的全息广告牌在建筑侧面闪烁。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
-      <div class="description">建立镜头：尘橙天空下的巨型粗野主义建筑群。灰烬粒子漂浮。飞行车在建筑间穿行（占画面<3%）。残破的全息广告牌在建筑侧面闪烁。</div>
+      <div class="description">建立镜头：尘橙天空下的巨型粗野主义建筑群。灰烬粒子漂浮。飞行车在建筑间穿行（占画面&lt;3%）。残破的全息广告牌在建筑侧面闪烁。</div>
 
-      {{#if prompt}}
-      <div class="prompt">extreme wide shot of dystopian cyberpunk city, massive decaying brutalist buildings, orange dust sky, grey ash particles floating in air, small flying vehicles like tired insects between buildings, broken holographic billboard with scanlines and color shift on building side, Blade Runner 2049 aesthetic, volumetric fog, atmospheric perspective, cinematic, ultra-wide 2.39:1 aspect ratio, 8K</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S01</b> · 12s · 📎 引用 2 张（首帧 1 + 参考 1）</span><span>💾 输出：<code>renders/s1/shot_p1.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Extreme wide establishing shot of a monumental brutalist dystopian city submerged in dense ochre dust haze, massive weathered concrete megastructures filling 90 percent of the frame, tiny battered flying vehicles crawling between towers, drifting grey ash particles, a flickering damaged holographic facade billboard with horizontal scanlines and color shift, single diffused 3000K ochre sky light, deep crushed shadows below 5 IRE, ARRI Alexa 65 24mm anamorphic lens, slow majestic stillness, 2.39:1 cinema frame, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 24mm广角，极缓dolly推进+微俯摇（12秒），单一尘橙太阳光源</span>
-        {{#if vfx_notes}}<span class="tag">✨ 全息广告牌不完美系统+灰烬粒子+volumetric fog</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 24mm广角，极缓dolly推进+微俯摇（12秒），单一尘橙太阳光源</span>
+        <span class="tag">✨ 全息广告牌不完美系统+灰烬粒子+volumetric fog</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S01">🚀 去交付控制台 S01 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-2" data-shot-id="S02">
     <header class="card-header">
       <span class="panel-id">#2</span>
       <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 2</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="记忆贩的巢穴——逼仄的混凝土空间。他（背影）坐在工作台前，冷蓝色设备光是唯一光源。工作台上散落着带手写标签的记忆晶片。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">记忆贩的巢穴——逼仄的混凝土空间。他（背影）坐在工作台前，冷蓝色设备光是唯一光源。工作台上散落着带手写标签的记忆晶片。</div>
 
-      {{#if prompt}}
-      <div class="prompt">medium shot of a small concrete apartment interior, a man in silhouette sitting at a workbench facing away from camera, single cold blue light source from a neural interface device, scattered memory chips with handwritten faded labels on the workbench, cracked concrete walls, narrow claustrophobic space, Blade Runner 2049 K's apartment aesthetic, cinematic, moody, 2.39:1</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S02</b> · 12s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>renders/s2/shot_p2.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Medium shot inside a cramped raw-concrete apartment workshop, gaunt man in worn dark charcoal utility jacket seen strictly from behind at a workbench on the right, single 6500K cold steel-blue practical light emanating from an antique neural interface terminal, scattered translucent memory chips with faded tags, subtle warm ochre rim light leaking through a narrow right-side window crack, floating dust motes in blue beam, ARRI Alexa 65 35mm anamorphic lens, shallow depth of field, 2.39:1, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 35mm→85mm（从空间建立到工作台推进），dolly极缓推进，单一冷蓝设备光源</span>
-        {{#if vfx_notes}}<span class="tag">✨ 设备光数据波纹+晶片插入的蓝白火花</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 35mm→85mm（从空间建立到工作台推进），dolly极缓推进，单一冷蓝设备光源</span>
+        <span class="tag">✨ 设备光数据波纹+晶片插入的蓝白火花</span>
+        <span class="tag">👤 角色 1</span>
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S02">🚀 去交付控制台 S02 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-3" data-shot-id="S03">
     <header class="card-header">
       <span class="panel-id">#3</span>
       <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 3</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="记忆回放中的异常画面——一棵真实的树在绿色叶子在阳光下摇曳，背景是蓝色的天空。画质有旧胶片式的色彩偏移和边缘VHS噪点。这是全片最饱和的画面。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">记忆回放中的异常画面——一棵真实的树在绿色叶子在阳光下摇曳，背景是蓝色的天空。画质有旧胶片式的色彩偏移和边缘VHS噪点。这是全片最饱和的画面。</div>
 
-      {{#if prompt}}
-      <div class="prompt">a real green tree with leaves shimmering in genuine warm sunlight, clear blue sky background, seen through a distorted memory-vision filter, slight chromatic aberration and VHS noise at edges, nostalgic and dreamlike quality, stark contrast to a dusty orange dystopian world, cinematic, 50mm lens, high saturation for this scene only, 2.39:1</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S03</b> · 10s · 📎 引用 2 张（首帧 1 + 参考 1）</span><span>💾 输出：<code>renders/s3/shot_p3.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Intimate subjective POV close-up of genuine vibrant green tree leaves shimmering in direct 5500K natural sunlight against an unpolluted crisp blue sky, gentle wind motion through foliage, subtle vintage analog film chromatic aberration and delicate memory-playback flicker near frame edges, stark high natural saturation contrasting with muted dystopia, 50mm anamorphic cinema lens, 2.39:1, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 28mm（主观POV）+ 50mm（树），微晃手持感，真实阳光</span>
-        {{#if vfx_notes}}<span class="tag">✨ 记忆视觉滤镜——色彩偏移+闪烁+VHS噪点+突然高饱和度</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 28mm（主观POV）+ 50mm（树），微晃手持感，真实阳光</span>
+        <span class="tag">✨ 记忆视觉滤镜——色彩偏移+闪烁+VHS噪点+突然高饱和度</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S03">🚀 去交付控制台 S03 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-4" data-shot-id="S04">
     <header class="card-header">
       <span class="panel-id">#4</span>
       <span class="layout-badge">extreme-wide</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 4</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="窗外视角——巨型建筑在黄昏中。一个巨大的机械臂以极缓速度在建筑表面移动。建筑占画面70%。尘橙暮光从窗外射入。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">窗外视角——巨型建筑在黄昏中。一个巨大的机械臂以极缓速度在建筑表面移动。建筑占画面70%。尘橙暮光从窗外射入。</div>
 
-      {{#if prompt}}
-      <div class="prompt">extreme wide shot through a window of a massive brutalist building at dusk, orange dust sky, a gigantic mechanical arm moving extremely slowly across the building surface, building occupying 70% of frame, dust particles floating, last rays of orange twilight entering through window, Blade Runner 2049 scale contrast aesthetic, cinematic, volumetric lighting, 2.39:1, 8K</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S04</b> · 10s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>renders/s4/shot_p4.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Extreme wide shot framed through a narrow concrete apartment window at dusk, a colossal brutalist maintenance monolith occupying 70 percent of the frame under darkening ochre twilight haze, a gigantic industrial mechanical arm creeping across the concrete facade, faint blinking red aviation beacons, floating ash particles, cold interior steel-blue shadow edge meeting warm exterior ochre glow, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks</div>
+      </details>
+      
+
+      
+      <div class="subtitle-line">💬 字幕：Kael：这不是模拟。 / This isn&#x27;t a simulation.（bilingual · serif · bottom）</div>
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 24mm广角，dolly推向窗口→向上摇至巨物，尘橙暮光为主光+冷蓝室内光为辅</span>
-        {{#if vfx_notes}}<span class="tag">✨ 巨物缓动（10秒+）+黄昏→夜晚过渡+建筑维护红灯闪烁</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 24mm广角，dolly推向窗口→向上摇至巨物，尘橙暮光为主光+冷蓝室内光为辅</span>
+        <span class="tag">✨ 巨物缓动（10秒+）+黄昏→夜晚过渡+建筑维护红灯闪烁</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S04">🚀 去交付控制台 S04 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-5" data-shot-id="S05">
     <header class="card-header">
       <span class="panel-id">#5</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 5</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="记忆贩的第一次全脸特写——双眼布满血丝，极浅景深。眼神中映出绿色记忆的微弱反光。粗糙的混凝土墙在背景虚化。这是角色情感的最高点。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">记忆贩的第一次全脸特写——双眼布满血丝，极浅景深。眼神中映出绿色记忆的微弱反光。粗糙的混凝土墙在背景虚化。这是角色情感的最高点。</div>
 
-      {{#if prompt}}
-      <div class="prompt">extreme close-up of a gaunt man's eyes, bloodshot from staring at screens, faint green reflection in his pupils (the green memory), weathered skin texture, shallow depth of field at f/1.4, blurred rough concrete wall in background, single cold blue device light from below, intense observer's gaze, Blade Runner 2049 character portrait aesthetic, 85mm lens, cinematic, 2.39:1</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S05</b> · 12s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>renders/s5/shot_p5.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Extreme close-up portrait of a gaunt 40-year-old man&#x27;s weathered eyes (matching char_kael_3view), bloodshot sclera from years of screen work, intense silent observer gaze, faint luminous emerald-green memory reflection gleaming inside his pupils, rough blurred concrete wall behind, single 6500K cold steel-blue light rising from console below, razor-thin f/1.4 shallow depth of field on ARRI Alexa 65 85mm anamorphic prime, tactile skin pores, 2.39:1, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 85mm，静态，f/1.4极浅景深，冷蓝设备光为主（来自下方），眼中有绿色记忆反光</span>
-        {{#if vfx_notes}}<span class="tag">✨ 眼中绿色反光（后期合成）+bloom光晕</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 85mm，静态，f/1.4极浅景深，冷蓝设备光为主（来自下方），眼中有绿色记忆反光</span>
+        <span class="tag">✨ 眼中绿色反光（后期合成）+bloom光晕</span>
+        <span class="tag">👤 角色 1</span>
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S05">🚀 去交付控制台 S05 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-6" data-shot-id="S06">
     <header class="card-header">
       <span class="panel-id">#6</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 6</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="从混凝土裂缝中取出的锈蚀全息投影器。他的手握着投影器，表面有锈迹和划痕。投影器投射出破碎的信息——坐标、日期、'绿色存在'四字。淡绿色投影光照在他手上。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
-      <div class="description">从混凝土裂缝中取出的锈蚀全息投影器。他的手握着投影器，表面有锈迹和划痕。投影器投射出破碎的信息——坐标、日期、'绿色存在'四字。淡绿色投影光照在他手上。</div>
+      <div class="description">从混凝土裂缝中取出的锈蚀全息投影器。他的手握着投影器，表面有锈迹和划痕。投影器投射出破碎的信息——坐标、日期、&#x27;绿色存在&#x27;四字。淡绿色投影光照在他手上。</div>
 
-      {{#if prompt}}
-      <div class="prompt">extreme close-up of a rusty holographic projector pulled from a concrete wall crack, weathered hands holding it, rust and scratches on device surface, projecting fragmented encrypted data in pale green light - coordinates, a date, the words '绿色存在' in Chinese, scanlines and flicker on projection, the green light casting uneven glow on the weathered hands, Blade Runner 2049 imperfect hologram aesthetic, 100mm macro, 2.39:1</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S06</b> · 10s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>renders/s6/shot_p6.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Extreme macro close-up of weathered scarred hands holding a rusted cylindrical vintage holographic projector freshly pulled from a raw concrete wall crack, flaking olive paint and iron rust patina, emitting unstable pale botanical-green volumetric light with horizontal scanlines and soft chromatic flicker across scarred knuckles, dark crushed concrete background, 100mm cinema macro lens, 2.39:1, no readable gibberish text, no watermarks</div>
+      </details>
+      
+
+      
+      <div class="subtitle-line">💬 字幕：2089.5.1 · 绿色存在 / 2089.5.1 · GREEN EXISTS（bilingual · sans · center）</div>
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 100mm微距，dolly推进至手部大特写，淡绿全息光为新主光源</span>
-        {{#if vfx_notes}}<span class="tag">✨ 全息不完美系统+淡绿光面部映射+扫描线</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 100mm微距，dolly推进至手部大特写，淡绿全息光为新主光源</span>
+        <span class="tag">✨ 全息不完美系统+淡绿光面部映射+扫描线</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S06">🚀 去交付控制台 S06 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-7" data-shot-id="S07">
     <header class="card-header">
       <span class="panel-id">#7</span>
       <span class="layout-badge">wide</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 7</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="窗外远景——城市边缘的巨型垃圾处理厂燃烧着。暖橙色的火光辉光照亮天空1/3，烟柱升腾。远处的建筑表面被火光映成暖橙色。冷蓝设备光在室内前景。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">窗外远景——城市边缘的巨型垃圾处理厂燃烧着。暖橙色的火光辉光照亮天空1/3，烟柱升腾。远处的建筑表面被火光映成暖橙色。冷蓝设备光在室内前景。</div>
 
-      {{#if prompt}}
-      <div class="prompt">wide shot through a window, distant view of a massive waste processing plant burning at the city edge, warm orange fire glow illuminating one third of the dark sky, smoke columns rising, distant building surfaces reflecting orange fire light, foreground interior with cold blue device light on a workbench, Blade Runner 2049 industrial landscape aesthetic, volumetric fire glow, atmospheric smoke particles, cinematic, 2.39:1, 8K</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S07</b> · 10s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>renders/s7/shot_p7.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Wide shot looking past a dimly lit cold-blue workbench out through a narrow concrete window toward the city perimeter at night, a colossal industrial waste incineration complex burning on the horizon, monumental warm 2400K amber fire glow illuminating one-third of the dark smoky sky with slow-rising volumetric smoke plumes, dual-color contrast of interior steel-blue practical light and distant amber firelight, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 24mm广角，从室内工作台快速拉远至窗外远景，冷蓝+暖橙双光交汇</span>
-        {{#if vfx_notes}}<span class="tag">✨ 火光辉光+烟柱粒子+建筑表面火光映照</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 24mm广角，从室内工作台快速拉远至窗外远景，冷蓝+暖橙双光交汇</span>
+        <span class="tag">✨ 火光辉光+烟柱粒子+建筑表面火光映照</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S07">🚀 去交付控制台 S07 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-8" data-shot-id="S08">
     <header class="card-header">
       <span class="panel-id">#8</span>
       <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 8</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="结尾画面——门框构图。记忆贩的背影在尘橙雾霾中远去。空荡荡的公寓内，工作台上遗留着一枚裂了一角的晶片，标签上写着'2089.4.15 绿色'。冷蓝色设备光仍在闪烁。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
-      <div class="description">结尾画面——门框构图。记忆贩的背影在尘橙雾霾中远去。空荡荡的公寓内，工作台上遗留着一枚裂了一角的晶片，标签上写着'2089.4.15 绿色'。冷蓝色设备光仍在闪烁。</div>
+      <div class="description">结尾画面——门框构图。记忆贩的背影在尘橙雾霾中远去。空荡荡的公寓内，工作台上遗留着一枚裂了一角的晶片，标签上写着&#x27;2089.4.15 绿色&#x27;。冷蓝色设备光仍在闪烁。</div>
 
-      {{#if prompt}}
-      <div class="prompt">medium shot from inside a concrete apartment looking through a doorway frame, a man's silhouette walking away into thick orange dusty fog, empty apartment interior behind, a cracked memory chip left on the workbench with handwritten label '2089.4.15 绿色', cold blue device light still flickering, grey ash particles floating in the blue light, Blade Runner 2049 framing aesthetic, melancholic and poetic, cinematic, 2.39:1</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S08</b> · 12s · 📎 引用 3 张（首帧 1 + 参考 2）</span><span>💾 输出：<code>renders/s8/shot_p8.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Poetic static medium shot from inside the empty concrete workshop framing the open apartment doorway on the left, the solitary man&#x27;s dark silhouette receding into thick glowing ochre dust fog outside, while in sharp foreground focus on the right workbench sits a cracked translucent memory chip bathed in flickering 6500K cold-blue terminal light with drifting ash motes, strong geometric doorway framing, ARRI Alexa 65 50mm anamorphic lens, 2.39:1, no watermarks</div>
+      </details>
+      
+
+      
+      <div class="subtitle-line">💬 字幕：2089.4.15 — 绿色 / 2089.4.15 — GREEN（bilingual · serif · bottom）</div>
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 50mm（门框构图）→100mm微距（最后晶片），静态收束，冷蓝+尘橙双光</span>
-        {{#if vfx_notes}}<span class="tag">✨ volumetric fog（他消失在雾霾中）+晶片灰尘粒子+裂痕</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 50mm（门框构图）→100mm微距（最后晶片），静态收束，冷蓝+尘橙双光</span>
+        <span class="tag">✨ volumetric fog（他消失在雾霾中）+晶片灰尘粒子+裂痕</span>
+        <span class="tag">👤 角色 1</span>
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S08">🚀 去交付控制台 S08 →</a>
       
     </footer>
   </article>
@@ -589,11 +749,268 @@
 
 </div>
 
-<!-- ═══ Footer ═══ -->
+
+<!-- ═══ Sound Design ═══ -->
+<section class="sound-panel">
+  <h2>声音设计（Sound Design）</h2>
+  <div class="sound-row"><span class="sound-k">🎵 配乐</span><span>Vangelis式合成器氛围音景（直接继承BR2049声音哲学）。双层结构：低频CS-80 pad层（持续嗡鸣，40-60Hz）+ 中频旋律碎片（偶尔出现，不连续，像被遗忘的旋律）。全片只有两段明确的旋律片段——场景5回闪时的高频CS-80旋律（1秒）+ 场景8结尾前的弦乐群（大提琴+低音提琴——但在完全出现前被切断）。大部分时间，声音是'环境'不是'音乐'。</span></div>
+  <div class="sound-row"><span class="sound-k">🎼 参考曲目</span><span>Vangelis - Blade Runner Blues（CS-80合成器低频pad——直接参考）；Vangelis - Tears in Rain（结尾旋律——旋律被环境吞没的感觉）；Ben Salisbury & Geoff Barrow - Annihilation OST（环境恐怖+自然声音的异化）；Hildur Guðnadóttir - Chernobyl OST（工业环境音作为'音乐'——低频+金属共振）</span></div>
+  <div class="sound-row"><span class="sound-k">🎙 旁白</span><span>无旁白——全片以沉默为对白（学习BR2049的沉默对白技法）。仅一句台词——场景4的'这不是模拟'。 · zh-CN</span></div>
+  <div class="sound-row"><span class="sound-k">🔇 静默</span><span>本片声音设计的结构性元素——不是'没有声音'而是'静默作为一种声音'。全片有4个关键静默时刻：（1）场景3记忆断裂后；（2）场景5认知拆解结尾——所有声音切断后0.5秒静默；（3）场景7读到'E.V.E.'后——警告声被切断的0.3秒静默；（4）结尾——黑色画面后的2秒完全静默。每次静默都承担叙事功能——给角色和观众'消化信息'的空间。</span></div>
+  <div class="sound-row"><span class="sound-k">🔊 音效</span><span>世界呼吸（全片持续）：远程飞行引擎的低频嗡鸣+建筑金属结构的热胀冷缩声+粒子漂浮沙沙声；场景1：全息广告牌电流声（间歇性+信号丢失噼啪声）+ 灰烬粒子沙沙；场景2：神经接口设备嗡鸣（40Hz）+ 晶片插入的清脆'咔嗒'+ 数据流电子音（微弱）；场景3：CRT电视式电流嗡鸣+ 树叶沙沙声（全片唯一的自然声音——纯净、清晰、与尘橙世界形成音质上的极致对比）+ 记忆断裂的电子反馈声+静默；场景4：BR2049式爆发式巨响——低频重击(0.5秒)→立刻回静→巨型机械臂金属呻吟(20-40Hz)；场景5：椅子慢动作倒下的金属拖拽声+ 晶片落地的回响延长'叮——'+ CS-80高频旋律突然插入→立即消失+ 所有声音融合为工业嗡鸣→突然切断+静默0.5秒；场景6：混凝土碎裂脆响(ASMR)+ 电路重接电流声+ 全息投影启动的3声提示音；场景7：设备嗡鸣声频率升高(40→80Hz)+ 电子脉冲警告声(被中途切断)+ 垃圾处理厂低频火焰轰隆(20-30Hz)；场景8：椅子摩擦声+ 外部世界声音涌入+ 逐渐减弱+ 只剩设备嗡鸣+粒子沙沙→黑色静默2秒</span></div>
+  <div class="sound-row"><span class="sound-k">🎚 音频路线</span><span>mixed</span></div>
+</section>
+
+
 <footer class="footer">
-  Generated by Muse Video Skill · 2026-06-12T07:45:27Z<br>
+  Generated by Muse Video Skill · 2026-12-29T12:32:23Z<br>
   总镜数 8 · 网格 3×3
 </footer>
 
+<!-- ═══ Animatic Dynamic Preview Modal (v0.42.0) ═══ -->
+<div class="animatic-overlay" id="animaticOverlay" aria-hidden="true">
+  <div class="animatic-shell">
+    <div class="animatic-top">
+      <div><strong>▶ Animatic 动态分镜预演</strong> · <span id="aniTitle">最后的记忆贩</span></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="aniClock" style="font-family:ui-monospace,monospace;color:#f0c377;">00:00.0 / 00:00.0</span>
+        <button type="button" class="animatic-btn" id="aniCloseBtn">✕ 关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="animatic-stage" id="aniStage">
+      <div class="animatic-hud-top">
+        <span class="animatic-pill" id="aniShotBadge">#1</span>
+        <span class="animatic-pill" id="aniCamBadge">📷 —</span>
+      </div>
+      <img id="aniImg" alt="" style="display:none;">
+      <div class="animatic-placeholder" id="aniPlaceholder"></div>
+      <div class="animatic-sub pos-bottom" id="aniSubWrap" style="display:none;">
+        <span class="animatic-sub-box" id="aniSubBox"></span>
+      </div>
+    </div>
+    <div class="animatic-timeline" id="aniTimeline"></div>
+    <div class="animatic-meta-bar">
+      <span id="aniDesc">画面：—</span>
+      <span id="aniAudio">🔊 声景：—</span>
+    </div>
+    <div class="animatic-controls">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="animatic-btn" id="aniPrevBtn">⏮ 上一镜</button>
+        <button type="button" class="animatic-btn primary" id="aniPlayBtn">▶ 播放 (Space)</button>
+        <button type="button" class="animatic-btn" id="aniNextBtn">⏭ 下一镜</button>
+        <button type="button" class="animatic-btn" id="aniLoopBtn">🔁 循环：关</button>
+        <button type="button" class="animatic-btn" id="aniTtsBtn">🎙 本地语音试听：关</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;font-size:0.8rem;color:#9aa7bf;">
+        <span>倍速：</span>
+        <select id="aniSpeedSel" class="animatic-btn" style="padding:0.28rem 0.5rem;">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="museAnimaticData" type="application/json">[{"panel_id": 1, "shot_id": "S01", "scene_id": 1, "layout": "extreme-wide", "duration_s": 11.5, "image_url": "", "description": "建立镜头：尘橙天空下的巨型粗野主义建筑群。灰烬粒子漂浮。飞行车在建筑间穿行（占画面<3%）。残破的全息广告牌在建筑侧面闪烁。", "camera_notes": "24mm广角，极缓dolly推进+微俯摇（12秒），单一尘橙太阳光源", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白）", "sound_cue": "J-Cut: 终端 40Hz 低频嗡鸣提前 0.5s 切入"}, {"panel_id": 2, "shot_id": "S02", "scene_id": 2, "layout": "medium", "duration_s": 11.0, "image_url": "", "description": "记忆贩的巢穴——逼仄的混凝土空间。他（背影）坐在工作台前，冷蓝色设备光是唯一光源。工作台上散落着带手写标签的记忆晶片。", "camera_notes": "35mm→85mm（从空间建立到工作台推进），dolly极缓推进，单一冷蓝设备光源", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白——全程通过动作和环境传递信息）", "sound_cue": "J-Cut: 真实树叶沙沙声突入打破工业底噪"}, {"panel_id": 3, "shot_id": "S03", "scene_id": 3, "layout": "close-up", "duration_s": 9.5, "image_url": "", "description": "记忆回放中的异常画面——一棵真实的树在绿色叶子在阳光下摇曳，背景是蓝色的天空。画质有旧胶片式的色彩偏移和边缘VHS噪点。这是全片最饱和的画面。", "camera_notes": "28mm（主观POV）+ 50mm（树），微晃手持感，真实阳光", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白）", "sound_cue": "L-Cut: 电子反馈切断后 0.3s 绝对静默接低频重击"}, {"panel_id": 4, "shot_id": "S04", "scene_id": 4, "layout": "extreme-wide", "duration_s": 10.0, "image_url": "", "description": "窗外视角——巨型建筑在黄昏中。一个巨大的机械臂以极缓速度在建筑表面移动。建筑占画面70%。尘橙暮光从窗外射入。", "camera_notes": "24mm广角，dolly推向窗口→向上摇至巨物，尘橙暮光为主光+冷蓝室内光为辅", "subtitle_zh": "这不是模拟。", "subtitle_en": "This isn't a simulation.", "subtitle_pos": "bottom", "dialogue": "这不是模拟。", "sound_cue": "巨型机械臂 25Hz 金属呻吟延留至室内特写"}, {"panel_id": 5, "shot_id": "S05", "scene_id": 5, "layout": "extreme-close-up", "duration_s": 11.0, "image_url": "", "description": "记忆贩的第一次全脸特写——双眼布满血丝，极浅景深。眼神中映出绿色记忆的微弱反光。粗糙的混凝土墙在背景虚化。这是角色情感的最高点。", "camera_notes": "85mm，静态，f/1.4极浅景深，冷蓝设备光为主（来自下方），眼中有绿色记忆反光", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白——仅通过表演和剪辑传递内在冲突）", "sound_cue": "静默后以混凝土碎裂清脆 Foley 破冰"}, {"panel_id": 6, "shot_id": "S06", "scene_id": 6, "layout": "extreme-close-up", "duration_s": 9.5, "image_url": "", "description": "从混凝土裂缝中取出的锈蚀全息投影器。他的手握着投影器，表面有锈迹和划痕。投影器投射出破碎的信息——坐标、日期、'绿色存在'四字。淡绿色投影光照在他手上。", "camera_notes": "100mm微距，dolly推进至手部大特写，淡绿全息光为新主光源", "subtitle_zh": "2089.5.1 · 绿色存在", "subtitle_en": "2089.5.1 · GREEN EXISTS", "subtitle_pos": "center", "dialogue": "（无对白）", "sound_cue": "设备自检三连提示音衔接高频读取嗡鸣"}, {"panel_id": 7, "shot_id": "S07", "scene_id": 7, "layout": "wide", "duration_s": 9.5, "image_url": "", "description": "窗外远景——城市边缘的巨型垃圾处理厂燃烧着。暖橙色的火光辉光照亮天空1/3，烟柱升腾。远处的建筑表面被火光映成暖橙色。冷蓝设备光在室内前景。", "camera_notes": "24mm广角，从室内工作台快速拉远至窗外远景，冷蓝+暖橙双光交汇", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白）", "sound_cue": "垃圾厂轰隆火声自然过渡为门外风声涌入"}, {"panel_id": 8, "shot_id": "S08", "scene_id": 8, "layout": "medium", "duration_s": 11.0, "image_url": "", "description": "结尾画面——门框构图。记忆贩的背影在尘橙雾霾中远去。空荡荡的公寓内，工作台上遗留着一枚裂了一角的晶片，标签上写着'2089.4.15 绿色'。冷蓝色设备光仍在闪烁。", "camera_notes": "50mm（门框构图）→100mm微距（最后晶片），静态收束，冷蓝+尘橙双光", "subtitle_zh": "2089.4.15 — 绿色", "subtitle_en": "2089.4.15 — GREEN", "subtitle_pos": "bottom", "dialogue": "（无对白——全片以沉默收尾）", "sound_cue": "全音退场后保留 2.0s 绝对黑场静默"}]</script>
+<script>
+(function() {
+  const projTitle = document.body.getAttribute('data-project-title') || 'default';
+  const STORAGE_KEY = 'muse_video_done::' + projTitle;
+
+  function syncDoneState() {
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+    let done = 0, total = 0;
+    document.querySelectorAll('article.card[data-shot-id]').forEach(card => {
+      const sid = card.getAttribute('data-shot-id');
+      if (!sid) return;
+      total += 1;
+      const isDone = !!map[sid];
+      card.classList.toggle('is-rendered', isDone);
+      if (isDone) done += 1;
+    });
+    const chip = document.getElementById('sbDoneChip');
+    if (chip && total > 0) {
+      chip.textContent = '✅ 已出片 ' + done + ' / ' + total + ' 镜（与交付控制台实时联动）';
+    }
+  }
+
+  function highlightHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (!h) return;
+    const el = document.getElementById(h);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('flash-target');
+      setTimeout(() => el.classList.remove('flash-target'), 2000);
+    }
+  }
+
+  syncDoneState();
+  highlightHash();
+  window.addEventListener('storage', syncDoneState);
+  window.addEventListener('hashchange', highlightHash);
+
+  // ── Animatic Player (0-cost offline pacing preview) ──
+  let shots = [];
+  try { shots = JSON.parse((document.getElementById('museAnimaticData') || {}).textContent || '[]'); } catch {}
+  const overlay = document.getElementById('animaticOverlay');
+  const openBtn = document.getElementById('openAnimaticBtn');
+  if (!overlay || !openBtn || !shots.length) return;
+
+  let cur = 0, elapsedInShot = 0, playing = false, loopOn = false, ttsOn = false, speed = 1.0, rafId = null, lastTs = 0;
+  const totalDur = shots.reduce((a, s) => a + (Number(s.duration_s) || 4), 0);
+  const fmtT = (sec) => {
+    const m = Math.floor(sec / 60), s = (sec % 60).toFixed(1).padStart(4, '0');
+    return String(m).padStart(2, '0') + ':' + s;
+  };
+  const tl = document.getElementById('aniTimeline');
+  shots.forEach((s, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'animatic-seg';
+    seg.style.flex = String(Number(s.duration_s) || 4);
+    seg.title = (s.shot_id || ('#' + s.panel_id)) + ' (' + s.duration_s + 's)';
+    seg.innerHTML = '<div class="animatic-seg-fill"></div>';
+    seg.onclick = () => { jumpTo(i, true); };
+    tl.appendChild(seg);
+  });
+
+  function speakShot(s) {
+    if (!ttsOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const txt = s.subtitle_zh || s.dialogue || s.subtitle_en || '';
+      if (!txt) return;
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = /[\u4e00-\u9fff]/.test(txt) ? 'zh-CN' : 'en-US';
+      u.rate = Math.min(1.6, Math.max(0.7, speed));
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  function renderFrame() {
+    const s = shots[cur];
+    if (!s) return;
+    const dur = Number(s.duration_s) || 4;
+    const prevDur = shots.slice(0, cur).reduce((a, x) => a + (Number(x.duration_s) || 4), 0);
+    document.getElementById('aniClock').textContent = fmtT(prevDur + elapsedInShot) + ' / ' + fmtT(totalDur);
+    document.getElementById('aniShotBadge').textContent =
+      (s.shot_id || ('#' + s.panel_id)) + ' · Scene ' + (s.scene_id || '-') + ' · ' + dur + 's (' + (cur + 1) + '/' + shots.length + ')';
+    document.getElementById('aniCamBadge').textContent = '📷 ' + (s.camera_notes || s.layout || '—');
+    document.getElementById('aniDesc').textContent = '🎬 ' + (s.description || '—');
+    document.getElementById('aniAudio').textContent = '🔊 ' + (s.sound_cue || '—');
+
+    const img = document.getElementById('aniImg');
+    const ph = document.getElementById('aniPlaceholder');
+    if (s.image_url) {
+      if (img.getAttribute('src') !== s.image_url) img.src = s.image_url;
+      img.style.display = 'block'; ph.style.display = 'none';
+    } else {
+      img.style.display = 'none'; ph.style.display = 'block';
+      ph.innerHTML = '<div style="font-size:1.1rem;font-weight:700;margin-bottom:8px;">' + (s.shot_id || ('#' + s.panel_id)) + ' · ' + (s.layout || '') + '</div><div>' + (s.description || '待生成分镜图') + '</div>';
+    }
+
+    const subWrap = document.getElementById('aniSubWrap');
+    const subBox = document.getElementById('aniSubBox');
+    const pos = s.subtitle_pos || 'bottom';
+    subWrap.className = 'animatic-sub pos-' + pos;
+    if (s.subtitle_zh || s.subtitle_en || s.dialogue) {
+      subWrap.style.display = 'block';
+      subBox.textContent = s.subtitle_zh || s.dialogue || s.subtitle_en;
+      if (s.subtitle_en && (s.subtitle_zh || s.dialogue)) {
+        const en = document.createElement('span');
+        en.className = 'animatic-sub-en';
+        en.textContent = s.subtitle_en;
+        subBox.appendChild(en);
+      }
+    } else {
+      subWrap.style.display = 'none';
+    }
+
+    Array.from(tl.children).forEach((seg, idx) => {
+      seg.classList.toggle('done', idx < cur);
+      const fill = seg.firstChild;
+      if (idx < cur) fill.style.width = '100%';
+      else if (idx === cur) fill.style.width = Math.min(100, (elapsedInShot / dur) * 100) + '%';
+      else fill.style.width = '0%';
+    });
+  }
+
+  function jumpTo(idx, triggerSpeech) {
+    cur = Math.max(0, Math.min(shots.length - 1, idx));
+    elapsedInShot = 0;
+    renderFrame();
+    if (triggerSpeech && playing) speakShot(shots[cur]);
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = ((ts - lastTs) / 1000) * speed;
+    lastTs = ts;
+    elapsedInShot += dt;
+    const dur = Number(shots[cur].duration_s) || 4;
+    if (elapsedInShot >= dur) {
+      if (cur + 1 < shots.length) {
+        cur += 1; elapsedInShot = 0; speakShot(shots[cur]);
+      } else if (loopOn) {
+        cur = 0; elapsedInShot = 0; speakShot(shots[cur]);
+      } else {
+        elapsedInShot = dur; setPlaying(false);
+      }
+    }
+    renderFrame();
+    if (playing) rafId = requestAnimationFrame(tick);
+  }
+
+  function setPlaying(p) {
+    playing = p;
+    lastTs = 0;
+    document.getElementById('aniPlayBtn').textContent = playing ? '⏸ 暂停 (Space)' : '▶ 播放 (Space)';
+    if (playing) {
+      if (cur === shots.length - 1 && elapsedInShot >= (Number(shots[cur].duration_s) || 4)) { cur = 0; elapsedInShot = 0; }
+      speakShot(shots[cur]);
+      rafId = requestAnimationFrame(tick);
+    } else {
+      if (rafId) cancelAnimationFrame(rafId);
+      if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
+    }
+  }
+
+  function closeModal() {
+    setPlaying(false);
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  openBtn.onclick = () => {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    renderFrame();
+  };
+  document.getElementById('aniCloseBtn').onclick = closeModal;
+  document.getElementById('aniPlayBtn').onclick = () => setPlaying(!playing);
+  document.getElementById('aniPrevBtn').onclick = () => jumpTo(cur - 1, true);
+  document.getElementById('aniNextBtn').onclick = () => jumpTo(cur + 1, true);
+  document.getElementById('aniLoopBtn').onclick = (e) => {
+    loopOn = !loopOn; e.target.textContent = '🔁 循环：' + (loopOn ? '开' : '关');
+  };
+  document.getElementById('aniTtsBtn').onclick = (e) => {
+    ttsOn = !ttsOn; e.target.textContent = '🎙 本地语音试听：' + (ttsOn ? '开' : '关');
+    if (!ttsOn && 'speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
+  };
+  document.getElementById('aniSpeedSel').onchange = (e) => { speed = Number(e.target.value) || 1.0; };
+  document.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === 'ArrowLeft') jumpTo(cur - 1, true);
+    else if (e.key === 'ArrowRight') jumpTo(cur + 1, true);
+  });
+})();
+</script>
 </body>
 </html>

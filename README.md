@@ -57,7 +57,7 @@ Agent 会自动通过本地 FTS5 检索匹配案例/导演 DNA/避坑指南 → 
 | 音频路线 | 配乐 / 配音 / 音效的路线选择 + 生成 brief（解耦，不代生成） |
 | 交付控制台 & 工程交接 | Phase 7.5 三层编译控制台（逐镜 API / WorkBuddy 任务书 / Google Flow 操作卡）+ Phase 8 拍片复盘 `take_review.py` + 剪辑软件工程交接（**FCPXML v1.10** / **剪映时间轴骨架** / **HyperFrames 合成清单**） |
 
-完整成品示例见 [`assets/examples/`](assets/examples/)（科幻短片与棚拍广告，含 HTML / Excel 导出）。真实项目的完整实测与在线交互预览见下方「实测成片」与「项目实测」。
+完整成品示例见 [`assets/examples/`](assets/examples/)（科幻短片与棚拍广告 v0.42.0 全字段范本，含 **Animatic 动态分镜 / 三层交付控制台 / Excel / Phase 8 复盘与 FCPXML·剪映·HyperFrames NLE 交接**）。真实项目的完整实测与在线交互预览见下方「实测成片」与「项目实测」。
 
 ---
 

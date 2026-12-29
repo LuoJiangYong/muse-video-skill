@@ -263,6 +263,72 @@
 
   @media (max-width: 960px) { .storyboard-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 640px) { .storyboard-grid { grid-template-columns: 1fr; } body { padding: 1rem; } }
+
+  /* ── Animatic Dynamic Preview Modal (v0.42.0 · 0元节奏验收) ── */
+  .animatic-overlay {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(10, 12, 16, 0.94);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1.2rem; color: #f1f3f8;
+  }
+  .animatic-overlay.open { display: flex; }
+  .animatic-shell {
+    width: min(1060px, 96vw); background: #131722; border: 1px solid #2b3347;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column;
+  }
+  .animatic-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+    padding: 0.7rem 1rem; background: #0d1018; border-bottom: 1px solid #252d40; font-size: 0.85rem;
+  }
+  .animatic-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #07090d;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .animatic-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .animatic-placeholder { text-align: center; padding: 2rem; color: #9aa7bf; max-width: 80%; }
+  .animatic-hud-top {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
+  }
+  .animatic-pill {
+    background: rgba(11, 14, 20, 0.78); border: 1px solid rgba(255,255,255,0.16);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; color: #e8edf6;
+  }
+  .animatic-sub {
+    position: absolute; left: 6%; right: 6%; text-align: center; pointer-events: none;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+  }
+  .animatic-sub.pos-bottom { bottom: 20px; }
+  .animatic-sub.pos-top { top: 48px; }
+  .animatic-sub.pos-center { top: 50%; transform: translateY(-50%); }
+  .animatic-sub-box {
+    display: inline-block; background: rgba(0,0,0,0.62); padding: 6px 14px; border-radius: 8px;
+    font-size: 1.05rem; font-weight: 600; color: #fff;
+  }
+  .animatic-sub-en { display: block; font-size: 0.82rem; font-weight: 400; color: #dbe2f0; margin-top: 2px; }
+  .animatic-meta-bar {
+    padding: 0.65rem 1rem; background: #161c2a; border-top: 1px solid #252d40;
+    font-size: 0.8rem; color: #b9c5db; display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem;
+  }
+  .animatic-timeline {
+    display: flex; gap: 3px; padding: 0.55rem 1rem 0.25rem; background: #10141e;
+  }
+  .animatic-seg {
+    height: 8px; border-radius: 4px; background: #263047; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .animatic-seg-fill { height: 100%; width: 0%; background: var(--accent); }
+  .animatic-seg.done .animatic-seg-fill { width: 100%; background: #5fb882; }
+  .animatic-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 1rem; background: #0d1018; border-top: 1px solid #252d40;
+  }
+  .animatic-btn {
+    padding: 0.36rem 0.75rem; border-radius: 7px; border: 1px solid #323c54;
+    background: #1a2132; color: #edf1f7; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+  }
+  .animatic-btn:hover { border-color: var(--accent); color: #fff; }
+  .animatic-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 </style>
 </head>
 <body data-project-title="一口坠入桃韵奇境 — 桂花蜜桃乌龙茶 AI 品牌美学广告">
@@ -275,6 +341,7 @@
       <div class="subtitle">studio-ad · 46s · 16:9</div>
     </div>
     <nav class="nav-links">
+      <button type="button" class="nav-link primary" id="openAnimaticBtn">▶ 动态预演 Animatic</button>
       <a class="nav-link primary" href="compilation-console-flow.html">🚀 打开交付控制台</a><a class="nav-link" href="script-literary.html">📖 文学剧本</a>
     </nav>
   </div>
@@ -307,7 +374,7 @@
       <div class="description">【S01 · 4s 粉云茶坡摘桃】粉桃云海下的阳光绿坡，满树白桃与金桂，胖橘猫趴在干草垛边；林桃（参照 char_lin_tao_3view）提竹篮走上小路仰望枝头大白桃。</div>
 
       
-      <div class="compile-strip"><span>🎯 <b>S01</b> · 4s · 📎 引用 2 张（首帧 1 + 参考 1 / 总上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/S1/shot_p1.mp4</code></span></div>
+      <div class="compile-strip"><span>🎯 <b>S01</b> · 4s · 📎 引用 2 张（首帧 1 + 参考 1 / 总上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s1/shot_p1.mp4</code></span></div>
       
 
       
@@ -357,7 +424,7 @@
       <div class="description">【S02 · 4s 追桃绊倒触发】极低草地视角，一颗沾满露珠的大水蜜桃沿绿草与落叶斜坡滚向镜头，林桃（参照 char_lin_tao_3view）俯身急追伸手猛抓，脚边原木桃箱近在咫尺。</div>
 
       
-      <div class="compile-strip"><span>🎯 <b>S02</b> · 4s · 📎 引用 2 张（首帧 1 + 参考 1 / 总上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/S1/shot_p2.mp4</code></span></div>
+      <div class="compile-strip"><span>🎯 <b>S02</b> · 4s · 📎 引用 2 张（首帧 1 + 参考 1 / 总上限 3）</span><span>💾 输出：<code>projects/peach-oolong-wonderland/renders/s1/shot_p2.mp4</code></span></div>
       
 
       
@@ -450,7 +517,7 @@
     <div class="card-body">
       
       <div class="image-placeholder">
-        <img src="../frames/storyboard_p4.jpg" alt="【S04 · 6s 巨型桃叶滑梯坠入茶河】穿出粉云，林桃坐在一片巨型沾露翠绿桃叶上张开双臂迎风俯冲滑行，俯瞰下方金光粼粼的琥珀乌龙茶河、漂浮巨桃与矗立河畔的巨型「桃韵」产品瓶。" loading="lazy">
+        <img src="../../../../projects/peach-oolong-wonderland/frames/storyboard_p4_v7.png" alt="【S04 · 6s 巨型桃叶滑梯坠入茶河】穿出粉云，林桃坐在一片巨型沾露翠绿桃叶上张开双臂迎风俯冲滑行，俯瞰下方金光粼粼的琥珀乌龙茶河、漂浮巨桃与矗立河畔的巨型「桃韵」产品瓶。" loading="lazy">
       </div>
       
 
@@ -478,7 +545,7 @@
 
     <footer class="card-footer">
       <div>
-        <span>Rev 1</span>
+        <span>Rev 7</span>
         
         <span class="status-badge approved">✓ 已审核</span>
         
@@ -500,7 +567,7 @@
     <div class="card-body">
       
       <div class="image-placeholder">
-        <img src="../frames/storyboard_p5.jpg" alt="【S05 · 6s 白桃过山车欢呼启程】正面动态跟拍，林桃坐进粉白水蜜桃造型过山车（车顶挂金桂绿叶），高举双手灿烂大笑欢呼，透明琥珀金色茶汤滑道水花在阳光逆光中璀璨飞溅，背景粉白云海与浮空茶岛。" loading="lazy">
+        <img src="../../../../projects/peach-oolong-wonderland/frames/storyboard_p5_v3.png" alt="【S05 · 6s 白桃过山车欢呼启程】正面动态跟拍，林桃坐进粉白水蜜桃造型过山车（车顶挂金桂绿叶），高举双手灿烂大笑欢呼，透明琥珀金色茶汤滑道水花在阳光逆光中璀璨飞溅，背景粉白云海与浮空茶岛。" loading="lazy">
       </div>
       
 
@@ -528,7 +595,7 @@
 
     <footer class="card-footer">
       <div>
-        <span>Rev 1</span>
+        <span>Rev 3</span>
         
         <span class="status-badge approved">✓ 已审核</span>
         
@@ -600,7 +667,7 @@
     <div class="card-body">
       
       <div class="image-placeholder">
-        <img src="../frames/storyboard_p7.jpg" alt="【S07 · 6s 上帝顶拍环绕巨瓶浮空岛】垂直上帝视角俯拍，透明琥珀茶汤过山车滑道如发光金带 360° 环绕翠绿浮空茶岛中心的巨型「桃韵·桂花蜜桃乌龙」瓶身与大水蜜桃，白桃过山车载着林桃沿环形液道高速滑行闪耀。" loading="lazy">
+        <img src="../../../../projects/peach-oolong-wonderland/frames/storyboard_p7_v5.png" alt="【S07 · 6s 上帝顶拍环绕巨瓶浮空岛】垂直上帝视角俯拍，透明琥珀茶汤过山车滑道如发光金带 360° 环绕翠绿浮空茶岛中心的巨型「桃韵·桂花蜜桃乌龙」瓶身与大水蜜桃，白桃过山车载着林桃沿环形液道高速滑行闪耀。" loading="lazy">
       </div>
       
 
@@ -628,7 +695,7 @@
 
     <footer class="card-footer">
       <div>
-        <span>Rev 1</span>
+        <span>Rev 4</span>
         
         <span class="status-badge approved">✓ 已审核</span>
         
@@ -758,10 +825,58 @@
 
 
 <footer class="footer">
-  Generated by Muse Video Skill · 2026-12-09T11:48:47Z<br>
+  Generated by Muse Video Skill · 2026-12-29T12:33:47Z<br>
   总镜数 9 · 网格 3×3
 </footer>
 
+<!-- ═══ Animatic Dynamic Preview Modal (v0.42.0) ═══ -->
+<div class="animatic-overlay" id="animaticOverlay" aria-hidden="true">
+  <div class="animatic-shell">
+    <div class="animatic-top">
+      <div><strong>▶ Animatic 动态分镜预演</strong> · <span id="aniTitle">一口坠入桃韵奇境 — 桂花蜜桃乌龙茶 AI 品牌美学广告</span></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="aniClock" style="font-family:ui-monospace,monospace;color:#f0c377;">00:00.0 / 00:00.0</span>
+        <button type="button" class="animatic-btn" id="aniCloseBtn">✕ 关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="animatic-stage" id="aniStage">
+      <div class="animatic-hud-top">
+        <span class="animatic-pill" id="aniShotBadge">#1</span>
+        <span class="animatic-pill" id="aniCamBadge">📷 —</span>
+      </div>
+      <img id="aniImg" alt="" style="display:none;">
+      <div class="animatic-placeholder" id="aniPlaceholder"></div>
+      <div class="animatic-sub pos-bottom" id="aniSubWrap" style="display:none;">
+        <span class="animatic-sub-box" id="aniSubBox"></span>
+      </div>
+    </div>
+    <div class="animatic-timeline" id="aniTimeline"></div>
+    <div class="animatic-meta-bar">
+      <span id="aniDesc">画面：—</span>
+      <span id="aniAudio">🔊 声景：—</span>
+    </div>
+    <div class="animatic-controls">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="animatic-btn" id="aniPrevBtn">⏮ 上一镜</button>
+        <button type="button" class="animatic-btn primary" id="aniPlayBtn">▶ 播放 (Space)</button>
+        <button type="button" class="animatic-btn" id="aniNextBtn">⏭ 下一镜</button>
+        <button type="button" class="animatic-btn" id="aniLoopBtn">🔁 循环：关</button>
+        <button type="button" class="animatic-btn" id="aniTtsBtn">🎙 本地语音试听：关</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;font-size:0.8rem;color:#9aa7bf;">
+        <span>倍速：</span>
+        <select id="aniSpeedSel" class="animatic-btn" style="padding:0.28rem 0.5rem;">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="museAnimaticData" type="application/json">[{"panel_id": 1, "shot_id": "S01", "scene_id": 1, "layout": "establishing", "duration_s": 4.0, "image_url": "../frames/storyboard_p1.jpg", "description": "【S01 · 4s 粉云茶坡摘桃】粉桃云海下的阳光绿坡，满树白桃与金桂，胖橘猫趴在干草垛边；林桃（参照 char_lin_tao_3view）提竹篮走上小路仰望枝头大白桃。", "camera_notes": "35mm 全景缓慢推进（Slow Dolly In），建立童话田园氛围", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "[SILENCE: 全场无对白；仅自然反应声——微风拂叶、一声轻柔猫叫「喵呜」、水蜜桃滑落时的短促惊呼「呀！」]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}, {"panel_id": 2, "shot_id": "S02", "scene_id": 1, "layout": "close-up", "duration_s": 4.0, "image_url": "../frames/storyboard_p2.jpg", "description": "【S02 · 4s 追桃绊倒触发】极低草地视角，一颗沾满露珠的大水蜜桃沿绿草与落叶斜坡滚向镜头，林桃（参照 char_lin_tao_3view）俯身急追伸手猛抓，脚边原木桃箱近在咫尺。", "camera_notes": "50mm 极低草地机位低角度跟拍（Low-angle tracking），抓出失衡前瞬间张力", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "[SILENCE: 全场无对白；仅自然反应声——微风拂叶、一声轻柔猫叫「喵呜」、水蜜桃滑落时的短促惊呼「呀！」]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}, {"panel_id": 3, "shot_id": "S03", "scene_id": 2, "layout": "medium", "duration_s": 4.0, "image_url": "../frames/storyboard_p3.jpg", "description": "【S03 · 4s 失重穿云·产品初现】高空粉紫霞光中，林桃失重腾空伸手；前景左 1/3 大特写倾斜悬浮的「桃韵·桂花蜜桃乌龙」玻璃瓶（参照 prod_peach_oolong_bottle）与水蜜桃、金桂花瓣旋转掠过，四周粉桃云海翻涌。", "camera_notes": "35mm 慢动作失重跟拍推进，后半段粉云迎面全屏遮罩转场（Cloud Wipe）", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "[SILENCE: 无对白；仅失重瞬间的短促屏息惊叹声]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}, {"panel_id": 4, "shot_id": "S04", "scene_id": 3, "layout": "wide", "duration_s": 6.0, "image_url": "../../../../projects/peach-oolong-wonderland/frames/storyboard_p4_v7.png", "description": "【S04 · 6s 巨型桃叶滑梯坠入茶河】穿出粉云，林桃坐在一片巨型沾露翠绿桃叶上张开双臂迎风俯冲滑行，俯瞰下方金光粼粼的琥珀乌龙茶河、漂浮巨桃与矗立河畔的巨型「桃韵」产品瓶。", "camera_notes": "24mm 广角后侧俯冲跟拍后拉升，完整建立奇境巨物尺度", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "[SILENCE: 无对白；林桃爽朗欢呼「哇哦——！」]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}, {"panel_id": 5, "shot_id": "S05", "scene_id": 4, "layout": "medium-close-up", "duration_s": 6.0, "image_url": "../../../../projects/peach-oolong-wonderland/frames/storyboard_p5_v3.png", "description": "【S05 · 6s 白桃过山车欢呼启程】正面动态跟拍，林桃坐进粉白水蜜桃造型过山车（车顶挂金桂绿叶），高举双手灿烂大笑欢呼，透明琥珀金色茶汤滑道水花在阳光逆光中璀璨飞溅，背景粉白云海与浮空茶岛。", "camera_notes": "35mm 正面车载动态跟拍，锁定少女极致感染力欢呼大笑", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "[SILENCE: 无对白；连续充满感染力的欢呼「哇哈——！」与清脆笑声]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}, {"panel_id": 6, "shot_id": "S06", "scene_id": 4, "layout": "wide", "duration_s": 6.0, "image_url": "../frames/storyboard_p6.jpg", "description": "【S06 · 6s POV 冲破透明茶浪隧道】第一人称主观视角（POV），双手紧握白桃车黄铜扶手全速冲过空中透明琥珀茶汤滑道，头顶晶莹金色茶浪拱门翻卷透射日光，前方粉云中矗立浮空茶岛、金色摩天轮与白桃缆车。", "camera_notes": "18mm 超广角第一人称 POV 高速前冲，强透视代入感", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "[SILENCE: 无对白；连续充满感染力的欢呼「哇哈——！」与清脆笑声]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}, {"panel_id": 7, "shot_id": "S07", "scene_id": 4, "layout": "extreme-wide", "duration_s": 6.0, "image_url": "../../../../projects/peach-oolong-wonderland/frames/storyboard_p7_v5.png", "description": "【S07 · 6s 上帝顶拍环绕巨瓶浮空岛】垂直上帝视角俯拍，透明琥珀茶汤过山车滑道如发光金带 360° 环绕翠绿浮空茶岛中心的巨型「桃韵·桂花蜜桃乌龙」瓶身与大水蜜桃，白桃过山车载着林桃沿环形液道高速滑行闪耀。", "camera_notes": "24mm 上帝垂直顶拍缓慢旋转俯冲（Top-down orbital descent），强化品牌巨瓶符号", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "[SILENCE: 无对白；连续充满感染力的欢呼「哇哈——！」与清脆笑声]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}, {"panel_id": 8, "shot_id": "S08", "scene_id": 5, "layout": "close-up", "duration_s": 6.0, "image_url": "../frames/storyboard_p8.jpg", "description": "【S08 · 6s 金色逆光英雄畅饮】车速放缓，3200K 金色夕阳强逆光勾勒发丝与瓶身玻璃高光；林桃（参照 char_lin_tao_3view）在云端握着凝露的「桃韵·桂花蜜桃乌龙」（参照 prod_peach_oolong_bottle）畅饮一口后闭眼露出极度治愈的蜜桃红晕微笑，右侧温暖粉云准备扫屏转场。", "camera_notes": "85mm f/1.8 极浅景深英雄饮用特写，慢推微停，末段粉云从右侧横扫遮屏（Cloud Wipe）", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "[SILENCE: 无对白；仅开盖轻响、清甜畅饮声、满足轻叹「啊～」、结尾胖橘猫轻柔一声「喵呜」]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}, {"panel_id": 9, "shot_id": "S09", "scene_id": 5, "layout": "medium", "duration_s": 4.0, "image_url": "../frames/storyboard_p9.jpg", "description": "【S09 · 4s 草坡梦醒闭环 + 木箱群瓶落版】粉云散去回到最初的阳光桃树草坡：前景原木箱装满 4 瓶冰凉凝露的「桃韵·桂花蜜桃乌龙」（参照 prod_peach_oolong_bottle）、新鲜水蜜桃与金桂花枝；柔焦背景里林桃怀抱茶瓶靠干草垛含笑小憩，胖橘猫凑近轻嗅她的手。", "camera_notes": "50mm f/2.0 慢推定格前景产品群像，保持画面中上方留白供后期烧录品牌花字", "subtitle_zh": "桃韵植本 · 一口坠入桃韵奇境", "subtitle_en": "TAOYUN BOTANICAL · Dive Into Peach Oolong Wonderland", "subtitle_pos": "center", "dialogue": "[SILENCE: 无对白；仅开盖轻响、清甜畅饮声、满足轻叹「啊～」、结尾胖橘猫轻柔一声「喵呜」]", "sound_cue": "轻快俏皮的现代爵士弦乐拨弦 + 明亮铜管与电子弹跳鼓点（118–126 BPM）：S1 轻盈田园木吉他拨弦 → S2 上扬弦乐滑音 → S3–S4 铜管与节拍全面爆发 → S5 温暖木吉他与铃声柔化收尾 · S2 失重瞬间留 0.4s 抽离空白；S5 畅饮瞬间音乐骤降至仅剩细微水珠与微风，放大清甜满足感"}]</script>
 <script>
 (function() {
   const projTitle = document.body.getAttribute('data-project-title') || 'default';
@@ -800,6 +915,163 @@
   highlightHash();
   window.addEventListener('storage', syncDoneState);
   window.addEventListener('hashchange', highlightHash);
+
+  // ── Animatic Player (0-cost offline pacing preview) ──
+  let shots = [];
+  try { shots = JSON.parse((document.getElementById('museAnimaticData') || {}).textContent || '[]'); } catch {}
+  const overlay = document.getElementById('animaticOverlay');
+  const openBtn = document.getElementById('openAnimaticBtn');
+  if (!overlay || !openBtn || !shots.length) return;
+
+  let cur = 0, elapsedInShot = 0, playing = false, loopOn = false, ttsOn = false, speed = 1.0, rafId = null, lastTs = 0;
+  const totalDur = shots.reduce((a, s) => a + (Number(s.duration_s) || 4), 0);
+  const fmtT = (sec) => {
+    const m = Math.floor(sec / 60), s = (sec % 60).toFixed(1).padStart(4, '0');
+    return String(m).padStart(2, '0') + ':' + s;
+  };
+  const tl = document.getElementById('aniTimeline');
+  shots.forEach((s, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'animatic-seg';
+    seg.style.flex = String(Number(s.duration_s) || 4);
+    seg.title = (s.shot_id || ('#' + s.panel_id)) + ' (' + s.duration_s + 's)';
+    seg.innerHTML = '<div class="animatic-seg-fill"></div>';
+    seg.onclick = () => { jumpTo(i, true); };
+    tl.appendChild(seg);
+  });
+
+  function speakShot(s) {
+    if (!ttsOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const txt = s.subtitle_zh || s.dialogue || s.subtitle_en || '';
+      if (!txt) return;
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = /[\u4e00-\u9fff]/.test(txt) ? 'zh-CN' : 'en-US';
+      u.rate = Math.min(1.6, Math.max(0.7, speed));
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  function renderFrame() {
+    const s = shots[cur];
+    if (!s) return;
+    const dur = Number(s.duration_s) || 4;
+    const prevDur = shots.slice(0, cur).reduce((a, x) => a + (Number(x.duration_s) || 4), 0);
+    document.getElementById('aniClock').textContent = fmtT(prevDur + elapsedInShot) + ' / ' + fmtT(totalDur);
+    document.getElementById('aniShotBadge').textContent =
+      (s.shot_id || ('#' + s.panel_id)) + ' · Scene ' + (s.scene_id || '-') + ' · ' + dur + 's (' + (cur + 1) + '/' + shots.length + ')';
+    document.getElementById('aniCamBadge').textContent = '📷 ' + (s.camera_notes || s.layout || '—');
+    document.getElementById('aniDesc').textContent = '🎬 ' + (s.description || '—');
+    document.getElementById('aniAudio').textContent = '🔊 ' + (s.sound_cue || '—');
+
+    const img = document.getElementById('aniImg');
+    const ph = document.getElementById('aniPlaceholder');
+    if (s.image_url) {
+      if (img.getAttribute('src') !== s.image_url) img.src = s.image_url;
+      img.style.display = 'block'; ph.style.display = 'none';
+    } else {
+      img.style.display = 'none'; ph.style.display = 'block';
+      ph.innerHTML = '<div style="font-size:1.1rem;font-weight:700;margin-bottom:8px;">' + (s.shot_id || ('#' + s.panel_id)) + ' · ' + (s.layout || '') + '</div><div>' + (s.description || '待生成分镜图') + '</div>';
+    }
+
+    const subWrap = document.getElementById('aniSubWrap');
+    const subBox = document.getElementById('aniSubBox');
+    const pos = s.subtitle_pos || 'bottom';
+    subWrap.className = 'animatic-sub pos-' + pos;
+    if (s.subtitle_zh || s.subtitle_en || s.dialogue) {
+      subWrap.style.display = 'block';
+      subBox.textContent = s.subtitle_zh || s.dialogue || s.subtitle_en;
+      if (s.subtitle_en && (s.subtitle_zh || s.dialogue)) {
+        const en = document.createElement('span');
+        en.className = 'animatic-sub-en';
+        en.textContent = s.subtitle_en;
+        subBox.appendChild(en);
+      }
+    } else {
+      subWrap.style.display = 'none';
+    }
+
+    Array.from(tl.children).forEach((seg, idx) => {
+      seg.classList.toggle('done', idx < cur);
+      const fill = seg.firstChild;
+      if (idx < cur) fill.style.width = '100%';
+      else if (idx === cur) fill.style.width = Math.min(100, (elapsedInShot / dur) * 100) + '%';
+      else fill.style.width = '0%';
+    });
+  }
+
+  function jumpTo(idx, triggerSpeech) {
+    cur = Math.max(0, Math.min(shots.length - 1, idx));
+    elapsedInShot = 0;
+    renderFrame();
+    if (triggerSpeech && playing) speakShot(shots[cur]);
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = ((ts - lastTs) / 1000) * speed;
+    lastTs = ts;
+    elapsedInShot += dt;
+    const dur = Number(shots[cur].duration_s) || 4;
+    if (elapsedInShot >= dur) {
+      if (cur + 1 < shots.length) {
+        cur += 1; elapsedInShot = 0; speakShot(shots[cur]);
+      } else if (loopOn) {
+        cur = 0; elapsedInShot = 0; speakShot(shots[cur]);
+      } else {
+        elapsedInShot = dur; setPlaying(false);
+      }
+    }
+    renderFrame();
+    if (playing) rafId = requestAnimationFrame(tick);
+  }
+
+  function setPlaying(p) {
+    playing = p;
+    lastTs = 0;
+    document.getElementById('aniPlayBtn').textContent = playing ? '⏸ 暂停 (Space)' : '▶ 播放 (Space)';
+    if (playing) {
+      if (cur === shots.length - 1 && elapsedInShot >= (Number(shots[cur].duration_s) || 4)) { cur = 0; elapsedInShot = 0; }
+      speakShot(shots[cur]);
+      rafId = requestAnimationFrame(tick);
+    } else {
+      if (rafId) cancelAnimationFrame(rafId);
+      if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
+    }
+  }
+
+  function closeModal() {
+    setPlaying(false);
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  openBtn.onclick = () => {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    renderFrame();
+  };
+  document.getElementById('aniCloseBtn').onclick = closeModal;
+  document.getElementById('aniPlayBtn').onclick = () => setPlaying(!playing);
+  document.getElementById('aniPrevBtn').onclick = () => jumpTo(cur - 1, true);
+  document.getElementById('aniNextBtn').onclick = () => jumpTo(cur + 1, true);
+  document.getElementById('aniLoopBtn').onclick = (e) => {
+    loopOn = !loopOn; e.target.textContent = '🔁 循环：' + (loopOn ? '开' : '关');
+  };
+  document.getElementById('aniTtsBtn').onclick = (e) => {
+    ttsOn = !ttsOn; e.target.textContent = '🎙 本地语音试听：' + (ttsOn ? '开' : '关');
+    if (!ttsOn && 'speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
+  };
+  document.getElementById('aniSpeedSel').onchange = (e) => { speed = Number(e.target.value) || 1.0; };
+  document.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === 'ArrowLeft') jumpTo(cur - 1, true);
+    else if (e.key === 'ArrowRight') jumpTo(cur + 1, true);
+  });
 })();
 </script>
 </body>

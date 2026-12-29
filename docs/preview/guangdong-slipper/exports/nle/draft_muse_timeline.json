@@ -1,0 +1,763 @@
+{
+  "schema": "muse-jianying-timeline/1.0",
+  "project_name": "把广东省拖拍成奢侈品大片",
+  "canvas_config": {
+    "width": 1920,
+    "height": 1080,
+    "ratio": "16:9",
+    "fps": 24
+  },
+  "duration_us": 91000000,
+  "materials": {
+    "videos": [
+      {
+        "id": "vid_S01",
+        "material_name": "S01_P1",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s1\\shot_p1.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S02",
+        "material_name": "S02_P2",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s1\\shot_p2.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S03",
+        "material_name": "S03_P3",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s1\\shot_p3.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S04",
+        "material_name": "S04_P4",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s2\\shot_p4.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S05",
+        "material_name": "S05_P5",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s2\\shot_p5.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S06",
+        "material_name": "S06_P6",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s2\\shot_p6.mp4",
+        "duration_us": 6000000
+      },
+      {
+        "id": "vid_S07",
+        "material_name": "S07_P7",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s3\\shot_p7.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S08",
+        "material_name": "S08_P8",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s3\\shot_p8.mp4",
+        "duration_us": 6000000
+      },
+      {
+        "id": "vid_S09",
+        "material_name": "S09_P9",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s3\\shot_p9.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S10",
+        "material_name": "S10_P10",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s3\\shot_p10.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S11",
+        "material_name": "S11_P11",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s4\\shot_p11.mp4",
+        "duration_us": 6000000
+      },
+      {
+        "id": "vid_S12",
+        "material_name": "S12_P12",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s4\\shot_p12.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S13",
+        "material_name": "S13_P13",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s4\\shot_p13.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S14",
+        "material_name": "S14_P14",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s5\\shot_p14.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S15",
+        "material_name": "S15_P15",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s5\\shot_p15.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S16",
+        "material_name": "S16_P16",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s5\\shot_p16.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S17",
+        "material_name": "S17_P17",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s6\\shot_p17.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S18",
+        "material_name": "S18_P18",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s6\\shot_p18.mp4",
+        "duration_us": 5000000
+      },
+      {
+        "id": "vid_S19",
+        "material_name": "S19_P19",
+        "path": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s6\\shot_p19.mp4",
+        "duration_us": 4000000
+      }
+    ],
+    "texts": [
+      {
+        "id": "sub_001",
+        "text_zh": "在广东，它比天气更常见。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_002",
+        "text_zh": "它贴着地面，也贴着我们的日子。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_003",
+        "text_zh": "熟悉到，没人认真看过它第二眼。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_004",
+        "text_zh": "这一次，我们认真看它第二眼。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_005",
+        "text_zh": "把它放上纸面，一切就严肃了起来。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_006",
+        "text_zh": "荔枝红、榕荫绿、骑楼白——它一直有自己的色号。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_007",
+        "text_zh": "只是从来没人问过。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_008",
+        "text_zh": "两片塑料，一条带子——结构简单得没有一句废话。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_009",
+        "text_zh": "现在，让它走进光里。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_010",
+        "text_zh": "真正的经典，从不挑剔舞台。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_011",
+        "text_zh": "它进过大排档，也进过演唱会。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_012",
+        "text_zh": "不是它高攀了光——是光选对了脚。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_013",
+        "text_zh": "接着，穿它的人出现了。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_014",
+        "text_zh": "他走得很慢，慢得像整条街都在等他。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_015",
+        "text_zh": "穿它的人，不需要向任何人解释。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_016",
+        "text_zh": "有人喊他老板，有人喊他阿广——他都应。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_017",
+        "text_zh": "它没有后跟。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_018",
+        "text_zh": "真正往前走的人，不需要后跟。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_019",
+        "text_zh": "一条带子，夹住脚，也夹得住日子。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_020",
+        "text_zh": "啪嗒，啪嗒——松弛，是有声音的。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_021",
+        "text_zh": "夜深了，它被留在街心。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_022",
+        "text_zh": "它不是便宜——是不肯贵。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_023",
+        "text_zh": "真正的自由，是一双不怕弄脏的鞋。",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "bottom"
+      },
+      {
+        "id": "sub_024",
+        "text_zh": "广东省拖 · GDST",
+        "text_en": "",
+        "font_family": "serif",
+        "position": "center"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "type": "video",
+      "segments": [
+        {
+          "id": "seg_S01",
+          "material_id": "vid_S01",
+          "target_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "鞋底波纹在暖光下起伏，像某种地形（微距；不出现完整产品）"
+        },
+        {
+          "id": "seg_S02",
+          "material_id": "vid_S02",
+          "target_timerange": {
+            "start": 5000000,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "人字带织纹特写，焦点缓移向边缘透光"
+        },
+        {
+          "id": "seg_S03",
+          "material_id": "vid_S03",
+          "target_timerange": {
+            "start": 10000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "半透明塑料透光层次，极缓拉远收在静帧"
+        },
+        {
+          "id": "seg_S04",
+          "material_id": "vid_S04",
+          "target_timerange": {
+            "start": 14000000,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "图纸上的省拖（v3 终版）：图纸清晰绘出人字拖俯视工程线稿+尺寸标注，三色实物（红款粉红底缘）环列映照"
+        },
+        {
+          "id": "seg_S05",
+          "material_id": "vid_S05",
+          "target_timerange": {
+            "start": 19000000,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "图纸上的三只拖鞋制图（红/绿/白·淡彩上色；无实物、无色卡）"
+        },
+        {
+          "id": "seg_S06",
+          "material_id": "vid_S06",
+          "target_timerange": {
+            "start": 24000000,
+            "duration": 6000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 6000000
+          },
+          "note": "标注线与材质边缘微距，收静帧"
+        },
+        {
+          "id": "seg_S07",
+          "material_id": "vid_S07",
+          "target_timerange": {
+            "start": 30000000,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "金色时刻骑楼石街纵深，光从柱列间涌入（英雄登场前空镜）"
+        },
+        {
+          "id": "seg_S08",
+          "material_id": "vid_S08",
+          "target_timerange": {
+            "start": 35000000,
+            "duration": 6000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 6000000
+          },
+          "note": "红拖立于光斑中央的 Hero 镜头，逆光镶金"
+        },
+        {
+          "id": "seg_S09",
+          "material_id": "vid_S09",
+          "target_timerange": {
+            "start": 41000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "侧逆光剪影，柱廊形成引导线"
+        },
+        {
+          "id": "seg_S10",
+          "material_id": "vid_S10",
+          "target_timerange": {
+            "start": 45000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "浮尘光斑掠过鞋面（微距）"
+        },
+        {
+          "id": "seg_S11",
+          "material_id": "vid_S11",
+          "target_timerange": {
+            "start": 49000000,
+            "duration": 6000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 6000000
+          },
+          "note": "阿广走过骑楼柱廊，明暗条带交替扫过身体（Steadicam 跟随）"
+        },
+        {
+          "id": "seg_S12",
+          "material_id": "vid_S12",
+          "target_timerange": {
+            "start": 55000000,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "柱廊间驻足，平直前视（框架构图）"
+        },
+        {
+          "id": "seg_S13",
+          "material_id": "vid_S13",
+          "target_timerange": {
+            "start": 60000000,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "双脚与红拖走过石板的低角度插入镜头"
+        },
+        {
+          "id": "seg_S14",
+          "material_id": "vid_S14",
+          "target_timerange": {
+            "start": 65000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "暗巷近黑，一束余光从巷口斜切（85% 暗区）"
+        },
+        {
+          "id": "seg_S15",
+          "material_id": "vid_S15",
+          "target_timerange": {
+            "start": 69000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "红色拖鞋静置于光影交界，镜头 0.2m/s 逼近"
+        },
+        {
+          "id": "seg_S16",
+          "material_id": "vid_S16",
+          "target_timerange": {
+            "start": 73000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "脚跟抬起、带子受力、落下（「啪嗒」的视觉化微距）"
+        },
+        {
+          "id": "seg_S17",
+          "material_id": "vid_S17",
+          "target_timerange": {
+            "start": 77000000,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "夜街空镜：单盏街灯下街心放置拖鞋，大留白"
+        },
+        {
+          "id": "seg_S18",
+          "material_id": "vid_S18",
+          "target_timerange": {
+            "start": 82000000,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "note": "极缓推近至街心的拖鞋（收束呼吸）"
+        },
+        {
+          "id": "seg_S19",
+          "material_id": "vid_S19",
+          "target_timerange": {
+            "start": 87000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "落版帧（生成尝试·字标示意）：GDST +「广东省拖」暖金字标于暗夜棕底；正片仍以后期精排为准"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "segments": [
+        {
+          "id": "seg_sub_001",
+          "material_id": "sub_001",
+          "target_timerange": {
+            "start": 0,
+            "duration": 3000000
+          }
+        },
+        {
+          "id": "seg_sub_002",
+          "material_id": "sub_002",
+          "target_timerange": {
+            "start": 5000000,
+            "duration": 2000000
+          }
+        },
+        {
+          "id": "seg_sub_003",
+          "material_id": "sub_003",
+          "target_timerange": {
+            "start": 10000000,
+            "duration": 1000000
+          }
+        },
+        {
+          "id": "seg_sub_004",
+          "material_id": "sub_004",
+          "target_timerange": {
+            "start": 12000000,
+            "duration": 2000000
+          }
+        },
+        {
+          "id": "seg_sub_005",
+          "material_id": "sub_005",
+          "target_timerange": {
+            "start": 14000000,
+            "duration": 4000000
+          }
+        },
+        {
+          "id": "seg_sub_006",
+          "material_id": "sub_006",
+          "target_timerange": {
+            "start": 19000000,
+            "duration": 4000000
+          }
+        },
+        {
+          "id": "seg_sub_007",
+          "material_id": "sub_007",
+          "target_timerange": {
+            "start": 23000000,
+            "duration": 1000000
+          }
+        },
+        {
+          "id": "seg_sub_008",
+          "material_id": "sub_008",
+          "target_timerange": {
+            "start": 27000000,
+            "duration": 3000000
+          }
+        },
+        {
+          "id": "seg_sub_009",
+          "material_id": "sub_009",
+          "target_timerange": {
+            "start": 30000000,
+            "duration": 4000000
+          }
+        },
+        {
+          "id": "seg_sub_010",
+          "material_id": "sub_010",
+          "target_timerange": {
+            "start": 35000000,
+            "duration": 4000000
+          }
+        },
+        {
+          "id": "seg_sub_011",
+          "material_id": "sub_011",
+          "target_timerange": {
+            "start": 41000000,
+            "duration": 3000000
+          }
+        },
+        {
+          "id": "seg_sub_012",
+          "material_id": "sub_012",
+          "target_timerange": {
+            "start": 45000000,
+            "duration": 3000000
+          }
+        },
+        {
+          "id": "seg_sub_013",
+          "material_id": "sub_013",
+          "target_timerange": {
+            "start": 49000000,
+            "duration": 3000000
+          }
+        },
+        {
+          "id": "seg_sub_014",
+          "material_id": "sub_014",
+          "target_timerange": {
+            "start": 55000000,
+            "duration": 2000000
+          }
+        },
+        {
+          "id": "seg_sub_015",
+          "material_id": "sub_015",
+          "target_timerange": {
+            "start": 58000000,
+            "duration": 2000000
+          }
+        },
+        {
+          "id": "seg_sub_016",
+          "material_id": "sub_016",
+          "target_timerange": {
+            "start": 62000000,
+            "duration": 2000000
+          }
+        },
+        {
+          "id": "seg_sub_017",
+          "material_id": "sub_017",
+          "target_timerange": {
+            "start": 65000000,
+            "duration": 1500000
+          }
+        },
+        {
+          "id": "seg_sub_018",
+          "material_id": "sub_018",
+          "target_timerange": {
+            "start": 69000000,
+            "duration": 1000000
+          }
+        },
+        {
+          "id": "seg_sub_019",
+          "material_id": "sub_019",
+          "target_timerange": {
+            "start": 70500000,
+            "duration": 2500000
+          }
+        },
+        {
+          "id": "seg_sub_020",
+          "material_id": "sub_020",
+          "target_timerange": {
+            "start": 73500000,
+            "duration": 2500000
+          }
+        },
+        {
+          "id": "seg_sub_021",
+          "material_id": "sub_021",
+          "target_timerange": {
+            "start": 77000000,
+            "duration": 3000000
+          }
+        },
+        {
+          "id": "seg_sub_022",
+          "material_id": "sub_022",
+          "target_timerange": {
+            "start": 82000000,
+            "duration": 2000000
+          }
+        },
+        {
+          "id": "seg_sub_023",
+          "material_id": "sub_023",
+          "target_timerange": {
+            "start": 85000000,
+            "duration": 2000000
+          }
+        },
+        {
+          "id": "seg_sub_024",
+          "material_id": "sub_024",
+          "target_timerange": {
+            "start": 89000000,
+            "duration": 1000000
+          }
+        }
+      ]
+    }
+  ],
+  "sound_guide": {
+    "music_style": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。",
+    "silence_usage": "静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。",
+    "sfx_notes": [
+      "S1 微距：Foley＝塑料轻触与纹路摩擦的细腻近场声（近乎呼吸）；Ambience＝棚内极低空气底噪；首句旁白前留 1s 微静默",
+      "S2 图纸：Foley＝图纸展开/抚平、铅笔划线沙沙、色卡翻动；Design＝铅笔点色轻击（与钢琴同音高，音乐化）；Ambience＝工作室安静底噪",
+      "S3 街景：Foley＝「啪嗒」脚步声首次完整登场；Ambience＝石街环境（远处单车铃/风/城市低鸣）；Design＝章节转场重音（低频 thump＋手绘线 swish，落在章节接缝处）",
+      "S4 人群：Foley＝啪嗒×步伐节奏（与配乐节拍同频）、亚麻衣物摩擦；Ambience＝街市 murmured 人声（远、低）＋偶发单车铃；Design＝无（让人物主导）",
+      "S5 后路：Foley＝单次啪嗒特写（脚跟抬起/落下的细节音）；Ambience 降低 -6dB（负空间手法）；Design＝无（极简留白）",
+      "S6 收束：Foley＝夜风轻掠鞋面与石板；Ambience＝夜深巷静（远风/微虫声）；Design＝字标浮现「落版音」（低频暖垫＋轻泛音）→ 静默收束"
+    ]
+  },
+  "how_to_import": "可直接按 materials.videos 路径批量拖入剪映/CapCut 轨道，或使用配套 timeline.fcpxml 导入 DaVinci Resolve / Final Cut Pro 后二次精剪。"
+}

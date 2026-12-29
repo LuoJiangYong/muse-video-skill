@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p24" frameDuration="1/24s" width="1920" height="1080" />
+    <asset id="r_clip_1" name="S01_P1" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s1/shot_p1.mp4" />
+    </asset>
+    <asset id="r_clip_2" name="S02_P2" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s1/shot_p2.mp4" />
+    </asset>
+    <asset id="r_clip_3" name="S03_P3" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s1/shot_p3.mp4" />
+    </asset>
+    <asset id="r_clip_4" name="S04_P4" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s2/shot_p4.mp4" />
+    </asset>
+    <asset id="r_clip_5" name="S05_P5" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s2/shot_p5.mp4" />
+    </asset>
+    <asset id="r_clip_6" name="S06_P6" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s2/shot_p6.mp4" />
+    </asset>
+    <asset id="r_clip_7" name="S07_P7" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s3/shot_p7.mp4" />
+    </asset>
+    <asset id="r_clip_8" name="S08_P8" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s3/shot_p8.mp4" />
+    </asset>
+    <asset id="r_clip_9" name="S09_P9" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s3/shot_p9.mp4" />
+    </asset>
+    <asset id="r_clip_10" name="S10_P10" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s3/shot_p10.mp4" />
+    </asset>
+    <asset id="r_clip_11" name="S11_P11" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s4/shot_p11.mp4" />
+    </asset>
+    <asset id="r_clip_12" name="S12_P12" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s4/shot_p12.mp4" />
+    </asset>
+    <asset id="r_clip_13" name="S13_P13" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s4/shot_p13.mp4" />
+    </asset>
+    <asset id="r_clip_14" name="S14_P14" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s5/shot_p14.mp4" />
+    </asset>
+    <asset id="r_clip_15" name="S15_P15" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s5/shot_p15.mp4" />
+    </asset>
+    <asset id="r_clip_16" name="S16_P16" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s5/shot_p16.mp4" />
+    </asset>
+    <asset id="r_clip_17" name="S17_P17" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s6/shot_p17.mp4" />
+    </asset>
+    <asset id="r_clip_18" name="S18_P18" start="0/1s" duration="120/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s6/shot_p18.mp4" />
+    </asset>
+    <asset id="r_clip_19" name="S19_P19" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///C:/Users/%E9%92%B1%E5%A4%9A%E5%A4%9A/.gemini/antigravity/brain/12409e2d-f558-4fc9-b66c-90d70fd4afff/scratch/renders/s6/shot_p19.mp4" />
+    </asset>
+  </resources>
+  <library>
+    <event name="Muse Video Timeline">
+      <project name="把广东省拖拍成奢侈品大片">
+        <sequence format="r1" duration="2184/24s" tcStart="0/1s" tcFormat="NDF">
+          <spine>
+            <asset-clip name="S01_P1" ref="r_clip_1" offset="0/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="鞋底波纹在暖光下起伏，像某种地形（微距；不出现完整产品） | 100mm 微距，极缓 dolly-in（≤0.3m/s），暖钨丝柔光箱 45° 侧光+反光板" />
+            </asset-clip>
+            <asset-clip name="S02_P2" ref="r_clip_2" offset="120/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="人字带织纹特写，焦点缓移向边缘透光 | 100mm 微距，静态（焦点缓移）" />
+            </asset-clip>
+            <asset-clip name="S03_P3" ref="r_clip_3" offset="240/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="半透明塑料透光层次，极缓拉远收在静帧 | 85mm，静态→极缓拉远，侧逆光" />
+            </asset-clip>
+            <asset-clip name="S04_P4" ref="r_clip_4" offset="336/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="图纸上的省拖（v3 终版）：图纸清晰绘出人字拖俯视工程线稿+尺寸标注，三色实物（红款粉红底缘）环列映照 | 50mm 俯视全景，极缓 pedestal 下降，均匀柔光" />
+            </asset-clip>
+            <asset-clip name="S05_P5" ref="r_clip_5" offset="456/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="图纸上的三只拖鞋制图（红/绿/白·淡彩上色；无实物、无色卡） | 85mm，静态微横移" />
+            </asset-clip>
+            <asset-clip name="S06_P6" ref="r_clip_6" offset="576/24s" start="0/24s" duration="144/24s">
+              <marker start="0/24s" duration="1/24s" value="标注线与材质边缘微距，收静帧 | 100mm 微距，静态，侧光强调纸纹与塑料对比" />
+            </asset-clip>
+            <asset-clip name="S07_P7" ref="r_clip_7" offset="720/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="金色时刻骑楼石街纵深，光从柱列间涌入（英雄登场前空镜） | 35mm，低角度极缓 dolly-in；haze 让光束可见" />
+            </asset-clip>
+            <asset-clip name="S08_P8" ref="r_clip_8" offset="840/24s" start="0/24s" duration="144/24s">
+              <marker start="0/24s" duration="1/24s" value="红拖立于光斑中央的 Hero 镜头，逆光镶金 | 50mm，静态低角度，逆光主光+金色反光板" />
+            </asset-clip>
+            <asset-clip name="S09_P9" ref="r_clip_9" offset="984/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="侧逆光剪影，柱廊形成引导线 | 50mm，极缓侧移" />
+            </asset-clip>
+            <asset-clip name="S10_P10" ref="r_clip_10" offset="1080/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="浮尘光斑掠过鞋面（微距） | 100mm 微距，静态，逆光透射" />
+            </asset-clip>
+            <asset-clip name="S11_P11" ref="r_clip_11" offset="1176/24s" start="0/24s" duration="144/24s">
+              <marker start="0/24s" duration="1/24s" value="阿广走过骑楼柱廊，明暗条带交替扫过身体（Steadicam 跟随） | 35mm，Steadicam 步行速跟随；柱廊明暗条带" />
+            </asset-clip>
+            <asset-clip name="S12_P12" ref="r_clip_12" offset="1320/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="柱廊间驻足，平直前视（框架构图） | 50mm，静态（人物入出画），轮廓光分离暖衣与暖墙" />
+            </asset-clip>
+            <asset-clip name="S13_P13" ref="r_clip_13" offset="1440/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="双脚与红拖走过石板的低角度插入镜头 | 50mm，低角度静态→微摇" />
+            </asset-clip>
+            <asset-clip name="S14_P14" ref="r_clip_14" offset="1560/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="暗巷近黑，一束余光从巷口斜切（85% 暗区） | 35mm，静态；单一余光动机" />
+            </asset-clip>
+            <asset-clip name="S15_P15" ref="r_clip_15" offset="1656/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="红色拖鞋静置于光影交界，镜头 0.2m/s 逼近 | 85mm，极缓 dolly-in（0.2m/s）" />
+            </asset-clip>
+            <asset-clip name="S16_P16" ref="r_clip_16" offset="1752/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="脚跟抬起、带子受力、落下（「啪嗒」的视觉化微距） | 100mm 微距，静态，低角度侧光" />
+            </asset-clip>
+            <asset-clip name="S17_P17" ref="r_clip_17" offset="1848/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="夜街空镜：单盏街灯下街心放置拖鞋，大留白 | 35mm，静态；2700K 单盏街灯唯一亮源" />
+            </asset-clip>
+            <asset-clip name="S18_P18" ref="r_clip_18" offset="1968/24s" start="0/24s" duration="120/24s">
+              <marker start="0/24s" duration="1/24s" value="极缓推近至街心的拖鞋（收束呼吸） | 50mm，极缓 dolly-in" />
+            </asset-clip>
+            <asset-clip name="S19_P19" ref="r_clip_19" offset="2088/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="落版帧（生成尝试·字标示意）：GDST +「广东省拖」暖金字标于暗夜棕底；正片仍以后期精排为准 | 50mm 落版静帧；暗夜棕底+暖金字标光" />
+            </asset-clip>
+            <gap name="SUB_sub_001" offset="0/24s" duration="72/24s" />
+            <marker start="0/24s" duration="72/24s" value="[sub_001 · bottom] 在广东，它比天气更常见。" />
+            <gap name="SUB_sub_002" offset="120/24s" duration="48/24s" />
+            <marker start="120/24s" duration="48/24s" value="[sub_002 · bottom] 它贴着地面，也贴着我们的日子。" />
+            <gap name="SUB_sub_003" offset="240/24s" duration="24/24s" />
+            <marker start="240/24s" duration="24/24s" value="[sub_003 · bottom] 熟悉到，没人认真看过它第二眼。" />
+            <gap name="SUB_sub_004" offset="288/24s" duration="48/24s" />
+            <marker start="288/24s" duration="48/24s" value="[sub_004 · bottom] 这一次，我们认真看它第二眼。" />
+            <gap name="SUB_sub_005" offset="336/24s" duration="96/24s" />
+            <marker start="336/24s" duration="96/24s" value="[sub_005 · bottom] 把它放上纸面，一切就严肃了起来。" />
+            <gap name="SUB_sub_006" offset="456/24s" duration="96/24s" />
+            <marker start="456/24s" duration="96/24s" value="[sub_006 · bottom] 荔枝红、榕荫绿、骑楼白——它一直有自己的色号。" />
+            <gap name="SUB_sub_007" offset="552/24s" duration="24/24s" />
+            <marker start="552/24s" duration="24/24s" value="[sub_007 · bottom] 只是从来没人问过。" />
+            <gap name="SUB_sub_008" offset="648/24s" duration="72/24s" />
+            <marker start="648/24s" duration="72/24s" value="[sub_008 · bottom] 两片塑料，一条带子——结构简单得没有一句废话。" />
+            <gap name="SUB_sub_009" offset="720/24s" duration="96/24s" />
+            <marker start="720/24s" duration="96/24s" value="[sub_009 · bottom] 现在，让它走进光里。" />
+            <gap name="SUB_sub_010" offset="840/24s" duration="96/24s" />
+            <marker start="840/24s" duration="96/24s" value="[sub_010 · bottom] 真正的经典，从不挑剔舞台。" />
+            <gap name="SUB_sub_011" offset="984/24s" duration="72/24s" />
+            <marker start="984/24s" duration="72/24s" value="[sub_011 · bottom] 它进过大排档，也进过演唱会。" />
+            <gap name="SUB_sub_012" offset="1080/24s" duration="72/24s" />
+            <marker start="1080/24s" duration="72/24s" value="[sub_012 · bottom] 不是它高攀了光——是光选对了脚。" />
+            <gap name="SUB_sub_013" offset="1176/24s" duration="72/24s" />
+            <marker start="1176/24s" duration="72/24s" value="[sub_013 · bottom] 接着，穿它的人出现了。" />
+            <gap name="SUB_sub_014" offset="1320/24s" duration="48/24s" />
+            <marker start="1320/24s" duration="48/24s" value="[sub_014 · bottom] 他走得很慢，慢得像整条街都在等他。" />
+            <gap name="SUB_sub_015" offset="1392/24s" duration="48/24s" />
+            <marker start="1392/24s" duration="48/24s" value="[sub_015 · bottom] 穿它的人，不需要向任何人解释。" />
+            <gap name="SUB_sub_016" offset="1488/24s" duration="48/24s" />
+            <marker start="1488/24s" duration="48/24s" value="[sub_016 · bottom] 有人喊他老板，有人喊他阿广——他都应。" />
+            <gap name="SUB_sub_017" offset="1560/24s" duration="36/24s" />
+            <marker start="1560/24s" duration="36/24s" value="[sub_017 · bottom] 它没有后跟。" />
+            <gap name="SUB_sub_018" offset="1656/24s" duration="24/24s" />
+            <marker start="1656/24s" duration="24/24s" value="[sub_018 · bottom] 真正往前走的人，不需要后跟。" />
+            <gap name="SUB_sub_019" offset="1692/24s" duration="60/24s" />
+            <marker start="1692/24s" duration="60/24s" value="[sub_019 · bottom] 一条带子，夹住脚，也夹得住日子。" />
+            <gap name="SUB_sub_020" offset="1764/24s" duration="60/24s" />
+            <marker start="1764/24s" duration="60/24s" value="[sub_020 · bottom] 啪嗒，啪嗒——松弛，是有声音的。" />
+            <gap name="SUB_sub_021" offset="1848/24s" duration="72/24s" />
+            <marker start="1848/24s" duration="72/24s" value="[sub_021 · bottom] 夜深了，它被留在街心。" />
+            <gap name="SUB_sub_022" offset="1968/24s" duration="48/24s" />
+            <marker start="1968/24s" duration="48/24s" value="[sub_022 · bottom] 它不是便宜——是不肯贵。" />
+            <gap name="SUB_sub_023" offset="2040/24s" duration="48/24s" />
+            <marker start="2040/24s" duration="48/24s" value="[sub_023 · bottom] 真正的自由，是一双不怕弄脏的鞋。" />
+            <gap name="SUB_sub_024" offset="2136/24s" duration="24/24s" />
+            <marker start="2136/24s" duration="24/24s" value="[sub_024 · center] 广东省拖 · GDST" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

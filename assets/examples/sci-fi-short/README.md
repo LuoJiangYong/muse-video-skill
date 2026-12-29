@@ -1,121 +1,90 @@
-# Sci-Fi Short — 科幻短片完整案例
+# Sci-Fi Short — 科幻短片全链路标杆案例（v0.42.0）
 
 > **项目**：「最后的记忆贩」— 赛博朋克概念短片
 > **场景类型**：`sci-fi`
-> **管线**：`default`（8 阶段 + 1 预留，完整管线）
-> **时长**：90s | **画幅**：2.39:1（超宽 Cinemascope）
-> **案例引用**：BR2049（全局引用）
-> **版本**：v1.0.0 | **Director Approved**：✅
+> **管线**：`default`（8+1 阶段全流程，含 Phase 7.5 编译与 Phase 8 复盘/NLE 交接）
+> **时长**：90s（成片 85s + 5s 头尾黑场静默） ｜ **画幅**：2.39:1（16:9 生成 + NLE 遮幅裁切）
+> **导演风格 DNA 混合**：75% `denis-villeneuve`（DP / 美术 / 声音）× 25% `ridley-scott`（美术 / VFX）
+> **下游编译目标**：`doubao-seedance-2-0-260128`（`api_bundle` · ✅ 实测适配器）
+> **质检状态**：Schema Draft 2020-12 ✅ ｜ `lint_creative.py` **0 P0 / 0 P1 / 0 P2** ｜ 四席评审会 ✅ Approved
 
 ---
 
 ## 创意 Brief
 
-「最后的记忆贩」是一支 90 秒赛博朋克概念短片，向 BR2049 深度致敬。故事设定在 2089 年尘橙天空下的洛杉矶废墟——一个记忆贩子在回收和贩卖他人记忆的日常中，偶然发现了一段不该存在的记忆片段：关于绿色、树木、未被污染的蓝天。这段记忆打破了他对世界的认知。
+「最后的记忆贩」是一支 90 秒赛博朋克概念短片。故事设定在 2089 年尘橙天空下的洛杉矶废墟——记忆贩子 Kael 在回收和贩卖他人记忆的日常中，偶然发现了一段不该存在的记忆片段：关于真实绿色、树木与未被污染的蓝天。
 
-**核心视觉锚点**：BR2049 的尘橙天空 + 巨物美学 + 单一光源原则 + 永远有粒子在飘 + 全息投影的「不完美」。
+**核心视觉策略**：单一物理光源（3000K 尘橙大气散射 / 6500K 室内终端冷蓝光）+ 巨物建筑尺度反差 + 永远有微粒在飘 + 残破扫描线全息；**全部生图与视频 Prompt 均已完成去导演/片名物理光学转译（无 `DNA-001` 与画质咒语污染）**。
 
-**叙事策略**：全片对白不超过 10 句。用画面、环境、粒子、巨物美学来传递信息。学习 BR2049 的沉默对白、信息释放节奏（每 10 秒一新信息）、和三层反转结构。
+**叙事策略**：全片仅 1 句台词（「这不是模拟。」），通过画面动作、环境音景、4 处结构性静默与独立烧录字幕层传递信息。
 
 ---
 
-## 管线执行记录
+## 管线执行记录（v0.42.0 全链路）
 
-| 阶段 | 角色 | 产出 | Director 审核 | 修订轮次 |
-|------|------|------|:---:|:---:|
-| Phase 1: 需求沟通 | Director | project.* / director_notes.*（8场景叙事结构+3大创意决策） | ✅ 自动通过 | — |
-| Phase 2: 内容梳理 | Writer → Director | script.logline / script.structure（三幕八场）/ script.scenes[] | ✅ Approved | 3 |
-| Phase 3: 视觉开发 | Art Director → Director | visual_dev.*（8色调板BR2049体系+4个风格参考+1角色设计+3张AI参考图） | ✅ Approved | 3 |
-| Phase 4: 脚本 | Writer → DP → Director | script.scenes[].dialogue/action（8场完整脚本）+ cinematography.*（BR2049式克制运动+单一光源） | ✅ Approved | 3 |
-| Phase 5: 声音方向 | Sound Designer → Director | sound.*（Vangelis式合成器+9类SFX+4个静默时刻+多层收束） | ✅ Approved | 2 |
-| Phase 6: 分镜 | Storyboard+VFX → Director | storyboard[8]（8格分镜+完整AI提示词+10项VFX技术+7个转场+4种材质） | ✅ Approved | 1 |
-| Phase 7: 组装+调优 | Director | Creative Pack + tuning_notes[6]（含 critical/high 优先项） | ✅ 终审通过 | — |
+| 阶段 | 角色 | 核心产出 | 审核 / 门禁 |
+|------|------|----------|-------------|
+| Phase 1: 需求与可行性 | Director | `project.*` / `director_notes.style_dna` / `production_feasibility` | ✅ Approved |
+| Phase 2: 内容梳理 | Writer → Director | `script.synopsis` / `character_bible` (`char_kael`) / 三幕八场 | ✅ Approved |
+| Phase 3: 视觉开发 | Art Director → Director | 8 色板（含 `visual_cause` 物理光因）+ `scene_composition`（含空间合同）+ `prop_assets` | ✅ Approved |
+| Phase 3.5: 生图路线 | Art Director | `image_gen`（Nano Banana 三视图锚点 + Seedream 5.5 批跑）+ `file_registry` | ✅ Approved |
+| Phase 4: 脚本与摄影 | Writer → DP → Director | 8 场完整动作与镜头 + `cinematography.*` | ✅ Approved |
+| Phase 5: 声音与剪辑 | Sound + Editor | `sound.narration` / `audio_gen`（mixed 路线）+ `editorial.cut_plan` & `spotting_sheet` | ✅ Approved |
+| Phase 6: 分镜与质检 | Storyboard + VFX + Continuity | 8 格分镜 + `subtitles[]` + `continuity_ledger[]` + `lint_creative.py` (0/0/0) + `review_council` | ✅ Approved |
+| Phase 7: 组装与预演 | Director | Creative Pack + **HTML 分镜（内置 ▶ Animatic 零元动态预演 + 语音试听）** | ✅ 终审通过 |
+| Phase 7.5: 模型编译 | Model Compiler | `model_compilation`（Seedance 2.0 `api_bundle`）+ 交互式三层交付控制台 | ✅ `validate_compilation` PASS |
+| Phase 8: 复盘与 NLE 交接 | Editor / Director | `renders/take-log.csv`（6 KEEP / 2 TRIM_ONLY）+ FCPXML / 剪映 / HyperFrames | ✅ 工程交接就绪 |
 
 ---
 
 ## 产出清单
 
-| 文件 | 说明 | 大小 |
-|------|------|------|
-| `project-state.json` | 完整 Project State JSON（8 场景 + 8 分镜 + 1 角色 + 所有角色产出） | 53 KB |
-| `script.md` | 格式化剧本（8 场，好莱坞标准格式，含完整 camera 方向） | 23 KB |
-| `storyboard.md` | 分镜网格（3×3 布局，8 格） | 9 KB |
-| `creative-pack.json` | Creative Pack JSON（含 ComfyUI/HyperFrames/Kling/Runway 下游配置+10项VFX技术） | 81 KB |
-| `creative-pack.md` | Creative Pack Markdown（10 节完整创作包） | 55 KB |
-| `sci-fi-literary.html` | 文学剧本 HTML（Courier 标准格式，打印优化） | 30 KB |
-| `sci-fi-storyboard.html` | 分镜展示 HTML（响应式卡片网格，暗色模式） | 22 KB |
-| `tech-breakdown.xlsx` | 分镜技术表 Excel（5 Sheet：分镜表/项目概要/色调/特效/声音） | 19 KB |
+| 文件 | 说明 |
+|------|------|
+| [`project-state.json`](project-state.json) | 完整 v0.42.0 Project State（覆盖全部 19 个顶层 Schema 字段） |
+| [`sci-fi-storyboard.html`](sci-fi-storyboard.html) | 分镜展示 HTML（**内置 ▶ Animatic 零元动态预演播放器**，并与交付控制台双向联动） |
+| [`compilation-console.html`](compilation-console.html) | Phase 7.5 交互式三层交付控制台（逐镜 API/CLI · WorkBuddy 分场任务书 · Web 操作卡 · 通道切换） |
+| [`sci-fi-literary.html`](sci-fi-literary.html) | 文学剧本 HTML（好莱坞 Courier 标准格式，打印优化） |
+| [`tech-breakdown.xlsx`](tech-breakdown.xlsx) | 分镜技术表 Excel（5 Sheet：分镜表 / 项目概要 / 色调 / 特效 / 声音） |
+| [`creative-pack.json`](creative-pack.json) / [`creative-pack.md`](creative-pack.md) | 组装后的完整 Creative Package |
+| [`script.md`](script.md) / [`storyboard.md`](storyboard.md) | Markdown 格式剧本与 3×3 分镜网格 |
+| [`renders/take-log.csv`](renders/take-log.csv) | Phase 8 拍片复盘样板（演示 6 KEEP + 2 TRIM_ONLY 零算力裁切分流） |
+| [`handoff/timeline.fcpxml`](handoff/timeline.fcpxml) | DaVinci Resolve / Final Cut Pro 可导入的 FCPXML v1.10 时间轴（已应用 TRIM_ONLY 裁切点） |
+| [`handoff/draft_muse_timeline.json`](handoff/draft_muse_timeline.json) | 剪映（Jianying）时间轴骨架 JSON |
+| [`handoff/hyperframes-manifest.json`](handoff/hyperframes-manifest.json) | HyperFrames 后期合成与字幕烧录清单 |
+| [`handoff/`](handoff/) | 全套可复制交付包（`api-bundle-seedance.md` / `runbook-seedance.md` / `handoff-workbuddy-*.md`） |
+
+> **说明**：本目录为轻量化、无外部大图的纯文本完整范本（`file_registry` 为待生成占位槽位，Animatic 播放器支持直接用文本分镜卡 + 字幕 + 本地语音预演节奏）。如需查看含真实生图与 1080p 有声成片的在线交互预览，请打开仓库根目录 README 中的「实测成片」与「项目实测」。
 
 ---
 
-## 核心创意决策
-
-1. **8 场叙事结构（三幕）**：世界建立(场1)→角色引入(场2)→任务(场3)→发现异常(场4)→内心冲突(场5)→决断(场6)→后果(场7)→开放结尾(场8)。遵循 BR2049 式信息释放节奏——每 10 秒抛出一个新信息，同时引出新问题。
-2. **BR2049 场景色调对照体系**：继承并扩展 BR2049 的 8 色方案——尘橙(室外)/冷蓝灰(室内)/暖金(权力空间)/病态绿(记忆)/褪色金(旧物)/深蓝黑(暗部)/深灰(混凝土)/灰白(结尾)。
-3. **角色面部揭示作为叙事手段**：记忆贩 Kael 的面部只在场景 5（第 7 镜头）和场景 7（第 3 镜头）中完全展示——在此之前保持神秘（背影/侧面/暗部）。'看到他的脸' = '看到他的人性觉醒'。
-4. **绿色作为视觉稀缺资源**：绿色(#4A9E4A)在全片中只出现不到 5% 的画面——但每次出现都具有极强的叙事冲击力。绿色 = '自然' = '真相' = '希望'（但希望是破碎的）。
-5. **4 个结构性静默时刻**：静默不是'没有声音'而是'作为一种声音'——每次静默承担叙事功能，给角色和观众消化信息的空间。
-6. **结尾开放性**：记忆贩走向城市边缘的垃圾处理厂（E.V.E. 的方向）——晶片在桌上，故事未完结。学习 BR2049 结尾的 'All the best memories are hers' 的留白美学。
-
----
-
-## BR2049 案例引用映射
-
-本案例是 BR2049 的深度实践——以下技法直接继承自 `references/cases/BR2049.md`：
-
-| BR2049 技法 | 本案例应用 |
-|-------------|-----------|
-| **沉默作为对白**（叙事） | 全片仅 1 句台词（「这不是模拟」），其余通过环境和动作传递信息 |
-| **信息释放节奏**（叙事） | 8 场 = 8 个信息单元，每 10 秒新信息+引出新问题（波浪形信息密度） |
-| **巨物与微物尺度对比**（镜头） | 场1/4/7 中建筑占画面 70-90%，人在画面中 <5-10% |
-| **单一光源原则**（镜头） | 每场戏 1 个主光源——室外=尘橙太阳，室内=冷蓝设备光 |
-| **环形构图**（镜头） | 场8 结尾用门框形成矩形框架，记忆贩在框架中远去 |
-| **Dolly 克制运动**（镜头） | 全片 60% 镜头为 dolly 极缓运动（速度 ≤ 步行 1/4） |
-| **场景色调对照**（色彩） | 8 色方案直接继承 BR2049 6 场景色调对照表 |
-| **粒子氛围系统**（特效） | 每个场景至少 1 种粒子——灰烬/尘埃/数据粒子/水雾 |
-| **全息投影'不完美'**（特效） | 所有全息元素（广告牌/设备光/E.V.E.投影）均有扫描线+色彩偏移+闪烁 |
-| **巨物缓动**（特效） | 飞行车(场1)/机械臂(场4)/垃圾处理厂(场7)均为极缓运动 |
-| **工业环境音优先**（声音） | 环境音 60% > 音乐 25% > 对白 10% > 音效 5% |
-| **爆发式巨响**（声音） | 场4 低频重击 0.5s → 立刻回静 |
-
----
-
-## 角色产出追溯
-
-所有产出均可通过 `_meta` 字段追溯到对应角色和修订版本：
-
-- `director_notes._meta` → role: director, revision: 3
-- `script._meta` → writer_revision: 3, dp_revision: 3, director_approved: true
-- `visual_dev._meta` → revision: 3, director_approved: true
-- `cinematography._meta` → revision: 3, director_approved: true
-- `sound._meta` → revision: 2, director_approved: true
-- `vfx._meta` → revision: 2, director_approved: true
-- `storyboard[]._meta` → revision: 1, director_approved: true（全部 8 格）
-
----
-
-## 脚本再生
+## 一键校验与再生
 
 ```bash
-cd "/d/hermes workspace/muse video skill"
-python scripts/format_script.py -i assets/examples/sci-fi-short/project-state.json -o script-output.md
-python scripts/storyboard_grid.py -i assets/examples/sci-fi-short/project-state.json -o storyboard-output.md
-python scripts/prompt_assembler.py -i assets/examples/sci-fi-short/project-state.json -o cp.json -m cp.md -f both
-python scripts/export_html.py -i assets/examples/sci-fi-short/project-state.json --all out
-python scripts/export_xlsx.py -i assets/examples/sci-fi-short/project-state.json -o tech.xlsx
+# 1. 状态、反 AI 味与编译干跑校验
+python scripts/validate_state.py -i assets/examples/sci-fi-short/project-state.json --phase 7
+python scripts/lint_creative.py -i assets/examples/sci-fi-short/project-state.json --strict
+python scripts/validate_compilation.py -i assets/examples/sci-fi-short/project-state.json
+python scripts/take_review.py --diagnose -i assets/examples/sci-fi-short/project-state.json --take-log assets/examples/sci-fi-short/renders/take-log.csv
+
+# 2. 重新导出全部文本、HTML（含 Animatic 与交付控制台）、Excel 与 NLE 工程
+python scripts/format_script.py -i assets/examples/sci-fi-short/project-state.json -o assets/examples/sci-fi-short/script.md
+python scripts/storyboard_grid.py -i assets/examples/sci-fi-short/project-state.json -o assets/examples/sci-fi-short/storyboard.md
+python scripts/prompt_assembler.py -i assets/examples/sci-fi-short/project-state.json -o assets/examples/sci-fi-short/creative-pack.json -m assets/examples/sci-fi-short/creative-pack.md -f both
+python scripts/export_xlsx.py -i assets/examples/sci-fi-short/project-state.json -o assets/examples/sci-fi-short/tech-breakdown.xlsx
+python scripts/export_html.py -i assets/examples/sci-fi-short/project-state.json \
+  --literary assets/examples/sci-fi-short/sci-fi-literary.html \
+  --storyboard assets/examples/sci-fi-short/sci-fi-storyboard.html \
+  --compilation assets/examples/sci-fi-short/compilation-console.html \
+  --storyboard-href sci-fi-storyboard.html \
+  --compilation-href compilation-console.html \
+  --project-root assets/examples/sci-fi-short
+python scripts/export_handoff.py -i assets/examples/sci-fi-short/project-state.json \
+  -o assets/examples/sci-fi-short/handoff --format all \
+  --take-log assets/examples/sci-fi-short/renders/take-log.csv \
+  --project-root assets/examples/sci-fi-short
 ```
 
 ---
 
-## 下游工具对接
-
-本 Creative Package 可直接对接：
-
-- **[ComfyUI]** → 使用 `creative-pack.json` 中的 `comfyui_workflow` 为 8 格分镜批量生图
-- **[HyperFrames]** → 使用 `hyperframes_config` 进行视频合成（场景、粒子动画、字幕）
-- **[Kling / Runway]** → 使用 `kling_prompts` / `runway_prompts` 进行 AI 视频生成
-
----
-
-*Generated by Muse Video Skill v0.3.0 — Phase 4 Example Project*
-*案例引用：BR2049（银翼杀手 2049 — Denis Villeneuve / Roger Deakins, 2017）*
+*Refreshed for Muse Video Skill v0.42.0 — Full 8+1 Pipeline Reference Example*

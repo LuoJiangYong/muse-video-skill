@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p24" frameDuration="1/24s" width="1920" height="1080" />
+    <asset id="r_clip_1" name="S01_P1" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s1/shot_p1.mp4" />
+    </asset>
+    <asset id="r_clip_2" name="S02_P2" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s1/shot_p2.mp4" />
+    </asset>
+    <asset id="r_clip_3" name="S03_P3" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s2/shot_p3.mp4" />
+    </asset>
+    <asset id="r_clip_4" name="S04_P4" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s3/shot_p4.mp4" />
+    </asset>
+    <asset id="r_clip_5" name="S05_P5" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s4/shot_p5.mp4" />
+    </asset>
+    <asset id="r_clip_6" name="S06_P6" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s4/shot_p6.mp4" />
+    </asset>
+    <asset id="r_clip_7" name="S07_P7" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s4/shot_p7.mp4" />
+    </asset>
+    <asset id="r_clip_8" name="S08_P8" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s5/shot_p8.mp4" />
+    </asset>
+    <asset id="r_clip_9" name="S09_P9" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/docs/preview/peach-oolong-wonderland/projects/peach-oolong-wonderland/renders/s5/shot_p9.mp4" />
+    </asset>
+  </resources>
+  <library>
+    <event name="Muse Video Timeline">
+      <project name="一口坠入桃韵奇境 — 桂花蜜桃乌龙茶 AI 品牌美学广告">
+        <sequence format="r1" duration="1104/24s" tcStart="0/1s" tcFormat="NDF">
+          <spine>
+            <asset-clip name="S01_P1" ref="r_clip_1" offset="0/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="【S01 · 4s 粉云茶坡摘桃】粉桃云海下的阳光绿坡，满树白桃与金桂，胖橘猫趴在干草垛边；林桃（参照 char_lin_tao_3view）提竹篮走上小路仰望枝头大白桃。 | 35mm 全景缓慢推进（Slow Dolly In），建立童话田园氛围" />
+            </asset-clip>
+            <asset-clip name="S02_P2" ref="r_clip_2" offset="96/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="【S02 · 4s 追桃绊倒触发】极低草地视角，一颗沾满露珠的大水蜜桃沿绿草与落叶斜坡滚向镜头，林桃（参照 char_lin_tao_3view）俯身急追伸手猛抓，脚边原木桃箱近在咫尺。 | 50mm 极低草地机位低角度跟拍（Low-angle tracking），抓出失衡前瞬间张力" />
+            </asset-clip>
+            <asset-clip name="S03_P3" ref="r_clip_3" offset="192/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="【S03 · 4s 失重穿云·产品初现】高空粉紫霞光中，林桃失重腾空伸手；前景左 1/3 大特写倾斜悬浮的「桃韵·桂花蜜桃乌龙」玻璃瓶（参照 prod_peach_oolong_bottle）与水蜜桃、金桂花瓣旋转掠过，四周粉桃云海翻涌。 | 35mm 慢动作失重跟拍推进，后半段粉云迎面全屏遮罩转场（Cloud Wipe）" />
+            </asset-clip>
+            <asset-clip name="S04_P4" ref="r_clip_4" offset="288/24s" start="0/24s" duration="144/24s">
+              <marker start="0/24s" duration="1/24s" value="【S04 · 6s 巨型桃叶滑梯坠入茶河】穿出粉云，林桃坐在一片巨型沾露翠绿桃叶上张开双臂迎风俯冲滑行，俯瞰下方金光粼粼的琥珀乌龙茶河、漂浮巨桃与矗立河畔的巨型「桃韵」产品瓶。 | 24mm 广角后侧俯冲跟拍后拉升，完整建立奇境巨物尺度" />
+            </asset-clip>
+            <asset-clip name="S05_P5" ref="r_clip_5" offset="432/24s" start="0/24s" duration="144/24s">
+              <marker start="0/24s" duration="1/24s" value="【S05 · 6s 白桃过山车欢呼启程】正面动态跟拍，林桃坐进粉白水蜜桃造型过山车（车顶挂金桂绿叶），高举双手灿烂大笑欢呼，透明琥珀金色茶汤滑道水花在阳光逆光中璀璨飞溅，背景粉白云海与浮空茶岛。 | 35mm 正面车载动态跟拍，锁定少女极致感染力欢呼大笑" />
+            </asset-clip>
+            <asset-clip name="S06_P6" ref="r_clip_6" offset="576/24s" start="0/24s" duration="144/24s">
+              <marker start="0/24s" duration="1/24s" value="【S06 · 6s POV 冲破透明茶浪隧道】第一人称主观视角（POV），双手紧握白桃车黄铜扶手全速冲过空中透明琥珀茶汤滑道，头顶晶莹金色茶浪拱门翻卷透射日光，前方粉云中矗立浮空茶岛、金色摩天轮与白桃缆车。 | 18mm 超广角第一人称 POV 高速前冲，强透视代入感" />
+            </asset-clip>
+            <asset-clip name="S07_P7" ref="r_clip_7" offset="720/24s" start="0/24s" duration="144/24s">
+              <marker start="0/24s" duration="1/24s" value="【S07 · 6s 上帝顶拍环绕巨瓶浮空岛】垂直上帝视角俯拍，透明琥珀茶汤过山车滑道如发光金带 360° 环绕翠绿浮空茶岛中心的巨型「桃韵·桂花蜜桃乌龙」瓶身与大水蜜桃，白桃过山车载着林桃沿环形液道高速滑行闪耀。 | 24mm 上帝垂直顶拍缓慢旋转俯冲（Top-down orbital descent），强化品牌巨瓶符号" />
+            </asset-clip>
+            <asset-clip name="S08_P8" ref="r_clip_8" offset="864/24s" start="0/24s" duration="144/24s">
+              <marker start="0/24s" duration="1/24s" value="【S08 · 6s 金色逆光英雄畅饮】车速放缓，3200K 金色夕阳强逆光勾勒发丝与瓶身玻璃高光；林桃（参照 char_lin_tao_3view）在云端握着凝露的「桃韵·桂花蜜桃乌龙」（参照 prod_peach_oolong_bottle）畅饮一口后闭眼露出极度治愈的蜜桃红晕微笑，右侧温暖粉云准备扫屏转场。 | 85mm f/1.8 极浅景深英雄饮用特写，慢推微停，末段粉云从右侧横扫遮屏（Cloud Wipe）" />
+            </asset-clip>
+            <asset-clip name="S09_P9" ref="r_clip_9" offset="1008/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="【S09 · 4s 草坡梦醒闭环 + 木箱群瓶落版】粉云散去回到最初的阳光桃树草坡：前景原木箱装满 4 瓶冰凉凝露的「桃韵·桂花蜜桃乌龙」（参照 prod_peach_oolong_bottle）、新鲜水蜜桃与金桂花枝；柔焦背景里林桃怀抱茶瓶靠干草垛含笑小憩，胖橘猫凑近轻嗅她的手。 | 50mm f/2.0 慢推定格前景产品群像，保持画面中上方留白供后期烧录品牌花字" />
+            </asset-clip>
+            <gap name="SUB_sub_001" offset="1008/24s" duration="96/24s" />
+            <marker start="1008/24s" duration="96/24s" value="[sub_001 · center] 桃韵植本 · 一口坠入桃韵奇境 / TAOYUN BOTANICAL · Dive Into Peach Oolong Wonderland" />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

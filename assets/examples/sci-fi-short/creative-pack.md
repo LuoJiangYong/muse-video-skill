@@ -116,7 +116,7 @@
 
 **动作**：回到现实。记忆贩猛地睁开眼睛——这是他多年来第一次对一段记忆产生情绪反应。他拔下晶片，翻转它——背面刻着一行小字：'2089.4.15 — 最后一次看见绿色。'他的手微微颤抖。他抬头看向窗外——尘橙色的天空正在变暗（从黄昏到夜晚的过渡）。窗外，一座巨型建筑正在缓慢地进行日常维护——一个机械臂以极慢的速度在建筑表面移动，像一只巨大的昆虫在舔舐混凝土。
 
-**对白**：记忆贩（自言自语，沙哑低声）：'这不是模拟。'（唯一一句台词）
+**对白**：这不是模拟。
 
 | 镜头 | 运镜 | 焦段 | 灯光 | 特效 | 声音 |
 |------|------|------|------|------|------|
@@ -231,18 +231,29 @@
 | **视觉特征** | 35-45岁男性。瘦削，长期在室内工作导致肤色苍白。深色短发，有白发。眼睛因长时间盯着神经接口屏幕而略有血丝。穿着破旧的深灰色工装外套（多个口袋，用于装晶片和工具）。手指有旧伤疤——修理设备时留下的。不修边幅但手指动作极其精准（手是'工具'）。 |
 | **情绪方向** | 疲惫而警觉。多年回收记忆让他对大多数人类情感麻木——但绿色记忆打破了这个麻木。表情以'看'为主（学习BR2049 K的'观察者'角色），不通过表情向观众传递情绪——通过动作和环境。 |
 | **一致性要点** | 关键特征：瘦削的脸型（颧骨突出） / 深灰工装外套（所有场景中持续穿着） / 手指伤疤（在大特写手部镜头中可见） / 眼神中持续的'观察者'凝视。面部只在场景5和7中完全展示——在此之前保持神秘（背影/侧面/暗部） |
-| **生图提示词** | `a gaunt man in his late 30s, pale skin from working indoors, short dark hair with grey streaks, bloodshot eyes from staring at screens, wearing a worn dark grey utility jacket with multiple pockets, rough hands with old scars on fingers, sits in a dimly lit concrete room lit only by blue device light, cyberpunk noir aesthetic, cinematic, 85mm portrait lens, shallow depth of field, moody, 2.39:1` |
+| **生图提示词** | `Character turnaround reference sheet (front, side, back) of a gaunt 40-year-old man, pale skin from working indoors, short dark hair with grey streaks, tired bloodshot eyes, wearing a weathered dark charcoal canvas utility jacket with multiple chest pockets, old tool scars on fingers, neutral flat studio lighting on matte mid-grey backdrop, photorealistic ARRI Alexa 35 portrait, 85mm prime lens, no text, no watermarks` |
 
 
 
 ### 参考图
 
-- `dystopian cyberpunk cityscape, orange dust sky, massive brutalist decaying buildings, flying vehicles like tired insects between buildings, grey ash particles floating, broken holographic billboard with scanlines, cinematic wide shot, Blade Runner 2049 aesthetic, 2.39:1, volumetric fog, atmospheric perspective, 8K` → —（{{#if approved}}✅ 通过⏳ 待审核）
+- `Monumental brutalist dystopian cityscape under thick ochre dust sky, towering decaying concrete monoliths, tiny battered spinner vehicles drifting like insects, floating grey ash motes, flickering damaged holographic billboard with chromatic scanlines on a dark facade, single high-altitude diffused 3000K ochre sun, volumetric atmospheric haze, shot on ARRI Alexa 65 24mm anamorphic lens, 2.39:1 widescreen cinema frame, no text, no watermarks` → —（{{#if approved}}✅ 通过⏳ 待审核）
 
-- `interior of a small concrete apartment room, dim blue light from a neural interface device on a workbench, scattered memory chips with handwritten labels, cracked concrete walls, a man's silhouette sitting at the workbench facing away from camera, narrow space, cyberpunk noir, Blade Runner 2049 K's apartment aesthetic, single light source, cinematic, 2.39:1` → —（{{#if approved}}✅ 通过⏳ 待审核）
+- `Claustrophobic bare concrete apartment workshop, solitary man in dark grey canvas jacket seen from behind at a scarred metal workbench, single 6500K cold steel-blue practical light from an aged neural interface terminal, scattered translucent memory chips with worn paper tags, damp cracked concrete walls with faint warm ochre rim leak from a narrow right window, shot on ARRI Alexa 65 35mm anamorphic lens, deep shadows below 5 IRE, 2.39:1, no watermarks` → —（{{#if approved}}✅ 通过⏳ 待审核）
 
-- `a real green tree with leaves shimmering in genuine sunlight, blue sky background, seen through a distorted memory-vision filter, slight chromatic aberration at edges, nostalgic and dreamlike, contrasting with a dark orange dystopian world, cinematic, 50mm lens, 2.39:1` → —（{{#if approved}}✅ 通过⏳ 待审核）
+- `Subjective POV of a genuine living green oak tree with sunlit leaves swaying gently against a clear natural cobalt-blue sky, direct 5500K morning sunlight through foliage, subtle analog film chromatic aberration and faint scanline memory texture at frame edges, stark vivid natural saturation, 50mm cinema lens, 2.39:1, no watermarks` → —（{{#if approved}}✅ 通过⏳ 待审核）
 
+
+### 场景搭建
+
+
+#### Scene 1
+| 层 | 内容 |
+|----|------|
+| **前景** | 漂浮的灰烬微粒与近景建筑粗粝混凝土屋檐边缘暗影 |
+| **中景** | 数栋倾斜巨型粗野主义高楼与缓慢穿行的破旧飞行车（占比<3%） |
+| **远景** | 无边无际的尘橙色体积雾霾天幕与若隐若现的远景巨塔轮廓 |
+| **核心道具** | 
 
 ---
 
@@ -328,7 +339,7 @@
 | 项目 | 内容 |
 |------|------|
 | **描述** | 建立镜头：尘橙天空下的巨型粗野主义建筑群。灰烬粒子漂浮。飞行车在建筑间穿行（占画面<3%）。残破的全息广告牌在建筑侧面闪烁。 |
-| **提示词** | `extreme wide shot of dystopian cyberpunk city, massive decaying brutalist buildings, orange dust sky, grey ash particles floating in air, small flying vehicles like tired insects between buildings, broken holographic billboard with scanlines and color shift on building side, Blade Runner 2049 aesthetic, volumetric fog, atmospheric perspective, cinematic, ultra-wide 2.39:1 aspect ratio, 8K` |
+| **提示词** | `Extreme wide establishing shot of a monumental brutalist dystopian city submerged in dense ochre dust haze, massive weathered concrete megastructures filling 90 percent of the frame, tiny battered flying vehicles crawling between towers, drifting grey ash particles, a flickering damaged holographic facade billboard with horizontal scanlines and color shift, single diffused 3000K ochre sky light, deep crushed shadows below 5 IRE, ARRI Alexa 65 24mm anamorphic lens, slow majestic stillness, 2.39:1 cinema frame, no watermarks` |
 | **生成图** | — |
 | **状态** | {{#if approved}}✅⏳ |
 
@@ -339,7 +350,7 @@
 | 项目 | 内容 |
 |------|------|
 | **描述** | 记忆贩的巢穴——逼仄的混凝土空间。他（背影）坐在工作台前，冷蓝色设备光是唯一光源。工作台上散落着带手写标签的记忆晶片。 |
-| **提示词** | `medium shot of a small concrete apartment interior, a man in silhouette sitting at a workbench facing away from camera, single cold blue light source from a neural interface device, scattered memory chips with handwritten faded labels on the workbench, cracked concrete walls, narrow claustrophobic space, Blade Runner 2049 K's apartment aesthetic, cinematic, moody, 2.39:1` |
+| **提示词** | `Medium shot inside a cramped raw-concrete apartment workshop, gaunt man in worn dark charcoal utility jacket seen strictly from behind at a workbench on the right, single 6500K cold steel-blue practical light emanating from an antique neural interface terminal, scattered translucent memory chips with faded tags, subtle warm ochre rim light leaking through a narrow right-side window crack, floating dust motes in blue beam, ARRI Alexa 65 35mm anamorphic lens, shallow depth of field, 2.39:1, no watermarks` |
 | **生成图** | — |
 | **状态** | {{#if approved}}✅⏳ |
 
@@ -350,7 +361,7 @@
 | 项目 | 内容 |
 |------|------|
 | **描述** | 记忆回放中的异常画面——一棵真实的树在绿色叶子在阳光下摇曳，背景是蓝色的天空。画质有旧胶片式的色彩偏移和边缘VHS噪点。这是全片最饱和的画面。 |
-| **提示词** | `a real green tree with leaves shimmering in genuine warm sunlight, clear blue sky background, seen through a distorted memory-vision filter, slight chromatic aberration and VHS noise at edges, nostalgic and dreamlike quality, stark contrast to a dusty orange dystopian world, cinematic, 50mm lens, high saturation for this scene only, 2.39:1` |
+| **提示词** | `Intimate subjective POV close-up of genuine vibrant green tree leaves shimmering in direct 5500K natural sunlight against an unpolluted crisp blue sky, gentle wind motion through foliage, subtle vintage analog film chromatic aberration and delicate memory-playback flicker near frame edges, stark high natural saturation contrasting with muted dystopia, 50mm anamorphic cinema lens, 2.39:1, no watermarks` |
 | **生成图** | — |
 | **状态** | {{#if approved}}✅⏳ |
 
@@ -361,7 +372,7 @@
 | 项目 | 内容 |
 |------|------|
 | **描述** | 窗外视角——巨型建筑在黄昏中。一个巨大的机械臂以极缓速度在建筑表面移动。建筑占画面70%。尘橙暮光从窗外射入。 |
-| **提示词** | `extreme wide shot through a window of a massive brutalist building at dusk, orange dust sky, a gigantic mechanical arm moving extremely slowly across the building surface, building occupying 70% of frame, dust particles floating, last rays of orange twilight entering through window, Blade Runner 2049 scale contrast aesthetic, cinematic, volumetric lighting, 2.39:1, 8K` |
+| **提示词** | `Extreme wide shot framed through a narrow concrete apartment window at dusk, a colossal brutalist maintenance monolith occupying 70 percent of the frame under darkening ochre twilight haze, a gigantic industrial mechanical arm creeping across the concrete facade, faint blinking red aviation beacons, floating ash particles, cold interior steel-blue shadow edge meeting warm exterior ochre glow, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks` |
 | **生成图** | — |
 | **状态** | {{#if approved}}✅⏳ |
 
@@ -372,7 +383,7 @@
 | 项目 | 内容 |
 |------|------|
 | **描述** | 记忆贩的第一次全脸特写——双眼布满血丝，极浅景深。眼神中映出绿色记忆的微弱反光。粗糙的混凝土墙在背景虚化。这是角色情感的最高点。 |
-| **提示词** | `extreme close-up of a gaunt man's eyes, bloodshot from staring at screens, faint green reflection in his pupils (the green memory), weathered skin texture, shallow depth of field at f/1.4, blurred rough concrete wall in background, single cold blue device light from below, intense observer's gaze, Blade Runner 2049 character portrait aesthetic, 85mm lens, cinematic, 2.39:1` |
+| **提示词** | `Extreme close-up portrait of a gaunt 40-year-old man's weathered eyes (matching char_kael_3view), bloodshot sclera from years of screen work, intense silent observer gaze, faint luminous emerald-green memory reflection gleaming inside his pupils, rough blurred concrete wall behind, single 6500K cold steel-blue light rising from console below, razor-thin f/1.4 shallow depth of field on ARRI Alexa 65 85mm anamorphic prime, tactile skin pores, 2.39:1, no watermarks` |
 | **生成图** | — |
 | **状态** | {{#if approved}}✅⏳ |
 
@@ -383,7 +394,7 @@
 | 项目 | 内容 |
 |------|------|
 | **描述** | 从混凝土裂缝中取出的锈蚀全息投影器。他的手握着投影器，表面有锈迹和划痕。投影器投射出破碎的信息——坐标、日期、'绿色存在'四字。淡绿色投影光照在他手上。 |
-| **提示词** | `extreme close-up of a rusty holographic projector pulled from a concrete wall crack, weathered hands holding it, rust and scratches on device surface, projecting fragmented encrypted data in pale green light - coordinates, a date, the words '绿色存在' in Chinese, scanlines and flicker on projection, the green light casting uneven glow on the weathered hands, Blade Runner 2049 imperfect hologram aesthetic, 100mm macro, 2.39:1` |
+| **提示词** | `Extreme macro close-up of weathered scarred hands holding a rusted cylindrical vintage holographic projector freshly pulled from a raw concrete wall crack, flaking olive paint and iron rust patina, emitting unstable pale botanical-green volumetric light with horizontal scanlines and soft chromatic flicker across scarred knuckles, dark crushed concrete background, 100mm cinema macro lens, 2.39:1, no readable gibberish text, no watermarks` |
 | **生成图** | — |
 | **状态** | {{#if approved}}✅⏳ |
 
@@ -394,7 +405,7 @@
 | 项目 | 内容 |
 |------|------|
 | **描述** | 窗外远景——城市边缘的巨型垃圾处理厂燃烧着。暖橙色的火光辉光照亮天空1/3，烟柱升腾。远处的建筑表面被火光映成暖橙色。冷蓝设备光在室内前景。 |
-| **提示词** | `wide shot through a window, distant view of a massive waste processing plant burning at the city edge, warm orange fire glow illuminating one third of the dark sky, smoke columns rising, distant building surfaces reflecting orange fire light, foreground interior with cold blue device light on a workbench, Blade Runner 2049 industrial landscape aesthetic, volumetric fire glow, atmospheric smoke particles, cinematic, 2.39:1, 8K` |
+| **提示词** | `Wide shot looking past a dimly lit cold-blue workbench out through a narrow concrete window toward the city perimeter at night, a colossal industrial waste incineration complex burning on the horizon, monumental warm 2400K amber fire glow illuminating one-third of the dark smoky sky with slow-rising volumetric smoke plumes, dual-color contrast of interior steel-blue practical light and distant amber firelight, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks` |
 | **生成图** | — |
 | **状态** | {{#if approved}}✅⏳ |
 
@@ -405,7 +416,7 @@
 | 项目 | 内容 |
 |------|------|
 | **描述** | 结尾画面——门框构图。记忆贩的背影在尘橙雾霾中远去。空荡荡的公寓内，工作台上遗留着一枚裂了一角的晶片，标签上写着'2089.4.15 绿色'。冷蓝色设备光仍在闪烁。 |
-| **提示词** | `medium shot from inside a concrete apartment looking through a doorway frame, a man's silhouette walking away into thick orange dusty fog, empty apartment interior behind, a cracked memory chip left on the workbench with handwritten label '2089.4.15 绿色', cold blue device light still flickering, grey ash particles floating in the blue light, Blade Runner 2049 framing aesthetic, melancholic and poetic, cinematic, 2.39:1` |
+| **提示词** | `Poetic static medium shot from inside the empty concrete workshop framing the open apartment doorway on the left, the solitary man's dark silhouette receding into thick glowing ochre dust fog outside, while in sharp foreground focus on the right workbench sits a cracked translucent memory chip bathed in flickering 6500K cold-blue terminal light with drifting ash motes, strong geometric doorway framing, ARRI Alexa 65 50mm anamorphic lens, 2.39:1, no watermarks` |
 | **生成图** | — |
 | **状态** | {{#if approved}}✅⏳ |
 
@@ -445,40 +456,40 @@
 
 ### Kling 提示词
 
-- extreme wide shot of dystopian cyberpunk city, massive decaying brutalist buildings, orange dust sky, grey ash particles floating in air, small flying vehicles like tired insects between buildings, broken holographic billboard with scanlines and color shift on building side, Blade Runner 2049 aesthetic, volumetric fog, atmospheric perspective, cinematic, ultra-wide 2.39:1 aspect ratio, 8K. Camera: 24mm广角，极缓dolly推进+微俯摇（12秒），单一尘橙太阳光源. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
+- Extreme wide establishing shot of a monumental brutalist dystopian city submerged in dense ochre dust haze, massive weathered concrete megastructures filling 90 percent of the frame, tiny battered flying vehicles crawling between towers, drifting grey ash particles, a flickering damaged holographic facade billboard with horizontal scanlines and color shift, single diffused 3000K ochre sky light, deep crushed shadows below 5 IRE, ARRI Alexa 65 24mm anamorphic lens, slow majestic stillness, 2.39:1 cinema frame, no watermarks. Camera: 24mm广角，极缓dolly推进+微俯摇（12秒），单一尘橙太阳光源. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
 
-- medium shot of a small concrete apartment interior, a man in silhouette sitting at a workbench facing away from camera, single cold blue light source from a neural interface device, scattered memory chips with handwritten faded labels on the workbench, cracked concrete walls, narrow claustrophobic space, Blade Runner 2049 K's apartment aesthetic, cinematic, moody, 2.39:1. Camera: 35mm→85mm（从空间建立到工作台推进），dolly极缓推进，单一冷蓝设备光源. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
+- Medium shot inside a cramped raw-concrete apartment workshop, gaunt man in worn dark charcoal utility jacket seen strictly from behind at a workbench on the right, single 6500K cold steel-blue practical light emanating from an antique neural interface terminal, scattered translucent memory chips with faded tags, subtle warm ochre rim light leaking through a narrow right-side window crack, floating dust motes in blue beam, ARRI Alexa 65 35mm anamorphic lens, shallow depth of field, 2.39:1, no watermarks. Camera: 35mm→85mm（从空间建立到工作台推进），dolly极缓推进，单一冷蓝设备光源. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
 
-- a real green tree with leaves shimmering in genuine warm sunlight, clear blue sky background, seen through a distorted memory-vision filter, slight chromatic aberration and VHS noise at edges, nostalgic and dreamlike quality, stark contrast to a dusty orange dystopian world, cinematic, 50mm lens, high saturation for this scene only, 2.39:1. Camera: 28mm（主观POV）+ 50mm（树），微晃手持感，真实阳光. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
+- Intimate subjective POV close-up of genuine vibrant green tree leaves shimmering in direct 5500K natural sunlight against an unpolluted crisp blue sky, gentle wind motion through foliage, subtle vintage analog film chromatic aberration and delicate memory-playback flicker near frame edges, stark high natural saturation contrasting with muted dystopia, 50mm anamorphic cinema lens, 2.39:1, no watermarks. Camera: 28mm（主观POV）+ 50mm（树），微晃手持感，真实阳光. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
 
-- extreme wide shot through a window of a massive brutalist building at dusk, orange dust sky, a gigantic mechanical arm moving extremely slowly across the building surface, building occupying 70% of frame, dust particles floating, last rays of orange twilight entering through window, Blade Runner 2049 scale contrast aesthetic, cinematic, volumetric lighting, 2.39:1, 8K. Camera: 24mm广角，dolly推向窗口→向上摇至巨物，尘橙暮光为主光+冷蓝室内光为辅. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
+- Extreme wide shot framed through a narrow concrete apartment window at dusk, a colossal brutalist maintenance monolith occupying 70 percent of the frame under darkening ochre twilight haze, a gigantic industrial mechanical arm creeping across the concrete facade, faint blinking red aviation beacons, floating ash particles, cold interior steel-blue shadow edge meeting warm exterior ochre glow, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks. Camera: 24mm广角，dolly推向窗口→向上摇至巨物，尘橙暮光为主光+冷蓝室内光为辅. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
 
-- extreme close-up of a gaunt man's eyes, bloodshot from staring at screens, faint green reflection in his pupils (the green memory), weathered skin texture, shallow depth of field at f/1.4, blurred rough concrete wall in background, single cold blue device light from below, intense observer's gaze, Blade Runner 2049 character portrait aesthetic, 85mm lens, cinematic, 2.39:1. Camera: 85mm，静态，f/1.4极浅景深，冷蓝设备光为主（来自下方），眼中有绿色记忆反光. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
+- Extreme close-up portrait of a gaunt 40-year-old man's weathered eyes (matching char_kael_3view), bloodshot sclera from years of screen work, intense silent observer gaze, faint luminous emerald-green memory reflection gleaming inside his pupils, rough blurred concrete wall behind, single 6500K cold steel-blue light rising from console below, razor-thin f/1.4 shallow depth of field on ARRI Alexa 65 85mm anamorphic prime, tactile skin pores, 2.39:1, no watermarks. Camera: 85mm，静态，f/1.4极浅景深，冷蓝设备光为主（来自下方），眼中有绿色记忆反光. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
 
-- extreme close-up of a rusty holographic projector pulled from a concrete wall crack, weathered hands holding it, rust and scratches on device surface, projecting fragmented encrypted data in pale green light - coordinates, a date, the words '绿色存在' in Chinese, scanlines and flicker on projection, the green light casting uneven glow on the weathered hands, Blade Runner 2049 imperfect hologram aesthetic, 100mm macro, 2.39:1. Camera: 100mm微距，dolly推进至手部大特写，淡绿全息光为新主光源. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
+- Extreme macro close-up of weathered scarred hands holding a rusted cylindrical vintage holographic projector freshly pulled from a raw concrete wall crack, flaking olive paint and iron rust patina, emitting unstable pale botanical-green volumetric light with horizontal scanlines and soft chromatic flicker across scarred knuckles, dark crushed concrete background, 100mm cinema macro lens, 2.39:1, no readable gibberish text, no watermarks. Camera: 100mm微距，dolly推进至手部大特写，淡绿全息光为新主光源. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
 
-- wide shot through a window, distant view of a massive waste processing plant burning at the city edge, warm orange fire glow illuminating one third of the dark sky, smoke columns rising, distant building surfaces reflecting orange fire light, foreground interior with cold blue device light on a workbench, Blade Runner 2049 industrial landscape aesthetic, volumetric fire glow, atmospheric smoke particles, cinematic, 2.39:1, 8K. Camera: 24mm广角，从室内工作台快速拉远至窗外远景，冷蓝+暖橙双光交汇. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
+- Wide shot looking past a dimly lit cold-blue workbench out through a narrow concrete window toward the city perimeter at night, a colossal industrial waste incineration complex burning on the horizon, monumental warm 2400K amber fire glow illuminating one-third of the dark smoky sky with slow-rising volumetric smoke plumes, dual-color contrast of interior steel-blue practical light and distant amber firelight, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks. Camera: 24mm广角，从室内工作台快速拉远至窗外远景，冷蓝+暖橙双光交汇. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
 
-- medium shot from inside a concrete apartment looking through a doorway frame, a man's silhouette walking away into thick orange dusty fog, empty apartment interior behind, a cracked memory chip left on the workbench with handwritten label '2089.4.15 绿色', cold blue device light still flickering, grey ash particles floating in the blue light, Blade Runner 2049 framing aesthetic, melancholic and poetic, cinematic, 2.39:1. Camera: 50mm（门框构图）→100mm微距（最后晶片），静态收束，冷蓝+尘橙双光. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
+- Poetic static medium shot from inside the empty concrete workshop framing the open apartment doorway on the left, the solitary man's dark silhouette receding into thick glowing ochre dust fog outside, while in sharp foreground focus on the right workbench sits a cracked translucent memory chip bathed in flickering 6500K cold-blue terminal light with drifting ash motes, strong geometric doorway framing, ARRI Alexa 65 50mm anamorphic lens, 2.39:1, no watermarks. Camera: 50mm（门框构图）→100mm微距（最后晶片），静态收束，冷蓝+尘橙双光. Aspect ratio: 2.39:1. Cinematic quality, 4K, smooth motion.
 
 
 ### Runway 提示词
 
-- extreme wide shot of dystopian cyberpunk city, massive decaying brutalist buildings, orange dust sky, grey ash particles floating in air, small flying vehicles like tired insects between buildings, broken holographic billboard with scanlines and color shift on building side, Blade Runner 2049 aesthetic, volumetric fog, atmospheric perspective, cinematic, ultra-wide 2.39:1 aspect ratio, 8K. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
+- Extreme wide establishing shot of a monumental brutalist dystopian city submerged in dense ochre dust haze, massive weathered concrete megastructures filling 90 percent of the frame, tiny battered flying vehicles crawling between towers, drifting grey ash particles, a flickering damaged holographic facade billboard with horizontal scanlines and color shift, single diffused 3000K ochre sky light, deep crushed shadows below 5 IRE, ARRI Alexa 65 24mm anamorphic lens, slow majestic stillness, 2.39:1 cinema frame, no watermarks. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
 
-- medium shot of a small concrete apartment interior, a man in silhouette sitting at a workbench facing away from camera, single cold blue light source from a neural interface device, scattered memory chips with handwritten faded labels on the workbench, cracked concrete walls, narrow claustrophobic space, Blade Runner 2049 K's apartment aesthetic, cinematic, moody, 2.39:1. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
+- Medium shot inside a cramped raw-concrete apartment workshop, gaunt man in worn dark charcoal utility jacket seen strictly from behind at a workbench on the right, single 6500K cold steel-blue practical light emanating from an antique neural interface terminal, scattered translucent memory chips with faded tags, subtle warm ochre rim light leaking through a narrow right-side window crack, floating dust motes in blue beam, ARRI Alexa 65 35mm anamorphic lens, shallow depth of field, 2.39:1, no watermarks. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
 
-- a real green tree with leaves shimmering in genuine warm sunlight, clear blue sky background, seen through a distorted memory-vision filter, slight chromatic aberration and VHS noise at edges, nostalgic and dreamlike quality, stark contrast to a dusty orange dystopian world, cinematic, 50mm lens, high saturation for this scene only, 2.39:1. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
+- Intimate subjective POV close-up of genuine vibrant green tree leaves shimmering in direct 5500K natural sunlight against an unpolluted crisp blue sky, gentle wind motion through foliage, subtle vintage analog film chromatic aberration and delicate memory-playback flicker near frame edges, stark high natural saturation contrasting with muted dystopia, 50mm anamorphic cinema lens, 2.39:1, no watermarks. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
 
-- extreme wide shot through a window of a massive brutalist building at dusk, orange dust sky, a gigantic mechanical arm moving extremely slowly across the building surface, building occupying 70% of frame, dust particles floating, last rays of orange twilight entering through window, Blade Runner 2049 scale contrast aesthetic, cinematic, volumetric lighting, 2.39:1, 8K. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
+- Extreme wide shot framed through a narrow concrete apartment window at dusk, a colossal brutalist maintenance monolith occupying 70 percent of the frame under darkening ochre twilight haze, a gigantic industrial mechanical arm creeping across the concrete facade, faint blinking red aviation beacons, floating ash particles, cold interior steel-blue shadow edge meeting warm exterior ochre glow, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
 
-- extreme close-up of a gaunt man's eyes, bloodshot from staring at screens, faint green reflection in his pupils (the green memory), weathered skin texture, shallow depth of field at f/1.4, blurred rough concrete wall in background, single cold blue device light from below, intense observer's gaze, Blade Runner 2049 character portrait aesthetic, 85mm lens, cinematic, 2.39:1. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
+- Extreme close-up portrait of a gaunt 40-year-old man's weathered eyes (matching char_kael_3view), bloodshot sclera from years of screen work, intense silent observer gaze, faint luminous emerald-green memory reflection gleaming inside his pupils, rough blurred concrete wall behind, single 6500K cold steel-blue light rising from console below, razor-thin f/1.4 shallow depth of field on ARRI Alexa 65 85mm anamorphic prime, tactile skin pores, 2.39:1, no watermarks. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
 
-- extreme close-up of a rusty holographic projector pulled from a concrete wall crack, weathered hands holding it, rust and scratches on device surface, projecting fragmented encrypted data in pale green light - coordinates, a date, the words '绿色存在' in Chinese, scanlines and flicker on projection, the green light casting uneven glow on the weathered hands, Blade Runner 2049 imperfect hologram aesthetic, 100mm macro, 2.39:1. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
+- Extreme macro close-up of weathered scarred hands holding a rusted cylindrical vintage holographic projector freshly pulled from a raw concrete wall crack, flaking olive paint and iron rust patina, emitting unstable pale botanical-green volumetric light with horizontal scanlines and soft chromatic flicker across scarred knuckles, dark crushed concrete background, 100mm cinema macro lens, 2.39:1, no readable gibberish text, no watermarks. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
 
-- wide shot through a window, distant view of a massive waste processing plant burning at the city edge, warm orange fire glow illuminating one third of the dark sky, smoke columns rising, distant building surfaces reflecting orange fire light, foreground interior with cold blue device light on a workbench, Blade Runner 2049 industrial landscape aesthetic, volumetric fire glow, atmospheric smoke particles, cinematic, 2.39:1, 8K. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
+- Wide shot looking past a dimly lit cold-blue workbench out through a narrow concrete window toward the city perimeter at night, a colossal industrial waste incineration complex burning on the horizon, monumental warm 2400K amber fire glow illuminating one-third of the dark smoky sky with slow-rising volumetric smoke plumes, dual-color contrast of interior steel-blue practical light and distant amber firelight, ARRI Alexa 65 24mm anamorphic lens, 2.39:1, no watermarks. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
 
-- medium shot from inside a concrete apartment looking through a doorway frame, a man's silhouette walking away into thick orange dusty fog, empty apartment interior behind, a cracked memory chip left on the workbench with handwritten label '2089.4.15 绿色', cold blue device light still flickering, grey ash particles floating in the blue light, Blade Runner 2049 framing aesthetic, melancholic and poetic, cinematic, 2.39:1. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
+- Poetic static medium shot from inside the empty concrete workshop framing the open apartment doorway on the left, the solitary man's dark silhouette receding into thick glowing ochre dust fog outside, while in sharp foreground focus on the right workbench sits a cracked translucent memory chip bathed in flickering 6500K cold-blue terminal light with drifting ash motes, strong geometric doorway framing, ARRI Alexa 65 50mm anamorphic lens, 2.39:1, no watermarks. Mood: 压抑而诗意。世界是锈迹斑斑的，但有一种残破的美——像被遗弃的教堂。尘橙色的雾霾让一切都笼罩在一种末日黄昏的氛围中。角色是渺小的——巨物建筑持续提醒着人类的微不足道。但「绿色」的出现像一粒种子——它不解决问题，但它让问题变得值得追问。. Cinematic, high production value.
 
 
 ---
@@ -487,7 +498,7 @@
 
 | 字段 | 值 |
 |------|-----|
-| **生成时间** | 2026-06-12T07:45:26Z |
+| **生成时间** | 2026-12-29T12:33:49Z |
 | **生成工具** | Muse Video Skill — prompt_assembler.py v0.3.0 |
 | **编剧审核** | True |
 | **美术审核** | True |

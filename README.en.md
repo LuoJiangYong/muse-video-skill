@@ -57,7 +57,7 @@ The agent queries local FTS5 knowledge → injects role-sliced DNA/techniques �
 | Audio route | Route selection + generation briefs for music / voice / SFX (decoupled — no generation performed) |
 | Delivery console & NLE handoffs | Phase 7.5 interactive HTML console (API / WorkBuddy / Google Flow) + Phase 8 take review (`take_review.py`) + NLE engineering exports (**FCPXML v1.10**, **Jianying/CapCut timeline JSON**, **HyperFrames manifest**) |
 
-Full examples in [`assets/examples/`](assets/examples/) — a sci-fi short and a studio ad, both complete with HTML / Excel exports. For real-project walkthroughs and live interactive previews, see "Rendered Shots" and "Project Showcase" below.
+Full v0.42.0 examples in [`assets/examples/`](assets/examples/) — a sci-fi short and a studio ad, complete with **Animatic storyboards, 3-tab delivery consoles, Excel sheets, Phase 8 take logs, and FCPXML / Jianying / HyperFrames NLE handoffs**. For real-project walkthroughs and live interactive previews, see "Rendered Shots" and "Project Showcase" below.
 
 ---
 

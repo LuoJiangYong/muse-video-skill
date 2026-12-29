@@ -5,15 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>光影之间 — 分镜展示</title>
 <style>
-  /* ── 分镜卡片网格 ── */
+  /* ── 分镜卡片网格（与 Phase 7.5 交付控制台双向联动）── */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
 
   :root {
     --bg: #faf9f5;
     --card-bg: #ffffff;
+    --surface: #f5f3ef;
     --text: #141413;
     --text-secondary: #666;
     --accent: #cc785c;
+    --accent-dark: #a95b41;
+    --ok: #1e7f46;
+    --ok-bg: #e6f4ea;
     --border: #e0ddd5;
     --shadow: 0 1px 3px rgba(0,0,0,0.08);
     --shadow-hover: 0 4px 12px rgba(0,0,0,0.12);
@@ -33,50 +37,66 @@
 
   /* ── Header ── */
   .header {
-    max-width: 1200px;
-    margin: 0 auto 2rem;
-    padding-bottom: 1.5rem;
+    max-width: 1240px;
+    margin: 0 auto 1.6rem;
+    padding-bottom: 1.2rem;
     border-bottom: 2px solid var(--accent);
   }
+  .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .header h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .header .subtitle { font-size: 0.9rem; color: var(--text-secondary); }
 
-  .header h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 0.3rem;
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    transition: all 0.15s ease;
   }
+  .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-link.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .nav-link.primary:hover { background: var(--accent-dark); color: #fff; }
 
-  .header .subtitle {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-  }
-
-  .header .grid-info {
-    display: inline-block;
-    margin-top: 0.5rem;
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-top: 0.75rem; }
+  .grid-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
     padding: 0.2em 0.8em;
     background: var(--accent);
     color: white;
-    border-radius: 4px;
-    font-size: 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
     font-weight: 600;
   }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2em 0.8em;
+    background: #f0ede6;
+    color: var(--text);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .chip.done-sync { background: var(--ok-bg); color: var(--ok); }
 
   /* ── Grid ── */
   .storyboard-grid {
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  /* For 2×3 layout */
-  .storyboard-grid.layout-2x3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .storyboard-grid.layout-3x3 {
-    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
   }
 
   /* ── Card ── */
@@ -86,80 +106,46 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
   }
-
-  .card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-2px);
-  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card.is-rendered { border-color: #7cc496; }
+  .card.is-rendered .card-header { background: #eef6f0; }
+  .card.flash-target { box-shadow: 0 0 0 3px var(--accent), var(--shadow-hover); }
 
   .card-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.8rem 1rem;
-    background: #f5f3ef;
+    gap: 0.5rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
-
-  .card-header .panel-id {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--accent);
-  }
-
-  .card-header .scene-ref {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-  }
-
+  .card-header .panel-id { font-weight: 700; font-size: 1.05rem; color: var(--accent); }
+  .card-header .scene-ref { font-size: 0.78rem; color: var(--text-secondary); margin-left: auto; }
   .card-header .layout-badge {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     padding: 0.15em 0.5em;
     background: var(--text);
     color: white;
     border-radius: 3px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
+  .render-pill {
+    display: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.12em 0.55em;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .card.is-rendered .render-pill { display: inline-block; }
 
-  .card-body {
-    padding: 1rem;
-  }
-
-  .card-body .description {
-    font-size: 0.95rem;
-    margin-bottom: 0.8rem;
-    line-height: 1.5;
-  }
-
-  .card-body .prompt {
-    background: #f8f8f8;
-    padding: 0.6rem 0.8rem;
-    border-radius: 6px;
-    font-family: 'Courier New', monospace;
-    font-size: 0.8rem;
-    color: #555;
-    line-height: 1.4;
-    margin-bottom: 0.8rem;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
-  .card-body .tech-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-  }
-
-  .card-body .tech-meta .tag {
-    padding: 0.15em 0.5em;
-    background: #eee;
-    border-radius: 3px;
-    color: #555;
-  }
+  .card-body { padding: 0.95rem; flex: 1; display: flex; flex-direction: column; }
 
   .card-body .image-placeholder {
     width: 100%;
@@ -169,49 +155,105 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #bbb;
+    color: #999;
     font-size: 0.85rem;
     margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .card-body .image-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .card-body .description { font-size: 0.92rem; margin-bottom: 0.7rem; line-height: 1.5; }
+
+  .compile-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+    padding: 0.45rem 0.6rem;
+    background: #f8f6f1;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+  .compile-strip code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
+
+  details.prompt-box { margin-bottom: 0.7rem; }
+  details.prompt-box summary {
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+  }
+  .card-body .prompt {
+    background: #f8f8f8;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    color: #555;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 
-  .card-body .image-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 6px;
+  .card-body .subtitle-line {
+    background: #fffbe8;
+    border-left: 3px solid #e8c75a;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.78rem;
+    color: #6b5a1e;
+    margin-bottom: 0.7rem;
+    line-height: 1.45;
   }
+
+  .card-body .tech-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.74rem; margin-top: auto; }
+  .card-body .tech-meta .tag { padding: 0.15em 0.5em; background: #eee; border-radius: 3px; color: #555; }
 
   .card-footer {
-    padding: 0.6rem 1rem;
+    padding: 0.6rem 0.95rem;
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.75rem;
+    gap: 0.5rem;
+    font-size: 0.76rem;
     color: var(--text-secondary);
   }
-
-  .status-badge {
-    padding: 0.15em 0.6em;
-    border-radius: 10px;
+  .jump-btn {
+    text-decoration: none;
     font-weight: 600;
-    font-size: 0.7rem;
+    color: var(--accent);
+    padding: 0.2em 0.55em;
+    border-radius: 5px;
+    border: 1px solid #e7c8bc;
+    background: #fdf6f3;
+    transition: all 0.12s ease;
   }
+  .jump-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-  .status-badge.approved {
-    background: #d4edda;
-    color: #155724;
+  .status-badge { padding: 0.15em 0.6em; border-radius: 10px; font-weight: 600; font-size: 0.7rem; }
+  .status-badge.approved { background: #d4edda; color: #155724; }
+  .status-badge.pending { background: #fff3cd; color: #856404; }
+
+  /* ── Sound design panel ── */
+  .sound-panel {
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
   }
+  .sound-panel h2 { font-size: 1rem; margin-bottom: 0.6rem; color: var(--accent); }
+  .sound-panel .sound-row { display: flex; gap: 0.6rem; font-size: 0.85rem; margin-bottom: 0.35rem; line-height: 1.5; }
+  .sound-panel .sound-k { flex: 0 0 6.5em; color: var(--text-secondary); font-weight: 600; }
 
-  .status-badge.pending {
-    background: #fff3cd;
-    color: #856404;
-  }
-
-  /* ── Footer ── */
   .footer {
-    max-width: 1200px;
-    margin: 2rem auto 0;
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
     text-align: center;
@@ -219,330 +261,435 @@
     color: var(--text-secondary);
   }
 
-  /* ── Responsive ── */
-  @media (max-width: 900px) {
-    .storyboard-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
+  @media (max-width: 960px) { .storyboard-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .storyboard-grid { grid-template-columns: 1fr; } body { padding: 1rem; } }
 
-  @media (max-width: 600px) {
-    .storyboard-grid {
-      grid-template-columns: 1fr;
-    }
-    body { padding: 1rem; }
+  /* ── Animatic Dynamic Preview Modal (v0.42.0 · 0元节奏验收) ── */
+  .animatic-overlay {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(10, 12, 16, 0.94);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1.2rem; color: #f1f3f8;
   }
-
-  /* ── Print ── */
-  @media print {
-    body { background: white; }
-    .card { box-shadow: none; break-inside: avoid; }
-    .card:hover { transform: none; }
+  .animatic-overlay.open { display: flex; }
+  .animatic-shell {
+    width: min(1060px, 96vw); background: #131722; border: 1px solid #2b3347;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column;
   }
-
-  /* ── Dark mode ── */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141413;
-      --card-bg: #1e1e1c;
-      --text: #e0e0e0;
-      --text-secondary: #999;
-      --border: #333;
-      --shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
-    .card-header { background: #252523; }
-    .card-body .prompt { background: #252523; color: #aaa; }
-    .card-body .image-placeholder { background: #252523; }
-    .card-body .tech-meta .tag { background: #333; color: #aaa; }
-    .status-badge.approved { background: #1a3a24; color: #8fdf9f; }
-    .status-badge.pending { background: #3a3010; color: #dfc860; }
+  .animatic-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+    padding: 0.7rem 1rem; background: #0d1018; border-bottom: 1px solid #252d40; font-size: 0.85rem;
   }
+  .animatic-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #07090d;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .animatic-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .animatic-placeholder { text-align: center; padding: 2rem; color: #9aa7bf; max-width: 80%; }
+  .animatic-hud-top {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
+  }
+  .animatic-pill {
+    background: rgba(11, 14, 20, 0.78); border: 1px solid rgba(255,255,255,0.16);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; color: #e8edf6;
+  }
+  .animatic-sub {
+    position: absolute; left: 6%; right: 6%; text-align: center; pointer-events: none;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+  }
+  .animatic-sub.pos-bottom { bottom: 20px; }
+  .animatic-sub.pos-top { top: 48px; }
+  .animatic-sub.pos-center { top: 50%; transform: translateY(-50%); }
+  .animatic-sub-box {
+    display: inline-block; background: rgba(0,0,0,0.62); padding: 6px 14px; border-radius: 8px;
+    font-size: 1.05rem; font-weight: 600; color: #fff;
+  }
+  .animatic-sub-en { display: block; font-size: 0.82rem; font-weight: 400; color: #dbe2f0; margin-top: 2px; }
+  .animatic-meta-bar {
+    padding: 0.65rem 1rem; background: #161c2a; border-top: 1px solid #252d40;
+    font-size: 0.8rem; color: #b9c5db; display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem;
+  }
+  .animatic-timeline {
+    display: flex; gap: 3px; padding: 0.55rem 1rem 0.25rem; background: #10141e;
+  }
+  .animatic-seg {
+    height: 8px; border-radius: 4px; background: #263047; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .animatic-seg-fill { height: 100%; width: 0%; background: var(--accent); }
+  .animatic-seg.done .animatic-seg-fill { width: 100%; background: #5fb882; }
+  .animatic-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 1rem; background: #0d1018; border-top: 1px solid #252d40;
+  }
+  .animatic-btn {
+    padding: 0.36rem 0.75rem; border-radius: 7px; border: 1px solid #323c54;
+    background: #1a2132; color: #edf1f7; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+  }
+  .animatic-btn:hover { border-color: var(--accent); color: #fff; }
+  .animatic-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 </style>
 </head>
-<body>
+<body data-project-title="光影之间">
 
 <!-- ═══ Header ═══ -->
 <header class="header">
-  <h1>光影之间</h1>
-  <div class="subtitle">
-    studio-ad · 30s · 16:9
+  <div class="header-top">
+    <div>
+      <h1>光影之间</h1>
+      <div class="subtitle">studio-ad · 30s · 16:9</div>
+    </div>
+    <nav class="nav-links">
+      <button type="button" class="nav-link primary" id="openAnimaticBtn">▶ 动态预演 Animatic</button>
+      <a class="nav-link primary" href="compilation-console.html">🚀 打开交付控制台</a><a class="nav-link" href="studio-ad-literary.html">📖 文学剧本</a>
+    </nav>
   </div>
-  <span class="grid-info">3×3 网格 · 7 镜</span>
+  <div class="meta-bar">
+    <span class="grid-info">3×3 网格 · 7 镜</span>
+    <span class="chip">📎 关联素材 9 张（2 全局参考 + 7 分镜首帧）</span>
+    <span class="chip done-sync" id="sbDoneChip">✅ 已出片 0 / 7 镜（与交付控制台实时联动）</span>
+  </div>
 </header>
 
 <!-- ═══ Storyboard Grid ═══ -->
-<div class="storyboard-grid layout-">
+<div class="storyboard-grid layout-3x3">
 
 
-  <article class="card">
+  <article class="card" id="panel-1" data-shot-id="S01">
     <header class="card-header">
       <span class="panel-id">#1</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 1</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="全黑画面。一束极细的金色侧光从右上方扫入，触及表盘边缘。金属边框折射出暖金色光芒。背景纯黑。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">全黑画面。一束极细的金色侧光从右上方扫入，触及表盘边缘。金属边框折射出暖金色光芒。背景纯黑。</div>
 
-      {{#if prompt}}
-      <div class="prompt">extreme close-up of luxury smartwatch edge, black titanium case, single golden rim light from top-right, 90% pure black frame, one golden highlight on metal edge, minimalist, cinematic product photography, fog-like gold dust particles floating, 8K ultra-detailed, 16:9</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S01</b> · 6s · 📎 引用 1 张（首帧 1 / 总上限 3）</span><span>💾 输出：<code>renders/s1/shot_p1.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Extreme close-up studio macro of a matte black titanium luxury smartwatch bezel emerging from 90 percent pure pitch-black negative space, single razor-thin 3200K warm golden rim light sweeping down from upper-right across the chamfered titanium edge and sapphire crystal bevel, sparse sunlit gold dust motes drifting slowly in dark air, ARRI Alexa 35 100mm cinema macro lens f/2.8, 16:9, no text, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 100mm微距，静态→极缓推进，单一金色侧光</span>
-        {{#if vfx_notes}}<span class="tag">✨ 金色微尘粒子漂浮</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 100mm微距，静态→极缓推进，单一金色侧光</span>
+        <span class="tag">✨ 金色微尘粒子漂浮</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S01">🚀 去交付控制台 S01 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-2" data-shot-id="S02">
     <header class="card-header">
       <span class="panel-id">#2</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 2</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="表冠的拉丝钛合金纹理，硬顶光揭示微米级细节。金属表面呈现单向拉丝的精密质感。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">表冠的拉丝钛合金纹理，硬顶光揭示微米级细节。金属表面呈现单向拉丝的精密质感。</div>
 
-      {{#if prompt}}
-      <div class="prompt">extreme macro shot of brushed titanium watch crown, hard top light revealing micro-details, industrial design precision engineering, pure black background, 100mm macro lens, product photography, 8K ultra detailed, 16:9</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S02</b> · 4s · 📎 引用 2 张（首帧 1 + 参考 1 / 总上限 3）</span><span>💾 输出：<code>renders/s2/shot_p2.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Extreme macro material close-up of the watch crown on the right 3-o-clock side, unidirectional brushed black titanium texture under crisp directional upper-right hard snoot light revealing fine CNC machining grooves against a pure black void, high-contrast luxury horology studio photography, 100mm cinema macro lens, 16:9, no text, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 100mm微距，静态，硬顶光</span>
-        {{#if vfx_notes}}<span class="tag">✨ 光传递转场——延续场景1金色侧光方向</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 100mm微距，静态，硬顶光</span>
+        <span class="tag">✨ 光传递转场——延续场景1金色侧光方向</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S02">🚀 去交付控制台 S02 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-3" data-shot-id="S03">
     <header class="card-header">
       <span class="panel-id">#3</span>
       <span class="layout-badge">extreme-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 2</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="表带的意大利小牛皮——微观镜头下可见天然毛孔纹理和柔软褶皱。柔和的侧光勾勒出皮革的温润质感。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">表带的意大利小牛皮——微观镜头下可见天然毛孔纹理和柔软褶皱。柔和的侧光勾勒出皮革的温润质感。</div>
 
-      {{#if prompt}}
-      <div class="prompt">extreme macro of Italian calfskin leather watch strap, natural pore texture visible, soft side light, warm brown tones, pure black background, luxurious material study, 100mm macro, 8K ultra detailed, 16:9</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S03</b> · 4s · 📎 引用 1 张（首帧 1 / 总上限 3）</span><span>💾 输出：<code>renders/s2/shot_p3.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Extreme macro material close-up of a dark brown Italian calfskin leather watch strap curving softly on pure black background, natural fine grain pores and precision saddle stitching sculpted by a soft diffused side softbox light from upper-right, warm tactile richness, 100mm cinema macro lens f/2.8, 16:9, no text, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 100mm微距，静态，大型柔光箱侧光</span>
-        {{#if vfx_notes}}<span class="tag">✨ 光传递转场</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 100mm微距，静态，大型柔光箱侧光</span>
+        <span class="tag">✨ 光传递转场</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S03">🚀 去交付控制台 S03 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-4" data-shot-id="S04">
     <header class="card-header">
       <span class="panel-id">#4</span>
       <span class="layout-badge">close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 3</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="表盘从息屏渐变亮屏的瞬间。AMOLED纯黑背景下，时间数字以优雅的无衬线字体浮现。屏幕边缘有微弱呼吸光。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">表盘从息屏渐变亮屏的瞬间。AMOLED纯黑背景下，时间数字以优雅的无衬线字体浮现。屏幕边缘有微弱呼吸光。</div>
 
-      {{#if prompt}}
-      <div class="prompt">close-up of smartwatch AMOLED screen turning on, pure black display, white minimal sans-serif digital time appearing, subtle blue edge glow, pure black background, futuristic interface, cinematic lighting from the screen itself, 8K, 16:9</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S04</b> · 4s · 📎 引用 1 张（首帧 1 / 总上限 3）</span><span>💾 输出：<code>renders/s3/shot_p4.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Close-up studio shot of the black titanium smartwatch face resting on pure pitch-black backdrop, sapphire crystal transitioning from completely dark off-state to a subtle cool-blue 6500K ambient edge glow reflecting across the inner metallic bezel, clean dark glass surface ready for post UI compositing, ARRI Alexa 35 100mm macro lens, 16:9, no readable gibberish text, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 100mm微距→50mm，极缓dolly拉远</span>
-        {{#if vfx_notes}}<span class="tag">✨ AMOLED屏幕像素级发光</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 100mm微距→50mm，极缓dolly拉远</span>
+        <span class="tag">✨ AMOLED屏幕像素级发光</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S04">🚀 去交付控制台 S04 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-5" data-shot-id="S05">
     <header class="card-header">
       <span class="panel-id">#5</span>
       <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 3</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="手指从画面外伸入轻触表盘。指尖与玻璃的接触点有微弱蓝白色静电光效。表盘显示心率监测红色光波。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">手指从画面外伸入轻触表盘。指尖与玻璃的接触点有微弱蓝白色静电光效。表盘显示心率监测红色光波。</div>
 
-      {{#if prompt}}
-      <div class="prompt">medium shot of human finger touching smartwatch screen, electrostatic blue-white sparkle at contact point, red heart-rate wave animation on AMOLED display, pure black background, soft top light, minimalist tech aesthetic, 50mm lens, 8K, 16:9</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S05</b> · 4s · 📎 引用 2 张（首帧 1 + 参考 1 / 总上限 3）</span><span>💾 输出：<code>renders/s3/shot_p5.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Medium close-up of a poised human index finger entering smoothly from the lower-right frame to gently touch the sapphire glass of the black titanium smartwatch, subtle cool blue-white optical light ripple flaring cleanly at the glass contact point, soft overhead studio softbox on dark backdrop, ARRI Alexa 35 50mm prime lens f/2.0, 16:9, no readable gibberish text, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 50mm，静态→极缓拉远，屏幕光为主光+顶部柔光箱</span>
-        {{#if vfx_notes}}<span class="tag">✨ 静电光效+心率光波动画</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 50mm，静态→极缓拉远，屏幕光为主光+顶部柔光箱</span>
+        <span class="tag">✨ 静电光效+心率光波动画</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S05">🚀 去交付控制台 S05 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-6" data-shot-id="S06">
     <header class="card-header">
       <span class="panel-id">#6</span>
       <span class="layout-badge">medium-close-up</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 4</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="演员手腕从画面下方升起，手表佩戴完好。深灰色精纺羊毛西装袖口构成画面下半部的自然画框。手腕在画面中央偏上。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">演员手腕从画面下方升起，手表佩戴完好。深灰色精纺羊毛西装袖口构成画面下半部的自然画框。手腕在画面中央偏上。</div>
 
-      {{#if prompt}}
-      <div class="prompt">medium close-up of elegant wrist wearing luxury smartwatch, dark grey wool suit cuff, hand rising gracefully from bottom of frame, top-down large softbox lighting, golden accent rim light, pure dark gradient background, cinematic portrait, 85mm lens, 8K, 16:9, shallow depth of field</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S06</b> · 4s · 📎 引用 3 张（首帧 1 + 参考 2 / 总上限 3）</span><span>💾 输出：<code>renders/s4/shot_p6.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Medium close-up of a composed wrist rising gracefully from the lower frame wearing the black titanium smartwatch with dark brown leather strap, framed naturally by a sharp dark charcoal worsted wool suit cuff, large overhead 4800K softbox sculpting clean skin and fabric highlights with a warm golden rim kick from upper-right against a smooth charcoal-to-black gradient backdrop, ARRI Alexa 35 85mm prime f/2.0, 16:9, no watermarks</div>
+      </details>
+      
+
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 85mm，dolly极缓推进（50%→70%），天窗柔光+金色反光板</span>
-        {{#if vfx_notes}}<span class="tag">✨ 皮肤辉光+金属微反射</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 85mm，dolly极缓推进（50%→70%），天窗柔光+金色反光板</span>
+        <span class="tag">✨ 皮肤辉光+金属微反射</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S06">🚀 去交付控制台 S06 →</a>
       
     </footer>
   </article>
 
-  <article class="card">
+  <article class="card" id="panel-7" data-shot-id="S07">
     <header class="card-header">
       <span class="panel-id">#7</span>
       <span class="layout-badge">medium</span>
+      <span class="render-pill">✅ 已出片</span>
       <span class="scene-ref">Scene 5</span>
     </header>
 
     <div class="card-body">
-      {{#if generated_url}}
-      <div class="image-placeholder">
-        <img src="—" alt="Hero Shot——手表从45°旋转至完全正面，金色粒子环绕成光轨。产品严格居中。品牌LOGO以淡入方式浮现。" loading="lazy">
-      </div>
       
       <div class="image-placeholder">🎬 待生成</div>
       
 
       <div class="description">Hero Shot——手表从45°旋转至完全正面，金色粒子环绕成光轨。产品严格居中。品牌LOGO以淡入方式浮现。</div>
 
-      {{#if prompt}}
-      <div class="prompt">hero shot of luxury black smartwatch, centered, front-facing, slightly top-down angle, golden particles orbiting in light trail around the watch, elegant brand logo fading in above, classic three-point studio lighting, dark gradient background, premium product photography, 50mm lens, 8K, 16:9, cinematic</div>
+      
+      <div class="compile-strip"><span>🎯 <b>S07</b> · 4s · 📎 引用 1 张（首帧 1 / 总上限 3）</span><span>💾 输出：<code>renders/s5/shot_p7.mp4</code></span></div>
+      
+
+      
+      <details class="prompt-box">
+        <summary>查看生图 Prompt</summary>
+        <div class="prompt">Symmetrical centered hero product shot of the black titanium luxury smartwatch facing straight forward on an invisible pedestal against a sleek charcoal-to-obsidian studio backdrop, refined three-point 5600K commercial lighting with twin vertical rim strips sculpting titanium and sapphire contours, subtle golden micro-dust drifting in a slow orbital arc, clean uninterrupted black upper 15 percent negative space reserved for post vector brand lockup, ARRI Alexa 35 50mm prime lens, 16:9, no text, no fake logos, no watermarks</div>
+      </details>
+      
+
+      
+      <div class="subtitle-line">💬 字幕：VO：光影之间。 / BETWEEN LIGHT &amp; SHADOW.（bilingual · sans · bottom）</div>
       
 
       <div class="tech-meta">
-        {{#if camera_notes}}<span class="tag">📷 50mm，静态（产品旋转由转台完成），三点布光</span>
-        {{#if vfx_notes}}<span class="tag">✨ 金色粒子环绕光轨+LOGO淡入+暗角</span>
-        {{#if character_ids}}<span class="tag">👤 </span>
+        <span class="tag">📷 50mm，静态（产品旋转由转台完成），三点布光</span>
+        <span class="tag">✨ 金色粒子环绕光轨+LOGO淡入+暗角</span>
+        
       </div>
     </div>
 
     <footer class="card-footer">
-      <span>Rev 1</span>
-      {{#if approved}}
-      <span class="status-badge approved">✓ 已审核</span>
+      <div>
+        <span>Rev 1</span>
+        
+        <span class="status-badge approved">✓ 已审核</span>
+        
+      </div>
       
-      <span class="status-badge pending">⏳ 待审核</span>
+      <a class="jump-btn" href="compilation-console.html#shot-S07">🚀 去交付控制台 S07 →</a>
       
     </footer>
   </article>
@@ -550,11 +697,268 @@
 
 </div>
 
-<!-- ═══ Footer ═══ -->
+
+<!-- ═══ Sound Design ═══ -->
+<section class="sound-panel">
+  <h2>声音设计（Sound Design）</h2>
+  <div class="sound-row"><span class="sound-k">🎵 配乐</span><span>Vangelis式合成器氛围音景（参考BR2049原声）。双层结构：低频pad层（CS-80音色，持续温暖嗡鸣）+ 中频旋律碎片（偶尔出现，不连续）。整体音量保持在背景，不为音乐而音乐。</span></div>
+  <div class="sound-row"><span class="sound-k">🎼 参考曲目</span><span>Vangelis - Blade Runner Blues（CS-80合成器低频pad）；Hans Zimmer - Time（弦乐渐进堆叠法）；M83 - Wait（合成器+大提琴组合）</span></div>
+  <div class="sound-row"><span class="sound-k">🎙 旁白</span><span>低沉男声（30-40岁），中文普通话。语气冷静、克制，像在耳边的低语。只说4个字，不加任何情绪。 · zh-CN</span></div>
+  <div class="sound-row"><span class="sound-k">🔇 静默</span><span>关键策略：音乐在落版前0.5秒达到峰值后立即收束→留0.5秒纯环境音+粒子音效→然后静默淡出。静默是最后一个'音符'。参考BR2049的爆发式巨响后回到安静的手法。</span></div>
+  <div class="sound-row"><span class="sound-k">🔊 音效</span><span>场景1：金色微尘粒子音效（类似细沙流动的ASMR质感）；场景2：每个材质切换对应一个清脆的拟音（金属=银铃/皮革=轻擦/玻璃=叮/夜光=电子脉冲）；场景3：心率监测=低频心跳声（40BPM），触控=轻微点击+触觉反馈嗡声，亮屏=Mac开机声低频版；场景4：袖口与表带接触的布料摩擦声（极轻微）；场景5：粒子汇聚的'嗖'声（类似光剑收起），LOGO浮现=低频'嗡——'</span></div>
+  <div class="sound-row"><span class="sound-k">🎚 音频路线</span><span>mixed</span></div>
+</section>
+
+
 <footer class="footer">
-  Generated by Muse Video Skill · 2026-06-12T07:38:47Z<br>
+  Generated by Muse Video Skill · 2026-12-29T12:32:25Z<br>
   总镜数 7 · 网格 3×3
 </footer>
 
+<!-- ═══ Animatic Dynamic Preview Modal (v0.42.0) ═══ -->
+<div class="animatic-overlay" id="animaticOverlay" aria-hidden="true">
+  <div class="animatic-shell">
+    <div class="animatic-top">
+      <div><strong>▶ Animatic 动态分镜预演</strong> · <span id="aniTitle">光影之间</span></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="aniClock" style="font-family:ui-monospace,monospace;color:#f0c377;">00:00.0 / 00:00.0</span>
+        <button type="button" class="animatic-btn" id="aniCloseBtn">✕ 关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="animatic-stage" id="aniStage">
+      <div class="animatic-hud-top">
+        <span class="animatic-pill" id="aniShotBadge">#1</span>
+        <span class="animatic-pill" id="aniCamBadge">📷 —</span>
+      </div>
+      <img id="aniImg" alt="" style="display:none;">
+      <div class="animatic-placeholder" id="aniPlaceholder"></div>
+      <div class="animatic-sub pos-bottom" id="aniSubWrap" style="display:none;">
+        <span class="animatic-sub-box" id="aniSubBox"></span>
+      </div>
+    </div>
+    <div class="animatic-timeline" id="aniTimeline"></div>
+    <div class="animatic-meta-bar">
+      <span id="aniDesc">画面：—</span>
+      <span id="aniAudio">🔊 声景：—</span>
+    </div>
+    <div class="animatic-controls">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="animatic-btn" id="aniPrevBtn">⏮ 上一镜</button>
+        <button type="button" class="animatic-btn primary" id="aniPlayBtn">▶ 播放 (Space)</button>
+        <button type="button" class="animatic-btn" id="aniNextBtn">⏭ 下一镜</button>
+        <button type="button" class="animatic-btn" id="aniLoopBtn">🔁 循环：关</button>
+        <button type="button" class="animatic-btn" id="aniTtsBtn">🎙 本地语音试听：关</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;font-size:0.8rem;color:#9aa7bf;">
+        <span>倍速：</span>
+        <select id="aniSpeedSel" class="animatic-btn" style="padding:0.28rem 0.5rem;">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="museAnimaticData" type="application/json">[{"panel_id": 1, "shot_id": "S01", "scene_id": 1, "layout": "extreme-close-up", "duration_s": 5.0, "image_url": "", "description": "全黑画面。一束极细的金色侧光从右上方扫入，触及表盘边缘。金属边框折射出暖金色光芒。背景纯黑。", "camera_notes": "100mm微距，静态→极缓推进，单一金色侧光", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白）", "sound_cue": "J-Cut: 金属微距轻响提前 2 帧落点"}, {"panel_id": 2, "shot_id": "S02", "scene_id": 2, "layout": "extreme-close-up", "duration_s": 4.0, "image_url": "", "description": "表冠的拉丝钛合金纹理，硬顶光揭示微米级细节。金属表面呈现单向拉丝的精密质感。", "camera_notes": "100mm微距，静态，硬顶光", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白，仅音效）", "sound_cue": "冷金属清响切温润皮革轻擦 ASMR"}, {"panel_id": 3, "shot_id": "S03", "scene_id": 2, "layout": "extreme-close-up", "duration_s": 4.0, "image_url": "", "description": "表带的意大利小牛皮——微观镜头下可见天然毛孔纹理和柔软褶皱。柔和的侧光勾勒出皮革的温润质感。", "camera_notes": "100mm微距，静态，大型柔光箱侧光", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白，仅音效）", "sound_cue": "合成器 Pad 缓慢升压接清脆低频亮屏音"}, {"panel_id": 4, "shot_id": "S04", "scene_id": 3, "layout": "close-up", "duration_s": 3.5, "image_url": "", "description": "表盘从息屏渐变亮屏的瞬间。AMOLED纯黑背景下，时间数字以优雅的无衬线字体浮现。屏幕边缘有微弱呼吸光。", "camera_notes": "100mm微距→50mm，极缓dolly拉远", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白）", "sound_cue": "40 BPM 低频心跳接指尖轻触反馈音"}, {"panel_id": 5, "shot_id": "S05", "scene_id": 3, "layout": "medium", "duration_s": 3.5, "image_url": "", "description": "手指从画面外伸入轻触表盘。指尖与玻璃的接触点有微弱蓝白色静电光效。表盘显示心率监测红色光波。", "camera_notes": "50mm，静态→极缓拉远，屏幕光为主光+顶部柔光箱", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白）", "sound_cue": "大提琴弦乐群切入叠加轻微西装袖口摩擦声"}, {"panel_id": 6, "shot_id": "S06", "scene_id": 4, "layout": "medium-close-up", "duration_s": 6.0, "image_url": "", "description": "演员手腕从画面下方升起，手表佩戴完好。深灰色精纺羊毛西装袖口构成画面下半部的自然画框。手腕在画面中央偏上。", "camera_notes": "85mm，dolly极缓推进（50%→70%），天窗柔光+金色反光板", "subtitle_zh": "", "subtitle_en": "", "subtitle_pos": "bottom", "dialogue": "（无对白）", "sound_cue": "音乐于 28.5s 达峰值后干脆收声留 0.5s 静默接 4 字旁白"}, {"panel_id": 7, "shot_id": "S07", "scene_id": 5, "layout": "medium", "duration_s": 4.0, "image_url": "", "description": "Hero Shot——手表从45°旋转至完全正面，金色粒子环绕成光轨。产品严格居中。品牌LOGO以淡入方式浮现。", "camera_notes": "50mm，静态（产品旋转由转台完成），三点布光", "subtitle_zh": "光影之间。", "subtitle_en": "BETWEEN LIGHT & SHADOW.", "subtitle_pos": "bottom", "dialogue": "光影之间。", "sound_cue": "旁白后留 0.5s 粒子微响收尾"}]</script>
+<script>
+(function() {
+  const projTitle = document.body.getAttribute('data-project-title') || 'default';
+  const STORAGE_KEY = 'muse_video_done::' + projTitle;
+
+  function syncDoneState() {
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+    let done = 0, total = 0;
+    document.querySelectorAll('article.card[data-shot-id]').forEach(card => {
+      const sid = card.getAttribute('data-shot-id');
+      if (!sid) return;
+      total += 1;
+      const isDone = !!map[sid];
+      card.classList.toggle('is-rendered', isDone);
+      if (isDone) done += 1;
+    });
+    const chip = document.getElementById('sbDoneChip');
+    if (chip && total > 0) {
+      chip.textContent = '✅ 已出片 ' + done + ' / ' + total + ' 镜（与交付控制台实时联动）';
+    }
+  }
+
+  function highlightHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (!h) return;
+    const el = document.getElementById(h);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('flash-target');
+      setTimeout(() => el.classList.remove('flash-target'), 2000);
+    }
+  }
+
+  syncDoneState();
+  highlightHash();
+  window.addEventListener('storage', syncDoneState);
+  window.addEventListener('hashchange', highlightHash);
+
+  // ── Animatic Player (0-cost offline pacing preview) ──
+  let shots = [];
+  try { shots = JSON.parse((document.getElementById('museAnimaticData') || {}).textContent || '[]'); } catch {}
+  const overlay = document.getElementById('animaticOverlay');
+  const openBtn = document.getElementById('openAnimaticBtn');
+  if (!overlay || !openBtn || !shots.length) return;
+
+  let cur = 0, elapsedInShot = 0, playing = false, loopOn = false, ttsOn = false, speed = 1.0, rafId = null, lastTs = 0;
+  const totalDur = shots.reduce((a, s) => a + (Number(s.duration_s) || 4), 0);
+  const fmtT = (sec) => {
+    const m = Math.floor(sec / 60), s = (sec % 60).toFixed(1).padStart(4, '0');
+    return String(m).padStart(2, '0') + ':' + s;
+  };
+  const tl = document.getElementById('aniTimeline');
+  shots.forEach((s, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'animatic-seg';
+    seg.style.flex = String(Number(s.duration_s) || 4);
+    seg.title = (s.shot_id || ('#' + s.panel_id)) + ' (' + s.duration_s + 's)';
+    seg.innerHTML = '<div class="animatic-seg-fill"></div>';
+    seg.onclick = () => { jumpTo(i, true); };
+    tl.appendChild(seg);
+  });
+
+  function speakShot(s) {
+    if (!ttsOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const txt = s.subtitle_zh || s.dialogue || s.subtitle_en || '';
+      if (!txt) return;
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = /[\u4e00-\u9fff]/.test(txt) ? 'zh-CN' : 'en-US';
+      u.rate = Math.min(1.6, Math.max(0.7, speed));
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  function renderFrame() {
+    const s = shots[cur];
+    if (!s) return;
+    const dur = Number(s.duration_s) || 4;
+    const prevDur = shots.slice(0, cur).reduce((a, x) => a + (Number(x.duration_s) || 4), 0);
+    document.getElementById('aniClock').textContent = fmtT(prevDur + elapsedInShot) + ' / ' + fmtT(totalDur);
+    document.getElementById('aniShotBadge').textContent =
+      (s.shot_id || ('#' + s.panel_id)) + ' · Scene ' + (s.scene_id || '-') + ' · ' + dur + 's (' + (cur + 1) + '/' + shots.length + ')';
+    document.getElementById('aniCamBadge').textContent = '📷 ' + (s.camera_notes || s.layout || '—');
+    document.getElementById('aniDesc').textContent = '🎬 ' + (s.description || '—');
+    document.getElementById('aniAudio').textContent = '🔊 ' + (s.sound_cue || '—');
+
+    const img = document.getElementById('aniImg');
+    const ph = document.getElementById('aniPlaceholder');
+    if (s.image_url) {
+      if (img.getAttribute('src') !== s.image_url) img.src = s.image_url;
+      img.style.display = 'block'; ph.style.display = 'none';
+    } else {
+      img.style.display = 'none'; ph.style.display = 'block';
+      ph.innerHTML = '<div style="font-size:1.1rem;font-weight:700;margin-bottom:8px;">' + (s.shot_id || ('#' + s.panel_id)) + ' · ' + (s.layout || '') + '</div><div>' + (s.description || '待生成分镜图') + '</div>';
+    }
+
+    const subWrap = document.getElementById('aniSubWrap');
+    const subBox = document.getElementById('aniSubBox');
+    const pos = s.subtitle_pos || 'bottom';
+    subWrap.className = 'animatic-sub pos-' + pos;
+    if (s.subtitle_zh || s.subtitle_en || s.dialogue) {
+      subWrap.style.display = 'block';
+      subBox.textContent = s.subtitle_zh || s.dialogue || s.subtitle_en;
+      if (s.subtitle_en && (s.subtitle_zh || s.dialogue)) {
+        const en = document.createElement('span');
+        en.className = 'animatic-sub-en';
+        en.textContent = s.subtitle_en;
+        subBox.appendChild(en);
+      }
+    } else {
+      subWrap.style.display = 'none';
+    }
+
+    Array.from(tl.children).forEach((seg, idx) => {
+      seg.classList.toggle('done', idx < cur);
+      const fill = seg.firstChild;
+      if (idx < cur) fill.style.width = '100%';
+      else if (idx === cur) fill.style.width = Math.min(100, (elapsedInShot / dur) * 100) + '%';
+      else fill.style.width = '0%';
+    });
+  }
+
+  function jumpTo(idx, triggerSpeech) {
+    cur = Math.max(0, Math.min(shots.length - 1, idx));
+    elapsedInShot = 0;
+    renderFrame();
+    if (triggerSpeech && playing) speakShot(shots[cur]);
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = ((ts - lastTs) / 1000) * speed;
+    lastTs = ts;
+    elapsedInShot += dt;
+    const dur = Number(shots[cur].duration_s) || 4;
+    if (elapsedInShot >= dur) {
+      if (cur + 1 < shots.length) {
+        cur += 1; elapsedInShot = 0; speakShot(shots[cur]);
+      } else if (loopOn) {
+        cur = 0; elapsedInShot = 0; speakShot(shots[cur]);
+      } else {
+        elapsedInShot = dur; setPlaying(false);
+      }
+    }
+    renderFrame();
+    if (playing) rafId = requestAnimationFrame(tick);
+  }
+
+  function setPlaying(p) {
+    playing = p;
+    lastTs = 0;
+    document.getElementById('aniPlayBtn').textContent = playing ? '⏸ 暂停 (Space)' : '▶ 播放 (Space)';
+    if (playing) {
+      if (cur === shots.length - 1 && elapsedInShot >= (Number(shots[cur].duration_s) || 4)) { cur = 0; elapsedInShot = 0; }
+      speakShot(shots[cur]);
+      rafId = requestAnimationFrame(tick);
+    } else {
+      if (rafId) cancelAnimationFrame(rafId);
+      if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
+    }
+  }
+
+  function closeModal() {
+    setPlaying(false);
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  openBtn.onclick = () => {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    renderFrame();
+  };
+  document.getElementById('aniCloseBtn').onclick = closeModal;
+  document.getElementById('aniPlayBtn').onclick = () => setPlaying(!playing);
+  document.getElementById('aniPrevBtn').onclick = () => jumpTo(cur - 1, true);
+  document.getElementById('aniNextBtn').onclick = () => jumpTo(cur + 1, true);
+  document.getElementById('aniLoopBtn').onclick = (e) => {
+    loopOn = !loopOn; e.target.textContent = '🔁 循环：' + (loopOn ? '开' : '关');
+  };
+  document.getElementById('aniTtsBtn').onclick = (e) => {
+    ttsOn = !ttsOn; e.target.textContent = '🎙 本地语音试听：' + (ttsOn ? '开' : '关');
+    if (!ttsOn && 'speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
+  };
+  document.getElementById('aniSpeedSel').onchange = (e) => { speed = Number(e.target.value) || 1.0; };
+  document.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === 'ArrowLeft') jumpTo(cur - 1, true);
+    else if (e.key === 'ArrowRight') jumpTo(cur + 1, true);
+  });
+})();
+</script>
 </body>
 </html>

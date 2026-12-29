@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p24" frameDuration="1/24s" width="1920" height="1080" />
+    <asset id="r_clip_1" name="S01_P1" start="0/1s" duration="144/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/studio-ad-full/renders/s1/shot_p1.mp4" />
+    </asset>
+    <asset id="r_clip_2" name="S02_P2" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/studio-ad-full/renders/s2/shot_p2.mp4" />
+    </asset>
+    <asset id="r_clip_3" name="S03_P3" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/studio-ad-full/renders/s2/shot_p3.mp4" />
+    </asset>
+    <asset id="r_clip_4" name="S04_P4" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/studio-ad-full/renders/s3/shot_p4.mp4" />
+    </asset>
+    <asset id="r_clip_5" name="S05_P5" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/studio-ad-full/renders/s3/shot_p5.mp4" />
+    </asset>
+    <asset id="r_clip_6" name="S06_P6" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/studio-ad-full/renders/s4/shot_p6.mp4" />
+    </asset>
+    <asset id="r_clip_7" name="S07_P7" start="0/1s" duration="96/24s" hasVideo="1" hasAudio="1" format="r1">
+      <media-rep kind="original-media" src="file:///D:/hermes%20workspace/muse%20video%20skill/assets/examples/studio-ad-full/renders/s5/shot_p7.mp4" />
+    </asset>
+  </resources>
+  <library>
+    <event name="Muse Video Timeline">
+      <project name="光影之间">
+        <sequence format="r1" duration="672/24s" tcStart="0/1s" tcFormat="NDF">
+          <spine>
+            <asset-clip name="S01_P1" ref="r_clip_1" offset="0/24s" start="10/24s" duration="120/24s">
+              <marker start="10/24s" duration="1/24s" value="全黑画面。一束极细的金色侧光从右上方扫入，触及表盘边缘。金属边框折射出暖金色光芒。背景纯黑。 | 100mm微距，静态→极缓推进，单一金色侧光 | 光传递匹配硬切（右上金光延续） · J-Cut: 金属微距轻响提前 2 帧落点" />
+            </asset-clip>
+            <asset-clip name="S02_P2" ref="r_clip_2" offset="120/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="表冠的拉丝钛合金纹理，硬顶光揭示微米级细节。金属表面呈现单向拉丝的精密质感。 | 100mm微距，静态，硬顶光 | 0.3s 纯黑眨眼转场 · 冷金属清响切温润皮革轻擦 ASMR" />
+            </asset-clip>
+            <asset-clip name="S03_P3" ref="r_clip_3" offset="216/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="表带的意大利小牛皮——微观镜头下可见天然毛孔纹理和柔软褶皱。柔和的侧光勾勒出皮革的温润质感。 | 100mm微距，静态，大型柔光箱侧光 | 正面位置匹配硬切 · 合成器 Pad 缓慢升压接清脆低频亮屏音" />
+            </asset-clip>
+            <asset-clip name="S04_P4" ref="r_clip_4" offset="312/24s" start="0/24s" duration="84/24s">
+              <marker start="0/24s" duration="1/24s" value="表盘从息屏渐变亮屏的瞬间。AMOLED纯黑背景下，时间数字以优雅的无衬线字体浮现。屏幕边缘有微弱呼吸光。 | 100mm微距→50mm，极缓dolly拉远 | 连续动作顺切 · 40 BPM 低频心跳接指尖轻触反馈音" />
+            </asset-clip>
+            <asset-clip name="S05_P5" ref="r_clip_5" offset="396/24s" start="0/24s" duration="84/24s">
+              <marker start="0/24s" duration="1/24s" value="手指从画面外伸入轻触表盘。指尖与玻璃的接触点有微弱蓝白色静电光效。表盘显示心率监测红色光波。 | 50mm，静态→极缓拉远，屏幕光为主光+顶部柔光箱 | 0.5s 屏幕光暗场柔化过渡 · 大提琴弦乐群切入叠加轻微西装袖口摩擦声" />
+            </asset-clip>
+            <asset-clip name="S06_P6" ref="r_clip_6" offset="480/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="演员手腕从画面下方升起，手表佩戴完好。深灰色精纺羊毛西装袖口构成画面下半部的自然画框。手腕在画面中央偏上。 | 85mm，dolly极缓推进（50%→70%），天窗柔光+金色反光板 | 金色粒子延续匹配切 · 音乐于 28.5s 达峰值后干脆收声留 0.5s 静默接 4 字旁白" />
+            </asset-clip>
+            <asset-clip name="S07_P7" ref="r_clip_7" offset="576/24s" start="0/24s" duration="96/24s">
+              <marker start="0/24s" duration="1/24s" value="Hero Shot——手表从45°旋转至完全正面，金色粒子环绕成光轨。产品严格居中。品牌LOGO以淡入方式浮现。 | 50mm，静态（产品旋转由转台完成），三点布光 | 1.0s 静止定格后淡黑 · 旁白后留 0.5s 粒子微响收尾" />
+            </asset-clip>
+            <gap name="SUB_sub_001" offset="643/24s" duration="67/24s" />
+            <marker start="643/24s" duration="67/24s" value="[sub_001 · bottom] 光影之间。 / BETWEEN LIGHT &amp; SHADOW." />
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

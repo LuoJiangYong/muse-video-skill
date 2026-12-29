@@ -16,7 +16,7 @@
 
 #### AI 生成提示词
 ```
-extreme close-up of luxury smartwatch edge, black titanium case, single golden rim light from top-right, 90% pure black frame, one golden highlight on metal edge, minimalist, cinematic product photography, fog-like gold dust particles floating, 8K ultra-detailed, 16:9
+Extreme close-up studio macro of a matte black titanium luxury smartwatch bezel emerging from 90 percent pure pitch-black negative space, single razor-thin 3200K warm golden rim light sweeping down from upper-right across the chamfered titanium edge and sapphire crystal bevel, sparse sunlit gold dust motes drifting slowly in dark air, ARRI Alexa 35 100mm cinema macro lens f/2.8, 16:9, no text, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -39,7 +39,7 @@ extreme close-up of luxury smartwatch edge, black titanium case, single golden r
 
 #### AI 生成提示词
 ```
-extreme macro shot of brushed titanium watch crown, hard top light revealing micro-details, industrial design precision engineering, pure black background, 100mm macro lens, product photography, 8K ultra detailed, 16:9
+Extreme macro material close-up of the watch crown on the right 3-o-clock side, unidirectional brushed black titanium texture under crisp directional upper-right hard snoot light revealing fine CNC machining grooves against a pure black void, high-contrast luxury horology studio photography, 100mm cinema macro lens, 16:9, no text, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -62,7 +62,7 @@ extreme macro shot of brushed titanium watch crown, hard top light revealing mic
 
 #### AI 生成提示词
 ```
-extreme macro of Italian calfskin leather watch strap, natural pore texture visible, soft side light, warm brown tones, pure black background, luxurious material study, 100mm macro, 8K ultra detailed, 16:9
+Extreme macro material close-up of a dark brown Italian calfskin leather watch strap curving softly on pure black background, natural fine grain pores and precision saddle stitching sculpted by a soft diffused side softbox light from upper-right, warm tactile richness, 100mm cinema macro lens f/2.8, 16:9, no text, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -85,7 +85,7 @@ extreme macro of Italian calfskin leather watch strap, natural pore texture visi
 
 #### AI 生成提示词
 ```
-close-up of smartwatch AMOLED screen turning on, pure black display, white minimal sans-serif digital time appearing, subtle blue edge glow, pure black background, futuristic interface, cinematic lighting from the screen itself, 8K, 16:9
+Close-up studio shot of the black titanium smartwatch face resting on pure pitch-black backdrop, sapphire crystal transitioning from completely dark off-state to a subtle cool-blue 6500K ambient edge glow reflecting across the inner metallic bezel, clean dark glass surface ready for post UI compositing, ARRI Alexa 35 100mm macro lens, 16:9, no readable gibberish text, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -108,7 +108,7 @@ close-up of smartwatch AMOLED screen turning on, pure black display, white minim
 
 #### AI 生成提示词
 ```
-medium shot of human finger touching smartwatch screen, electrostatic blue-white sparkle at contact point, red heart-rate wave animation on AMOLED display, pure black background, soft top light, minimalist tech aesthetic, 50mm lens, 8K, 16:9
+Medium close-up of a poised human index finger entering smoothly from the lower-right frame to gently touch the sapphire glass of the black titanium smartwatch, subtle cool blue-white optical light ripple flaring cleanly at the glass contact point, soft overhead studio softbox on dark backdrop, ARRI Alexa 35 50mm prime lens f/2.0, 16:9, no readable gibberish text, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -131,7 +131,7 @@ medium shot of human finger touching smartwatch screen, electrostatic blue-white
 
 #### AI 生成提示词
 ```
-medium close-up of elegant wrist wearing luxury smartwatch, dark grey wool suit cuff, hand rising gracefully from bottom of frame, top-down large softbox lighting, golden accent rim light, pure dark gradient background, cinematic portrait, 85mm lens, 8K, 16:9, shallow depth of field
+Medium close-up of a composed wrist rising gracefully from the lower frame wearing the black titanium smartwatch with dark brown leather strap, framed naturally by a sharp dark charcoal worsted wool suit cuff, large overhead 4800K softbox sculpting clean skin and fabric highlights with a warm golden rim kick from upper-right against a smooth charcoal-to-black gradient backdrop, ARRI Alexa 35 85mm prime f/2.0, 16:9, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -154,7 +154,7 @@ medium close-up of elegant wrist wearing luxury smartwatch, dark grey wool suit 
 
 #### AI 生成提示词
 ```
-hero shot of luxury black smartwatch, centered, front-facing, slightly top-down angle, golden particles orbiting in light trail around the watch, elegant brand logo fading in above, classic three-point studio lighting, dark gradient background, premium product photography, 50mm lens, 8K, 16:9, cinematic
+Symmetrical centered hero product shot of the black titanium luxury smartwatch facing straight forward on an invisible pedestal against a sleek charcoal-to-obsidian studio backdrop, refined three-point 5600K commercial lighting with twin vertical rim strips sculpting titanium and sapphire contours, subtle golden micro-dust drifting in a slow orbital arc, clean uninterrupted black upper 15 percent negative space reserved for post vector brand lockup, ARRI Alexa 35 50mm prime lens, 16:9, no text, no fake logos, no watermarks
 ```
 
 | 项目 | 内容 |
@@ -176,5 +176,5 @@ hero shot of luxury black smartwatch, centered, front-facing, slightly top-down 
 |------|-----|
 | **总镜数** | 7 |
 | **网格布局** | 3×3 |
-| **生成时间** | 2026-06-12T07:38:44Z |
+| **生成时间** | 2026-12-29T12:32:24Z |
 | **生成工具** | Muse Video Skill — storyboard_grid.py v0.3.0 |

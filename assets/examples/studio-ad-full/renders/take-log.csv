@@ -1,0 +1,8 @@
+shot_id,panel_id,take_no,status,defect_code,usable_in_s,usable_out_s,notes
+S01,1,1,approved,pacing_too_long,0.4,5.4,前 0.4s 留白略长，走 TRIM_ONLY 精确裁出 5.0s 黄金节奏（0 额外算力）
+S02,2,1,approved,none,0.0,4.0,拉丝钛金属高光极干净，1080p 重塑无噪点
+S03,3,1,approved,none,0.0,4.0,小牛皮毛孔与缝线质感温润高级
+S04,4,1,approved,none,0.0,3.5,边缘呼吸冷蓝光柔和，中心净黑便于 HyperFrames 叠表盘 UI
+S05,5,2,approved,none,0.0,3.5,Take 2 单指轻触零穿模，静电光效克制
+S06,6,1,approved,none,0.0,4.0,精纺西装袖口与金色顶光层次完美
+S07,7,1,approved,none,0.0,4.0,正面归正对称，上方 15% 净空区零杂物，直接导入 HyperFrames 叠 Logo

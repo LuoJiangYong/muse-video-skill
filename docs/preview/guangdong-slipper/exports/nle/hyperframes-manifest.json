@@ -1,0 +1,433 @@
+{
+  "schema": "muse-hyperframes-manifest/1.0",
+  "title": "把广东省拖拍成奢侈品大片",
+  "composition": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_s": 91.0
+  },
+  "video_track": [
+    {
+      "id": "S01",
+      "panel_id": 1,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s1\\shot_p1.mp4",
+      "data_start": 0.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "鞋底波纹在暖光下起伏，像某种地形（微距；不出现完整产品）",
+      "cut_note": ""
+    },
+    {
+      "id": "S02",
+      "panel_id": 2,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s1\\shot_p2.mp4",
+      "data_start": 5.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "人字带织纹特写，焦点缓移向边缘透光",
+      "cut_note": ""
+    },
+    {
+      "id": "S03",
+      "panel_id": 3,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s1\\shot_p3.mp4",
+      "data_start": 10.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "半透明塑料透光层次，极缓拉远收在静帧",
+      "cut_note": ""
+    },
+    {
+      "id": "S04",
+      "panel_id": 4,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s2\\shot_p4.mp4",
+      "data_start": 14.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "图纸上的省拖（v3 终版）：图纸清晰绘出人字拖俯视工程线稿+尺寸标注，三色实物（红款粉红底缘）环列映照",
+      "cut_note": ""
+    },
+    {
+      "id": "S05",
+      "panel_id": 5,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s2\\shot_p5.mp4",
+      "data_start": 19.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "图纸上的三只拖鞋制图（红/绿/白·淡彩上色；无实物、无色卡）",
+      "cut_note": ""
+    },
+    {
+      "id": "S06",
+      "panel_id": 6,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s2\\shot_p6.mp4",
+      "data_start": 24.0,
+      "data_duration": 6.0,
+      "trim_start_s": 0.0,
+      "description": "标注线与材质边缘微距，收静帧",
+      "cut_note": ""
+    },
+    {
+      "id": "S07",
+      "panel_id": 7,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s3\\shot_p7.mp4",
+      "data_start": 30.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "金色时刻骑楼石街纵深，光从柱列间涌入（英雄登场前空镜）",
+      "cut_note": ""
+    },
+    {
+      "id": "S08",
+      "panel_id": 8,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s3\\shot_p8.mp4",
+      "data_start": 35.0,
+      "data_duration": 6.0,
+      "trim_start_s": 0.0,
+      "description": "红拖立于光斑中央的 Hero 镜头，逆光镶金",
+      "cut_note": ""
+    },
+    {
+      "id": "S09",
+      "panel_id": 9,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s3\\shot_p9.mp4",
+      "data_start": 41.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "侧逆光剪影，柱廊形成引导线",
+      "cut_note": ""
+    },
+    {
+      "id": "S10",
+      "panel_id": 10,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s3\\shot_p10.mp4",
+      "data_start": 45.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "浮尘光斑掠过鞋面（微距）",
+      "cut_note": ""
+    },
+    {
+      "id": "S11",
+      "panel_id": 11,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s4\\shot_p11.mp4",
+      "data_start": 49.0,
+      "data_duration": 6.0,
+      "trim_start_s": 0.0,
+      "description": "阿广走过骑楼柱廊，明暗条带交替扫过身体（Steadicam 跟随）",
+      "cut_note": ""
+    },
+    {
+      "id": "S12",
+      "panel_id": 12,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s4\\shot_p12.mp4",
+      "data_start": 55.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "柱廊间驻足，平直前视（框架构图）",
+      "cut_note": ""
+    },
+    {
+      "id": "S13",
+      "panel_id": 13,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s4\\shot_p13.mp4",
+      "data_start": 60.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "双脚与红拖走过石板的低角度插入镜头",
+      "cut_note": ""
+    },
+    {
+      "id": "S14",
+      "panel_id": 14,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s5\\shot_p14.mp4",
+      "data_start": 65.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "暗巷近黑，一束余光从巷口斜切（85% 暗区）",
+      "cut_note": ""
+    },
+    {
+      "id": "S15",
+      "panel_id": 15,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s5\\shot_p15.mp4",
+      "data_start": 69.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "红色拖鞋静置于光影交界，镜头 0.2m/s 逼近",
+      "cut_note": ""
+    },
+    {
+      "id": "S16",
+      "panel_id": 16,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s5\\shot_p16.mp4",
+      "data_start": 73.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "脚跟抬起、带子受力、落下（「啪嗒」的视觉化微距）",
+      "cut_note": ""
+    },
+    {
+      "id": "S17",
+      "panel_id": 17,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s6\\shot_p17.mp4",
+      "data_start": 77.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "夜街空镜：单盏街灯下街心放置拖鞋，大留白",
+      "cut_note": ""
+    },
+    {
+      "id": "S18",
+      "panel_id": 18,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s6\\shot_p18.mp4",
+      "data_start": 82.0,
+      "data_duration": 5.0,
+      "trim_start_s": 0.0,
+      "description": "极缓推近至街心的拖鞋（收束呼吸）",
+      "cut_note": ""
+    },
+    {
+      "id": "S19",
+      "panel_id": 19,
+      "src": "C:\\Users\\钱多多\\.gemini\\antigravity\\brain\\12409e2d-f558-4fc9-b66c-90d70fd4afff\\scratch\\renders\\s6\\shot_p19.mp4",
+      "data_start": 87.0,
+      "data_duration": 4.0,
+      "trim_start_s": 0.0,
+      "description": "落版帧（生成尝试·字标示意）：GDST +「广东省拖」暖金字标于暗夜棕底；正片仍以后期精排为准",
+      "cut_note": ""
+    }
+  ],
+  "subtitle_overlay_track": [
+    {
+      "id": "sub_001",
+      "data_start": 0.0,
+      "data_duration": 3.0,
+      "text_zh": "在广东，它比天气更常见。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_002",
+      "data_start": 5.0,
+      "data_duration": 2.0,
+      "text_zh": "它贴着地面，也贴着我们的日子。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_003",
+      "data_start": 10.0,
+      "data_duration": 1.0,
+      "text_zh": "熟悉到，没人认真看过它第二眼。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_004",
+      "data_start": 12.0,
+      "data_duration": 2.0,
+      "text_zh": "这一次，我们认真看它第二眼。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_005",
+      "data_start": 14.0,
+      "data_duration": 4.0,
+      "text_zh": "把它放上纸面，一切就严肃了起来。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_006",
+      "data_start": 19.0,
+      "data_duration": 4.0,
+      "text_zh": "荔枝红、榕荫绿、骑楼白——它一直有自己的色号。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_007",
+      "data_start": 23.0,
+      "data_duration": 1.0,
+      "text_zh": "只是从来没人问过。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_008",
+      "data_start": 27.0,
+      "data_duration": 3.0,
+      "text_zh": "两片塑料，一条带子——结构简单得没有一句废话。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_009",
+      "data_start": 30.0,
+      "data_duration": 4.0,
+      "text_zh": "现在，让它走进光里。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_010",
+      "data_start": 35.0,
+      "data_duration": 4.0,
+      "text_zh": "真正的经典，从不挑剔舞台。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_011",
+      "data_start": 41.0,
+      "data_duration": 3.0,
+      "text_zh": "它进过大排档，也进过演唱会。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_012",
+      "data_start": 45.0,
+      "data_duration": 3.0,
+      "text_zh": "不是它高攀了光——是光选对了脚。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_013",
+      "data_start": 49.0,
+      "data_duration": 3.0,
+      "text_zh": "接着，穿它的人出现了。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_014",
+      "data_start": 55.0,
+      "data_duration": 2.0,
+      "text_zh": "他走得很慢，慢得像整条街都在等他。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_015",
+      "data_start": 58.0,
+      "data_duration": 2.0,
+      "text_zh": "穿它的人，不需要向任何人解释。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_016",
+      "data_start": 62.0,
+      "data_duration": 2.0,
+      "text_zh": "有人喊他老板，有人喊他阿广——他都应。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_017",
+      "data_start": 65.0,
+      "data_duration": 1.5,
+      "text_zh": "它没有后跟。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_018",
+      "data_start": 69.0,
+      "data_duration": 1.0,
+      "text_zh": "真正往前走的人，不需要后跟。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_019",
+      "data_start": 70.5,
+      "data_duration": 2.5,
+      "text_zh": "一条带子，夹住脚，也夹得住日子。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_020",
+      "data_start": 73.5,
+      "data_duration": 2.5,
+      "text_zh": "啪嗒，啪嗒——松弛，是有声音的。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_021",
+      "data_start": 77.0,
+      "data_duration": 3.0,
+      "text_zh": "夜深了，它被留在街心。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_022",
+      "data_start": 82.0,
+      "data_duration": 2.0,
+      "text_zh": "它不是便宜——是不肯贵。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_023",
+      "data_start": 85.0,
+      "data_duration": 2.0,
+      "text_zh": "真正的自由，是一双不怕弄脏的鞋。",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "bottom"
+    },
+    {
+      "id": "sub_024",
+      "data_start": 89.0,
+      "data_duration": 1.0,
+      "text_zh": "广东省拖 · GDST",
+      "text_en": "",
+      "font_family": "serif",
+      "position": "center"
+    }
+  ],
+  "audio_notes": {
+    "music_style": "新古典极简（极简钢琴 + 极简弦乐）：柔音钢琴单音动机为主线，弦乐由大提琴独奏渐展至弦乐组；tempo 60-72 BPM，以全音符/二分音符动机为主（对齐旁白中慢语速与 1.2s/步步态）。全片脉动＝拖鞋「啪嗒」的音乐化木质敲击——声音设计音乐化：角色的声音签名即配乐的节拍器。六章情绪递进（2→9）；克制密度（环境音＞音乐，BR2049 层次原则），S5 大幅抽离为近静默，S6 落版后以静默收束（静默＝最后一个音符）。",
+    "narration_tone": "广东知情者第一人称（我/我们）——冷静带笑意，deadpan 不叫卖；中慢语速、句间停顿长；近讲感（耳边低语—面对面之间）；不表演、不煽情，像在讲一件早就想通的事。",
+    "silence_usage": "静默三用：①微静默——每场旁白句间 0.5-1s 呼吸点；②中静默——S3 英雄登场前 2s（仅余环境）＋ S6 字标浮现前 2-3s（音乐停下）；③长静默×1——S6 落版定格后（音乐收束→极低环境 5s→淡出）：让画面完全主导，静默是最后一个音符。静默期保留极低环境底（非绝对无声）。",
+    "sfx_notes": [
+      "S1 微距：Foley＝塑料轻触与纹路摩擦的细腻近场声（近乎呼吸）；Ambience＝棚内极低空气底噪；首句旁白前留 1s 微静默",
+      "S2 图纸：Foley＝图纸展开/抚平、铅笔划线沙沙、色卡翻动；Design＝铅笔点色轻击（与钢琴同音高，音乐化）；Ambience＝工作室安静底噪",
+      "S3 街景：Foley＝「啪嗒」脚步声首次完整登场；Ambience＝石街环境（远处单车铃/风/城市低鸣）；Design＝章节转场重音（低频 thump＋手绘线 swish，落在章节接缝处）",
+      "S4 人群：Foley＝啪嗒×步伐节奏（与配乐节拍同频）、亚麻衣物摩擦；Ambience＝街市 murmured 人声（远、低）＋偶发单车铃；Design＝无（让人物主导）",
+      "S5 后路：Foley＝单次啪嗒特写（脚跟抬起/落下的细节音）；Ambience 降低 -6dB（负空间手法）；Design＝无（极简留白）",
+      "S6 收束：Foley＝夜风轻掠鞋面与石板；Ambience＝夜深巷静（远风/微虫声）；Design＝字标浮现「落版音」（低频暖垫＋轻泛音）→ 静默收束"
+    ]
+  }
+}

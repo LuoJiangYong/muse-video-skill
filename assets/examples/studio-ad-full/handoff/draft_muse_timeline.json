@@ -1,0 +1,189 @@
+{
+  "schema": "muse-jianying-timeline/1.0",
+  "project_name": "光影之间",
+  "canvas_config": {
+    "width": 1920,
+    "height": 1080,
+    "ratio": "16:9",
+    "fps": 24
+  },
+  "duration_us": 28000000,
+  "materials": {
+    "videos": [
+      {
+        "id": "vid_S01",
+        "material_name": "S01_P1",
+        "path": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s1\\shot_p1.mp4",
+        "duration_us": 6000000
+      },
+      {
+        "id": "vid_S02",
+        "material_name": "S02_P2",
+        "path": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s2\\shot_p2.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S03",
+        "material_name": "S03_P3",
+        "path": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s2\\shot_p3.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S04",
+        "material_name": "S04_P4",
+        "path": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s3\\shot_p4.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S05",
+        "material_name": "S05_P5",
+        "path": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s3\\shot_p5.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S06",
+        "material_name": "S06_P6",
+        "path": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s4\\shot_p6.mp4",
+        "duration_us": 4000000
+      },
+      {
+        "id": "vid_S07",
+        "material_name": "S07_P7",
+        "path": "D:\\hermes workspace\\muse video skill\\assets\\examples\\studio-ad-full\\renders\\s5\\shot_p7.mp4",
+        "duration_us": 4000000
+      }
+    ],
+    "texts": [
+      {
+        "id": "sub_001",
+        "text_zh": "光影之间。",
+        "text_en": "BETWEEN LIGHT & SHADOW.",
+        "font_family": "sans",
+        "position": "bottom"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "type": "video",
+      "segments": [
+        {
+          "id": "seg_S01",
+          "material_id": "vid_S01",
+          "target_timerange": {
+            "start": 0,
+            "duration": 5000000
+          },
+          "source_timerange": {
+            "start": 400000,
+            "duration": 5000000
+          },
+          "note": "光传递匹配硬切（右上金光延续） · J-Cut: 金属微距轻响提前 2 帧落点"
+        },
+        {
+          "id": "seg_S02",
+          "material_id": "vid_S02",
+          "target_timerange": {
+            "start": 5000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "0.3s 纯黑眨眼转场 · 冷金属清响切温润皮革轻擦 ASMR"
+        },
+        {
+          "id": "seg_S03",
+          "material_id": "vid_S03",
+          "target_timerange": {
+            "start": 9000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "正面位置匹配硬切 · 合成器 Pad 缓慢升压接清脆低频亮屏音"
+        },
+        {
+          "id": "seg_S04",
+          "material_id": "vid_S04",
+          "target_timerange": {
+            "start": 13000000,
+            "duration": 3500000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 3500000
+          },
+          "note": "连续动作顺切 · 40 BPM 低频心跳接指尖轻触反馈音"
+        },
+        {
+          "id": "seg_S05",
+          "material_id": "vid_S05",
+          "target_timerange": {
+            "start": 16500000,
+            "duration": 3500000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 3500000
+          },
+          "note": "0.5s 屏幕光暗场柔化过渡 · 大提琴弦乐群切入叠加轻微西装袖口摩擦声"
+        },
+        {
+          "id": "seg_S06",
+          "material_id": "vid_S06",
+          "target_timerange": {
+            "start": 20000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "金色粒子延续匹配切 · 音乐于 28.5s 达峰值后干脆收声留 0.5s 静默接 4 字旁白"
+        },
+        {
+          "id": "seg_S07",
+          "material_id": "vid_S07",
+          "target_timerange": {
+            "start": 24000000,
+            "duration": 4000000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4000000
+          },
+          "note": "1.0s 静止定格后淡黑 · 旁白后留 0.5s 粒子微响收尾"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "segments": [
+        {
+          "id": "seg_sub_001",
+          "material_id": "sub_001",
+          "target_timerange": {
+            "start": 26800000,
+            "duration": 2800000
+          }
+        }
+      ]
+    }
+  ],
+  "sound_guide": {
+    "music_style": "Vangelis式合成器氛围音景（参考BR2049原声）。双层结构：低频pad层（CS-80音色，持续温暖嗡鸣）+ 中频旋律碎片（偶尔出现，不连续）。整体音量保持在背景，不为音乐而音乐。",
+    "silence_usage": "关键策略：音乐在落版前0.5秒达到峰值后立即收束→留0.5秒纯环境音+粒子音效→然后静默淡出。静默是最后一个'音符'。参考BR2049的爆发式巨响后回到安静的手法。",
+    "sfx_notes": [
+      "场景1：金色微尘粒子音效（类似细沙流动的ASMR质感）",
+      "场景2：每个材质切换对应一个清脆的拟音（金属=银铃/皮革=轻擦/玻璃=叮/夜光=电子脉冲）",
+      "场景3：心率监测=低频心跳声（40BPM），触控=轻微点击+触觉反馈嗡声，亮屏=Mac开机声低频版",
+      "场景4：袖口与表带接触的布料摩擦声（极轻微）",
+      "场景5：粒子汇聚的'嗖'声（类似光剑收起），LOGO浮现=低频'嗡——'"
+    ]
+  },
+  "how_to_import": "可直接按 materials.videos 路径批量拖入剪映/CapCut 轨道，或使用配套 timeline.fcpxml 导入 DaVinci Resolve / Final Cut Pro 后二次精剪。"
+}
